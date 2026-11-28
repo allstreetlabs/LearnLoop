@@ -1,5 +1,10 @@
 # LearnLoop active state
 
+## Attended host preflight passed — November 28
+
+Sam supplied filtered sudo-check output: the reviewed Caddy base hash matches, the full in-memory candidate parses successfully (SHA256 1537ec36e67bdf60c1491ced224361d04c7433cfb60f97b26c56c326e59c01c7), srv0 has no access-log config, and the backup helper hash matches the reviewed version. The attended adaptation gate is complete; full pre-install validation, live TLS and actual-device acceptance remain. Existing backup captures still do not include LearnLoop. No retention constants were emitted; do not infer retention settings. No host changes or deployment approval. See operations/hq-attended-result-2026-11-28.md for provenance, exact hashes and remaining gates. Earlier pending-attended-check statements are historical.
+
+
 ## November 28 deployment preparation
 
 Prepared locally: Linux release packager with locked dependency SHA512 and file/archive SHA256, operator-only consistent SQLite capture and first-deployment rollback/approval runbooks. Added route-level Caddy error handling after a local probe showed callback query codes in default proxy failure logs; the fixed template passes matching-binary local TLS/privacy checks.45 tests pass on Windows and local Linux. Real browser delayed-response test confirms held library data delivered after sign-out cannot reopen the library; all owned previews stopped.

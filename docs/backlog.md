@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## Attended host preflight passed — November 28
+
+Sam supplied filtered sudo-check output: the reviewed Caddy base hash matches, the full in-memory candidate parses successfully (SHA256 1537ec36e67bdf60c1491ced224361d04c7433cfb60f97b26c56c326e59c01c7), srv0 has no access-log config, and the backup helper hash matches the reviewed version. The attended adaptation gate is complete; full pre-install validation, live TLS and actual-device acceptance remain. Existing backup captures still do not include LearnLoop. No retention constants were emitted; do not infer retention settings. No host changes or deployment approval. See operations/hq-attended-result-2026-11-28.md for provenance, exact hashes and remaining gates. Earlier pending-attended-check statements are historical.
+
+
 November 27 LL-H09 provider registration completed under explicit user approval: policy accepted; LearnLoop Web client enabled with exactly the HTTPS callback, no JS origins; External/Testing with two selected test users; only openid and userinfo.email declared, no sensitive/restricted scopes. Credentials encrypted/read back and backed up privately on D:; actual configuration resolves with the two owner mappings. This completes registration, not real Google callback/device acceptance or deployment. See operations/google-project-choice.md and the latest handoff. Earlier approval-pending/no-client statements are historical.
 
 November 27: LL-H08 fixed/retested in Chrome: other-tab sign-out closes stale IndexedDB connections; future storage opens anew so the older tab can sign back in without reload. Stale writes are never replayed. Revoked-session denial remains locked after cached-shell offline reload. 43 Windows tests + syntax pass. Real Google form prepared to the mandatory User Data Policy gate; policy/Web-client confirmation pending. No client/secret, live Google callback or deployment created. In-flight-response race and actual Android/HTTPS remain open.
