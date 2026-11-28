@@ -1,7 +1,7 @@
 // LOCAL QA ONLY: signed fictional identity, no Google requests or live credentials.
 // Never install this preview on a host or use its credentials for real access.
 import http from 'node:http';
-import { mkdtempSync, existsSync } from 'node:fs';
+import { mkdtempSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join, resolve, basename, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
@@ -40,7 +40,18 @@ const proxy=http.createServer((req,res)=>{
   }
   const headers={...req.headers,host:config.host,'x-forwarded-proto':'https','x-forwarded-for':'127.0.0.1'};
   if(headers.origin===origin)headers.origin=config.origin;
-  const upstream=http.request({hostname:'127.0.0.1',port:app.server.address().port,path:req.url,method:req.method,headers},reply=>{res.writeHead(reply.statusCode,reply.headers);reply.pipe(res);});
+  const upstream=http.request({hostname:'127.0.0.1',port:app.server.address().port,path:req.url,method:req.method,headers},reply=>{
+    // Explicitly armed, bounded race fixture. Never enabled by production code.
+    const armed=join(dataDir,'hold-next-state');
+    if(url.pathname==='/api/state'&&existsSync(armed)){
+      unlinkSync(armed);const chunks=[];reply.on('data',c=>chunks.push(c));reply.on('end',()=>{
+        const heldAt=Date.now();writeFileSync(join(dataDir,'held-state.json'),JSON.stringify({heldAt}));
+        setTimeout(()=>{const delivered=!res.destroyed;if(delivered){res.writeHead(reply.statusCode,reply.headers);res.end(Buffer.concat(chunks));}writeFileSync(join(dataDir,'delivered-state.json'),JSON.stringify({heldAt,deliveredAt:Date.now(),delivered}));},4000);
+      });return;
+    }
+    if(url.pathname==='/api/logout')reply.on('end',()=>writeFileSync(join(dataDir,'logged-out.json'),JSON.stringify({loggedOutAt:Date.now()})));
+    res.writeHead(reply.statusCode,reply.headers);reply.pipe(res);
+  });
   upstream.on('error',()=>{res.writeHead(503);res.end('Preview unavailable');});req.pipe(upstream);
 });
 proxy.listen(port,'127.0.0.1',()=>console.log(`LOCAL QA FIXTURE ONLY: ${origin}\nIsolated data: ${dataDir}\nNo real Google requests, TLS acceptance, or deployment.`));

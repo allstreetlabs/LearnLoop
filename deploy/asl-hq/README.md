@@ -8,3 +8,5 @@ These are uninstalled templates for docs/operations/asl-hq-deployment-plan.md. V
 - runtime.json: official Node 24.22.3 Linux x64 candidate digest checked locally; not installed on HQ. Verify target architecture and official artifact again during reviewed preparation.
 
 The local signed-identity test/support/hosted-preview.mjs is fictional QA, never a deployment entry point. No file here authorizes a service, job, proxy reload, OAuth client or host change.
+
+November28: use docs/operations/deployment-package-2026-11-28.md for current approval gates. Caddy handle_errors is required for callback-query privacy on upstream failure; tested locally with the exact host binary. scripts/package-release.mjs emits the pinned Linux artifact; capture-data.mjs prepares operator backup snapshots without .git. No template is installed.

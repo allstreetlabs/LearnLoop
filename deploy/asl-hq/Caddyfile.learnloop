@@ -1,9 +1,11 @@
-# DRAFT: merge as a new top-level site only after approval.
-# Do not replace HQ's existing Caddyfile or nested agent-auth import.
+# REVIEW ONLY: additive site; no access log. Existing host configuration stays owned by HQ.
 learn.allstreetlabs.com {
     encode zstd gzip
     reverse_proxy 127.0.0.1:8830 {
         header_up X-Forwarded-For {remote_host}
     }
+    # Consume proxy failures so runtime error logs do not record OAuth query codes.
+    handle_errors {
+        respond "LearnLoop is temporarily unavailable. Please return shortly." {err.status_code}
+    }
 }
-

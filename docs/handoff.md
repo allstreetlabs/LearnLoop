@@ -1,5 +1,13 @@
 # LearnLoop build handoff
 
+## November 28 deployment preparation
+
+Prepared locally: Linux release packager with locked dependency SHA512 and file/archive SHA256, operator-only consistent SQLite capture and first-deployment rollback/approval runbooks. Added route-level Caddy error handling after a local probe showed callback query codes in default proxy failure logs; the fixed template passes matching-binary local TLS/privacy checks.45 tests pass on Windows and local Linux. Real browser delayed-response test confirms held library data delivered after sign-out cannot reopen the library; all owned previews stopped.
+
+Read-only pinned HQ: systemNode18.19.1, Caddy2.11.3/HQ active, port8830/free proposed namespace,89GiB disk/3933MiB available memory. Learn DNS correct; existing site baselines recorded. Protected Caddy imports prevent unprivileged complete-candidate parsing; attended read-only sudo check is prepared. Existing nightly encrypted HQ backup is active but explicitly does not auto-capture LearnLoop. HQ Build confirms separate additive backup-owner review/approval, retention/recovery-custody decision and independent restore gate. No existing HQ lineage could be confirmed; no duplicate created.
+
+See operations/deployment-package-2026-11-28.md, first-deployment-rollback.md, learnloop-backup-integration.md and hq-attended-check.md. Final artifact source/digests and unpacked-bundle checks are recorded in the external D: release receipt at closeout to avoid self-referential commit hashes. No host/provider/service/backup/DNS writes or new jobs. Live Google/Android/public TLS/native-file acceptance remain for the approved rollout; do not claim local checks as those results.
+
 ## Google pilot registration completed — November 27
 
 Sam explicitly approved the pending policy and Web-client action (“Approved. Please hit accept”). Accepted the Google API Services User Data Policy and submitted the prepared OAuth configuration; Google confirmed it was created. The dedicated LearnLoop Web client is now enabled as a Web application, with exactly https://learn.allstreetlabs.com/auth/google/callback, no JavaScript origins and no AI-agent client flag. The saved External audience remains Testing with exactly the two user-selected test accounts. Saved only openid and https://www.googleapis.com/auth/userinfo.email in Data Access; no sensitive/restricted scopes. The app continues to request openid/email only. This narrowly supersedes earlier pending/unsubmitted/client-not-created statements below; public publishing was not performed.
