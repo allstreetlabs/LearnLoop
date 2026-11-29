@@ -28,3 +28,7 @@ Select an approved recovery point and acknowledge any loss of progress accepted 
 ## Recovery approval receipt
 
 Record operator, time, source/recovered/release/config hashes, last accepted progress boundary, session revocation, fresh sign-in/device acceptance and unchanged existing-site baselines. No cleanup/pruning/delete is implied. Leave failed candidates protected and labelled; retention is a separate approved operation.
+
+## Prepared HQ backup addition
+
+If the separately approved backup addition is installed, coordinate its rollback with the HQ owner using backup-addition-2026-11-28.md. Stopping LearnLoop alone preserves its data/release for capture; do not delete these paths or silently leave the mandatory combined backup failing. Revert a shared helper only while its installed hash still matches the exact reviewed candidate; a later Intel/Talent change requires reconciliation. A return to the old helper is explicitly HQ-only coverage, never LearnLoop recovery acceptance.

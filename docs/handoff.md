@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## Backup plan approved; addition prepared — November 28
+
+Sam approved the backup plan and requested the addition/HQ record reconciliation, holding installation/deployment for final approval. Prepared a baseline-hash-guarded additive HQ helper generator, root-owned LearnLoop adapter and one narrow backup-unit drop-in. Seven local backup checks include real local Restic encryption/restore-size/retrieval, preserved scheduled recall/identities/dedupe and session revocation, plus corruption/FIFO/size/replacement guards. Final pins and test work path are in the external D: addition receipt; unchanged app artifact source remains1ff42455a178164cc72eca59a561df735f583bbf. Production ownership/systemd and independent off-host recovery remain rollout gates.
+
+A LearnLoop failure/release mismatch stops the combined nightly snapshot; include this operational consequence in final approval and coordinate every release with the HQ backup owner. Sam also flagged concurrent Intel Talent Portal work on this VPS: serialize shared helper/Caddy edits and reject changed baselines. Existing HQ/Connector restore reported by Intel does not cover Talent or LearnLoop. HQ lineage is still an access blocker: approved searches empty/exact read not_found, browser authentication blocked, reconciliation submissions rejected with no receipt. Preserve original item; no duplicates or further blind retries. See operations/backup-addition-2026-11-28.md and hq-lineage-2026-11-28.md. No host/provider/DNS/service/backup-scope writes or deployment.
+
+
 ## Attended host preflight passed — November 28
 
 Sam supplied filtered sudo-check output: the reviewed Caddy base hash matches, the full in-memory candidate parses successfully (SHA256 1537ec36e67bdf60c1491ced224361d04c7433cfb60f97b26c56c326e59c01c7), srv0 has no access-log config, and the backup helper hash matches the reviewed version. The attended adaptation gate is complete; full pre-install validation, live TLS and actual-device acceptance remain. Existing backup captures still do not include LearnLoop. No retention constants were emitted; do not infer retention settings. No host changes or deployment approval. See operations/hq-attended-result-2026-11-28.md for provenance, exact hashes and remaining gates. Earlier pending-attended-check statements are historical.

@@ -1,5 +1,9 @@
 # LearnLoop first private deployment — review package
 
+## November 28 backup addition update
+
+The attended preflight passed and Sam approved the backup plan's direction. The concrete locally tested addition and remaining rollout gates are in backup-addition-2026-11-28.md; HQ access reconciliation evidence is in hq-lineage-2026-11-28.md. Seven additional backup tests pass; the immutable app/source/runtime receipt is unchanged. Concurrent Intel/Talent VPS work requires serialized shared Caddy/helper edits and fresh base hashes. Do not overwrite a changed helper or restore a whole shared preimage across another lane's changes. Final approval must explicitly include the fact that LearnLoop capture/release mismatch can block the combined nightly snapshot. Nothing is installed or deployed.
+
 November 28, 2026. **Prepared, not approved to execute.** The release receipt outside Git pins the final source commit, app archive SHA256, Node archive SHA256 and dependency-integrity results. Do not substitute an older ZIP or run local mode publicly.
 
 ## What is ready

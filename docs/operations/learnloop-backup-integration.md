@@ -1,5 +1,9 @@
 # LearnLoop additive encrypted-backup contract
 
+## November 28 approved preparation and concrete addition
+
+Sam approved this backup direction and requested preparation. The tested implementation, exact scope, updated staging/data-owner behavior, shared-backup failure consequence, Intel coordination and hash-guarded rollback are in backup-addition-2026-11-28.md. That document supersedes the earlier direct-root Node capture/staging sketch below. No installation, backup-scope change or deployment has been performed. Independent recovery-key custody and final exact rollout approval remain; do not ask Sam to approve this general backup direction again.
+
 November28,2026. Proposed integration, not an installed job or backup-scope change. Consultation: existing AgenticHQ (A) Build, under Sam's standing request to consult that chat when needed. Its recorded reply confirms separate HQ-owner review/approval; no operational action was requested or performed.
 
 1. Root/backup operator runs the pinned release's Node24 capture-data.mjs against /var/lib/learnloop/learnloop.sqlite into a new protected /var/backups/learnloop/staging capture. The CLI requires the installed release SHA, uses SQLite's consistent backup API (not a raw live-file copy), normalizes only the new copy to DELETE journal mode, checks integrity/foreign keys and writes a checksum manifest. Every temporary path outside app state is root-owned; app gets no backup keys or write access to HQ backup storage.
