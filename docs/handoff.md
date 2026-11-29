@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## Original HQ record verified — November 29
+
+Authenticated read-only HQ UI confirms the original ThinkTankItem cmwl65dld00014v92tk0dd7rr exists: LearnLoop — source-grounded learning engine; stage/status concept, owner Sam/Ziggy, no linked product/repository/related work, and stale November17 spec-only state. The previous access blocker is resolved for record existence; no duplicate or HQ edit. Proposed metadata refresh and source/date limits are in operations/hq-record-readback-2026-11-29.md. Scoped Connector not_found did not prove absence.
+
+Fresh read-only HQ: shared Caddy hash unchanged, Caddy/timer active, backup service inactive, port8830 unused. Current protected helper hash is unreadable as sam and needs privileged recheck at rollout. Intel's latest source-reported closeout has offline recovery built but B2 integration still awaiting HQ review; coordinate shared edits. Remaining user inputs are independent recovery-key custody and final exact coordinated rollout approval including the combined-backup failure consequence. Existing45 app/7 backup tests remain dated unchanged-code evidence. No host writes, installation or deployment.
+
+
 ## Backup plan approved; addition prepared — November 28
 
 Sam approved the backup plan and requested the addition/HQ record reconciliation, holding installation/deployment for final approval. Prepared a baseline-hash-guarded additive HQ helper generator, root-owned LearnLoop adapter and one narrow backup-unit drop-in. Seven local backup checks include real local Restic encryption/restore-size/retrieval, preserved scheduled recall/identities/dedupe and session revocation, plus corruption/FIFO/size/replacement guards. Final pins and test work path are in the external D: addition receipt; unchanged app artifact source remains1ff42455a178164cc72eca59a561df735f583bbf. Production ownership/systemd and independent off-host recovery remain rollout gates.

@@ -47,6 +47,6 @@ If the addition fails before routine use, preserve the current LearnLoop state a
 
 ## Remaining user inputs
 
-- Existing HQ record access: original item is unconfirmed through the connector and browser authentication is blocked. See hq-lineage-2026-11-28.md; no duplicate.
+- November29: authenticated HQ UI verified the original item; access/existence uncertainty is resolved. Metadata/repository/task linkage needs refresh through HQ ownership. See hq-record-readback-2026-11-29.md; no duplicate or HQ edit.
 - Confirm who independently holds the existing encrypted-backup recovery material outside HQ and how it can be recovered if HQ is unavailable. Do not send secrets in chat.
 - Final approval of the exact coordinated release/addition, including the combined-backup failure consequence, plus a cutover write freeze and Android/PC acceptance availability.

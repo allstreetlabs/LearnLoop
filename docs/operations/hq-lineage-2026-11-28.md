@@ -1,5 +1,9 @@
 # LearnLoop HQ lineage reconciliation — November 28, 2026
 
+## November29 authenticated readback supersedes access uncertainty
+
+Sam signed in. The original record is now source-verified in the live HQ UI; see hq-record-readback-2026-11-29.md. It remains a stale concept with no linked product/repository/related work. No duplicate or HQ mutation. The prior failed connector/browser attempts below remain historical evidence, not a current existence blocker.
+
 Sam explicitly authorized working out the existing HQ record while preparing the approved backup plan. Original ThinkTankItem `cmwl65dld00014v92tk0dd7rr` remains preserved. No Project, Task or ThinkTankItem was created.
 
 - Exact approved-record read: not_found, correlation `5a4745ed-ef92-4f55-8fa6-0f9c644877c6`.
