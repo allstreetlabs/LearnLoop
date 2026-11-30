@@ -193,20 +193,29 @@ def share_file(m,name):
    with (ROOT/name).open("rb") as source:shutil.copyfileobj(source,stream)
  finally:os.close(fd)
 
-def isolated_unit_bytes():
+def isolated_unit_bytes(pin_entry=True):
  original=(RELEASE/"deploy/asl-hq/learnloop.service").read_bytes()
  marker=b"\n[Install]"
  if original.count(marker)!=1:raise ValueError("Unexpected reviewed unit template")
  restriction=("\nInaccessiblePaths="+" ".join(PRIVATE_PATHS)+"\n").encode()
- return original.replace(marker,restriction+marker)
+ body=original.replace(marker,restriction+marker)
+ if pin_entry:
+  prefix=b"/opt/learnloop/current"
+  if body.count(prefix)!=3:raise ValueError("Unexpected unit entry-point template")
+  body=body.replace(prefix,str(RELEASE).encode())
+ return body
 
 
 def record_owned_unit():
- write(ROOT/"created-unit-v2.json",(json.dumps({"schema":"learnloop.created-unit/2","sha256":sha(UNIT)})+"\n").encode())
+ write(ROOT/"created-unit-v3.json",(json.dumps({"schema":"learnloop.created-unit/3","sha256":sha(UNIT)})+"\n").encode())
 
 
 def owned_unit_matches():
  if not (ROOT/"created-unit").exists() or not UNIT.exists():return False
+ latest=ROOT/"created-unit-v3.json"
+ if latest.exists():
+  record=json.loads(latest.read_text())
+  return record.get("schema")=="learnloop.created-unit/3" and record.get("sha256")==sha(UNIT)
  receipt=ROOT/"created-unit-v2.json"
  if receipt.exists():
   record=json.loads(receipt.read_text())
@@ -285,6 +294,7 @@ def install(m):
  run(["systemctl","daemon-reload"])
  run(["systemd-analyze","verify",UNIT],timeout=30)
  run([NODE,RELEASE/"scripts/assert-hosted-ready.mjs"],env=env,user=account.pw_uid,group=account.pw_gid)
+ step="verify-private-listener"
  run(["systemctl","start","learnloop.service"],timeout=60)
  for attempt in range(30):
   try:health();break
@@ -333,7 +343,7 @@ def complete_private_installation(m,original_counts):
 def resume(m):
  global step
  step="verify-exact-partial-run"
- if any((ROOT/name).exists() for name in ["deployment-result.json","publication-progress.json","created-unit-v2.json"]):raise ValueError("Partial state already advanced; inspect before resume")
+ if any((ROOT/name).exists() for name in ["deployment-result.json","publication-progress.json","created-unit-v2.json","created-unit-v3.json"]):raise ValueError("Partial state already advanced; inspect before resume")
  verified(CADDY,CADDY_BASE);verified(HELPER,HELPER_BASE);verified(NODE,NODE_SHA)
  if state("learnloop.service")!="inactive" or state("asl-hq-encrypted-backup.service")!="inactive":raise ValueError("Service state is not safe to resume")
  if run(["systemctl","show","learnloop.service","-p","UnitFileState","--value"]).decode().strip()!="disabled":raise ValueError("Unaccepted app must be boot disabled")
@@ -353,6 +363,7 @@ def resume(m):
  os.replace(candidate,UNIT);record_owned_unit()
  run(["systemctl","daemon-reload"])
  run(["systemd-analyze","verify",UNIT],timeout=30)
+ step="verify-private-listener"
  run(["systemctl","start","learnloop.service"],timeout=60)
  for attempt in range(30):
   try:health();break
@@ -361,6 +372,37 @@ def resume(m):
  verify_private_unit()
  write(ROOT/"isolation-repair.json",(json.dumps({"status":"private-unit-repaired","unitSha256":sha(UNIT),"immutableAppSource":SOURCE,"sourceDataReimported":False,"hostWideHQPermissionsChanged":False},indent=2)+"\n").encode())
  complete_private_installation(m,original_counts)
+
+
+def continue_repaired(m):
+ global step
+ step="verify-repaired-entrypoint-state"
+ if any((ROOT/name).exists() for name in ["deployment-result.json","publication-progress.json","created-unit-v3.json"]):raise ValueError("Private state already advanced; inspect before continuation")
+ verified(CADDY,CADDY_BASE);verified(HELPER,HELPER_BASE);verified(NODE,NODE_SHA)
+ if state("learnloop.service")!="inactive" or state("asl-hq-encrypted-backup.service")!="inactive" or state("asl-hq-encrypted-backup.timer")!="active":raise ValueError("Service window differs")
+ if run(["systemctl","show","learnloop.service","-p","UnitFileState","--value"]).decode().strip()!="disabled":raise ValueError("App must remain boot disabled")
+ if ADAPTER.exists() or DROPIN.exists() or not (ROOT/"created-unit-v2.json").exists() or not owned_unit_matches():raise ValueError("Expected exact v2 partial unit")
+ old_hash=hashlib.sha256(isolated_unit_bytes(pin_entry=False)).hexdigest()
+ verified(UNIT,old_hash)
+ account=pwd.getpwnam("learnloop")
+ if DATA.stat().st_uid!=account.pw_uid or stat.S_IMODE(DATA.stat().st_mode)!=0o700:raise ValueError("Partial data ownership differs")
+ checkpoint=json.loads((ROOT/"capture-manifest.json").read_text())
+ imported=json.loads((DATA/"recovery-receipt.json").read_text())
+ if imported.get("sourceSha256")!=checkpoint["files"][0]["sha256"] or imported.get("integrity")!="ok":raise ValueError("Original import receipt differs")
+ load(ROOT/"learnloop-backup.py","reviewed_staged_extension")["release_context"]()
+ candidate=UNIT.with_name(".learnloop-entrypoint-repair")
+ write(candidate,isolated_unit_bytes(),0o644)
+ verified(UNIT,old_hash);os.replace(candidate,UNIT);record_owned_unit()
+ run(["systemctl","daemon-reload"]);run(["systemd-analyze","verify",UNIT],timeout=30)
+ step="verify-private-listener"
+ run(["systemctl","start","learnloop.service"],timeout=60)
+ for attempt in range(40):
+  try:health();break
+  except (OSError,ValueError):time.sleep(.5)
+ else:raise ValueError("Pinned release entry point did not become ready")
+ verify_private_unit()
+ write(ROOT/"isolation-repair.json",(json.dumps({"status":"namespace-and-entrypoint-repaired","unitSha256":sha(UNIT),"immutableAppSource":SOURCE,"sourceDataReimported":False,"hostWideHQPermissionsChanged":False},indent=2)+"\n").encode())
+ complete_private_installation(m,table_counts(ROOT/"learnloop.sqlite"))
 
 
 def publication_progress(stage,intended_hash):
@@ -442,7 +484,7 @@ def contain_failure():
 
 if __name__=="__main__":
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument("action",choices=["install","resume","publish"])
+ parser.add_argument("action",choices=["install","resume","continue-repaired","publish"])
  parser.add_argument("--verified-snapshot")
  parser.add_argument("--verified-source-sha")
  args=parser.parse_args()
@@ -450,13 +492,14 @@ if __name__=="__main__":
   m=common()
   if args.action=="install":install(m)
   elif args.action=="resume":resume(m)
+  elif args.action=="continue-repaired":continue_repaired(m)
   else:publish(m,args)
  except Exception as exc:
   emit("failed",step=step,category=type(exc).__name__,protectedDiagnostics=str(ROOT/"operator-diagnostics.log"))
   if args.action=="publish":
    try:report_publication_state()
    except Exception:emit("publication-state-unreadable",instruction="Route may be live; inspect before retry")
-  if args.action in {"install","resume"}:
+  if args.action in {"install","resume","continue-repaired"}:
    try:contain_failure()
    except Exception as rollback:emit("containment-needs-review",category=type(rollback).__name__)
   sys.exit(1)

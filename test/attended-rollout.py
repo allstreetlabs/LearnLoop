@@ -155,13 +155,15 @@ class RolloutChecks(unittest.TestCase):
  def test_12_isolation_changes_actual_unit_without_mutating_release_template(self):
   root=WORK/"unit-policy";root.mkdir()
   release=root/"release";(release/"deploy/asl-hq").mkdir(parents=True)
-  original=b"[Service]\nUser=learnloop\n\n[Install]\nWantedBy=multi-user.target\n"
+  original=b"[Service]\nUser=learnloop\nWorkingDirectory=/opt/learnloop/current\nExecStartPre=node /opt/learnloop/current/scripts/assert-hosted-ready.mjs\nExecStart=node /opt/learnloop/current/server.mjs\n\n[Install]\nWantedBy=multi-user.target\n"
   source=release/"deploy/asl-hq/learnloop.service";source.write_bytes(original)
   with patch.dict(namespace,{"RELEASE":release}):
    body=get("isolated_unit_bytes")()
   self.assertEqual(source.read_bytes(),original)
   self.assertIn(b"InaccessiblePaths=/proc /opt/agentichq",body)
   self.assertLess(body.index(b"InaccessiblePaths="),body.index(b"[Install]"))
+  self.assertNotIn(b"/opt/learnloop/current",body)
+  self.assertIn(str(release).encode()+b"/server.mjs",body)
 
 if __name__=="__main__":
  result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(RolloutChecks))

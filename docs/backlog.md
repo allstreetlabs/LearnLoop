@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Service entry-point correction prepared — November 30
+
+The v2 continuation installed the LearnLoop namespace restriction and kept the unit inactive/disabled, but the listener still did not start. A separate exact-CLI reproduction identified a symlink/main-entry mismatch: current/server.mjs exits0 without listening, while the canonical release/server.mjs starts and passes health. Earlier module-import fixtures missed this production entry path; prior attribution of the first stop solely to the access guard was not established. The access-only isolation finding remains valid and independently addressed.
+
+Prepared a v3 continuation that accepts only the owned v2 partial unit, preserves its receipt and original payload/manifest, pins WorkingDirectory/ExecStartPre/ExecStart to the immutable release, and records the new unit SHA for containment. It does not reimport or seed data. Twelve operator checks pass, and the exact CLI+pre-start guard passed under local real systemd with production-style environment-file parsing and sandboxing. Durable regression harness is test/service-entrypoint-integration.py. Actual host listener/namespace and encrypted backup/recovery acceptance remain pending; public routing is off. HQ reviewed the targeted continuation with no new material issue; Intel's shared-change hold remains in effect. Next action is Sam's separately hash-pinned continue-repaired command.
+
+
 ## Private install contained; scoped isolation resume prepared — November 30
 
 The first attended installer verified/staged all inputs, installed the dedicated runtime/release/config, imported existing data and created the app unit, then halted on the private-access guard before the backup addition or Caddy change. Read-only and attended access-only probes confirm the cause; no credential contents were read. Containment left LearnLoop inactive and boot-disabled. Shared Caddy is unchanged, the backup adapter/drop-in are absent, and the existing backup timer remains active. Imported data/release remain intact; do not rerun initial installation or seed over them.
