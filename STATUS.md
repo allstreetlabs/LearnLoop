@@ -1,5 +1,12 @@
 # LearnLoop active state
 
+## Live isolation passed; combined backup rolled back — November 30
+
+Sam's v3 operator output confirms actual service namespace isolation passed, unitSHA7c1eb5458c11eb960f43343a8bfc0f9db1830d54d7522b8df11f16959352fd25, proc hidden and private paths denied. The backup addition installed, then the combined backup service failed with a RuntimeError. Guarded containment restored HQ-only helper scope, removed the matching backup drop-in and stopped/disabled LearnLoop. Caddy remains at the reviewed base hash and no public routing occurred; imported data and original payload remain preserved.
+
+Read-only host metadata confirms app inactive, backup timer active, backup service failed/exit1, drop-in absent and adapter retained. Timer activity alone is NOT backup-health acceptance. Root-filtered current-invocation failure details and baseline helper hash are requested before diagnosing or retrying; no cause is inferred from the generic RuntimeError. Restore/verify existing HQ backup health as part of the next operator recovery, and keep Intel's shared-change hold. Actual encrypted/off-host recovery and public/device acceptance are still pending. No tests rerun for this evidence-only update.
+
+
 ## Service entry-point correction prepared — November 30
 
 The v2 continuation installed the LearnLoop namespace restriction and kept the unit inactive/disabled, but the listener still did not start. A separate exact-CLI reproduction identified a symlink/main-entry mismatch: current/server.mjs exits0 without listening, while the canonical release/server.mjs starts and passes health. Earlier module-import fixtures missed this production entry path; prior attribution of the first stop solely to the access guard was not established. The access-only isolation finding remains valid and independently addressed.
