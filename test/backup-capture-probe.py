@@ -19,13 +19,19 @@ def capture(root):
  child=root/'child';child.write_text('#!/bin/true');child.chmod(0o755)
  subprocess.run([str(child)],user=65534,group=65534,extra_groups=[],check=True)
 ''',
+ 'wrong-sidecar-owner':'''def capture(root):
+ global DATA
+ root.mkdir(mode=0o700)
+ DATA=root/'fictional.sqlite'
+ pathlib.Path(str(DATA)+'-wal').write_text('FICTIONAL_MUST_NOT_APPEAR')
+''',
  'private-exception':'''def capture(root):
  print('FICTIONAL_MUST_NOT_APPEAR')
  raise ValueError('FICTIONAL_MUST_NOT_APPEAR')
 '''}
 results={}
 for index,(name,body) in enumerate(cases.items()):
- adapter=root/(name+'.py');adapter.write_text('import pwd\ndef learner_account():return pwd.getpwnam("nobody")\n'+body)
+ adapter=root/(name+'.py');adapter.write_text('import pwd,pathlib\nDATA=pathlib.Path(__file__).with_name("fictional.sqlite")\ndef learner_account():return pwd.getpwnam("nobody")\n'+body)
  sha=hashlib.sha256(adapter.read_bytes()).hexdigest()
  runtime='learnloop-local-capture-probe-'+str(os.getpid())+'-'+str(index)
  argv=['systemd-run','--quiet','--wait','--pipe','--collect','--unit='+runtime]
@@ -43,6 +49,8 @@ for index,(name,body) in enumerate(cases.items()):
  elif name=='denied-child-launch':
   assert report['category']=='PermissionError' and report['errno'] in (1,13),report
   assert any(f['function']=='_execute_child' for f in report['frames']),report
+ elif name=='wrong-sidecar-owner':
+  assert report['category']=='ValueError' and report['phase']=='verify-sidecar-owner'
  else:assert report['category']=='ValueError'
  results[name]=report
 receipt={'status':'passed','realSystemdSandbox':True,'privateOutputSuppressed':True,'runtimeCleanup':True,'cases':results,'actualHostAcceptance':False}

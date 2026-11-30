@@ -39,7 +39,11 @@ try:
  phase="capture-only"
  with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
   namespace["capture"](root/"capture")
- report={"schema":"learnloop.capture-probe/1","status":"capture-passed","phase":phase,"dataOwnerLaunch":identity}
+ phase="verify-sidecar-owner"
+ for suffix in ("-wal","-shm"):
+  sidecar=pathlib.Path(str(namespace["DATA"])+suffix)
+  if sidecar.is_symlink() or (sidecar.exists() and sidecar.stat().st_uid!=account.pw_uid):raise ValueError("Unexpected SQLite sidecar owner")
+ report={"schema":"learnloop.capture-probe/1","status":"capture-passed","phase":phase,"dataOwnerLaunch":identity,"sidecarOwnerVerified":True}
 except BaseException as error:
  report={"schema":"learnloop.capture-probe/1","status":"capture-failed","phase":phase,
          "category":type(error).__name__,"errno":getattr(error,"errno",None),
