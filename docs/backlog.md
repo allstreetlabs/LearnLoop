@@ -1,5 +1,14 @@
 # MVP backlog and release boundaries
 
+## Live corrected capture passed; backup continuation staged — November 30
+
+Sam's live corrected probe passed full capture and sidecar-owner verification in unit learnloop-capture-probe-2d45e99a3e2d. Child UID993/GID986, groups empty, effective/ambient capabilities zero, NoNewPrivileges1; root retained CAP_SETUID; runtime removed and shared helper unchanged. Read-only SSH confirms original HQ backup Result=success/inactive, app inactive/disabled, empty original backup ambient/writable additions, and unchanged Caddy. This is live capture acceptance, not combined cloud/off-host recovery acceptance.
+
+Prepared resume-backup-capability.py for only the exact contained deployment. It loads pinned protected v3 operator46f59aa..., verifies original11-file manifest unchanged, exact owned unit7c1..., retained adapter/marker, import/counts, shared baselines and healthy inactive backup. A new exclusive checkpoint prevents blind retry. It appends AmbientCapabilities=CAP_SETUID to the reviewed LearnLoop drop-in (new SHAc8af35d098193d0dfd62aa110b40790d495903ab3b1beb7f2e459f7ff0fc899e), preserves other restrictions, starts only the loopback/boot-disabled app and installs the same reviewed helper. It requires a NEW successful invocation/unique snapshot, delegates original independent cloud retrieval/encrypted export, and updates the drop-in pin used by exact rollback and later publication. No reimport or original payload rewrite.
+
+Nine D continuation checks pass at backup-continuation-vpjcxkru, including refusal/containment/concurrent-edit/publication gates; Linux ownership metadata substitutions are explicit. HQ source review found no new material blocker; it did not independently rerun tests. Intel reconfirmed hold/no host changes. The supplemental operator is staged as resume-backup-capability-v1.py, SHAac4ecd8755b8da80bd063b69f01915595a04b4bb7ec02aa355f6937ea8abc0b1. Next is Sam's attended resume command. Actual combined backup/retrieval, D recovery and public/device acceptance remain pending. Use this supplemental operator for later gated publication with the corrected drop-in pin; do not rerun earlier installers/continuations or publish with their stale drop-in pin.
+
+
 ## UID-drop failure identified; scoped correction awaits live capture — November 30
 
 Sam's live capture-only probe reports errno1 PermissionError at adapter capture line218/subprocess child launch. EUID0 has CapEff/CapPrm000001fff7fcff7f, missing CAP_SETUID bit7 although the bounding set permits it. This explains the denied UID switch; the earlier systemd capability-loss mechanism is not yet established. Runtime cleanup and unchanged shared helper are confirmed. HQ-only backup remains successful; LearnLoop is stopped/disabled and unpublished.
