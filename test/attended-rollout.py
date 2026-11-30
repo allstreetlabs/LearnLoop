@@ -139,6 +139,30 @@ class RolloutChecks(unittest.TestCase):
  def test_10_receipt_failure_reports_existing_public_route_and_blocks_blind_retry(self):
   self.publication_failure_fixture("receipt")
 
+
+ def test_11_repaired_unit_is_bound_to_receipt_before_containment(self):
+  root=WORK/"repaired-owner";root.mkdir()
+  release=root/"release";(release/"deploy/asl-hq").mkdir(parents=True)
+  unit=root/"unit";unit.write_bytes(b"repaired private unit");(release/"deploy/asl-hq/learnloop.service").write_bytes(b"old unit")
+  (root/"created-unit").write_text("original run marker")
+  with patch.dict(namespace,{"ROOT":root,"UNIT":unit,"RELEASE":release}):
+   self.assertFalse(get("owned_unit_matches")())
+   get("record_owned_unit")()
+   self.assertTrue(get("owned_unit_matches")())
+   unit.write_bytes(b"unknown concurrent change")
+   self.assertFalse(get("owned_unit_matches")())
+
+ def test_12_isolation_changes_actual_unit_without_mutating_release_template(self):
+  root=WORK/"unit-policy";root.mkdir()
+  release=root/"release";(release/"deploy/asl-hq").mkdir(parents=True)
+  original=b"[Service]\nUser=learnloop\n\n[Install]\nWantedBy=multi-user.target\n"
+  source=release/"deploy/asl-hq/learnloop.service";source.write_bytes(original)
+  with patch.dict(namespace,{"RELEASE":release}):
+   body=get("isolated_unit_bytes")()
+  self.assertEqual(source.read_bytes(),original)
+  self.assertIn(b"InaccessiblePaths=/proc /opt/agentichq",body)
+  self.assertLess(body.index(b"InaccessiblePaths="),body.index(b"[Install]"))
+
 if __name__=="__main__":
  result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(RolloutChecks))
  print(json.dumps({"work":str(WORK),"tests":result.testsRun,"passed":result.wasSuccessful(),"hostChanges":False,"permissions":"DrvFS byte/behavior fixtures; production Linux ownership and modes remain host acceptance"}))

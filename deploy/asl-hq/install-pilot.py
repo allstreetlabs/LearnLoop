@@ -25,6 +25,7 @@ DATA=pathlib.Path("/var/lib/learnloop")
 CONFIG=pathlib.Path("/etc/learnloop")
 ORIGIN="https://learn.allstreetlabs.com"
 step="startup"
+PRIVATE_PATHS=("/proc","/opt/agentichq","/etc/asl-hq-backup","/var/lib/agentichq-hq-sqlite","/var/lib/agentichq-connector-sqlite")
 
 def emit(event,**values):
  print(json.dumps({"event":event,**values}),flush=True)
@@ -192,6 +193,54 @@ def share_file(m,name):
    with (ROOT/name).open("rb") as source:shutil.copyfileobj(source,stream)
  finally:os.close(fd)
 
+def isolated_unit_bytes():
+ original=(RELEASE/"deploy/asl-hq/learnloop.service").read_bytes()
+ marker=b"\n[Install]"
+ if original.count(marker)!=1:raise ValueError("Unexpected reviewed unit template")
+ restriction=("\nInaccessiblePaths="+" ".join(PRIVATE_PATHS)+"\n").encode()
+ return original.replace(marker,restriction+marker)
+
+
+def record_owned_unit():
+ write(ROOT/"created-unit-v2.json",(json.dumps({"schema":"learnloop.created-unit/2","sha256":sha(UNIT)})+"\n").encode())
+
+
+def owned_unit_matches():
+ if not (ROOT/"created-unit").exists() or not UNIT.exists():return False
+ receipt=ROOT/"created-unit-v2.json"
+ if receipt.exists():
+  record=json.loads(receipt.read_text())
+  return record.get("schema")=="learnloop.created-unit/2" and record.get("sha256")==sha(UNIT)
+ return sha(UNIT)==sha(RELEASE/"deploy/asl-hq/learnloop.service")
+
+
+def verify_private_unit():
+ global step
+ step="verify-live-service-namespace"
+ account=pwd.getpwnam("learnloop")
+ keys=["User","Group","MemoryMax","CPUQuotaPerSecUSec","ProtectSystem","ReadWritePaths","NoNewPrivileges","ProtectHome","InaccessiblePaths","MainPID"]
+ args=["systemctl","show","learnloop.service"]
+ for key in keys:args.extend(["-p",key])
+ props=dict(line.split("=",1) for line in run(args).decode().splitlines() if "=" in line)
+ expected={"User":"learnloop","Group":"learnloop","MemoryMax":"536870912","CPUQuotaPerSecUSec":"500ms","ProtectSystem":"strict","ReadWritePaths":"/var/lib/learnloop","NoNewPrivileges":"yes","ProtectHome":"yes"}
+ if any(props.get(k)!=v for k,v in expected.items()) or set(props.get("InaccessiblePaths","").split())!=set(PRIVATE_PATHS):raise ValueError("App unit boundary differs")
+ pid=int(props.get("MainPID","0"))
+ if pid<=1:raise ValueError("Expected active LearnLoop process")
+ command=["/usr/bin/nsenter","--target",str(pid),"--mount","--setuid",str(account.pw_uid),"--setgid",str(account.pw_gid),"--"]
+ if run(command+["/usr/bin/id","-u"]).decode().strip()!=str(account.pw_uid):raise ValueError("Namespace test UID differs")
+ if set(run(command+["/usr/bin/id","-G"]).decode().split())!={str(account.pw_gid)}:raise ValueError("Namespace test groups differ")
+ def readable(path):
+  result=subprocess.run(command+["/usr/bin/test","-r",str(path)],capture_output=True,timeout=10)
+  if result.returncode not in (0,1):raise RuntimeError("Service namespace probe failed")
+  return result.returncode==0
+ for protected in ["/proc/1/status","/etc/asl-hq-backup/credentials.json","/opt/agentichq/app/.env","/var/lib/agentichq-hq-sqlite/dev.db","/var/lib/agentichq-connector-sqlite/product-pilot-v1.db"]:
+  if readable(protected):raise ValueError("Service namespace exposes unrelated private state")
+ for allowed in [DATA/"learnloop.sqlite",RELEASE/"server.mjs"]:
+  if not readable(allowed):raise ValueError("Service namespace blocks required app state")
+ if run(["systemctl","show","learnloop.service","-p","MainPID","--value"]).decode().strip()!=str(pid):raise ValueError("App restarted during namespace verification")
+ emit("service-isolation-passed",unitSha256=sha(UNIT),procHidden=True,privatePathsDenied=True)
+
+
 def install(m):
  global step
  step="protected-preflight"
@@ -230,8 +279,9 @@ def install(m):
   if path.is_symlink():raise ValueError("Unexpected imported state link")
   os.chown(path,account.pw_uid,account.pw_gid);path.chmod(0o700 if path.is_dir() else 0o600)
  if table_counts(DATA/"learnloop.sqlite")!=original_counts:raise ValueError("Learning data comparison failed")
- write(UNIT,(RELEASE/"deploy/asl-hq/learnloop.service").read_bytes(),0o644)
+ write(UNIT,isolated_unit_bytes(),0o644)
  write(ROOT/"created-unit",b"This rollout created the LearnLoop unit.\n")
+ record_owned_unit()
  run(["systemctl","daemon-reload"])
  run(["systemd-analyze","verify",UNIT],timeout=30)
  run([NODE,RELEASE/"scripts/assert-hosted-ready.mjs"],env=env,user=account.pw_uid,group=account.pw_gid)
@@ -240,13 +290,13 @@ def install(m):
   try:health();break
   except (OSError,ValueError):time.sleep(0.5)
  else:raise ValueError("LearnLoop did not become privately ready")
- # Effective resource/sandbox boundary, and denial of unrelated private stores.
- props=run(["systemctl","show","learnloop.service","-p","User","-p","Group","-p","MemoryMax","-p","CPUQuotaPerSecUSec","-p","ProtectSystem","-p","ReadWritePaths","-p","NoNewPrivileges"]).decode()
- properties=dict(line.split("=",1) for line in props.splitlines() if "=" in line)
- if any(properties.get(k)!=v for k,v in {"User":"learnloop","Group":"learnloop","MemoryMax":"536870912","CPUQuotaPerSecUSec":"500ms","ProtectSystem":"strict","ReadWritePaths":"/var/lib/learnloop","NoNewPrivileges":"yes"}.items()):raise ValueError("App unit boundary differs")
- for protected in ["/etc/asl-hq-backup/credentials.json","/opt/agentichq/app/.env","/var/lib/agentichq-hq-sqlite/dev.db","/var/lib/agentichq-connector-sqlite/product-pilot-v1.db"]:
-  probe=subprocess.run(["/usr/bin/test","-r",protected],user=account.pw_uid,group=account.pw_gid,extra_groups=[],capture_output=True)
-  if probe.returncode==0:raise ValueError("App can read unrelated protected state")
+ verify_private_unit()
+ complete_private_installation(m,original_counts)
+
+
+def complete_private_installation(m,original_counts):
+ global step
+ account=pwd.getpwnam("learnloop")
  step="install-approved-backup-addition";emit(step)
  if state("asl-hq-encrypted-backup.service")!="inactive":raise ValueError("Backup started during cutover")
  write(ADAPTER,(ROOT/"learnloop-backup.py").read_bytes(),0o644)
@@ -279,6 +329,39 @@ def install(m):
  write(ROOT/"deployment-result.json",(json.dumps(record,indent=2)+"\n").encode())
  share_file(m,"recovery-export.enc");share_file(m,"deployment-result.json")
  emit("private-install-complete",**record)
+
+def resume(m):
+ global step
+ step="verify-exact-partial-run"
+ if any((ROOT/name).exists() for name in ["deployment-result.json","publication-progress.json","created-unit-v2.json"]):raise ValueError("Partial state already advanced; inspect before resume")
+ verified(CADDY,CADDY_BASE);verified(HELPER,HELPER_BASE);verified(NODE,NODE_SHA)
+ if state("learnloop.service")!="inactive" or state("asl-hq-encrypted-backup.service")!="inactive":raise ValueError("Service state is not safe to resume")
+ if run(["systemctl","show","learnloop.service","-p","UnitFileState","--value"]).decode().strip()!="disabled":raise ValueError("Unaccepted app must be boot disabled")
+ if ADAPTER.exists() or DROPIN.exists() or not owned_unit_matches():raise ValueError("Unexpected partial unit or backup state")
+ if UNIT.stat().st_uid or stat.S_IMODE(UNIT.stat().st_mode)!=0o644:raise ValueError("Partial unit permissions differ")
+ account=pwd.getpwnam("learnloop")
+ if DATA.stat().st_uid!=account.pw_uid or stat.S_IMODE(DATA.stat().st_mode)!=0o700:raise ValueError("Partial data owner differs")
+ checkpoint=json.loads((ROOT/"capture-manifest.json").read_text())
+ recovery=json.loads((DATA/"recovery-receipt.json").read_text())
+ if recovery.get("sourceSha256")!=checkpoint["files"][0]["sha256"] or recovery.get("integrity")!="ok":raise ValueError("Original import receipt differs")
+ load(ROOT/"learnloop-backup.py","reviewed_staged_extension")["release_context"]()
+ original_counts=table_counts(ROOT/"learnloop.sqlite")
+ # Preserve imported data and existing release; change only this run's exact unit.
+ candidate=UNIT.with_name(".learnloop-isolation-repair")
+ write(candidate,isolated_unit_bytes(),0o644)
+ verified(UNIT,sha(RELEASE/"deploy/asl-hq/learnloop.service"))
+ os.replace(candidate,UNIT);record_owned_unit()
+ run(["systemctl","daemon-reload"])
+ run(["systemd-analyze","verify",UNIT],timeout=30)
+ run(["systemctl","start","learnloop.service"],timeout=60)
+ for attempt in range(30):
+  try:health();break
+  except (OSError,ValueError):time.sleep(.5)
+ else:raise ValueError("Repaired private app did not become ready")
+ verify_private_unit()
+ write(ROOT/"isolation-repair.json",(json.dumps({"status":"private-unit-repaired","unitSha256":sha(UNIT),"immutableAppSource":SOURCE,"sourceDataReimported":False,"hostWideHQPermissionsChanged":False},indent=2)+"\n").encode())
+ complete_private_installation(m,original_counts)
+
 
 def publication_progress(stage,intended_hash):
  payload={"stage":stage,"intendedCaddySha256":intended_hash,"baselineCaddySha256":CADDY_BASE}
@@ -355,24 +438,25 @@ def contain_failure():
  if changed:
   run(["systemctl","daemon-reload"])
   emit("backup-addition-rolled-back",learnloopRecoveryReady=False,hqOnlyScope=True)
- if (ROOT/"created-unit").exists() and UNIT.exists() and sha(UNIT)==sha(RELEASE/"deploy/asl-hq/learnloop.service"):run(["systemctl","disable","--now","learnloop.service"],timeout=30)
+ if owned_unit_matches():run(["systemctl","disable","--now","learnloop.service"],timeout=30)
 
 if __name__=="__main__":
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument("action",choices=["install","publish"])
+ parser.add_argument("action",choices=["install","resume","publish"])
  parser.add_argument("--verified-snapshot")
  parser.add_argument("--verified-source-sha")
  args=parser.parse_args()
  try:
   m=common()
   if args.action=="install":install(m)
+  elif args.action=="resume":resume(m)
   else:publish(m,args)
  except Exception as exc:
   emit("failed",step=step,category=type(exc).__name__,protectedDiagnostics=str(ROOT/"operator-diagnostics.log"))
   if args.action=="publish":
    try:report_publication_state()
    except Exception:emit("publication-state-unreadable",instruction="Route may be live; inspect before retry")
-  if args.action=="install":
+  if args.action in {"install","resume"}:
    try:contain_failure()
    except Exception as rollback:emit("containment-needs-review",category=type(rollback).__name__)
   sys.exit(1)

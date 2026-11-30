@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## Private install contained; scoped isolation resume prepared — November 30
+
+The first attended installer verified/staged all inputs, installed the dedicated runtime/release/config, imported existing data and created the app unit, then halted on the private-access guard before the backup addition or Caddy change. Read-only and attended access-only probes confirm the cause; no credential contents were read. Containment left LearnLoop inactive and boot-disabled. Shared Caddy is unchanged, the backup adapter/drop-in are absent, and the existing backup timer remains active. Imported data/release remain intact; do not rerun initial installation or seed over them.
+
+Prepared a separately hash-pinned v2 resume for only this partial run. It preserves the original protected payload/manifest, verifies exact unit/import/state guards, restricts LearnLoop's own filesystem namespace, verifies identity/groups and denied/allowed paths inside the live service namespace, and pins the repaired unit for containment. Twelve local operator checks, exact packaged Node with inaccessible proc, explicit same-user proc-root escape test and a local real-systemd sandbox smoke passed; actual host acceptance remains pending. HQ reviewed the targeted repair with no additional material finding. Host-wide permission review is separate HQ-owned work; no unrelated service permissions changed. Intel remains on its coordinated hold. See operations/isolation-repair-2026-11-30.md. Next action is Sam's guarded resume command; public routing still requires real off-host recovery acceptance.
+
+
 ## Deployment approved; attended private installation staged — November 30
 
 Sam explicitly approved deploying LearnLoop and the backup addition, accepted the combined-nightly-backup failure consequence, and requested Intel coordination and terminal prompts. Recovery-password custody was previously user-confirmed. ASL/Intel Hub Build cleared LearnLoop's first window and is holding shared Caddy/helper changes until completion or rollback readback; HQ has no competing host change queued.
