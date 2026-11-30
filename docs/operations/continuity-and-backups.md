@@ -1,6 +1,6 @@
 # Continuity and backups
 
-Sam requested regular repository backups of active state, feature backlog, status and continuity on November 25, 2026. He also authorized local building/testing/refinement without him and use of D: where useful. This supersedes the previous local-only source push restriction. It does not authorize hosting or deployment.
+Sam requested regular repository backups of active state, feature backlog, status and continuity on November 25, 2026. He also authorized local building/testing/refinement without him and use of D: where useful. This supersedes the previous local-only source push restriction. The November25 continuity request alone did not authorize hosting or deployment. Sam separately approved the November30 private pilot and backup addition; that bounded rollout is now live.
 
 ## At each meaningful development milestone
 
@@ -24,7 +24,7 @@ Back up before schema migrations and after material local data changes. Use a se
 
 ## Boundaries and missing owners
 
-Product repo owns implementation and its active status. AgenticHQ owns operational tasks/approvals; current linkage is unresolved, so record read/auth failures rather than inventing records. Shared-sync owns cross-agent continuity; SAMOS is navigation/provenance. This maintenance does not create an alternative operational approval system. Secrets and private learner data never belong in continuity files.
+Product repo owns implementation and its active status. AgenticHQ owns operational tasks/approvals. The original ThinkTankItem cmwl65dld00014v92tk0dd7rr is confirmed and its brief/current state plus Primary repository link were saved/read back November30. Lifecycle/product/task/report lineage still needs HQ-owner reconciliation; do not invent a duplicate concept or a Project ID. Shared-sync owns cross-agent continuity; SAMOS is navigation/provenance. This maintenance does not create an alternative operational approval system. Secrets and private learner data never belong in continuity files.
 
 ## November 26 recovery preparation
 

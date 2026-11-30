@@ -1,21 +1,18 @@
 # LearnLoop
 
-## 0.4 hosted preparation
+## 0.4 private pilot
 
-Google sign-in and hosted security are implemented and tested locally. The approved Google pilot registration is saved (dedicated Web client, two test accounts, openid/email); ASL HQ deployment and real callback/device acceptance remain pending. Credentials are protected privately on D:, never in source. Default node server.mjs still opens the existing loopback local library. Hosted mode requires a reviewed Node 24 release, absolute data outside the release, canonical HTTPS origin, private Google client credentials and a nonempty LEARNLOOP_GOOGLE_ACCOUNTS JSON allowlist. Empty or unsafe configuration fails startup. Local profile/session selection is disabled in Google mode.
+LearnLoop is live at **https://learn.allstreetlabs.com** for the two selected Google pilot accounts. It is a quiet personal learning app: review an idea, check understanding, revisit it after a gap, then recall it in your own words. The first set contains 24 source-linked items about how data-center projects work. LearnLoop remains a provisional name.
 
-Google callback: https://learn.allstreetlabs.com/auth/google/callback. Each private invitation specifies one sub OR authoritative Google email plus an existing ownerId. Initial email enrollment works for Gmail/verified Workspace; an external Google email account needs a subject pin. Successful enrollment binds the stable subject to the existing library without resetting it. Real account/client values stay out of Git.
+Sam approved this ASL HQ deployment and reviewed encrypted-backup addition on November 30. Real Google login, separate existing libraries, sign-out/relogin, page reload, public HTTPS/access controls, source-linked review and a 390px responsive layout passed. The combined cloud backup was independently retrieved and restored on D:, preserving both profiles and progress. Actual Android-to-PC progress, opted-in Android offline use, installation and native file handling remain device acceptance checks. See [pilot acceptance](docs/operations/pilot-acceptance-2026-11-30.md) and STATUS.md for evidence and limits.
 
-Hosted cache opens online only after authentication. Personal-device offline access is opt-in and session/denial-bound. Sign-out explicitly removes browser cache/drafts after pending work is synced and revokes that browser session. Private browser storage is not encryption. Learning JSON backups omit identities/sessions; private SQLite recovery must revoke restored sessions and unfinished login flows.
+Use the same Google account on phone and PC to share that account's accepted library and progress. The two accounts retain separate libraries. Hosted mode disables local profile/session selection. Offline access is opt-in for a personal device; signing out clears saved site data after pending work is synced. Browser storage is not encryption. Learning JSON exports omit identities/sessions; private SQLite recovery revokes restored sessions and unfinished login flows.
 
-38 tests pass on Windows and local Ubuntu, including the real service pre-start guard; browser tests use only a fictional signed-identity fixture. No actual Google login, live TLS, installed HQ service, phone test or off-machine recovery is claimed. See docs/verification.md, ADR 006 and the deployment plan for exact remaining gates. The older local walkthrough below remains valid; its local-profile cautions apply to default local mode.
+Canonical repository: https://github.com/allstreetlabs/LearnLoop, branch build/local-prototype. **Version 0.4.0**; deployed immutable app source 1ff42455a178164cc72eca59a561df735f583bbf. Product source/status/backlog/handoff are regularly backed up on this branch. Private data, account mappings and credentials stay outside Git. Broader invitations, paid infrastructure, commercial pipelines and new autonomous jobs remain separate decisions.
 
+Google callback: https://learn.allstreetlabs.com/auth/google/callback. Private invitations bind a Google subject or authoritative email to an existing owner without reseeding its library. Hosted startup requires reviewed Node 24, absolute persistent data outside the release, canonical HTTPS origin, private Google client credentials and a nonempty account allowlist; unsafe configuration fails closed. Dedicated Google registration remains External/Testing with openid/email only.
 
-A quiet personal learning app: review an idea, check understanding, revisit it after a gap, then recall it in your own words. The first set contains 24 source-linked items about how data center projects work.
-
-**Version 0.4.0: local learning plus hosted-authentication preparation.** Canonical repository: https://github.com/allstreetlabs/LearnLoop, working branch `build/local-prototype`. Sam authorized local building/testing/refinement and regular source/status GitHub backups on November 25. Source/documents are backed up on that branch; hosting, deployment and infrastructure remain separately approved steps. Read STATUS.md for active state and exact verification limits.
-
-## Run
+## Run locally for development
 
 Use Node.js **24.x**. Runtime dependencies are pinned `ts-fsrs@5.2.3` and `jose@6.2.18`; the browser has no third-party runtime assets.
 

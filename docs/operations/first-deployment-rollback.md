@@ -1,6 +1,6 @@
 # First deployment rollback and recovery
 
-November28,2026. Review-only runbook; no remote changes performed. There is no previous LearnLoop server release on the first deployment. The default rollback is to withdraw the new route and stop only LearnLoop while preserving all data.
+Prepared November28; updated after the approved November30 deployment. The pilot is now live; see pilot-acceptance-2026-11-30.md for accepted hashes and recovery evidence. There is no earlier hosted release to switch back to. Default containment withdraws only the LearnLoop route and stops only LearnLoop while preserving all data. Re-read shared hashes after Intel resumes its own work.
 
 ## Stop conditions
 
@@ -19,7 +19,7 @@ If runtime/unit/private preparation fails, stop only learnloop.service if starte
 
 ## Later code-only rollback
 
-When a prior hosted release exists, verify schema/auth compatibility and expected current symlink before switching only /opt/learnloop/current back. Keep the current persistent SQLite; do not restore an older database merely to revert code. Revalidate/start only LearnLoop, then restore the route through the same reviewed candidate/hash procedure and repeat acceptance.
+The accepted November30 unit pins WorkingDirectory, ExecStartPre and ExecStart to the real immutable release path. Changing only /opt/learnloop/current does not change the running entry point. When a prior hosted release exists, verify schema/auth compatibility, expected unit/current hashes and backup-adapter release pins with the HQ owner. Render/review a matching root-owned unit for that exact real release and coordinate the navigation symlink and backup adapter; an unreviewed release mismatch intentionally stops the combined backup. Keep persistent SQLite and preserve all hosted writes; never restore an older database merely to revert code. Reload/revalidate/start only LearnLoop, then restore the route through the same reviewed candidate/hash procedure and repeat acceptance.
 
 ## Data recovery when actually required
 

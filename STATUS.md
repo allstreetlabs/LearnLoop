@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## Private pilot live; both Google accounts verified — November 30
+
+Live https://learn.allstreetlabs.com. Publication reloaded Caddy at SHA703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b and enabled the isolated loopback app at boot. Default-validated HTTPS, anonymous private-state401/local-profile404, public assets, no-store/CSP, existing-service health and authenticated HQ UI passed. Both real approved Google accounts opened their separate existing24-item libraries; sign-out, primary re-login and reload passed. The390px responsive Today/review/source-context views checked out with no horizontal overflow and0practice attempts/grades. Actual Android is not claimed.
+
+Combined encrypted cloud backup, independent retrieval and D recovery already passed for snapshot86a5ca535c5e61d2982eaf61eb66d38d3566ec0660480e3cab1d66ec7204b4b7, preserving2profiles/48items and progress. The existing backup timer now includes mandatory LearnLoop capture with the scoped CAP_SETUID correction/NNP preservation. See operations/pilot-acceptance-2026-11-30.md for all installed pins, receipts, evidence limits and remaining acceptance.
+
+Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gate were saved/read back and canonical repo added as Primary. Original provenance retained; lifecycle badges remain concept/concept and product unlinked, with formal owner lineage housekeeping still open. No duplicate concept or invented Project/Task ID. HQ and Intel received final hashes/recovery evidence; LearnLoop's shared-change hold is released. Shared-sync gets a local continuity pointer, not a second implementation source. Next user check: same Google account on actual Android and PC, one genuine review step, then PC refresh. Android offline/install/native files and delayed-recall trial remain open. No app behavior changed or app tests rerun for this evidence-only closeout.
+
+
 ## Actual cloud retrieval and independent D recovery passed — November 30
 
 Sam's attended continuation completed the corrected backup addition and a NEW successful combined backup invocation c21066cf230641d1add6229af97437c8. Actual cloud snapshot86a5ca535c5e61d2982eaf61eb66d38d3566ec0660480e3cab1d66ec7204b4b7 was independently retrieved and verified for HQ/Connector plus LearnLoop. Checkpoint SHAb54f7ace936f70131b85f140cdea552f22dcf88611b914b90c3874d7927c9da0; LearnLoop-only encrypted export SHA8ff3bc6c1593ae51060bd0def092886908bfdf49bbea7ff4a369a661be52e195. Existing2users/48items/26sources/48revisions/0reviewevents/48progress/0acceptedactions preserved. Caddy remained unchanged.

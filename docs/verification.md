@@ -1,5 +1,14 @@
 # Verification and limits
 
+## Private pilot live; both Google accounts verified — November 30
+
+Live https://learn.allstreetlabs.com. Publication reloaded Caddy at SHA703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b and enabled the isolated loopback app at boot. Default-validated HTTPS, anonymous private-state401/local-profile404, public assets, no-store/CSP, existing-service health and authenticated HQ UI passed. Both real approved Google accounts opened their separate existing24-item libraries; sign-out, primary re-login and reload passed. The390px responsive Today/review/source-context views checked out with no horizontal overflow and0practice attempts/grades. Actual Android is not claimed.
+
+Combined encrypted cloud backup, independent retrieval and D recovery already passed for snapshot86a5ca535c5e61d2982eaf61eb66d38d3566ec0660480e3cab1d66ec7204b4b7, preserving2profiles/48items and progress. The existing backup timer now includes mandatory LearnLoop capture with the scoped CAP_SETUID correction/NNP preservation. See operations/pilot-acceptance-2026-11-30.md for all installed pins, receipts, evidence limits and remaining acceptance.
+
+Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gate were saved/read back and canonical repo added as Primary. Original provenance retained; lifecycle badges remain concept/concept and product unlinked, with formal owner lineage housekeeping still open. No duplicate concept or invented Project/Task ID. HQ and Intel received final hashes/recovery evidence; LearnLoop's shared-change hold is released. Shared-sync gets a local continuity pointer, not a second implementation source. Next user check: same Google account on actual Android and PC, one genuine review step, then PC refresh. Android offline/install/native files and delayed-recall trial remain open. No app behavior changed or app tests rerun for this evidence-only closeout.
+
+
 ## November 28 deployment preparation
 
 Prepared locally: Linux release packager with locked dependency SHA512 and file/archive SHA256, operator-only consistent SQLite capture and first-deployment rollback/approval runbooks. Added route-level Caddy error handling after a local probe showed callback query codes in default proxy failure logs; the fixed template passes matching-binary local TLS/privacy checks.45 tests pass on Windows and local Linux. Real browser delayed-response test confirms held library data delivered after sign-out cannot reopen the library; all owned previews stopped.
