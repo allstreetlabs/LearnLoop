@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## Recovery-password custody confirmed — November 29
+
+Sam reports keeping the backup passwords in his password manager. Recovery-password custody is therefore user-confirmed; no password, key, manager account detail or private vault content was received or saved. This does not constitute an independent recovery/restore test or verification of every B2 credential. Do not ask for the same password-location confirmation again. Final coordinated deployment approval remains pending, including explicit acceptance that a LearnLoop capture failure blocks the combined nightly snapshot. No approval was inferred from custody confirmation, and no deployment or host change occurred. Existing off-host restore, protected-baseline/permissions and actual Google/Android/PC acceptance gates remain.
+
+
 ## Original HQ record verified — November 29
 
 Authenticated read-only HQ UI confirms the original ThinkTankItem cmwl65dld00014v92tk0dd7rr exists: LearnLoop — source-grounded learning engine; stage/status concept, owner Sam/Ziggy, no linked product/repository/related work, and stale November17 spec-only state. The previous access blocker is resolved for record existence; no duplicate or HQ edit. Proposed metadata refresh and source/date limits are in operations/hq-record-readback-2026-11-29.md. Scoped Connector not_found did not prove absence.
