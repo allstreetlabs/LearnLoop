@@ -12,7 +12,7 @@ DROPIN_SHA='8c2f2d55c22a2bbc65df2d928133a5136e1f17f21f4aca9c9afdfd3fecdf5504'
 
 def child_source(adapter,adapter_sha,runtime):
     prefix='ADAPTER='+repr(str(adapter))+'\nADAPTER_SHA='+repr(adapter_sha)+'\nRUNTIME='+repr(str(runtime))+'\nDROPIN='+repr(DROPIN)+'\n'
-    return prefix+'''import contextlib,hashlib,io,json,os,pathlib,traceback
+    return prefix+'''import contextlib,hashlib,io,json,os,pathlib,subprocess,sys,traceback
 os.umask(0o077)
 root=pathlib.Path(RUNTIME)
 phase="load-adapter"
@@ -28,10 +28,18 @@ try:
  # The actual drop-in was removed on rollback. Substitute only its path in
  # this in-memory namespace; exact bytes, same root ownership and file mode.
  namespace["BACKUP_DROPIN"]=surrogate
+ phase="verify-data-owner-launch"
+ account=namespace["learner_account"]()
+ if account.pw_uid==0:raise ValueError("Unexpected root capture identity")
+ identity_code="import json,os,pathlib; print(json.dumps(dict(uid=os.geteuid(),gid=os.getegid(),groups=os.getgroups(),caps={k:v.strip() for x in pathlib.Path('/proc/self/status').read_text().splitlines() if ':' in x for k,v in [x.split(':',1)] if k in ('CapEff','CapAmb','NoNewPrivs')})))"
+ identity=json.loads(subprocess.run([sys.executable,"-I","-B","-c",identity_code],user=account.pw_uid,group=account.pw_gid,extra_groups=[],capture_output=True,check=True,timeout=15).stdout)
+ if (identity["uid"]!=account.pw_uid or identity["gid"]!=account.pw_gid or identity["groups"]
+     or int(identity["caps"]["CapEff"],16) or int(identity["caps"]["CapAmb"],16)
+     or identity["caps"]["NoNewPrivs"]!="1"):raise ValueError("Capture child retained unexpected privileges")
  phase="capture-only"
  with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
   namespace["capture"](root/"capture")
- report={"schema":"learnloop.capture-probe/1","status":"capture-passed","phase":phase}
+ report={"schema":"learnloop.capture-probe/1","status":"capture-passed","phase":phase,"dataOwnerLaunch":identity}
 except BaseException as error:
  report={"schema":"learnloop.capture-probe/1","status":"capture-failed","phase":phase,
          "category":type(error).__name__,"errno":getattr(error,"errno",None),
@@ -44,7 +52,7 @@ print(json.dumps(report),flush=True)
 
 def props(runtime,data='/var/lib/learnloop'):
     return ['Type=oneshot','User=root','UMask=0077','TimeoutStartSec=150','Nice=10',
-            'NoNewPrivileges=yes','PrivateTmp=yes','PrivateDevices=yes',
+            'NoNewPrivileges=yes','AmbientCapabilities=CAP_SETUID','PrivateTmp=yes','PrivateDevices=yes',
             'ProtectSystem=strict','ProtectHome=yes','ProtectKernelTunables=yes',
             'ProtectKernelModules=yes','ProtectControlGroups=yes',
             'RuntimeDirectory='+runtime,'RuntimeDirectoryMode=0700',
@@ -77,7 +85,7 @@ def main():
     assert show('learnloop.service','UnitFileState')=='disabled', 'LearnLoop must remain disabled'
     backup='asl-hq-encrypted-backup.service'
     assert show(backup,'ActiveState')=='inactive' and show(backup,'Result')=='success', 'Original backup is not healthy/inactive'
-    for key,expected in {'User':'root','UMask':'0077','NoNewPrivileges':'yes','PrivateTmp':'yes','PrivateDevices':'yes','ProtectSystem':'strict','ProtectHome':'yes','ProtectKernelTunables':'yes','ProtectKernelModules':'yes','ProtectControlGroups':'yes','PrivateUsers':'no','MemoryDenyWriteExecute':'no','ReadWritePaths':''}.items():
+    for key,expected in {'User':'root','UMask':'0077','NoNewPrivileges':'yes','PrivateTmp':'yes','PrivateDevices':'yes','ProtectSystem':'strict','ProtectHome':'yes','ProtectKernelTunables':'yes','ProtectKernelModules':'yes','ProtectControlGroups':'yes','PrivateUsers':'no','MemoryDenyWriteExecute':'no','ReadWritePaths':'','AmbientCapabilities':''}.items():
         assert show(backup,key)==expected, 'Backup sandbox changed: '+key
     runtime='learnloop-capture-probe-'+uuid.uuid4().hex[:12]
     unit=runtime+'.service'
@@ -97,10 +105,10 @@ def main():
         except (ValueError,AttributeError):pass
     # Never echo raw systemd stderr, config, SQL, exception text or locals.
     print(json.dumps({'event':'capture-only-diagnostic','unit':unit,
-                      'serviceExit':result.returncode,'reports':reports,
+                      'serviceExit':result.returncode,'reports':reports,'temporarySetuidRetention':True,
                       'runtimeRemoved':not pathlib.Path('/run',runtime).exists(),
                       'sharedHelperUnchanged':hashlib.sha256(pathlib.Path('/usr/local/libexec/asl-hq-scheduled-backup.py').read_bytes()).hexdigest()==BASE_SHA}),flush=True)
-    return 0 if result.returncode==0 and len(reports)==1 else 1
+    return 0 if result.returncode==0 and len(reports)==1 and reports[0].get("status")=="capture-passed" else 1
 
 
 if __name__=='__main__':

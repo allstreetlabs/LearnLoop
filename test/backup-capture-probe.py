@@ -25,7 +25,7 @@ def capture(root):
 '''}
 results={}
 for index,(name,body) in enumerate(cases.items()):
- adapter=root/(name+'.py');adapter.write_text(body)
+ adapter=root/(name+'.py');adapter.write_text('import pwd\ndef learner_account():return pwd.getpwnam("nobody")\n'+body)
  sha=hashlib.sha256(adapter.read_bytes()).hexdigest()
  runtime='learnloop-local-capture-probe-'+str(os.getpid())+'-'+str(index)
  argv=['systemd-run','--quiet','--wait','--pipe','--collect','--unit='+runtime]
@@ -37,7 +37,9 @@ for index,(name,body) in enumerate(cases.items()):
  report=json.loads(result.stdout)
  assert report['schema']=='learnloop.capture-probe/1'
  assert not pathlib.Path('/run',runtime).exists(),'Runtime was not cleaned'
- if name=='success':assert report['status']=='capture-passed'
+ if name=='success':
+  assert report['status']=='capture-passed'
+  assert report['dataOwnerLaunch']['uid']==65534 and report['dataOwnerLaunch']['groups']==[]
  elif name=='denied-child-launch':
   assert report['category']=='PermissionError' and report['errno'] in (1,13),report
   assert any(f['function']=='_execute_child' for f in report['frames']),report

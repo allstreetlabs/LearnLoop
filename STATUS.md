@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## UID-drop failure identified; scoped correction awaits live capture — November 30
+
+Sam's live capture-only probe reports errno1 PermissionError at adapter capture line218/subprocess child launch. EUID0 has CapEff/CapPrm000001fff7fcff7f, missing CAP_SETUID bit7 although the bounding set permits it. This explains the denied UID switch; the earlier systemd capability-loss mechanism is not yet established. Runtime cleanup and unchanged shared helper are confirmed. HQ-only backup remains successful; LearnLoop is stopped/disabled and unpublished.
+
+Tested retaining only CAP_SETUID through AmbientCapabilities in a temporary clone, preserving NoNewPrivileges and all existing restrictions. Three diagnostic checks pass, plus exact packaged Node/full-adapter capture with fictional D learner data: baseline denies launch, corrected capture passes; child UID/GID1000, supplementary groups empty, effective/ambient capabilities zero and NNP1. SQLite sidecar owner and scratch/runtime cleanup checks pass. D evidence: capture-probe-_1yip8fj and capability-capture-mk7_jx8c. DrvFS source ownership substitutions are explicit; these results do not establish live corrected capture or cloud recovery.
+
+Corrected probe is staged as diagnose-backup-capture-v2.py, SHA17fd88ecfa3685f67071059ab2618437b666bf698d4527a8632596e9b2a0b39f. It checks child identity before full capture and returns nonzero on capture failure. It uses the unchanged reviewed drop-in bytes only as a diagnostic configuration surrogate and adds the capability only to its transient unit. No shared helper/drop-in, app release, learner data import, timer or public route is changed. Next is Sam's guarded live v2 probe, then a separately pinned continuation for exact backed-up state if it passes; do not rerun earlier install/resume/continue commands. HQ and Intel updated; hold remains.
+
+
 ## HQ-only backup recovered; capture-only diagnostic ready — November 30
 
 Sam's guarded attended run completed the restored original HQ-only backup successfully: new invocation, startExit0, inactive/Result=success and snapshot b3d30077bb878de50d8d546753d55ca0a9b06e8bdb3136574f522d15ff4fd181. Read-only SSH independently confirms Result=success/exit0 and unchanged Caddy. This is successful backup evidence, not an independent restore test. LearnLoop remains inactive/disabled and unpublished, helper at baseline and LearnLoop backup drop-in absent.
