@@ -1,5 +1,14 @@
 # MVP backlog and release boundaries
 
+## Deployment approved; attended private installation staged — November 30
+
+Sam explicitly approved deploying LearnLoop and the backup addition, accepted the combined-nightly-backup failure consequence, and requested Intel coordination and terminal prompts. Recovery-password custody was previously user-confirmed. ASL/Intel Hub Build cleared LearnLoop's first window and is holding shared Caddy/helper changes until completion or rollback readback; HQ has no competing host change queued.
+
+Sam's fresh attended root readback matches both reviewed baselines (Caddy root0644, helper root0600), confirms no LearnLoop account/namespace/adapter/unit/drop-in, backup inactive and timer active. Private D: cutover snapshot preserves2owners/48items/26sources and0review events, with2validated JSON exports and the selected2account mappings. Original PC state is retained. Credentials and all data remain outside Git.
+
+Prepared reviewed operator scripts for hash-pinned root staging, private installation/combined cloud backup retrieval, encrypted LearnLoop-only export to D, independent Windows recovery verification and separate later publication. Ten local operator checks and fictional full crypto/recovery rehearsal pass; production Linux permissions and real cloud/off-host acceptance remain mandatory. App archive stays at immutable source1ff42455a178164cc72eca59a561df735f583bbf. Initial app start is loopback-only and boot-disabled; publication requires matching off-host snapshot/checkpoint attestation. Source review by HQ found no remaining material blocker; it did not rerun tests. Actual remote installation/public routing has not run; next action is Sam's guarded sudo command. See operations/deployment-execution-2026-11-30.md.
+
+
 ## Recovery-password custody confirmed — November 29
 
 Sam reports keeping the backup passwords in his password manager. Recovery-password custody is therefore user-confirmed; no password, key, manager account detail or private vault content was received or saved. This does not constitute an independent recovery/restore test or verification of every B2 credential. Do not ask for the same password-location confirmation again. Final coordinated deployment approval remains pending, including explicit acceptance that a LearnLoop capture failure blocks the combined nightly snapshot. No approval was inferred from custody confirmation, and no deployment or host change occurred. Existing off-host restore, protected-baseline/permissions and actual Google/Android/PC acceptance gates remain.
