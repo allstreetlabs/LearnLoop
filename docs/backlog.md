@@ -1,5 +1,14 @@
 # MVP backlog and release boundaries
 
+## HQ-only backup recovered; capture-only diagnostic ready — November 30
+
+Sam's guarded attended run completed the restored original HQ-only backup successfully: new invocation, startExit0, inactive/Result=success and snapshot b3d30077bb878de50d8d546753d55ca0a9b06e8bdb3136574f522d15ff4fd181. Read-only SSH independently confirms Result=success/exit0 and unchanged Caddy. This is successful backup evidence, not an independent restore test. LearnLoop remains inactive/disabled and unpublished, helper at baseline and LearnLoop backup drop-in absent.
+
+Prepared deploy/asl-hq/diagnose-backup-capture.py: a hash-pinned attended capture-only transient service using the relevant original backup restrictions plus LearnLoop's reviewed writable path. It never replaces the shared helper/drop-in or accesses cloud credentials. Because rollback removed the actual drop-in, only the in-memory adapter's configuration path points to exact reviewed bytes in a root-protected temporary runtime directory; this diagnostic cannot count as production backup acceptance. Reports contain only exception category/errno/code frames and selected process capability metadata, no private values/messages/locals. Temporary capture files are removed on exit.
+
+Three real-systemd local D checks pass at tests/deployment-20261128/capture-probe-bi9nrpk5: successful capture/cleanup, actual denied child launch, and suppression of fictional private stdout/exception text. A local UID-switch PermissionError motivates checking live frames/capabilities; it does not establish the production cause. Probe source SHA23baa8bb698677a6b6e40b157e6af15284ccf0c4ff7fa98a66cb061a34636c17 is staged privately for Sam's next guarded terminal command. No root probe, additive retry, public routing or new job has run. Intel/HQ were updated and shared-change hold remains.
+
+
 ## Live isolation passed; combined backup rolled back — November 30
 
 Sam's v3 operator output confirms actual service namespace isolation passed, unitSHA7c1eb5458c11eb960f43343a8bfc0f9db1830d54d7522b8df11f16959352fd25, proc hidden and private paths denied. The backup addition installed, then the combined backup service failed with a RuntimeError. Guarded containment restored HQ-only helper scope, removed the matching backup drop-in and stopped/disabled LearnLoop. Caddy remains at the reviewed base hash and no public routing occurred; imported data and original payload remain preserved.
