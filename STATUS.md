@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## Actual cloud retrieval and independent D recovery passed — November 30
+
+Sam's attended continuation completed the corrected backup addition and a NEW successful combined backup invocation c21066cf230641d1add6229af97437c8. Actual cloud snapshot86a5ca535c5e61d2982eaf61eb66d38d3566ec0660480e3cab1d66ec7204b4b7 was independently retrieved and verified for HQ/Connector plus LearnLoop. Checkpoint SHAb54f7ace936f70131b85f140cdea552f22dcf88611b914b90c3874d7927c9da0; LearnLoop-only encrypted export SHA8ff3bc6c1593ae51060bd0def092886908bfdf49bbea7ff4a369a661be52e195. Existing2users/48items/26sources/48revisions/0reviewevents/48progress/0acceptedactions preserved. Caddy remained unchanged.
+
+Transferred encrypted export/receipt over pinned SSH into the restricted D private rollout directory, verified attended digests and private ACLs, decrypted the DPAPI-protected test key only in memory and supplied it to the verifier via stdin. Actual Windows recovery passed using the trusted immutable release helper: all seven counts match and preserved fingerprint e53cade015e769855ef515f659b6b2e9d1c31134b4fc4193b81495e600f62272. Restored sessions, hosted_sessions and oauth_transactions are0; this actual snapshot already had0, with nonempty revocation covered separately by earlier fictional tests. Acceptance receipt is offhost-acceptance.json in the private run directory. Private restored data/config/key/exports never enter Git, and the restored app was not started.
+
+Fresh live readback confirms backup Resultsuccess/inactive/matching invocation, cap_setuid/NNPyes/RWonlyLearnLoop; app active but boot-disabled, private health200; HQ, Connector, Caddy and backup timer active; DNS points162.35.191.47. Caddy remains6ff570e50e26c9ef9a53803c5a9194ccf2d08c4b662a0dc3e1399906f72486c7 and corrected drop-inc8af35d098193d0dfd62aa110b40790d495903ab3b1beb7f2e459f7ff0fc899e. No public route was added. HQ/Intel updated; shared-change hold remains until publication/rollback readback. Next is Sam's hash-pinned supplemental publish action with this actual snapshot/checkpoint attestation, followed by external TLS, real Google and Android/PC acceptance. No application code or scheduling changed and no app tests rerun for this evidence-only milestone.
+
+
 ## Live corrected capture passed; backup continuation staged — November 30
 
 Sam's live corrected probe passed full capture and sidecar-owner verification in unit learnloop-capture-probe-2d45e99a3e2d. Child UID993/GID986, groups empty, effective/ambient capabilities zero, NoNewPrivileges1; root retained CAP_SETUID; runtime removed and shared helper unchanged. Read-only SSH confirms original HQ backup Result=success/inactive, app inactive/disabled, empty original backup ambient/writable additions, and unchanged Caddy. This is live capture acceptance, not combined cloud/off-host recovery acceptance.
