@@ -7,6 +7,14 @@
 
 main{padding-bottom:112px}nav{position:fixed;inset:auto 0 0;background:#fffef8;border-top:1px solid #cdd6cd;z-index:3;padding:5px 12px max(6px,env(safe-area-inset-bottom))}.tabs{max-width:600px;display:flex;margin:auto;gap:6px}.tabs button{border:0;background:transparent;text-align:center;margin:0;color:#536458;font-size:15px}.tabs button[aria-current=page]{background:#e4eddf;color:#234e36;font-weight:700}.card{scroll-margin-bottom:90px}h2.module{margin:24px 0 8px;font-weight:650}.section-row{display:block;background:#fffef8;padding:16px 18px}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-row strong{font-size:19px}.line small{white-space:nowrap}.section-row .track{display:block;margin:10px 0 6px}.section-row .track i{display:block}.section-row small{font-size:13px}.sub{font-size:14px;color:#4c6054;margin:4px 0 14px}select{font:inherit;padding:7px 10px;max-width:100%;border-radius:8px;border:1px solid #9dae9d;background:#fffef8;color:inherit}h1:focus{outline:none}.shelf h1{margin:4px 0 14px}.kicker{margin-bottom:4px}summary{min-height:40px}button,textarea,summary,select{scroll-margin-block:20px 100px}.result{padding:14px 0;border-bottom:1px solid #d5dbcf}.msg{color:#653f1b}
 .goal{display:block;margin:6px 0;color:#40584a}.row-action{float:right;color:#275d41;font-weight:650}.section-detail{margin:0 0 14px;padding:0 6px}.section-detail summary{font-size:15px;color:#40584a}.tray{background:#f2f5ed;border:1px solid #cdd8c8;border-radius:12px;padding:12px;margin:6px 0 16px}.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{width:auto;margin:0;max-width:100%;overflow-wrap:anywhere}.tiles .placed{border-color:#71917b;background:#fff}.position{font-weight:700;color:#457052;margin-right:6px}.tray small{display:block;margin:6px 0}.tile-label{font-size:15px;font-weight:650;margin:14px 0 5px}.ordered-answer{padding-left:1.6em}.practice-submit{margin-top:16px}select.match{display:block;width:100%;min-height:46px;margin:4px 0 12px}button:disabled{cursor:default}.section-detail .feedback{padding-block:8px}.section-detail>button{max-width:340px}
+.answer-mark {
+ display:inline-grid;place-items:center;vertical-align:middle;
+ width:1.5em;height:1.5em;margin-inline-start:.4em;border-radius:50%;
+ font:700 1rem/1 "Segoe UI Symbol","Segoe UI",sans-serif;
+}
+.answer-mark.correct {color:#175638;background:#dcefe0}
+.answer-mark.incorrect {color:#973d37;background:#f8e5e1}
+@media (forced-colors:active){.answer-mark{border:1px solid currentColor}}
 </style>
 <header><span class="brand">LearnLoop</span><span class="study">Exploratory design</span></header>
 <main id="main"></main><nav aria-label="Main"><div class="tabs" id="tabs"></div></nav>
@@ -62,6 +70,12 @@ function sectionRow(sec,i){
 function shelf(){return '<div class="shelf">'+heading('Your library','Sections')+'<label for="module">Browse modules </label><select id="module"><option value="all">All modules</option>'+modules.map((m,j)=>'<option value="'+j+'" '+(String(j)===db.filter?'selected':'')+'>'+m+'</option>').join('')+'</select>'+modules.map((m,j)=>db.filter!=='all'&&db.filter!==String(j)?'':'<h2 class="module">'+m+'</h2>'+sections.map((sec,i)=>sec.module===j?sectionRow(sec,i):'').join('')).join('')+'</div>'}
 function source(sec,i){return '<details><summary>Read the source</summary><small>Fictional game guide · '+sec.name+'</small><p>'+sec.ideas[i][1]+'</p></details>'}
 function latest(s){return s.history.at(-1)}
+function answerMark(correct){
+ const state=correct?'correct':'incorrect';
+ const label=correct?'Correct':'Incorrect';
+ return '<span class="answer-mark '+state+'" role="img" aria-label="'+label+'">'+(correct?'✓':'×')+'</span>'
+}
+const correctChoiceFeedback='That’s right.';
 function tileExercise(sec,answer){
  const placed=answer.pieces.map((id,pos)=>'<button type="button" class="placed" data-action="remove" data-value="'+id+'" aria-label="Remove step '+(pos+1)+', '+sec.order[id]+'"><span class="position">'+(pos+1)+'</span>'+sec.order[id]+' ×</button>').join('');
  const bank=[1,2,0].filter(id=>!answer.pieces.includes(id)).map(id=>btn(sec.order[id],'piece',id)).join('');
@@ -69,10 +83,14 @@ function tileExercise(sec,answer){
 }
 function tileFeedback(sec,answer){
  const list=ids=>'<ol class="ordered-answer">'+ids.map(id=>'<li>'+sec.order[id]+'</li>').join('')+'</ol>';
- return heading('Practice feedback',answer.feedback)+'<h2>Your order</h2>'+list(answer.pieces)+(answer.pieces.every((id,j)=>id===j)?'':'<h2>Correct order</h2>'+list(sec.order.map((_,j)=>j)))+'<div class="feedback">'+sec.ideas[0][1]+'</div>'
+ const correct=answer.pieces.every((id,j)=>id===j);
+ return heading('Practice feedback',answer.feedback)+'<h2>Your order'+answerMark(correct)+'</h2>'+list(answer.pieces)+(correct?'':'<h2>Correct order'+answerMark(true)+'</h2>'+list(sec.order.map((_,j)=>j)))+'<div class="feedback">'+sec.ideas[0][1]+'</div>'
 }
 function matchExercise(p){
- if(p.feedback)return heading('Practice feedback',p.feedback)+'<div class="feedback">'+legendPairs.map(([term,meaning],j)=>'<p><strong>'+term+'</strong> · '+meaning+'<br><small>You chose '+legendPairs[p.matches[j]][1]+'</small></p>').join('')+'</div>';
+ if(p.feedback)return heading('Practice feedback',p.feedback)+'<div class="feedback">'+legendPairs.map(([term,meaning],j)=>{
+  const correct=p.matches[j]===j;
+  return '<p><strong>'+term+'</strong><br>You chose '+legendPairs[p.matches[j]][1]+answerMark(correct)+(correct?'':'<br><small>Correct match · '+meaning+'</small>')+'</p>'
+ }).join('')+'</div>';
  return heading('Matching practice','What does each map symbol mean?')+legendPairs.map(([term],j)=>'<label for="match-'+j+'">'+term+'</label><select class="match" id="match-'+j+'" data-match="'+j+'"><option value="">Choose a meaning</option>'+[1,0].map(id=>'<option value="'+id+'" '+(p.matches[j]===id?'selected':'')+'>'+legendPairs[id][1]+'</option>').join('')+'</select>').join('')+'<button class="primary" data-action="check-match" '+(p.matches.includes(null)?'disabled':'')+'>Check matches</button>'
 }
 function progress(){const done=db.items.filter(s=>pct(s)===100).length;return heading('Your library','Progress')+'<p>'+done+' of '+sections.length+' sections completed.</p>'+sections.map((sec,i)=>{const s=db.items[i],h=latest(s);return '<div class="result"><strong>'+sec.name+'</strong><div>'+pct(s)+'% of activities complete</div><small>'+(h?h.known+' of 2 recalled at last check · '+s.history.length+' completed rounds':'Recall check pending')+'</small>'+ (h?'<details><summary>Review history</summary>'+s.history.slice().reverse().map(r=>'<p>'+esc(new Date(r.date).toLocaleString())+' · '+r.known+'/2 recalled · '+r.skipped+' skipped</p>').join('')+'</details>':'')+btn(s.index===s.steps.length?'Open results':s.started?'Resume section':'Start section','open',i)+'</div>'}).join('')}
@@ -88,7 +106,7 @@ function study(){
  }
  const [mode,i]=s.steps[s.index],idea=sec.ideas[i],skip=btn('Skip for now','skip','','minor');
  let body='';
- if(s.feedback)body=(mode==='order'?tileFeedback(sec,s):heading('Practice feedback',s.feedback)+'<div class="feedback">'+idea[1]+'</div>')+source(sec,i)+btn('Continue','next','','primary');
+ if(s.feedback)body=(mode==='order'?tileFeedback(sec,s):heading('Practice feedback',s.feedback+answerMark(s.feedback===correctChoiceFeedback))+'<div class="feedback">'+idea[1]+'</div>')+source(sec,i)+btn('Continue','next','','primary');
  else if(s.compare)body=heading('Check your recall','Did you remember the key ideas?')+(s.draft?'<p><small>Your answer</small><br>'+esc(s.draft)+'</p>':'')+'<div class="feedback">'+idea[1]+'</div>'+source(sec,i)+btn('I remembered it all','known','','primary')+btn('I missed part of it','missed');
  else if(mode==='read')body=heading('Read the rule',idea[0])+'<p>'+idea[1]+'</p>'+source(sec,i)+btn('Continue','next','','primary');
  else if(mode==='choice')body=heading('Choose an answer',idea[2])+idea[3].map((o,j)=>btn(o,'choice',j)).join('')+skip;
@@ -121,7 +139,7 @@ document.addEventListener('click',e=>{
  if(a==='tab'){view=v;if(v==='Study')s.started=true}
  if(a==='next')advance(s);
  if(a==='skip'){flag(s,i);if(mode==='recall')s.scores[i]='Skipped';advance(s)}
- if(a==='choice'){const ok=n===sec.ideas[i][4];if(!ok)flag(s,i);s.feedback=ok?'That’s right.':'Take another look.'}
+ if(a==='choice'){const ok=n===sec.ideas[i][4];if(!ok)flag(s,i);s.feedback=ok?correctChoiceFeedback:'Take another look.'}
  if(a==='piece'||a==='remove'){
   if(answer.feedback||!Number.isInteger(n)||n<0||n>=sec.order.length)return;
   if(a==='piece'&&!answer.pieces.includes(n))answer.pieces.push(n);
