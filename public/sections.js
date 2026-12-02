@@ -1,0 +1,56 @@
+// Shared section plans. Starter extras interpret cited revision 1; no generated quizzes.
+export const lessonVersion=1;
+const content=i=>i.revisions.at(-1);
+export function sections(lib){
+  return lib.sets.map(set=>({...set,sections:[...new Set(lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order).map(i=>content(i).section||'My notes'))].map(title=>({id:JSON.stringify([set.id,title]),setId:set.id,title,items:lib.items.filter(i=>i.setId===set.id&&(content(i).section||'My notes')===title).sort((a,b)=>a.order-b.order)}))}));
+}
+export function findSection(lib,id){return sections(lib).flatMap(m=>m.sections).find(s=>s.id===id);}
+export function extraFor(item){
+  const c=content(item);
+  if(c.practice)return c.practice;
+  if(c.revision!==1||c.changeReason!=='Sam authorized personal prototype using these 24 items on November 24, 2026. Not expert reviewed.')return null;
+  if(item.id==='DCF-01')return {kind:'sequence',question:'Order this simplified dependency chain. Real workstreams overlap; this is not a universal construction programme.',steps:['Define needs and test feasibility','Develop and coordinate the design','Procure and construct','Verify performance and hand over for operation']};
+  if(item.id==='DCF-09')return {kind:'match',question:'Match each power system to its role in the source-linked explanation.',pairs:[['UPS','Bridges a short interruption while continuity is maintained'],['Generator','Supports a longer loss of normal power after starting']]};
+  if(item.id==='DCF-14')return {kind:'match',question:'Match the document to its purpose.',pairs:[['Owner’s project requirements','Needed outcomes and acceptance criteria'],['Basis of design','Technical approach used to meet those requirements']]};
+  return null;
+}
+export function lessonPlan(section,onlyIds){
+  const items=onlyIds?section.items.filter(i=>onlyIds.includes(i.id)):section.items;
+  const step=(i,kind)=>({id:`${i.id}:${content(i).revision}:${kind}`,itemId:i.id,revision:content(i).revision,kind});
+  return [...items.flatMap(i=>[step(i,'read'),step(i,content(i).choice?'choice':'explain'),...(extraFor(i)?[step(i,'exercise')]:[])]),...items.map(i=>step(i,'recall'))];
+}
+export function sessionCurrent(lib,s){
+  const section=findSection(lib,s.sectionId);
+  return !!section&&s.plan.every(step=>section.items.some(i=>i.id===step.itemId&&content(i).revision===step.revision));
+}
+export function sectionEvidence(lib,section){
+  const plan=lessonPlan(section),valid=new Set(plan.map(s=>s.id)),covered=new Set(),recall=new Map(),latestStep=new Map(),latestCheck=new Map();
+  for(const s of lib.lessonSessions||[])if(s.sectionId===section.id)for(const r of s.results){
+    if(!valid.has(r.stepId))continue;
+    latestStep.set(r.stepId,r);
+    if(r.outcome!=='skipped')covered.add(r.stepId);
+    if(r.kind==='recall')recall.set(r.itemId,r);
+    if(r.kind!=='read'||r.outcome==='skipped')latestCheck.set(r.itemId,r);
+  }
+  const weak=[...new Set([...latestCheck.values()].filter(r=>['review','skipped'].includes(r.outcome)).map(r=>r.itemId).concat([...latestStep.values()].filter(r=>r.outcome==='skipped').map(r=>r.itemId)))];
+  return {covered:covered.size,total:plan.length,recalled:[...recall.values()].filter(r=>r.kind==='recall'&&r.outcome==='matched').length,recallTotal:section.items.length,weak};
+}
+export function gradeLesson(step,c,input){
+  if(input.skip===true)return {outcome:'skipped'};
+  if(step.kind==='read')return {outcome:'read'};
+  if(step.kind==='choice'){
+    const option=c.choice?.options.find(o=>o.id===input.optionId);
+    if(!option)throw new Error('Choose an answer before checking.');
+    return {outcome:option.correct?'matched':'review',optionId:option.id};
+  }
+  if(step.kind==='exercise'&&['sequence','match'].includes(input.exercise?.kind)){
+    const ex=input.exercise,size=ex.kind==='sequence'?ex.steps.length:ex.pairs.length;
+    if(!Array.isArray(input.selection)||input.selection.length!==size||(ex.kind==='sequence'&&new Set(input.selection).size!==size)||input.selection.some(n=>!Number.isInteger(n)||n<0||n>=size))throw new Error('Complete the answer before checking.');
+    return {outcome:input.selection.every((n,i)=>n===i)?'matched':'review',selection:[...input.selection]};
+  }
+  // Attempted prose never leaves the device; open answers use an explicit rubric self-check.
+  if(!['Again','Hard','Good','Easy'].includes(input.rating)||!Array.isArray(input.missed)||input.missed.some(n=>!Number.isInteger(n)||n<0||n>=c.required_points.length))throw new Error('Compare your response with every required idea before checking.');
+  if(input.rating!=='Again'&&(input.missed.length||input.method==='unknown'))throw new Error('Missing ideas or no answer must be marked Again.');
+  if(!['typed','aloud','unknown'].includes(input.method))throw new Error('Choose how you attempted the answer.');
+  return {outcome:input.rating==='Again'?'review':'matched',rating:input.rating,missed:[...new Set(input.missed)],method:input.method};
+}

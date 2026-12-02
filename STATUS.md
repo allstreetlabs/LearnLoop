@@ -1,5 +1,17 @@
 # LearnLoop active state
 
+## Approved section flow — local implementation verified; awaiting design verification, December 2
+
+The real app now implements Study / Sections / Progress, six source-linked sections from the original 24 items, direct entry/resume, guided checks before unaided answers, weak/skipped relearning and separate coverage/recall/history. Editable tiles require Check order; checked choices, sequences and individual matches retain answers through Continue with text-sized green ✓ / red ×. Account-backed round metadata and device-only answer drafts use the existing API/SQLite/IndexedDB paths; JSON backup and private SQLite recovery retain round history. Existing schedule and introduction safeguards remain, with explicit practice-only results when ineligible. See docs/decisions/007-account-backed-section-rounds.md and docs/reviews/section-flow-implementation-2026-12-02.md.
+
+Build ownership acknowledges Sam’s real-app adoption recorded at 969151d791ea75b72ccf54e6c87d34b3528ee4b2, reference demo 8e2c169e0174dbd42dfdf24659815ee529e17187. This supersedes earlier demo-only entries below for these features. Original independent issue dispositions remain in the review ledger. 53 tests and all package syntax checks pass; Chrome normal-entry-point phone/keyboard walkthrough passed on synthetic data. Implementation revision will be pinned after source commit; physical Android and independent design verification remain. No production, hosting or learner-data changes were made. HQ connector read returned not_found for the known Think Tank item; do not infer deletion or create a duplicate.
+
+## Approved section flow — implementation active, December 2
+
+This build lane owns Sam’s approved real-app section flow and answer feedback marks, superseding earlier demo-only scope for these features. Authority: Sam’s instruction in LearnLoop Design Review Specialist (turn 01a23864-41c9-78c3-bcf3-a515df992229); decision 969151d791ea75b72ccf54e6c87d34b3528ee4b2; interaction reference 8e2c169e0174dbd42dfdf24659815ee529e17187. Study / Sections / Progress, direct entry and resume, source → guided checks → unaided response, weak-item relearning, separate coverage/recall, removable tiles, explicit Check, retained answers through Continue, and text-sized green ✓ / red × are in scope.
+
+Implementation and synthetic verification are underway on D:. No new production release, hosting or learner-data action has occurred. Original review IDs retain their independent ledger dispositions; this feature acceptance is not blanket closure. Implementation revision and normal-entry-point checks will be pinned here before design verification.
+
 ## Three section ideas selected for exploratory demo only — December 2
 
 Read Refinery's update bced47fbd4abc86ef5879c724e4cfa8d17946138, section-flow.md#trying-the-editable-sequence. It records Sam selecting editable tiles/explicit Check, section overview details and subject-specific practice for the fictional demo. Refinery reports desktop verification of removing one tile with Space while retaining the other two, Sections → Study resume, explicit Enter submission with retained answer/explanation, coverage0/7 →1/7 and recall still pending, plus a two-pair glossary matching check. Test progress was isolated from the fresh local copy opened for Sam. These are Refinery-reported demo checks, not new independent tests or physical Android acceptance by this lane.

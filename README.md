@@ -1,5 +1,12 @@
 # LearnLoop
 
+## Development build: section learning
+
+Sam’s approved section flow is implemented on build/local-prototype for design verification; it is **not yet deployed**. The real app now opens Study / Sections / Progress, lets you begin or resume any of six source-linked data-center sections, mixes readings with guided checks before unaided answers, and offers weak/skipped relearning. Checked choices, editable sequences and terminology matches retain their feedback until Continue. Due recall revisits ideas across all sections without a preceding answer reveal. Existing personal libraries and schedules are preserved.
+
+See [implementation handoff](docs/reviews/section-flow-implementation-2026-12-02.md) and [data/scheduling decision](docs/decisions/007-account-backed-section-rounds.md) for exact evidence and limits. Accepted round progress syncs by account; raw answer drafts stay on the device. Section checks require a shared connection. The live pilot described below remains the November 30 build.
+
+
 ## 0.4 private pilot
 
 LearnLoop is live at **https://learn.allstreetlabs.com** for the two selected Google pilot accounts. It is a quiet personal learning app: review an idea, check understanding, revisit it after a gap, then recall it in your own words. The first set contains 24 source-linked items about how data-center projects work. LearnLoop remains a provisional name.

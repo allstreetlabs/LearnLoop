@@ -17,6 +17,8 @@ async function fixture(hosted=true){
   const lib=store.get('local-owner'),item=lib.items[0];
   const act=(type,extra,at)=>applyAction(lib,{id:randomUUID(),epoch:lib.epoch,itemId:item.id,version:item.version,contentRevision:current(item).revision,type,...extra},at);
   act('review',{},'2026-11-25T12:00:00Z');act('choice',{optionId:'correct'},'2026-11-25T12:00:01Z');act('choice',{optionId:'correct'},'2026-11-25T12:11:00Z');act('recall',{rating:'Good',method:'typed',missed:[]},'2026-11-25T12:22:00Z');
+  const round=applyAction(lib,{id:randomUUID(),epoch:lib.epoch,type:'lesson',command:'begin',sectionId:JSON.stringify([item.setId,current(item).section])},'2026-12-02T15:00:00Z');
+  applyAction(lib,{id:randomUUID(),epoch:lib.epoch,type:'lesson',command:'check',sessionId:round.sessionId,sessionVersion:1},'2026-12-02T15:00:01Z');
   store.transaction(()=>{store.put(lib);store.createProfile('other','Other');store.db.prepare('INSERT INTO accepted_actions VALUES(?,?,?,?)').run('local-owner','dedupe-fixture','hash','{}');store.db.prepare('INSERT INTO sessions VALUES(?,?,?)').run('fictional-local-token',Date.now()+60000,'local-owner');});
   if(hosted){
     await createHostedAuth(store,join(base,'original'),{accounts:[{ownerId:'local-owner'}]},{});

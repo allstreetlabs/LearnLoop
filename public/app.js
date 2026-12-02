@@ -1,6 +1,8 @@
 import {pace,validatePace,exerciseFromForm,clozeParts,checkCloze,checkOrder,shuffledOrder} from './learning.js';
 import {practiceFields,practiceLibrary,drillScreen,preferencesScreen,dataView} from './screens.js';
 import {canOpenOffline,signInScreen,signOutScreen} from './account.js';
+import {sessionCurrent} from './sections.js';
+import {sectionsView,studyView,progressView} from './section-screens.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uuid = () => crypto.randomUUID();
@@ -49,13 +51,21 @@ async function changePending(change) {
 }
 let lib = null, pending = [], device, connected = false, authNeeded = false, busy = false, syncing = false;
 let view = 'today', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
-let sessionCount = 0, sessionStarted = null, lastRejected = null;
+let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
 let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
+let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={};
+function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
+async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
+async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
+async function chooseLesson(id){lessonSessionId=id;await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);}
+async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw new Error('Section start is pending sync. Reconnect to continue.');const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
+async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw new Error('This check is saved on this device, pending sync. Reconnect before continuing.');await loadLessonDraft();render(true);}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('learnloop-account'):null;
 function lockHosted(){
   accountGeneration++;
+  lessonSessionId='';lessonDraft={};lessonDraftKey='';setDraft={};
   hostedUnlocked=false;
   connected=false;authNeeded=true;lib=null;pending=[];practice=null;drill=null;formValue=null;paceDraft=null;backupText='';importDraft='';preview=null;view='today';
 }
@@ -91,7 +101,7 @@ function ensureSets(){
   if(activeSetId&&!lib.sets.some(s=>s.id===activeSetId))activeSetId='';
 }
 function setPicker(){return `<div class="set-controls"><label for="set-picker">Learning set</label><div class="row"><select id="set-picker" class="grow"><option value="">All learning sets</option>${lib.sets.map(s=>`<option value="${esc(s.id)}" ${s.id===activeSetId?'selected':''}>${esc(s.title)} (${lib.items.filter(i=>(i.setId||lib.sets[0].id)===s.id).length})</option>`).join('')}</select><button class="btn" data-do="sets">Manage sets</button></div></div>`;}
-function setsScreen(){return `<p class="eyebrow">Build your library</p><h1>One set for each curiosity.</h1><p class="muted">Keep related ideas together. Your introduction limit and progress belong to this profile across all sets.</p><div class="stack">${lib.sets.map(s=>`<button class="item-row" data-set="${esc(s.id)}"><strong>${esc(s.title)}</strong><span class="small muted">${lib.items.filter(i=>i.setId===s.id).length} items · ${esc(s.description||'Personal learning set')}</span></button>`).join('')}</div><form id="set-form" class="card section"><h2>Create a learning set</h2><label for="set-title">Set title</label><input id="set-title" name="title" maxlength="200" placeholder="What my agents are building" required><label for="set-description">What do you want to understand?</label><textarea id="set-description" name="description" maxlength="1000"></textarea><button class="btn primary section" type="submit" ${connected?'':'disabled'}>Create learning set</button></form>`;}
+function setsScreen(){return `<p class="eyebrow">Build your library</p><h1>One set for each curiosity.</h1><p class="muted">Keep related ideas together. Your introduction limit and progress belong to this profile across all sets.</p><div class="stack">${lib.sets.map(s=>`<button class="item-row" data-set="${esc(s.id)}"><strong>${esc(s.title)}</strong><span class="small muted">${lib.items.filter(i=>i.setId===s.id).length} items · ${esc(s.description||'Personal learning set')}</span></button>`).join('')}</div><form id="set-form" class="card section"><h2>Create a learning set</h2><label for="set-title">Set title</label><input id="set-title" name="title" maxlength="200" placeholder="What my agents are building" value="${esc(setDraft.title||'')}" required><label for="set-description">What do you want to understand?</label><textarea id="set-description" name="description" maxlength="1000">${esc(setDraft.description||'')}</textarea><button class="btn primary section" type="submit" ${connected?'':'disabled'}>Create learning set</button></form>`;}
 function profilesScreen(){return `<p class="eyebrow">On this computer</p><h1>Local learning profiles.</h1><div class="callout">These profiles test separate progress locally. They are not Google sign-in or secure shared-device accounts. Another tab changing profiles pauses this tab until you reopen yours.</div><div class="stack section">${profiles.map(p=>`<button class="item-row" data-profile="${esc(p.id)}"><strong>${esc(p.name)}${p.id===ownerId?' · current':''}</strong><span class="small muted">Private library and progress for this local profile</span></button>`).join('')}</div><form id="profile-form" class="card section"><h2>Try a separate local profile</h2><label for="profile-name">Name</label><input id="profile-name" name="name" maxlength="80" required><p class="small muted section">Starts with its own copy of the 24 starter items. It shares no notes, grades or return times with the current profile.</p><button class="btn primary section" type="submit">Create local profile</button></form>`;}
 async function activateProfile(input){
   if(authMode==='google')throw new Error('Use Google sign-in for this library.');
@@ -101,8 +111,8 @@ async function activateProfile(input){
   ownerId=result.library.ownerId;profile=result.profile;
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
-  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';
-  await accept(result);await sync();render(true);
+  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
+  await accept(result);await sync();await loadLessonDraft();render(true);
 }
 function status(i) {
   if (pending.some(a => a.itemId === i.id)) return 'Pending sync';
@@ -133,9 +143,11 @@ async function refresh(renderAfter = true) {
   if(authMode==='google'&&!hostedUnlocked)return;
   if(authMode==='google'&&lib&&sessionExpiresAt<=now()){lockHosted();render();return;}
   if (syncing||busy) return;
+  const lessonBefore=lib?`${lib.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`:'';
   try { await accept(await request('/api/state')); await sync(); }
   catch(e) { connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
-  if (renderAfter && !practice && !['add','edit','data','drill','preferences'].includes(view)) render();
+  await loadLessonDraft();
+  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`)) render();
 }
 async function sync() {
   if (syncing || !connected) return;
@@ -172,6 +184,7 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
   // Persist before showing success. Raw attempted prose is never part of an action.
   await changePending(list=>{
     if(item&&['choice','recall','review'].includes(type)&&list.some(a=>a.itemId===item.id))throw new Error('This item has pending work in another tab. Sync it first; your answer draft is kept.');
+    if(type==='lesson'&&list.some(a=>a.type==='lesson'&&(a.sessionId===action.sessionId||a.command==='begin')))throw new Error('This section has pending work. Reconnect and sync before checking it again; your draft is kept.');
     return [...list,action];
   });
   await sync();
@@ -181,7 +194,7 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
 function shell(content, title = '') {
   const count = pending.length;
   const syncLabel = authMode==='google'&&!lib?'Sign in':count ? `${count} pending` : connected ? 'Shared library saved' : 'Offline copy';
-  return `<div class="shell"><aside class="rail"><a class="brand" href="#today" data-nav="today"><img src="/icon.svg" alt="">LearnLoop</a><nav class="nav" aria-label="Main">${[['today','Today'],['library','Library'],['lab','Practice'],['add','Add'],['data','Data']].map(([id,label]) => `<button data-nav="${id}" ${view === id ? 'aria-current="page"' : ''}>${label}</button>`).join('')}</nav><div class="rail-foot small muted"><p>Learn it. Recall it.<br>Return when it matters.</p><p>${authMode==='google'?'Private learning account':'Personal prototype · local mode'}</p></div></aside><div class="workspace"><header class="topbar"><span class="muted local-label">Your personal learning space</span><button class="sync ${count || !connected ? 'pending' : ''}" data-nav="data"><span class="dot"></span>${esc(syncLabel)}</button></header><main class="page ${view === 'practice' ? 'narrow' : ''}" id="main" tabindex="-1">${error ? `<div class="error-box" role="alert">${esc(error)} <button class="plain" data-do="clear-error">Dismiss</button></div>` : ''}${authNeeded && authMode!=='google' ? `<div class="callout">${lib ? 'Reconnect to share progress. Pending work is kept.' : 'This prototype uses one private library on this computer.'} <button class="plain" data-do="open">Open local library</button></div>` : ''}${content}</main></div></div>`;
+  return `<div class="shell"><aside class="rail"><a class="brand" href="#today" data-nav="today"><img src="/icon.svg" alt="">LearnLoop</a><nav class="nav" aria-label="Main">${[['today','Study'],['sections','Sections'],['progress','Progress']].map(([id,label]) => `<button data-nav="${id}" ${view === id ? 'aria-current="page"' : ''}>${label}</button>`).join('')}</nav><div class="rail-foot small muted"><p>Learn it. Recall it.<br>Return when it matters.</p><p>${authMode==='google'?'Private learning account':'Personal prototype · local mode'}</p></div></aside><div class="workspace"><header class="topbar"><div class="row secondary-nav" aria-label="Library tools"><button class="plain" data-nav="library">Library</button><button class="plain" data-nav="lab">Practice</button><button class="plain" data-nav="add">Add</button><button class="plain" data-nav="data">Data &amp; account</button></div><button class="sync ${count || !connected ? 'pending' : ''}" data-nav="data"><span class="dot"></span>${esc(syncLabel)}</button></header><main class="page ${view === 'practice' ? 'narrow' : ''}" id="main" tabindex="-1">${error ? `<div class="error-box" role="alert">${esc(error)} <button class="plain" data-do="clear-error">Dismiss</button></div>` : ''}${authNeeded && authMode!=='google' ? `<div class="callout">${lib ? 'Reconnect to share progress. Pending work is kept.' : 'This prototype uses one private library on this computer.'} <button class="plain" data-do="open">Open local library</button></div>` : ''}${content}</main></div></div>`;
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
 function sources(c) {
@@ -237,7 +250,7 @@ function practiceScreen() {
   return `<div class="row between"><button class="plain" data-do="stop">← Stop for now</button><span class="small muted">${sessionCount} practice attempts</span></div>${flow(p.stage)}<div class="card">${body}</div>`;
 }
 function endScreen() {
-  return `<div class="card hero"><p class="eyebrow">A good place to pause</p><h1>${summary?.count?'You’ve made a start.':'Your next visit is ready.'}</h1><p>${summary?.count || 0} practice attempts this session.</p><p class="muted">${pending.length?`${pending.length} attempts are still pending. Keep this device copy until they sync.`:'Progress accepted by the shared library is saved.'}</p><div class="actions"><button class="btn primary" data-nav="today">Back to today</button><button class="btn" data-nav="data">Export a backup</button></div></div><p class="section muted">You can stop here. The next session will bring back due recall first, then continue the introduction sequence.</p>`;
+  return `<div class="card hero"><p class="eyebrow">A good place to pause</p><h1>${summary?.dueOnly?(summary.count?'Recall practice saved.':'No recall due right now.'):summary?.count?'You’ve made a start.':'Your next visit is ready.'}</h1><p>${summary?.count || 0} practice attempts this session.</p><p class="muted">${pending.length?`${pending.length} attempts are still pending. Keep this device copy until they sync.`:'Progress accepted by the shared library is saved.'}</p><div class="actions"><button class="btn primary" data-nav="today">Back to Study</button><button class="btn" data-nav="data">Export a backup</button></div></div><p class="section muted">${summary?.dueOnly?'Choose a section for extra practice, or return when another recall is due.':'You can stop here. The next session will bring back due recall first, then continue the introduction sequence.'}</p>`;
 }
 function editor() {
   const c=formValue||{}; const editing=view==='edit';
@@ -251,7 +264,7 @@ function render(focus=false) {
   if(authMode==='google'&&!lib)content=signInScreen();
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
   else if(!lib) content=`<div class="card hero"><p class="eyebrow">A little, remembered well</p><h1>Welcome to LearnLoop.</h1><p>Review an idea, check your understanding, then recall it in your own words.</p><button class="btn primary" data-do="open">Open local library →</button><p class="small muted section">24 source-linked starting items about how data center projects work. One personal library, saved on this computer.</p></div>`;
-  else content = view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  else content = view==='sections'?sectionsView(lib,sources):view==='progress'?progressView(lib):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
   app.innerHTML=shell(content);
   if(busy) app.querySelectorAll('button').forEach(b=>b.disabled=true);
   if(focus){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);}
@@ -265,10 +278,10 @@ async function startItem(i) {
   view='practice'; render(true);
 }
 async function keepAttempt() { if(practice?.stage==='recall')await save({[`attempt:${practice.item.id}`]:{epoch:practice.epoch,version:practice.version,response:practice.response,method:practice.method}}); }
-function finish() { summary={count:sessionCount};practice=null;view='summary';render(true); }
-async function next(exclude) { const p=pace(lib.settings);if(sessionCount>=p.sessionAttempts||sessionStarted&&now()-sessionStarted>p.sessionMinutes*60000)return finish();const i=queue(exclude)[0];if(i)await startItem(i);else finish(); }
+function finish() { summary={count:sessionCount,dueOnly};dueOnly=false;practice=null;view='summary';render(true); }
+async function next(exclude) { const p=pace(lib.settings);if(sessionCount>=p.sessionAttempts||sessionStarted&&now()-sessionStarted>p.sessionMinutes*60000)return finish();const i=queue(exclude).filter(i=>!dueOnly||i.stage==='recall')[0];if(i)await startItem(i);else finish(); }
 function download(name,obj) { const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
-async function navigate(nextView) { await keepAttempt();practice=null;drill=null;view=nextView;error='';preview=null;if(nextView==='add')formValue=await read('editor')||null;render(true); }
+async function navigate(nextView) { await keepAttempt();await keepLessonDraft();practice=null;drill=null;dueOnly=false;view=nextView;error='';preview=null;if(nextView==='add')formValue=await read('editor')||null;await loadLessonDraft();render(true); }
 function startDrill(item){
   if(pending.some(a=>a.itemId===item.id))throw new Error('Sync this item’s pending work before practising again.');
   drill={item:structuredClone(item),version:item.version,epoch:lib.epoch,response:'',order:current(item).practice.kind==='sequence'?shuffledOrder(current(item).practice.steps.length):[],hintUsed:false,outcome:null,message:''};
@@ -295,7 +308,21 @@ app.addEventListener('click',async event=>{
     error='';
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
     if(b.dataset.nav){event.preventDefault();await navigate(b.dataset.nav);return;}
-    if(b.dataset.filter){filter=b.dataset.filter;render();return;}
+    if(b.dataset.filter){filter=b.dataset.filter;render();app.querySelector(`[data-filter="${filter}"]`)?.focus();return;}
+    if(b.dataset.lessonSection){busy=true;await beginLesson(b.dataset.lessonSection,b.dataset.lessonMode,b.dataset.restart==='true');return;}
+    if(b.dataset.lessonResume){await chooseLesson(b.dataset.lessonResume);return;}
+    if(b.dataset.lessonTile!==undefined){lessonDraft.order=[...(lessonDraft.order||[]),Number(b.dataset.lessonTile)];await keepLessonDraft();render();app.querySelector('[data-lesson-tile]')?.focus();return;}
+    if(b.dataset.lessonRemove!==undefined){lessonDraft.order.splice(Number(b.dataset.lessonRemove),1);await keepLessonDraft();render();app.querySelector('[data-lesson-remove]')?.focus();return;}
+    if(b.dataset.lessonRating){busy=true;const step=activeLesson().plan[activeLesson().cursor],c=current(lib.items.find(i=>i.id===step.itemId));await lessonCommand('check',{rating:b.dataset.lessonRating,method:lessonDraft.method||'typed',missed:c.required_points.map((_,n)=>n).filter(n=>!(lessonDraft.points||[]).includes(n))});return;}
+    if(b.dataset.lessonCommand){
+      const command=b.dataset.lessonCommand;
+      if(command==='reveal'||command==='unknown'){
+        if(command==='reveal'&&!lessonDraft.response?.trim()&&lessonDraft.method!=='aloud')throw new Error('Try an answer or choose I don’t know yet.');
+        lessonDraft.revealed=true;lessonDraft.points||=[];if(command==='unknown'){lessonDraft.method='unknown';lessonDraft.points=[];}await keepLessonDraft();render(true);return;
+      }
+      busy=true;const step=activeLesson().plan[activeLesson().cursor];
+      await lessonCommand(command==='skip'?'check':command,command==='skip'?{skip:true}:command==='check'?{optionId:lessonDraft.optionId,selection:step.kind==='exercise'?(lessonDraft.order?.length?lessonDraft.order:lessonDraft.matches):undefined}:{});return;
+    }
     if(b.dataset.set){activeSetId=b.dataset.set;await save({selectedSet:activeSetId});view='library';render(true);return;}
     if(b.dataset.profile){busy=true;await activateProfile({profileId:b.dataset.profile});return;}
     if(b.dataset.drill){await keepAttempt();practice=null;startDrill(lib.items.find(i=>i.id===b.dataset.drill));return;}
@@ -323,7 +350,8 @@ app.addEventListener('click',async event=>{
       case 'view-backup':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work first or save device recovery.');backupText=JSON.stringify(await request('/api/backup?ownerId='+encodeURIComponent(ownerId)),null,2);render();break;
       case 'copy-backup':try{await navigator.clipboard.writeText(backupText);notify('Backup JSON copied. Save it somewhere private and verify the copy.');}catch{document.querySelector('#backup-json')?.select();notify('Select the JSON and copy it manually.');}break;
       case 'clear-error':error='';render();break;
-      case 'start':sessionCount=0;sessionStarted=now();await next();break;
+      case 'start':dueOnly=false;sessionCount=0;sessionStarted=now();await next();break;
+      case 'start-due':activeSetId='';await save({selectedSet:''});dueOnly=true;sessionCount=0;sessionStarted=now();await next();break;
       case 'stop':await keepAttempt();finish();break;
       case 'reviewed':{const p=practice;busy=true;await act('review',{},p.item,p.version,p.epoch);practice=null;const i=lib.items.find(i=>i.id===p.item.id);if(available(i))await startItem(i);else await next(p.item.id);break;}
       case 'next':{const id=practice.item.id;practice=null;await next(id);break;}
@@ -348,7 +376,9 @@ app.addEventListener('click',async event=>{
 });
 app.addEventListener('input',async e=>{
   try{
-    if(e.target.id==='gap-response'){drill.response=e.target.value;const b=app.querySelector('[data-do=check-extra]');if(b)b.disabled=!drill.response.trim();}
+    if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;await keepLessonDraft();}
+    else if(e.target.closest('#set-form')){setDraft=Object.fromEntries(new FormData(e.target.form));await save({setDraft});}
+    else if(e.target.id==='gap-response'){drill.response=e.target.value;const b=app.querySelector('[data-do=check-extra]');if(b)b.disabled=!drill.response.trim();}
     else if(e.target.id==='pasted-json'){importDraft=e.target.value;preview=null;app.querySelector('[data-do=apply-file]')?.setAttribute('disabled','');}
     else if(e.target.id==='response'){practice.response=e.target.value;await keepAttempt();const b=app.querySelector('[data-do=reveal]');if(b)b.disabled=!(practice.response.trim()||practice.method==='aloud');}
     else if(e.target.id==='search'){search=e.target.value;const start=e.target.selectionStart;render();const input=document.querySelector('#search');input.focus();input.setSelectionRange(start,start);}
@@ -357,6 +387,10 @@ app.addEventListener('input',async e=>{
 });
 app.addEventListener('change',async e=>{
   try{
+    if(e.target.name==='lesson-choice'){lessonDraft.optionId=e.target.value;await keepLessonDraft();app.querySelector('[data-lesson-command=check]').disabled=false;}
+    if(e.target.dataset.lessonMatch!==undefined){lessonDraft.matches||=[];lessonDraft.matches[Number(e.target.dataset.lessonMatch)]=e.target.value===''?null:Number(e.target.value);await keepLessonDraft();const fields=[...app.querySelectorAll('[data-lesson-match]')];app.querySelector('[data-lesson-command=check]').disabled=fields.some(f=>f.value==='');}
+    if(e.target.id==='lesson-aloud'){lessonDraft.method=e.target.checked?'aloud':'typed';await keepLessonDraft();}
+    if(e.target.dataset.lessonPoint!==undefined){const n=Number(e.target.dataset.lessonPoint),points=new Set(lessonDraft.points||[]);e.target.checked?points.add(n):points.delete(n);lessonDraft.points=[...points];await keepLessonDraft();const focus=e.target.dataset.lessonPoint;render();app.querySelector('[data-lesson-point="'+focus+'"]')?.focus();}
     if(e.target.id==='set-picker'){activeSetId=e.target.value;await save({selectedSet:activeSetId});render();}
     if(e.target.id==='exercise-kind'){for(const block of app.querySelectorAll('[data-exercise-fields]'))block.hidden=block.dataset.exerciseFields!==e.target.value;}
     if(e.target.id==='aloud'){practice.method=e.target.checked?'aloud':'typed';await keepAttempt();const b=app.querySelector('[data-do=reveal]');b.disabled=!(practice.response.trim()||practice.method==='aloud');}
@@ -381,7 +415,7 @@ app.addEventListener('submit',async e=>{
   if(['set-form','profile-form'].includes(e.target.id)){
     e.preventDefault();if(busy)return;
     try{busy=true;const input=Object.fromEntries(new FormData(e.target));
-      if(e.target.id==='set-form'){const action=await act('createSet',input);activeSetId=lib.events.find(e=>e.id===action.id)?.setId||'';await save({selectedSet:activeSetId});view='library';render(true);notify('Learning set created. Add your first idea.');}
+      if(e.target.id==='set-form'){const action=await act('createSet',input);activeSetId=lib.events.find(e=>e.id===action.id)?.setId||'';setDraft={};await save({selectedSet:activeSetId,setDraft});view='library';render(true);notify('Learning set created. Add your first idea.');}
       else await activateProfile({createName:input.name});
     }catch(e){error=e.message;render();}finally{busy=false;render();}return;
   }
@@ -419,6 +453,7 @@ try{
     hostedUnlocked=true;
   }
   [lib,pending,device]=await Promise.all([read('library'),read('pending'),read('device')]);pending=pending||[];device=device||uuid();await save({device});
+  lessonSessionId=await read('selectedLesson')||'';setDraft=await read('setDraft')||{};await loadLessonDraft();
   profile=await read('profile')||{id:ownerId,name:ownerId==='local-owner'?'My personal library':'Saved local profile'};
   activeSetId=await read('selectedSet')||'';ensureSets();
   storagePersistent=await navigator.storage?.persisted?.()||false;
