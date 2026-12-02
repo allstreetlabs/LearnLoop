@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## Independent review received; technical recommendations only — December 1
+
+Read Refinery report57506d72ab59b03c85d826bef8a60ef9b0c1f2f6 against frozen application target9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; clean owning branch fast-forwarded to the review publication. Added docs/reviews/LEARNLOOP-DR-2026-12-01-01-technical-triage.md with source-corroborated recommendations, qualifications, overlaps and verification guards for D1–D4/U1–U3. Recommend D1 first; support the other defect/cue/pending-visibility improvements, with U1 explicitly a learning-contract decision and no claim of measured efficacy. No new browser reproduction or app tests were run for this source/document triage.
+
+All seven remain OPEN awaiting Sam: no dated per-ID selection was verified in the report, this lane or inspected Refinery context. The independent report owns the decision ledger. No implementation, deployment, host/provider, production or learner-data action occurred. General historical build approval is not a selection of these proposals. Review target, published report and screenshots remain unchanged.
+
+
 ## Independent design-review handoff pinned — December 1
 
 Prepared docs/reviews/LEARNLOOP-DR-2026-12-01-01-handoff.md in response to Refinery's handoff request. Review target remains build/local-prototype at full commit9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; deployed app identity remains the separately dated November30 source1ff42455a178164cc72eca59a561df735f583bbf. This documentation does not assert fresh production state or adoption approval.

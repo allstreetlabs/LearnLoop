@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Independent review received; technical recommendations only — December 1
+
+Read Refinery report57506d72ab59b03c85d826bef8a60ef9b0c1f2f6 against frozen application target9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; clean owning branch fast-forwarded to the review publication. Added docs/reviews/LEARNLOOP-DR-2026-12-01-01-technical-triage.md with source-corroborated recommendations, qualifications, overlaps and verification guards for D1–D4/U1–U3. Recommend D1 first; support the other defect/cue/pending-visibility improvements, with U1 explicitly a learning-contract decision and no claim of measured efficacy. No new browser reproduction or app tests were run for this source/document triage.
+
+All seven remain OPEN awaiting Sam: no dated per-ID selection was verified in the report, this lane or inspected Refinery context. The independent report owns the decision ledger. No implementation, deployment, host/provider, production or learner-data action occurred. General historical build approval is not a selection of these proposals. Review target, published report and screenshots remain unchanged.
+
+
 ## Independent design-review handoff pinned — December 1
 
 Prepared docs/reviews/LEARNLOOP-DR-2026-12-01-01-handoff.md in response to Refinery's handoff request. Review target remains build/local-prototype at full commit9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; deployed app identity remains the separately dated November30 source1ff42455a178164cc72eca59a561df735f583bbf. This documentation does not assert fresh production state or adoption approval.
@@ -26,7 +33,7 @@ Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gat
 | LL-N05 | OPEN: actual Android/Chrome shared progress, entry/aloud comfort, opted-in offline/reconnect, native JSON save/file input, install/update/draft survival. Record device and browser versions. Desktop390px responsive check passed. |
 | LL-N06 | OPEN: Sam's item/distractor review and matched delayed-recall trial; content quality and usability remain separate. |
 | LL-N03 | LATER: shared-set ownership/corrections/grants; personal account libraries already work. More invitations require a separate decision. |
-| LL-DR01 | Review handoff ready for LEARNLOOP-DR-2026-12-01-01 against pinned9b802315. Independent findings and Sam disposition pending; no design/build adoption or production change. |
+| LL-DR01 | Independent report57506d72 received and owning-lane technical triage recorded for D1–D4/U1–U3 against frozen9b802315. All seven OPEN pending dated Sam selection; report owns decision ledger. No implementation/adoption/production change. |
 | LL-OPS01 | OPEN owner housekeeping: reconcile existing HQ concept lifecycle/product/task/report lineage without duplicates. Brief/current state and Primary repo link are already saved/read back. |
 | LL-NAME-01 | LATER before wider promotion: distinctive public naming review; preserve IDs and exports. |
 
