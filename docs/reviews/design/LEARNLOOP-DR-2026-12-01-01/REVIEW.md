@@ -123,3 +123,20 @@ MVP Development owns implementation and verification. Release status and the sev
 **Scoring detail for Sam.** Decision 007 counts distinct attempted activities toward coverage and excludes skips. The demo counted a deliberate skip as activity coverage. Both keep skipped ideas available for relearning. The percentage proposed above uses the app’s attempted-activity definition. The progress defect concerns which answer is newest under either definition.
 
 **Next verification target.** MVP Development owns fixes and the implementation revision for recheck. Sam owns disposition of the findings. This review records local behavior only.
+
+
+## December 2 · Independent recheck of the five approved fixes
+
+**Pass on all five findings.** Sam selected all five for implementation and expressed a preference for the light theme. MVP Development delivered application revision `bc101f0e9ad2179c33ac0a6914e4a6186aa8da37`. Design Review tested that exact detached revision through normal local sign-in with disposable fictional accounts. The comparison target was approved demo `8e2c169`. The previous failed case and its evidence remain above. [Build handoff](https://github.com/allstreetlabs/LearnLoop/blob/35330a276cd22ab14201e7dffcc78957808b72c7/docs/reviews/section-flow-recheck-2026-12-02.md)
+
+| Accepted fix | Independent result on the corrected app |
+| --- | --- |
+| Latest progress and relearning | After a successful relearning check, resuming the older round and selecting **I don’t know yet → Again** on the same idea produced **Unaided 0/4 · Weak / skipped 4**. A subsequent successful four-prompt quick review showed **Unaided 4/4**, with the original and relearning rounds both visible in history. Three earlier skipped activities still appeared for relearning. |
+| Keyboard editing and submission | Space removed a middle tile and focused its restored button. The other tiles retained their relative order through Sections, Study and reload. Completing the bank focused **Check order**. Space on the final tile immediately followed by Enter submitted a four-tile answer once and focused the feedback. |
+| Quick review within a section | Quick review presented exactly the four prompts from the selected section, with the reference hidden until Compare. Results showed that round and its section history. In a second section, a partially answered quick round resumed from Progress with its draft intact. After four successes, the results offered another quick review with zero weak or skipped ideas. |
+| Coverage on the section shelf | At phone widths the row showed **23% coverage · 3/13 activities**, a progress bar, **Unaided self-check 0/4 ideas**, and the goal “Order the project stages and explain a dependency.” The shelf fit at 320 px, 390 px and desktop width. |
+| Feedback marks and comparison | Correct submissions showed one checked order. Incorrect submissions retained **Your order ×** and **Correct order ✓** with accessible labels. In light-theme captures at both 320 and 390 px, visible strokes measured approximately 13 px for the × and 14 px for the ✓ beside 13 px lettering. [Corrected light-theme comparison](corrected-order-light-320.png) |
+
+**Regression evidence.** All 58 tests and 19 package syntax checks passed independently. Individual matching feedback and due recall across two fictional learning sets also passed. Sam’s light-theme preference is recorded; the system theme choice remains available.
+
+**Release status.** The five selected findings are verified on the pinned local candidate. Physical Android, TalkBack and soft-keyboard behavior were outside this browser recheck. Deployment requires Sam’s separate release decision. The original pilot issue dispositions remain in their own ledger above.
