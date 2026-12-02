@@ -8,13 +8,11 @@
 main{padding-bottom:112px}nav{position:fixed;inset:auto 0 0;background:#fffef8;border-top:1px solid #cdd6cd;z-index:3;padding:5px 12px max(6px,env(safe-area-inset-bottom))}.tabs{max-width:600px;display:flex;margin:auto;gap:6px}.tabs button{border:0;background:transparent;text-align:center;margin:0;color:#536458;font-size:15px}.tabs button[aria-current=page]{background:#e4eddf;color:#234e36;font-weight:700}.card{scroll-margin-bottom:90px}h2.module{margin:24px 0 8px;font-weight:650}.section-row{display:block;background:#fffef8;padding:16px 18px}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-row strong{font-size:19px}.line small{white-space:nowrap}.section-row .track{display:block;margin:10px 0 6px}.section-row .track i{display:block}.section-row small{font-size:13px}.sub{font-size:14px;color:#4c6054;margin:4px 0 14px}select{font:inherit;padding:7px 10px;max-width:100%;border-radius:8px;border:1px solid #9dae9d;background:#fffef8;color:inherit}h1:focus{outline:none}.shelf h1{margin:4px 0 14px}.kicker{margin-bottom:4px}summary{min-height:40px}button,textarea,summary,select{scroll-margin-block:20px 100px}.result{padding:14px 0;border-bottom:1px solid #d5dbcf}.msg{color:#653f1b}
 .goal{display:block;margin:6px 0;color:#40584a}.row-action{float:right;color:#275d41;font-weight:650}.section-detail{margin:0 0 14px;padding:0 6px}.section-detail summary{font-size:15px;color:#40584a}.tray{background:#f2f5ed;border:1px solid #cdd8c8;border-radius:12px;padding:12px;margin:6px 0 16px}.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{width:auto;margin:0;max-width:100%;overflow-wrap:anywhere}.tiles .placed{border-color:#71917b;background:#fff}.position{font-weight:700;color:#457052;margin-right:6px}.tray small{display:block;margin:6px 0}.tile-label{font-size:15px;font-weight:650;margin:14px 0 5px}.ordered-answer{padding-left:1.6em}.practice-submit{margin-top:16px}select.match{display:block;width:100%;min-height:46px;margin:4px 0 12px}button:disabled{cursor:default}.section-detail .feedback{padding-block:8px}.section-detail>button{max-width:340px}
 .answer-mark {
- display:inline-grid;place-items:center;vertical-align:middle;
- width:1.5em;height:1.5em;margin-inline-start:.4em;border-radius:50%;
- font:700 1rem/1 "Segoe UI Symbol","Segoe UI",sans-serif;
+ width:1em;height:1em;vertical-align:-.12em;margin-inline-start:.22em;
+ fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
 }
-.answer-mark.correct {color:#175638;background:#dcefe0}
-.answer-mark.incorrect {color:#973d37;background:#f8e5e1}
-@media (forced-colors:active){.answer-mark{border:1px solid currentColor}}
+.answer-mark.correct {color:#24743e}
+.answer-mark.incorrect {color:#a63f38}
 </style>
 <header><span class="brand">LearnLoop</span><span class="study">Exploratory design</span></header>
 <main id="main"></main><nav aria-label="Main"><div class="tabs" id="tabs"></div></nav>
@@ -73,7 +71,8 @@ function latest(s){return s.history.at(-1)}
 function answerMark(correct){
  const state=correct?'correct':'incorrect';
  const label=correct?'Correct':'Incorrect';
- return '<span class="answer-mark '+state+'" role="img" aria-label="'+label+'">'+(correct?'✓':'×')+'</span>'
+ const path=correct?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20';
+ return '<svg class="answer-mark '+state+'" viewBox="0 0 24 24" role="img" aria-label="'+label+'" focusable="false"><path d="'+path+'"/></svg>'
 }
 const correctChoiceFeedback='That’s right.';
 function tileExercise(sec,answer){
