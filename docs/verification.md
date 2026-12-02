@@ -1,5 +1,10 @@
 # Verification and limits
 
+## December 2 — corrected section verification target
+
+58/58 tests and all package syntax checks pass; normal-entry fictional-account UI checks reproduce and resolve the cross-round progress bug, verify immediate keyboard focus through Check/feedback, section-only quick review and per-round history, 23% coverage at 3/13 on the shelf, and visible SVG marks at 320px/390px. One correct sequence list, two wrong-sequence lists. Existing palettes unchanged. Owned preview stopped; physical Android and independent light-theme recheck remain. See docs/reviews/section-flow-recheck-2026-12-02.md. No deployment or learner-data actions.
+
+
 ## December 2 — approved section flow
 
 Implementation source 3aec266e8888f821dfea4f3b96d360a0c4d48d4f; 53/53 tests and all package syntax commands passed via Node 24 on D:. Fresh fictional-identity Chrome walkthrough exercised normal sign-in, source reading, choices, tile editing with Space, explicit Check with Enter, retained feedback, matching, navigation/reload drafts, unaided self-check, weak/skipped relearning and older-round resume after a later round completed. 390px and 320px layouts were inspected. Public health was 200 and seven deployed assets still matched 1ff42455. These are synthetic browser and API results; physical Android, independent design verification, new release packaging and deployment acceptance remain. See docs/reviews/section-flow-implementation-2026-12-02.md for exact checks, limitations and safe repeat path.

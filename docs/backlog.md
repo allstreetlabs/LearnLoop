@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Five section-review findings corrected — December 2
+
+Sam selected all five findings from independent review 2741782 in Design Review Specialist turn 01a238b2-ed45-73f3-9500-4721c061dd1b. This lane agrees and has corrected cross-round progress chronology, final-tile/removal/feedback focus, section-only quick review, shelf coverage percentage/count/goals, and SVG feedback marks with one successful-order list. The existing light theme/palette and automatic theme behavior are preserved.
+
+58/58 tests and all package syntax checks passed on D. The exact two-round UI regression now shows 0/4 recalled and four weak/skipped ideas after the newer miss; later quick-review success wins while earlier histories remain. Quick review is optional practice and leaves FSRS untouched. Coverage still excludes skips pending a separate scoring decision. See docs/reviews/section-flow-recheck-2026-12-02.md and decision 007. Corrected source will be pinned for independent recheck; the five findings are not self-closed. Deployment remains separate and pending Sam’s decision after recheck; no production or learner-data changes occurred.
+
+
 ## Approved section flow — local implementation verified; awaiting design verification, December 2
 
 The real app now implements Study / Sections / Progress, six source-linked sections from the original 24 items, direct entry/resume, guided checks before unaided answers, weak/skipped relearning and separate coverage/recall/history. Editable tiles require Check order; checked choices, sequences and individual matches retain answers through Continue with text-sized green ✓ / red ×. Account-backed round metadata and device-only answer drafts use the existing API/SQLite/IndexedDB paths; JSON backup and private SQLite recovery retain round history. Existing schedule and introduction safeguards remain, with explicit practice-only results when ineligible. See docs/decisions/007-account-backed-section-rounds.md and docs/reviews/section-flow-implementation-2026-12-02.md.

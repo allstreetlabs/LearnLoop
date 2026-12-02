@@ -33,3 +33,7 @@ An authenticated cached library can be browsed and drafts edited offline under t
 ## Boundaries
 
 No new dependencies, AI grading, XP/leaderboards, friends, subscriptions, certification content pipeline, native store package, new accounts or infrastructure. Accelerating speed mode, richer section authoring and cross-device raw drafts remain later product work. A physical Android/Chrome check and independent design verification are still needed. Production remains on the November 30 app until the normal coordinated release and backup-pinning process is followed.
+
+## December 2 — verification corrections
+
+Sam selected all five findings in independent review 2741782. Section results now have owner-wide acceptedSeq ordinals backed by lessonSequence metadata. Latest recall and weakness use accepted chronology across rounds, with legacy timestamp ordering and conservative deterministic ties. Existing histories remain untouched. Quick mode creates section-only recall plans, resumes independently, returns to section results/history, and is always unscheduled optional practice. This does not change FSRS retention, introduction limits or delayed-retention measurement. Coverage adds a rounded percentage and bar alongside its existing attempted-activity denominator; skip scoring is unchanged. Approved SVG strokes replace font glyphs; correct orders show one list. The existing light/dark palettes and theme selection are retained. See docs/reviews/section-flow-recheck-2026-12-02.md for full disposition, tests and rollout boundary.

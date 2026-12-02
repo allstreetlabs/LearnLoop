@@ -59,7 +59,7 @@ test('rounds are optimistic-versioned, backup-safe and do not persist attempted 
  assert.throws(()=>perform(l,{command:'continue',sessionId:s.id,sessionVersion:version}),/another tab/);
  const restored=validateBackup(makeBackup(l));assert.deepEqual(restored.lessonSessions,l.lessonSessions);
  restored.lessonSessions[0].results[0].typedAnswer='private';assert.throws(()=>validateLibrary(restored),/Unexpected section answer/);
- assert(!JSON.stringify(l.lessonSessions).includes('typedAnswer'));assert.match(sectionsView(l,()=>''),/Coverage 1\/13/);
+ assert(!JSON.stringify(l.lessonSessions).includes('typedAnswer'));assert.match(sectionsView(l,()=>''),/1\/13 activities/);
 });
 test('real API shares section cursor between sessions, deduplicates checks, isolates owners, survives restart and exports backup',async()=>{
  const dataDir=mkdtempSync(join(tmpdir(),'learnloop-sections-'));let app=await createApp({dataDir,now:()=>time});let origin;
@@ -85,5 +85,52 @@ test('real API shares section cursor between sessions, deduplicates checks, isol
 test('matches give individual correct and incorrect feedback even when meanings are reused',()=>{
  const l=seedLibrary(time),section=sections(l)[0].sections[2],s=begin(l,section);correct(l,s);next(l,s);correct(l,s);next(l,s);
  check(l,s,{selection:[0,0]});assert.equal(s.results.at(-1).outcome,'review');
- const html=studyView(l,s,{},()=>'<p>Source fixture</p>');assert.match(html,/UPS <span class="answer-mark correct"/);assert.match(html,/Generator <span class="answer-mark incorrect"/);assert.match(html,/Continue/);
+ const html=studyView(l,s,{},()=>'<p>Source fixture</p>');assert.match(html,/UPS <svg class="answer-mark correct"/);assert.match(html,/Generator <svg class="answer-mark incorrect"/);assert.match(html,/Continue/);
+});
+
+function resumedRoundFixture(){
+ const l=seedLibrary(time),section=sections(l)[0].sections[0],original=begin(l);
+ correct(l,original);next(l,original);correct(l,original);next(l,original);check(l,original,{selection:[3,2,1,0]});next(l,original);
+ const weak=begin(l,section,{mode:'weak',restart:true});untilRecall(l,weak);check(l,weak,{rating:'Good',method:'typed',missed:[]},'2026-12-02T15:01:00.000Z');next(l,weak);
+ while(original.plan[original.cursor].kind!=='recall'){check(l,original,{skip:true});next(l,original);}
+ check(l,original,{rating:'Again',method:'unknown',missed:[0,1,2]},'2026-12-02T15:02:00.000Z');
+ return {l,section,original,weak};
+}
+test('a newer miss in an older resumed round wins across Progress and relearning; a subsequent success wins too',()=>{
+ const {l,section,original,weak}=resumedRoundFixture();
+ let e=sectionEvidence(l,section);assert.equal(e.recalled,0);assert.equal(e.weak.length,4);assert(e.weak.includes('DCF-01'));
+ assert.equal(l.lessonSessions.length,2);assert.equal(weak.completedAt,time);assert.equal(original.results.at(-1).outcome,'review');
+ const fresh=begin(l,section,{mode:'weak',restart:true});untilRecall(l,fresh);check(l,fresh,{rating:'Good',method:'typed',missed:[]},'2026-12-02T15:03:00.000Z');
+ e=sectionEvidence(l,section);assert.equal(e.recalled,1);assert(!e.weak.includes('DCF-01'));assert.equal(l.lessonSessions.length,3);validateLibrary(l);
+});
+test('legacy round evidence uses answer timestamps rather than session order, with conservative deterministic ties',()=>{
+ const {l,section,original,weak}=resumedRoundFixture();delete l.lessonSequence;for(const s of l.lessonSessions)for(const r of s.results)delete r.acceptedSeq;
+ assert.equal(sectionEvidence(l,section).recalled,0);l.lessonSessions.reverse();assert.equal(sectionEvidence(l,section).recalled,0);
+ original.results.at(-1).at=weak.results.at(-1).at;assert.equal(sectionEvidence(l,section).recalled,0);
+ l.lessonSessions.reverse();assert.equal(sectionEvidence(l,section).recalled,0);
+});
+
+test('accepted ordering resolves equal timestamps and clock drift; backup preserves its unique sequence',()=>{
+ const {l,section,original}=resumedRoundFixture();for(const s of l.lessonSessions)for(const r of s.results)r.at=time;
+ assert.equal(sectionEvidence(l,section).recalled,0);l.lessonSessions.reverse();assert.equal(sectionEvidence(l,section).recalled,0);
+ const quick=begin(l,section,{mode:'quick'});check(l,quick,{rating:'Good',method:'typed',missed:[]},'2026-12-02T14:59:00.000Z');
+ assert.equal(sectionEvidence(l,section).recalled,1);assert(!sectionEvidence(l,section).weak.includes('DCF-01'));
+ const restored=validateBackup(makeBackup(l));assert.equal(restored.lessonSequence,l.lessonSequence);assert.deepEqual(restored.lessonSessions,l.lessonSessions);
+ const results=restored.lessonSessions.flatMap(s=>s.results);results.at(-1).acceptedSeq=results[0].acceptedSeq;assert.throws(()=>validateLibrary(restored),/acceptance sequence/);
+});
+test('section quick review is recall-only, independently resumable, returns round history and never reschedules',()=>{
+ const l=seedLibrary(time),section=sections(l)[0].sections[0],full=begin(l);untilRecall(l,full);while(full.cursor<full.plan.length){correct(l,full);next(l,full);}
+ const before=structuredClone(l.items),eventCount=l.events.length,quick=begin(l,section,{mode:'quick'});
+ assert.equal(quick.plan.length,4);assert(quick.plan.every(s=>s.kind==='recall'&&section.items.some(i=>i.id===s.itemId)));
+ const resumed=perform(l,{command:'begin',sectionId:section.id,mode:'quick'});assert.equal(resumed.sessionId,quick.id);assert.equal(l.lessonSessions.length,2);
+ const initial=studyView(l,quick,{},()=>'<p>Source fixture</p>');assert.match(initial,/Quick review/);assert(!initial.includes('Saved reference'));assert(!initial.includes('Source fixture'));
+ while(quick.cursor<quick.plan.length){correct(l,quick);assert.equal(quick.results.at(-1).scheduled,false);next(l,quick);}
+ assert.deepEqual(l.items,before);assert.equal(l.events.length,eventCount);assert.equal(sectionEvidence(l,section).recalled,4);assert.equal(sectionEvidence(l,section).weak.length,0);
+ const complete=studyView(l,quick,{},()=>'<p>Source fixture</p>');assert.match(complete,/Quick review finished/);assert.match(complete,/Section history/);assert.match(complete,/Unaided 4\/4/);assert.match(complete,/data-lesson-mode="quick"/);validateLibrary(l);
+});
+test('the section shelf shows rounded coverage, its denominator and an observable goal; correct ordering has one list',()=>{
+ const l=seedLibrary(time),section=sections(l)[0].sections[0],s=begin(l);correct(l,s);next(l,s);correct(l,s);next(l,s);correct(l,s);
+ const html=sectionsView(l,()=>''),feedback=studyView(l,s,{},()=>''),e=sectionEvidence(l,section);assert.equal(e.percent,23);
+ assert.match(html,/23% coverage · 3\/13 activities/);assert.match(html,/Activity coverage: 23% \(3 of 13\)/);assert.match(html,/Order the project stages and explain a dependency/);
+ assert(!feedback.includes('Correct order'));assert.match(feedback,/Your order/);assert.match(feedback,/<svg class="answer-mark correct"/);
 });

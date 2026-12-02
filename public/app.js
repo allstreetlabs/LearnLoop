@@ -54,13 +54,13 @@ let view = 'today', selected = null, filter = 'all', search = '', practice = nul
 let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
 let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
-let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={};
+let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={},lessonFocusAfterRender='';
 function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
 async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
 async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
-async function chooseLesson(id){lessonSessionId=id;await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);}
-async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw new Error('Section start is pending sync. Reconnect to continue.');const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
-async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw new Error('This check is saved on this device, pending sync. Reconnect before continuing.');await loadLessonDraft();render(true);}
+async function chooseLesson(id){lessonSessionId=id;await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);if(busy)lessonFocusAfterRender='main';}
+async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw new Error('Section start is pending sync. Reconnect to continue.');const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
+async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw new Error('This check is saved on this device, pending sync. Reconnect before continuing.');await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('learnloop-account'):null;
 function lockHosted(){
@@ -304,56 +304,57 @@ async function previewJson(file){
 }
 app.addEventListener('click',async event=>{
   const b=event.target.closest('button,a[data-nav],a[data-native-backup]');if(!b||b.disabled||busy)return;
+  let ownsBusy=false;
   try {
     error='';
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
     if(b.dataset.nav){event.preventDefault();await navigate(b.dataset.nav);return;}
     if(b.dataset.filter){filter=b.dataset.filter;render();app.querySelector(`[data-filter="${filter}"]`)?.focus();return;}
-    if(b.dataset.lessonSection){busy=true;await beginLesson(b.dataset.lessonSection,b.dataset.lessonMode,b.dataset.restart==='true');return;}
+    if(b.dataset.lessonSection){busy=true;ownsBusy=true;await beginLesson(b.dataset.lessonSection,b.dataset.lessonMode,b.dataset.restart==='true');return;}
     if(b.dataset.lessonResume){await chooseLesson(b.dataset.lessonResume);return;}
-    if(b.dataset.lessonTile!==undefined){lessonDraft.order=[...(lessonDraft.order||[]),Number(b.dataset.lessonTile)];await keepLessonDraft();render();app.querySelector('[data-lesson-tile]')?.focus();return;}
-    if(b.dataset.lessonRemove!==undefined){lessonDraft.order.splice(Number(b.dataset.lessonRemove),1);await keepLessonDraft();render();app.querySelector('[data-lesson-remove]')?.focus();return;}
-    if(b.dataset.lessonRating){busy=true;const step=activeLesson().plan[activeLesson().cursor],c=current(lib.items.find(i=>i.id===step.itemId));await lessonCommand('check',{rating:b.dataset.lessonRating,method:lessonDraft.method||'typed',missed:c.required_points.map((_,n)=>n).filter(n=>!(lessonDraft.points||[]).includes(n))});return;}
+    if(b.dataset.lessonTile!==undefined){const value=Number(b.dataset.lessonTile);if((lessonDraft.order||[]).includes(value))return;lessonDraft.order=[...(lessonDraft.order||[]),value];render();(app.querySelector('[data-lesson-tile]')||app.querySelector('[data-lesson-command=check]'))?.focus();await keepLessonDraft();return;}
+    if(b.dataset.lessonRemove!==undefined){const removed=lessonDraft.order.splice(Number(b.dataset.lessonRemove),1)[0];render();(app.querySelector('[data-lesson-tile="'+removed+'"]')||app.querySelector('[data-lesson-remove]')||app.querySelector('[data-lesson-command=check]'))?.focus();await keepLessonDraft();return;}
+    if(b.dataset.lessonRating){busy=true;ownsBusy=true;const step=activeLesson().plan[activeLesson().cursor],c=current(lib.items.find(i=>i.id===step.itemId));await lessonCommand('check',{rating:b.dataset.lessonRating,method:lessonDraft.method||'typed',missed:c.required_points.map((_,n)=>n).filter(n=>!(lessonDraft.points||[]).includes(n))});return;}
     if(b.dataset.lessonCommand){
       const command=b.dataset.lessonCommand;
       if(command==='reveal'||command==='unknown'){
         if(command==='reveal'&&!lessonDraft.response?.trim()&&lessonDraft.method!=='aloud')throw new Error('Try an answer or choose I don’t know yet.');
         lessonDraft.revealed=true;lessonDraft.points||=[];if(command==='unknown'){lessonDraft.method='unknown';lessonDraft.points=[];}await keepLessonDraft();render(true);return;
       }
-      busy=true;const step=activeLesson().plan[activeLesson().cursor];
+      busy=true;ownsBusy=true;const step=activeLesson().plan[activeLesson().cursor];
       await lessonCommand(command==='skip'?'check':command,command==='skip'?{skip:true}:command==='check'?{optionId:lessonDraft.optionId,selection:step.kind==='exercise'?(lessonDraft.order?.length?lessonDraft.order:lessonDraft.matches):undefined}:{});return;
     }
     if(b.dataset.set){activeSetId=b.dataset.set;await save({selectedSet:activeSetId});view='library';render(true);return;}
-    if(b.dataset.profile){busy=true;await activateProfile({profileId:b.dataset.profile});return;}
+    if(b.dataset.profile){busy=true;ownsBusy=true;await activateProfile({profileId:b.dataset.profile});return;}
     if(b.dataset.drill){await keepAttempt();practice=null;startDrill(lib.items.find(i=>i.id===b.dataset.drill));return;}
     if(b.dataset.move){const n=Number(b.dataset.position),target=n+(b.dataset.move==='up'?-1:1);if(!drill.outcome&&target>=0&&target<drill.order.length){[drill.order[n],drill.order[target]]=[drill.order[target],drill.order[n]];render();app.querySelector(`[data-position="${target}"]:not(:disabled)`)?.focus();}return;}
     if(b.dataset.item){selected=b.dataset.item;view='detail';render(true);return;}
     if(b.dataset.edit){selected=b.dataset.edit;const i=lib.items.find(i=>i.id===selected),c=current(i),r=c.source_refs[0],s=lib.sources.find(s=>s.id===r.source_id);formValue={...c,setId:i.setId,subject:i.subject,sourceTitle:s.title,url:s.url,excerpt:s.excerpt||'',locator:r.locator,changeReason:'',baseVersion:i.version};view='edit';render(true);return;}
     if(b.dataset.draft){const d=lib.drafts.find(d=>d.id===b.dataset.draft);formValue={sourceTitle:d.title,excerpt:d.excerpt,url:d.url};view='add';render(true);return;}
     if(b.dataset.practice){sessionCount=0;sessionStarted=now();await startItem(lib.items.find(i=>i.id===b.dataset.practice));return;}
-    if(b.dataset.choice){const p=practice;busy=true;const a=await act('choice',{optionId:b.dataset.choice},p.item,p.version,p.epoch);if(pending.some(x=>x.id===a.id)){practice=null;view='data';}else if(conflicts(lib.items.find(i=>i.id===p.item.id)).length){selected=p.item.id;practice=null;view='detail';}else{p.chosen=b.dataset.choice;sessionCount++;}render();return;}
-    if(b.dataset.rating){const p=practice,c=current(p.item);busy=true;await act('recall',{rating:b.dataset.rating,method:p.method,missed:c.required_points.map((_,n)=>n).filter(n=>!p.points.has(n))},p.item,p.version,p.epoch);await save({[`attempt:${p.item.id}`]:null});sessionCount++;practice=null;await next(p.item.id);return;}
-    if(b.dataset.resolve){busy=true;await act('resolve',{conflictId:b.dataset.resolve,resolution:b.dataset.resolution},lib.items.find(i=>i.id===selected));render();return;}
+    if(b.dataset.choice){const p=practice;busy=true;ownsBusy=true;const a=await act('choice',{optionId:b.dataset.choice},p.item,p.version,p.epoch);if(pending.some(x=>x.id===a.id)){practice=null;view='data';}else if(conflicts(lib.items.find(i=>i.id===p.item.id)).length){selected=p.item.id;practice=null;view='detail';}else{p.chosen=b.dataset.choice;sessionCount++;}render();return;}
+    if(b.dataset.rating){const p=practice,c=current(p.item);busy=true;ownsBusy=true;await act('recall',{rating:b.dataset.rating,method:p.method,missed:c.required_points.map((_,n)=>n).filter(n=>!p.points.has(n))},p.item,p.version,p.epoch);await save({[`attempt:${p.item.id}`]:null});sessionCount++;practice=null;await next(p.item.id);return;}
+    if(b.dataset.resolve){busy=true;ownsBusy=true;await act('resolve',{conflictId:b.dataset.resolve,resolution:b.dataset.resolution},lib.items.find(i=>i.id===selected));render();return;}
     switch(b.dataset.do){
       case 'google-login':await rawSave({nextOfflineConsent:!!document.querySelector('#offline-consent')?.checked});window.location.assign('/auth/google/start');break;
       case 'signout':await keepAttempt();pending=await read('pending')||[];view='signout';render(true);break;
-      case 'confirm-signout':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work before clearing this device.');busy=true;await request('/api/logout',{});accountChannel?.postMessage('signed-out');lockHosted();await new Promise((resolve,reject)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error);}).catch(()=>{});window.location.replace('/');break;
-      case 'open': busy=true;await activateProfile({profileId:ownerId});break;
+      case 'confirm-signout':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work before clearing this device.');busy=true;ownsBusy=true;await request('/api/logout',{});accountChannel?.postMessage('signed-out');lockHosted();await new Promise((resolve,reject)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error);}).catch(()=>{});window.location.replace('/');break;
+      case 'open': busy=true;ownsBusy=true;await activateProfile({profileId:ownerId});break;
       case 'sets':view='sets';render(true);break;
       case 'profiles':profiles=(await request('/api/profiles')).profiles;view='profiles';render(true);break;
       case 'preferences':paceDraft=null;paceDraftVersion=lib.settingsVersion||0;view='preferences';render(true);break;
       case 'all-sets':activeSetId='';await save({selectedSet:activeSetId});view='today';render(true);break;
-      case 'add-examples':{busy=true;const a=await act('examples');activeSetId=lib.events.find(e=>e.id===a.id)?.setId||'';await save({selectedSet:activeSetId});view='lab';render(true);notify('Examples ready in their own set. Review their sources and adapt them.');break;}
+      case 'add-examples':{busy=true;ownsBusy=true;const a=await act('examples');activeSetId=lib.events.find(e=>e.id===a.id)?.setId||'';await save({selectedSet:activeSetId});view='lab';render(true);notify('Examples ready in their own set. Review their sources and adapt them.');break;}
       case 'extra-hint':drill.hintUsed=true;render();break;
-      case 'check-extra':busy=true;await checkExtra(false);break;
-      case 'reveal-extra':busy=true;await checkExtra(true);break;
+      case 'check-extra':busy=true;ownsBusy=true;await checkExtra(false);break;
+      case 'reveal-extra':busy=true;ownsBusy=true;await checkExtra(true);break;
       case 'view-backup':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work first or save device recovery.');backupText=JSON.stringify(await request('/api/backup?ownerId='+encodeURIComponent(ownerId)),null,2);render();break;
       case 'copy-backup':try{await navigator.clipboard.writeText(backupText);notify('Backup JSON copied. Save it somewhere private and verify the copy.');}catch{document.querySelector('#backup-json')?.select();notify('Select the JSON and copy it manually.');}break;
       case 'clear-error':error='';render();break;
       case 'start':dueOnly=false;sessionCount=0;sessionStarted=now();await next();break;
       case 'start-due':activeSetId='';await save({selectedSet:''});dueOnly=true;sessionCount=0;sessionStarted=now();await next();break;
       case 'stop':await keepAttempt();finish();break;
-      case 'reviewed':{const p=practice;busy=true;await act('review',{},p.item,p.version,p.epoch);practice=null;const i=lib.items.find(i=>i.id===p.item.id);if(available(i))await startItem(i);else await next(p.item.id);break;}
+      case 'reviewed':{const p=practice;busy=true;ownsBusy=true;await act('review',{},p.item,p.version,p.epoch);practice=null;const i=lib.items.find(i=>i.id===p.item.id);if(available(i))await startItem(i);else await next(p.item.id);break;}
       case 'next':{const id=practice.item.id;practice=null;await next(id);break;}
       case 'reveal':practice.method=practice.method==='aloud'?'aloud':'typed';practice.revealed=true;await keepAttempt();render(true);break;
       case 'unknown':practice.method='unknown';practice.points.clear();practice.revealed=true;await keepAttempt();render(true);break;
@@ -364,15 +365,15 @@ app.addEventListener('click',async event=>{
       case 'set-aside':{if(!confirm('Have you saved a device recovery file? Old pending actions will be set aside on this device, not applied.'))break;let old=[];await changePending(list=>{old=list.filter(a=>a.epoch!==lib.epoch);return list.filter(a=>a.epoch===lib.epoch);});await save({setAside:[...(await read('setAside')||[]),...old]});render();break;}
       case 'attention':filter='attention';view='library';render(true);break;
       case 'persist':storagePersistent=await navigator.storage?.persist?.()||false;render();break;
-      case 'capture':{busy=true;const f=new FormData(document.querySelector('#item-form'));await act('draft',{title:f.get('sourceTitle')||'Untitled note',excerpt:f.get('excerpt'),url:f.get('url')});await save({editor:null});formValue=null;view='library';render(true);notify(pending.length?'Note kept on device, pending sync.':'Note captured.');break;}
+      case 'capture':{busy=true;ownsBusy=true;const f=new FormData(document.querySelector('#item-form'));await act('draft',{title:f.get('sourceTitle')||'Untitled note',excerpt:f.get('excerpt'),url:f.get('url')});await save({editor:null});formValue=null;view='library';render(true);notify(pending.length?'Note kept on device, pending sync.':'Note captured.');break;}
       case 'apply-file':{
-        busy=true;pending=await read('pending')||[];if(pending.length)throw new Error('Sync or preserve pending work before replacing the library.');
+        busy=true;ownsBusy=true;pending=await read('pending')||[];if(pending.length)throw new Error('Sync or preserve pending work before replacing the library.');
         const result=await request(`/api/${preview.mode}`,{...preview,confirmation:document.querySelector('#restore-confirm')?.value});
         await accept(result);preview=null;backupText='';importDraft='';render(true);notify(result.message);break;
       }
     }
   }catch(e){error=e.message;render();}
-  finally{if(busy){busy=false;render();}}
+  finally{if(ownsBusy){busy=false;render();if(lessonFocusAfterRender){app.querySelector(lessonFocusAfterRender==='feedback'?'.lesson-card .feedback':'#main')?.focus();lessonFocusAfterRender='';}}}
 });
 app.addEventListener('input',async e=>{
   try{
