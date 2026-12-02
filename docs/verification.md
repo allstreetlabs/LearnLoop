@@ -1,5 +1,10 @@
 # Verification and limits
 
+## December 2 — independent recheck passed
+
+Design Review report 78d982c497b29ffa53201765d1bc505d02c60b79 independently passed all five fixes on bc101f0, including light-theme mark sizing, rapid keyboard input, saved quick-review drafts/history, the older-round progress regression and coverage/goals. Its own 58/58 tests, 19 syntax checks, matching and two-set due recall passed. This is independent local/synthetic evidence; physical Android/TalkBack/soft keyboard and deployment remain separate. No app change or repeated test run was needed for this documentation-only receipt.
+
+
 ## December 2 — corrected section verification target
 
 58/58 tests and all package syntax checks pass; normal-entry fictional-account UI checks reproduce and resolve the cross-round progress bug, verify immediate keyboard focus through Check/feedback, section-only quick review and per-round history, 23% coverage at 3/13 on the shelf, and visible SVG marks at 320px/390px. One correct sequence list, two wrong-sequence lists. Existing palettes unchanged. Owned preview stopped; physical Android and independent light-theme recheck remain. See docs/reviews/section-flow-recheck-2026-12-02.md. No deployment or learner-data actions.

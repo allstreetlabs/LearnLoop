@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Independent recheck passed — December 2
+
+Design Review independently passed all five selected findings on application bc101f0e9ad2179c33ac0a6914e4a6186aa8da37 against approved demo 8e2c169. Evidence is pinned at 78d982c497b29ffa53201765d1bc505d02c60b79 in docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/REVIEW.md, December 2 independent recheck entry. The lane verified latest cross-round progress/weakness, rapid keyboard editing/submission/focus, section quick review and saved drafts/history, shelf goals/percentage, and visible SVG marks in the light theme. Correct orders have one list. Independently: 58/58 tests, 19 package syntax checks, individual matching and two-set due recall passed.
+
+The five selected fixes have passed independent verification; the original pilot issue IDs retain their own ledger dispositions. The app source remains bc101f0 with no additional product changes. Physical Android, TalkBack and soft-keyboard behavior remain unverified. No deployment or learner-data actions occurred. A new release still needs its normal artifact/backup/recovery preparation and Sam’s separate release decision; this pass does not authorize deployment.
+
+
 ## Five section-review findings corrected — December 2
 
 Sam selected all five findings from independent review 2741782 in Design Review Specialist turn 01a238b2-ed45-73f3-9500-4721c061dd1b. This lane agrees and has corrected cross-round progress chronology, final-tile/removal/feedback focus, section-only quick review, shelf coverage percentage/count/goals, and SVG feedback marks with one successful-order list. The existing light theme/palette and automatic theme behavior are preserved.

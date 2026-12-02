@@ -1,5 +1,10 @@
 # Section-flow verification findings — corrected build handoff
 
+## Independent result — all five passed
+
+Design Review independently verified application bc101f0e9ad2179c33ac0a6914e4a6186aa8da37 and published the pass at [78d982c497b29ffa53201765d1bc505d02c60b79](https://github.com/allstreetlabs/LearnLoop/blob/78d982c497b29ffa53201765d1bc505d02c60b79/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/REVIEW.md#december-2--independent-recheck-of-the-five-approved-fixes). All five selected fixes passed normal-entry fictional-account checks, with 58/58 tests, 19 syntax checks and matching/two-set due recall also passing. The light-theme visible marks and phone-width shelf were checked independently. Physical Android/TalkBack/soft keyboard were outside that recheck. Application unchanged; deployment remains separate and pending Sam’s release decision. The technical disposition and build evidence below are retained as the original handoff.
+
+
 Owner: LearnLoop MVP Development. Branch: build/local-prototype. Date: December 2, 2026. Corrected implementation source: **bc101f0e9ad2179c33ac0a6914e4a6186aa8da37**. This later pin changes documentation only. Deployment is separate and pending Sam’s decision after independent recheck.
 
 ## Authority and evidence boundary
