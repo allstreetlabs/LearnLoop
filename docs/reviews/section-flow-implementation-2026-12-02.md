@@ -1,6 +1,6 @@
 # Approved section flow — build verification handoff
 
-Owner: LearnLoop MVP Development. Date: December 2, 2026. Branch: build/local-prototype in allstreetlabs/LearnLoop. Implementation revision will be pinned after the reviewed source commit.
+Owner: LearnLoop MVP Development. Date: December 2, 2026. Branch: build/local-prototype in allstreetlabs/LearnLoop. Implementation source revision: **3aec266e8888f821dfea4f3b96d360a0c4d48d4f**. This record’s later commit changes documentation only.
 
 ## Authority and target
 
@@ -42,4 +42,8 @@ Return observations by feature/issue ID to Sam and the independent review ledger
 
 The AgenticHQ connector was reauthenticated and a read of cmwl65dld00014v92tk0dd7rr returned not_found on December 2. The connector exposes only approved records; this does not establish deletion or justify a replacement. Last UI-confirmed lineage and primary repo link remain the November 30 evidence; formal Project/Task linkage still needs HQ-owner reconciliation. No HQ record was invented or changed here. Shared-sync gets the published revision pointer; SAMOS remains navigation/provenance.
 
-This implementation is not deployed. Last accepted live app identity is 1ff42455a178164cc72eca59a561df735f583bbf. Recheck live source/host state before release. Follow the existing procedure: coordinate with Intel, validate exact app/runtime artifacts, update both real-path service and backup-adapter pins, preserve learner data, prove off-host recovery, then attended deployment approval/terminal steps. No DNS, Caddy, service, backup job, account invitation or production data changes occurred in this implementation pass.
+This implementation is not deployed. December 2 read-only public check: health HTTP 200; app.js, learning.js, screens.js, account.js, style.css, sw.js and icon.svg each matched the exact bytes at deployed source 1ff42455a178164cc72eca59a561df735f583bbf. This verifies public client identity, not private server unit/config or backup state. Recheck live source/host state before release. Follow the existing procedure: coordinate with Intel, validate exact app/runtime artifacts, update both real-path service and backup-adapter pins, preserve learner data, prove off-host recovery, then attended deployment approval/terminal steps. No DNS, Caddy, service, backup job, account invitation or production data changes occurred in this implementation pass.
+
+## Pinned disposition for independent design verification
+
+Implementation 3aec266e8888f821dfea4f3b96d360a0c4d48d4f, branch build/local-prototype, is ready for the approved-feature verification walkthrough through the real app. 53/53 tests, all package syntax checks and the final Chrome synthetic smoke passed. The temporary preview was stopped. Review the normal app rather than the fictional demo; leave production and learner data untouched. Further observations go to Sam and the independent ledger, with this build lane owning technical response. No original issue ID is self-closed by this handoff.

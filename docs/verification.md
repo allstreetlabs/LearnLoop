@@ -1,5 +1,10 @@
 # Verification and limits
 
+## December 2 — approved section flow
+
+Implementation source 3aec266e8888f821dfea4f3b96d360a0c4d48d4f; 53/53 tests and all package syntax commands passed via Node 24 on D:. Fresh fictional-identity Chrome walkthrough exercised normal sign-in, source reading, choices, tile editing with Space, explicit Check with Enter, retained feedback, matching, navigation/reload drafts, unaided self-check, weak/skipped relearning and older-round resume after a later round completed. 390px and 320px layouts were inspected. Public health was 200 and seven deployed assets still matched 1ff42455. These are synthetic browser and API results; physical Android, independent design verification, new release packaging and deployment acceptance remain. See docs/reviews/section-flow-implementation-2026-12-02.md for exact checks, limitations and safe repeat path.
+
+
 ## Private pilot live; both Google accounts verified — November 30
 
 Live https://learn.allstreetlabs.com. Publication reloaded Caddy at SHA703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b and enabled the isolated loopback app at boot. Default-validated HTTPS, anonymous private-state401/local-profile404, public assets, no-store/CSP, existing-service health and authenticated HQ UI passed. Both real approved Google accounts opened their separate existing24-item libraries; sign-out, primary re-login and reload passed. The390px responsive Today/review/source-context views checked out with no horizontal overflow and0practice attempts/grades. Actual Android is not claimed.
