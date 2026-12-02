@@ -68,8 +68,16 @@ No styling-only change proposed. The single-column question, large response fiel
 
 Read the frozen repo's AGENTS, README, STATUS, handoff, backlog, product brief, architecture and decisions 002–006. The [SAMOS navigation](https://github.com/allstreetlabs/SAMOS/blob/c7f052de01f3c3108d77a3f3fac3ce4ed08467fe/START_HERE.md) points to shared-sync master and the product repo. The [kickoff and DESIGN-REVIEW procedure](https://github.com/allstreetlabs/allstreetlabs-shared/blob/7adc4bca6fcb65683ab63a9c52c73096ba30a038/procedures/project-lane-kickoff-and-chat-recovery.md) and historical [LearnLoop spec](https://github.com/allstreetlabs/allstreetlabs-shared/blob/7adc4bca6fcb65683ab63a9c52c73096ba30a038/projects/learnloop-spec.md) were checked. The build lane's November 30 continuity file is an untracked local record on shared-sync base `22da2011`; its location is in the handoff. The scoped HQ lookup could not verify the original ThinkTankItem or a live review assignment. Sam's instruction and the receiving chat identify the owners. Formal HQ lineage remains open.
 
-| Findings | Build lane | Sam's disposition |
-| --- | --- | --- |
-| D1, D2, D3, D4, U1, U2, U3 | Submitted for triage | Awaiting selection for each proposal |
+MVP Development acknowledged receipt and published its [December 1 technical triage](../../LEARNLOOP-DR-2026-12-01-01-technical-triage.md). It agreed with the four defect observations and distinguished the proposed scheduling change from a demonstrated improvement in retention. Sam has been asked for a decision on each ID.
 
-Record accepted, deferred and rejected IDs here with the decision date, rationale, and any verification or backlog link supplied by the owner. An implementation recommendation, including one made by the build lane, requires Sam's decision. After reconciliation, the transferable review lesson is to leave partially completed forms idle through a normal refresh and to check an action immediately after a save notice on a narrow screen.
+| ID | MVP Development recommendation, December 1 | Sam's disposition |
+| --- | --- | --- |
+| D1 | Adopt first. Preserve values, selection and focus through refresh within the same account. | Open |
+| D2 | Adopt. Apply the current revision consistently to weakness indicators and preserve earlier history. | Open |
+| D3 | Adopt. Preserve keyboard focus and announce results. | Open |
+| D4 | Adopt. Verify immediate taps at narrow widths and on physical Android. | Open |
+| U1 | Conditional. Sam decides whether an immediate rehearsal may set the first schedule. Delayed successes already exclude the first attempt. | Open |
+| U2 | Adopt. Keep the return prompt uncued while retaining immediate feedback and existing due-time rules. | Open |
+| U3 | Adopt at P3. Identify queued notes and reconcile each action once. The observed note synced successfully. | Open |
+
+Record accepted, deferred and rejected IDs here with the decision date, rationale, and any verification or backlog link supplied by the owner. Sam's decisions remain independent for each ID. The [shared Design-Review procedure](https://github.com/allstreetlabs/allstreetlabs-shared/blob/830d8a9418339288115b7862969271f2fb5f461c/procedures/project-lane-kickoff-and-chat-recovery.md#design-review) now includes the two reusable checks for interrupted form entry and mobile actions beneath transient notices.
