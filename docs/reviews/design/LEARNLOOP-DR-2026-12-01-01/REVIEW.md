@@ -83,3 +83,17 @@ MVP Development acknowledged receipt and published its [December 1 technical tri
 | U3 | Adopt at P3. Identify queued notes and reconcile each action once. The observed note synced successfully. | Open |
 
 Record accepted, deferred and rejected IDs here with the decision date, rationale, and any verification or backlog link supplied by the owner. Sam's decisions remain independent for each ID. The [shared Design-Review procedure](https://github.com/allstreetlabs/allstreetlabs-shared/blob/830d8a9418339288115b7862969271f2fb5f461c/procedures/project-lane-kickoff-and-chat-recovery.md#design-review) now includes the two reusable checks for interrupted form entry and mobile actions beneath transient notices.
+
+
+### December 2 · Sam approved the section flow and feedback marks for the app
+
+**Accepted for implementation by LearnLoop MVP Development.** Sam tried the demo and requested its section flow and answer marks in the real app. The interaction reference is [the exact demo Sam approved](https://github.com/allstreetlabs/LearnLoop/blob/8e2c169e0174dbd42dfdf24659815ee529e17187/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/sections-demo.html).
+
+- Keep Study, Sections and Progress within reach. Let the learner open any section from the stacked module list, see its goal and coverage, read its source, and resume an unfinished answer.
+- Start with a short source passage, practise with questions suited to the material, then ask for an answer from memory. Keep skip, section results, weak-item relearning, quick review and prior round results available. Show activity coverage and independent recall separately.
+- In sequence practice, tapping a selected tile removes it and preserves the order of the others. Grade once on **Check order**. Keep the submitted answer and explanation visible until **Continue**.
+- Use the freestanding green check and red × at the scale of the adjacent text, with accessible labels. For an incorrect sequence, place the × beside **Your order** and the check beside **Correct order**. Apply the same convention to submitted choices and individual matches.
+
+**Acceptance walkthrough.** Open a fresh synthetic procedure section, assemble a sequence, remove one tile, visit Sections and resume. Verify the draft and coverage before submitting. Check the corrected order and verify one covered activity with recall still pending. Submit an incorrect order in a separate run and verify both labelled marks and the two sequences. Complete an unaided check and find its result from Sections or Progress. Verify the flow on a narrow phone screen and with keyboard controls.
+
+MVP Development owns implementation and verification. Release status and the seven original finding dispositions are tracked separately.
