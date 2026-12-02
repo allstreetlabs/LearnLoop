@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Duolingo-inspired section details triaged as proposals — December 2
+
+Read Refinery's section-flow.md follow-up at07ad37229542d7b707453083a983fdff307d1114 and recorded three advisory dispositions in docs/reviews/LEARNLOOP-DR-2026-12-01-01-technical-triage.md: support individual tile editing plus explicit submission as the first small walkthrough refinement; support goal/coverage/begin-resume section rows and source details; conditionally support subject-specific section practice with separately scoped new formats. All remain OPEN for Sam. Overall section-direction endorsement is not selection of these details or the original seven issue IDs.
+
+Important source distinction: the live pilot's existing ordering extra already has earlier/later controls and an explicit Check order action. The auto-grading third tap is an exploratory sections-demo behavior, not a newly verified live bug. Supplied-tile practice remains separate from uncued recall; source reading and coverage add no recall credit. Application source remains unchanged from the frozen target. No implementation, demo edit/execution, new browser test, production/hosting or learner-data action occurred. Refinery's ledger remains authoritative for dated decisions.
+
+
 ## Module and section navigation direction received — December 2
 
 Read Refinery's section-flow.md December2 update at bf6234213085a8d272db66a822451959f33c2777 and its documentation-only publication. It reports Sam's direction to keep the mixed section lesson flow, add an always-reachable stacked section list with completion, browse modules, and begin or resume any section. Study / Sections / Progress is an exploratory menu, not a selected implementation. The proposed walkthrough separates coverage/completion from uncued recall evidence and denominators; finishing a section does not prove that all its material is retained. Exact menu labels and scoring/scheduling remain proposals, and must not silently add compulsory prior-section completion to the reported begin/resume-any-section direction.
