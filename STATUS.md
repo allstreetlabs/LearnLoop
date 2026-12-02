@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## Section-learning direction received as planning input — December 1
+
+Read Refinery's section-flow.md at commit81aaaa0900e821773d130d41e4b668e9176cd320 and fast-forwarded its documentation/demo publication. It records Sam's clarified direction: short readings alternating with several varied, subject-appropriate checks; progression toward uncued answers; distinct skips carried into relearning; cumulative returns across sections; progress/history; untimed quick review and a separate optional accelerating speed mode. Memrise Legacy is his personal reference, not a claim about current competitor behavior or proof of learning benefit. Review scope includes instructional design and eventual downloadable-app usability.
+
+Canonical planning note and fictional walkthrough remain docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/section-flow.md and section-demo.html. The demo, scoring/denominators, spacing, schedule-setting event, readiness thresholds, timer curve and implementation are proposals. Existing pilot components do not constitute an integrated section/bundle/skip-relearn system. Next discussion with Sam should use the section journey in plain language, separating useful immediate practice, uncued attempts and evidence of remembering later. Do not turn U1's conditional recommendation into a ban on immediate practice or an unexplained waiting screen.
+
+This clarification selects no individual finding ID and authorizes no implementation/deployment. D1–D4/U1–U3 remain OPEN in Refinery's decision ledger, which now includes the owning-lane recommendations. Application source is unchanged from the frozen target; no production, hosting, learner-data action, new test or demo execution occurred for this planning receipt.
+
+
 ## Independent review received; technical recommendations only — December 1
 
 Read Refinery report57506d72ab59b03c85d826bef8a60ef9b0c1f2f6 against frozen application target9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; clean owning branch fast-forwarded to the review publication. Added docs/reviews/LEARNLOOP-DR-2026-12-01-01-technical-triage.md with source-corroborated recommendations, qualifications, overlaps and verification guards for D1–D4/U1–U3. Recommend D1 first; support the other defect/cue/pending-visibility improvements, with U1 explicitly a learning-contract decision and no claim of measured efficacy. No new browser reproduction or app tests were run for this source/document triage.

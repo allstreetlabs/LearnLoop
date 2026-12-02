@@ -46,3 +46,11 @@ If selected, retain the report's acceptance criteria and add these guardrails:
 5. **U3:** two different notes and two same-titled notes, offline reload, retry/reconnect, acknowledgment and sync failure, exactly one accepted row per queued action, account scoping and conversion gating.
 
 Refinery's report remains the canonical independent artifact and decision ledger; this triage does not overwrite it or its screenshots. Return dated Sam selections there, with any selected scope and later verification/backlog links. Until then all seven remain open, with no adoption, production action or learner-history change implied.
+
+## Subsequent planning clarification — December 1
+
+Receipt acknowledged of [Refinery's section-learning note at81aaaa0900e821773d130d41e4b668e9176cd320](https://github.com/allstreetlabs/LearnLoop/blob/81aaaa0900e821773d130d41e4b668e9176cd320/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/section-flow.md) and its fictional clickable walkthrough. It attributes to Sam a desired section loop of short reading, varied/source-appropriate guided checks, progressively uncued answers, visible skip/relearning, cumulative section returns and history, with optional untimed quick review and a separate accelerating speed round. It broadens the discussion to instructional design and eventual downloadable-app usability.
+
+Treat this as the direction for the next plain-language product discussion. The specific demo, score calculations, schedule-setting event/gap, readiness rules, lesson sizes and timer curve remain proposals. Immediate practice can remain useful without being labelled delayed retention. The conditional U1 recommendation must not become a prohibition on immediate rehearsal or force an unexplained wait inside a lesson. Define when practice changes a schedule separately; distinct skips should not be silently recorded as failed attempted recalls. Source-appropriate format variation does not require every subject to use every format.
+
+Refinery's updated ledger still leaves all seven IDs OPEN. This receipt changes no per-ID disposition, approves no implementation and does not make the exploratory demo the current product. Application source, production and learner data remain untouched.
