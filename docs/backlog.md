@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Three section ideas selected for exploratory demo only — December 2
+
+Read Refinery's update bced47fbd4abc86ef5879c724e4cfa8d17946138, section-flow.md#trying-the-editable-sequence. It records Sam selecting editable tiles/explicit Check, section overview details and subject-specific practice for the fictional demo. Refinery reports desktop verification of removing one tile with Space while retaining the other two, Sections → Study resume, explicit Enter submission with retained answer/explanation, coverage0/7 →1/7 and recall still pending, plus a two-pair glossary matching check. Test progress was isolated from the fresh local copy opened for Sam. These are Refinery-reported demo checks, not new independent tests or physical Android acceptance by this lane.
+
+This supersedes the earlier open state for selection of those details in the exploratory demo only. Live-app adoption/scope, score/schedule decisions and D1–D4/U1–U3 dispositions remain open. The live pilot has not gained integrated sections or matching through this demo. No live application, production/hosting or learner-data action occurred here. The canonical published demo was synchronized but Sam's active preview was not opened, rerun or independently edited. Next input is his feedback on that local walkthrough; the independent report retains the decision ledger.
+
+
 ## Duolingo-inspired section details triaged as proposals — December 2
 
 Read Refinery's section-flow.md follow-up at07ad37229542d7b707453083a983fdff307d1114 and recorded three advisory dispositions in docs/reviews/LEARNLOOP-DR-2026-12-01-01-technical-triage.md: support individual tile editing plus explicit submission as the first small walkthrough refinement; support goal/coverage/begin-resume section rows and source details; conditionally support subject-specific section practice with separately scoped new formats. All remain OPEN for Sam. Overall section-direction endorsement is not selection of these details or the original seven issue IDs.
@@ -56,7 +63,7 @@ Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gat
 | LL-N05 | OPEN: actual Android/Chrome shared progress, entry/aloud comfort, opted-in offline/reconnect, native JSON save/file input, install/update/draft survival. Record device and browser versions. Desktop390px responsive check passed. |
 | LL-N06 | OPEN: Sam's item/distractor review and matched delayed-recall trial; content quality and usability remain separate. |
 | LL-N03 | LATER: shared-set ownership/corrections/grants; personal account libraries already work. More invitations require a separate decision. |
-| LL-DIR01 | Planning direction includes mixed section lessons, varied checks/uncued recall, skip/relearn, cumulative history, separate optional quick/speed review, and December2 always-reachable stacked sections/module browsing with begin/resume anywhere. Exact menu, completion/recall denominators, scoring/scheduling and first implementation slice remain open; no implementation selected. |
+| LL-DIR01 | Mixed section/module direction is recorded. Sam selected editable tiles, section overview and subject-specific practice for the exploratory demo; Refinery reports desktop checks at bced47fb. Live application adoption/first slice, scoring/scheduling and real phone acceptance remain open. |
 | LL-DR01 | Independent report57506d72 received and owning-lane technical triage recorded for D1–D4/U1–U3 against frozen9b802315. All seven OPEN pending dated Sam selection; report owns decision ledger. No implementation/adoption/production change. |
 | LL-OPS01 | OPEN owner housekeeping: reconcile existing HQ concept lifecycle/product/task/report lineage without duplicates. Brief/current state and Primary repo link are already saved/read back. |
 | LL-NAME-01 | LATER before wider promotion: distinctive public naming review; preserve IDs and exports. |
