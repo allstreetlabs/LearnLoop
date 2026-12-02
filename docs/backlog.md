@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Module and section navigation direction received — December 2
+
+Read Refinery's section-flow.md December2 update at bf6234213085a8d272db66a822451959f33c2777 and its documentation-only publication. It reports Sam's direction to keep the mixed section lesson flow, add an always-reachable stacked section list with completion, browse modules, and begin or resume any section. Study / Sections / Progress is an exploratory menu, not a selected implementation. The proposed walkthrough separates coverage/completion from uncued recall evidence and denominators; finishing a section does not prove that all its material is retained. Exact menu labels and scoring/scheduling remain proposals, and must not silently add compulsory prior-section completion to the reported begin/resume-any-section direction.
+
+The four-section/two-module sections-demo.html is a fictional navigation/resume/history proposal with local browser persistence, not the live app. Refinery's dated competitor observations are source-reported and limited to the sampled modes; this lane did not repeat them or infer an accelerating timer from those samples. The updated demo's visual phone layout, soft keyboard and tap targets are explicitly unverified. No new demo execution, app change, implementation/deployment approval or learner-data action occurred. All seven review IDs remain OPEN; the independent report continues to own the decision ledger. Next discussion with Sam should show how to find a section, start elsewhere, resume an interrupted task and read completion separately from recall, in plain language.
+
+
 ## Section-learning direction received as planning input — December 1
 
 Read Refinery's section-flow.md at commit81aaaa0900e821773d130d41e4b668e9176cd320 and fast-forwarded its documentation/demo publication. It records Sam's clarified direction: short readings alternating with several varied, subject-appropriate checks; progression toward uncued answers; distinct skips carried into relearning; cumulative returns across sections; progress/history; untimed quick review and a separate optional accelerating speed mode. Memrise Legacy is his personal reference, not a claim about current competitor behavior or proof of learning benefit. Review scope includes instructional design and eventual downloadable-app usability.
@@ -42,7 +49,7 @@ Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gat
 | LL-N05 | OPEN: actual Android/Chrome shared progress, entry/aloud comfort, opted-in offline/reconnect, native JSON save/file input, install/update/draft survival. Record device and browser versions. Desktop390px responsive check passed. |
 | LL-N06 | OPEN: Sam's item/distractor review and matched delayed-recall trial; content quality and usability remain separate. |
 | LL-N03 | LATER: shared-set ownership/corrections/grants; personal account libraries already work. More invitations require a separate decision. |
-| LL-DIR01 | Planning input recorded: integrated section learning with varied checks, uncued answers, distinct skip/relearn, cumulative history and optional separate quick/speed review. First slice and exact scoring/scheduling remain open; no implementation selected by the clarification. |
+| LL-DIR01 | Planning direction includes mixed section lessons, varied checks/uncued recall, skip/relearn, cumulative history, separate optional quick/speed review, and December2 always-reachable stacked sections/module browsing with begin/resume anywhere. Exact menu, completion/recall denominators, scoring/scheduling and first implementation slice remain open; no implementation selected. |
 | LL-DR01 | Independent report57506d72 received and owning-lane technical triage recorded for D1–D4/U1–U3 against frozen9b802315. All seven OPEN pending dated Sam selection; report owns decision ledger. No implementation/adoption/production change. |
 | LL-OPS01 | OPEN owner housekeeping: reconcile existing HQ concept lifecycle/product/task/report lineage without duplicates. Brief/current state and Primary repo link are already saved/read back. |
 | LL-NAME-01 | LATER before wider promotion: distinctive public naming review; preserve IDs and exports. |
