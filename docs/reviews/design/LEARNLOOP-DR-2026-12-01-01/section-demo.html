@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal flags · LearnLoop design study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#21392f;font:17px/1.48 "Segoe UI",system-ui,sans-serif}header,main{max-width:640px;margin:auto;padding:20px clamp(18px,4vw,36px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:700;letter-spacing:-1px}.study{font-size:13px;color:#506359}main{padding-top:12px}.card{background:#fffef8;border:1px solid #d1d7c9;border-radius:20px;padding:clamp(20px,5vw,38px);box-shadow:0 8px 28px #23432c0b}.kicker{color:#526b58;font-size:13px;font-weight:650}.track{height:5px;background:#dfe6d8;border-radius:10px;margin:10px 0 24px}.track i{display:block;height:100%;background:#36704c;border-radius:10px}h1{font:500 clamp(32px,6vw,46px)/1.08 Georgia,serif;letter-spacing:-1.1px;margin:14px 0 20px}h2{font-size:19px;margin:12px 0 5px}p{margin:10px 0 18px}button,textarea{font:inherit}button{background:#fffef8;color:inherit;border:1px solid #9dae9d;border-radius:10px;width:100%;padding:12px 14px;margin:4px 0;min-height:46px;text-align:left;cursor:pointer}button:hover{background:#e9efe3}button.primary{background:#275d41;color:white;border-color:#275d41;text-align:center;font-weight:650}button.minor{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;text-align:center}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9c5718;outline-offset:3px}.feedback{background:#edf3e7;padding:14px 16px;border-radius:10px;margin:12px 0}.answer{color:#354f3f}.flag{display:inline-block;width:44px;height:33px;border-left:3px solid #284a34;margin:8px 0 0;position:relative}.flag:after{content:"";display:block;width:40px;height:20px;background:var(--flag);clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)}details{margin:15px 0}summary{cursor:pointer;padding:6px 0}textarea{display:block;width:100%;min-height:86px;padding:10px;border:1px solid #98a996;border-radius:8px;color:inherit;background:white}.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #dae0d4}.row strong{text-align:right}small{color:#536458}footer{max-width:640px;margin:0 auto;padding:8px 25px 24px;color:#57695b;font-size:13px;text-align:center}
+</style>
+<header><span class="brand">LearnLoop</span><span class="study">Exploratory design</span></header>
+<main><div class="kicker">Signal flags · A fictional tabletop game</div><div class="track" aria-hidden="true"><i id="bar"></i></div><section class="card" id="card" aria-labelledby="heading"></section></main>
+<footer>One sample section. Progress lasts for this visit.</footer>
+<script>
+const ideas=[
+ {name:'Amber flag',color:'#ca8b24',rule:'An amber flag pauses play. Play resumes when the bell rings.',prompt:'An amber flag goes up. What do you do, and when may you restart?',rubric:'Pause play. Restart when the bell rings.'},
+ {name:'Blue flag',color:'#487d9c',rule:'A blue flag passes the turn to the player on your left.',prompt:'A blue flag goes up. Who takes the next turn?',rubric:'The player on your left takes the turn.'}
+];
+const regular=[['read',0],['choice',0],['read',1],['choice',1],['order',0],['recall',1],['recall',0]];
+const options=[['Finish the round','Pause play','Pass the turn'],['You keep the turn','The player on your right','The player on your left']];
+let steps=regular.slice(),index=0,results=[null,null],flagged=new Set(),rounds=0,answer='',pieces=[];
+const card=document.querySelector('#card');
+const orderWords=['Bell rings','Resume play','Pause play'],correctOrder=[2,0,1];
+const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function button(label,action,value='',style=''){return '<button class="'+style+'" data-action="'+action+'" data-value="'+value+'">'+label+'</button>'}
+function next(){index++;answer='';pieces=[];render()}
+function title(k,text){return '<div class="kicker">'+k+'</div><h1 id="heading" tabindex="-1">'+text+'</h1>'}
+function source(i){return '<details><summary>Read the source</summary><small>Signal flags rulebook · Rule '+(i+1)+'</small><p>'+ideas[i].rule+'</p></details>'}
+function render(){
+ document.querySelector('#bar').style.width=(100*Math.min(index,steps.length)/steps.length)+'%';
+ if(index>=steps.length){
+  const known=results.filter(x=>x==='Recalled').length;
+  card.innerHTML=title('Section results','What did you recall?')+'<p><strong>'+known+' of 2 ideas recalled without hints ('+(known*50)+'%).</strong></p>'+ideas.map((v,i)=>'<div class="row"><span>'+v.name+'</span><strong>'+results[i]+'</strong></div>').join('')+'<p><small>Later recall hasn’t been checked yet. Review rounds completed this visit: '+rounds+'.</small></p>'+(flagged.size?button('Relearn '+(flagged.size===1?'one idea':flagged.size+' ideas'),'relearn','','primary'):'<p>You’re ready to try another section. Come back later to see what stuck.</p>')+button('Quick review both ideas','quick')+button('Repeat this section','restart','','minor');
+ }else{
+  const [mode,i]=steps[index],v=ideas[i],skip=button('Skip for now','skip','','minor');
+  if(mode==='read')card.innerHTML=title('Read the rule',v.name)+'<span class="flag" style="--flag:'+v.color+'" aria-hidden="true"></span><p>'+v.rule+'</p>'+source(i)+button('Continue','next','','primary');
+  if(mode==='choice')card.innerHTML=title('Choose an answer',i===0?'An amber flag appears mid-turn. What happens first?':'Your opponent raises a blue flag. Whose turn is next?')+options[i].map((v,n)=>button(v,'choice',n)).join('')+skip;
+  if(mode==='order')card.innerHTML=title('Tap the steps in order','How does play restart after an amber flag?')+'<p aria-live="polite">'+(pieces.length?pieces.map(n=>orderWords[n]).join(' → '):'Choose the first step.')+'</p>'+orderWords.map((w,n)=>pieces.includes(n)?'':button(w,'piece',n)).join('')+(pieces.length?button('Start the order again','resetOrder','','minor'):'')+skip;
+  if(mode==='recall')card.innerHTML=title('From memory',v.prompt)+'<label for="reply">Your answer</label><textarea id="reply"></textarea>'+button('Compare my answer','compare','','primary')+button('I answered aloud','spoken')+skip;
+  if(mode==='recall')card.querySelector('[data-action=compare]').disabled=true;
+ }
+ card.querySelector('h1')?.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function feedback(heading,detail,i){
+ card.innerHTML=title('Practice feedback',heading)+'<div class="feedback">'+detail+'</div>'+source(i)+button('Continue','next','','primary');card.querySelector('h1').focus();
+}
+function grade(i,result){results[i]=result;if(result==='Recalled')flagged.delete(i);else flagged.add(i);if(index===steps.length-1)rounds++;next()}
+card.addEventListener('input',e=>{if(e.target.id==='reply'){answer=e.target.value;card.querySelector('[data-action=compare]').disabled=!answer.trim()}});
+card.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.action,n=Number(b.dataset.value),[mode,i]=steps[index]||[];
+ if(a==='next')next();
+ if(a==='skip'){if(mode==='recall')grade(i,'Skipped · revisit');else{flagged.add(i);next()}}
+ if(a==='choice'){const ok=n===[1,2][i];if(!ok)flagged.add(i);feedback(ok?'That’s right.':'Take another look.',ideas[i].rule,i)}
+ if(a==='piece'){pieces.push(n);if(pieces.length<3)render();else{const ok=pieces.every((v,j)=>v===correctOrder[j]);if(!ok)flagged.add(i);feedback(ok?'You have the sequence.':'Here’s the sequence.','Pause play → Bell rings → Resume play.',i)}}
+ if(a==='resetOrder'){pieces=[];render()}
+ if(a==='compare'||a==='spoken'){card.innerHTML=title('Check your recall','Did you remember the key ideas?')+(a==='compare'?'<p><small>Your answer</small><br>'+safe(answer)+'</p>':'')+'<div class="feedback"><strong>Reference answer</strong><br>'+ideas[i].rubric+'</div>'+source(i)+button('I remembered it all','known','','primary')+button('I missed part of it','missed');card.querySelector('h1').focus()}
+ if(a==='known'||a==='missed')grade(i,a==='known'?'Recalled':'Needs practice');
+ if(['quick','restart','relearn'].includes(a)){const ids=a==='relearn'?[...flagged]:[0,1];steps=a==='restart'?regular.slice():[...(a==='relearn'?ids.map(id=>['read',id]):[]),...ids.map(id=>['recall',id])];if(a==='restart'){results=[null,null];flagged.clear()}index=0;pieces=[];answer='';render()}
+});
+render();
+</script>
+</html>
