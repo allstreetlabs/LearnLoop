@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your sections · LearnLoop design study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#21392f;font:17px/1.48 "Segoe UI",system-ui,sans-serif}header,main{max-width:640px;margin:auto;padding:20px clamp(18px,4vw,36px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:700;letter-spacing:-1px}.study{font-size:13px;color:#506359}main{padding-top:12px}.card{background:#fffef8;border:1px solid #d1d7c9;border-radius:20px;padding:clamp(20px,5vw,38px);box-shadow:0 8px 28px #23432c0b}.kicker{color:#526b58;font-size:13px;font-weight:650}.track{height:5px;background:#dfe6d8;border-radius:10px;margin:10px 0 24px}.track i{display:block;height:100%;background:#36704c;border-radius:10px}h1{font:500 clamp(32px,6vw,46px)/1.08 Georgia,serif;letter-spacing:-1.1px;margin:14px 0 20px}h2{font-size:19px;margin:12px 0 5px}p{margin:10px 0 18px}button,textarea{font:inherit}button{background:#fffef8;color:inherit;border:1px solid #9dae9d;border-radius:10px;width:100%;padding:12px 14px;margin:4px 0;min-height:46px;text-align:left;cursor:pointer}button:hover{background:#e9efe3}button.primary{background:#275d41;color:white;border-color:#275d41;text-align:center;font-weight:650}button.minor{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;text-align:center}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9c5718;outline-offset:3px}.feedback{background:#edf3e7;padding:14px 16px;border-radius:10px;margin:12px 0}.answer{color:#354f3f}.flag{display:inline-block;width:44px;height:33px;border-left:3px solid #284a34;margin:8px 0 0;position:relative}.flag:after{content:"";display:block;width:40px;height:20px;background:var(--flag);clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)}details{margin:15px 0}summary{cursor:pointer;padding:6px 0}textarea{display:block;width:100%;min-height:86px;padding:10px;border:1px solid #98a996;border-radius:8px;color:inherit;background:white}.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #dae0d4}.row strong{text-align:right}small{color:#536458}footer{max-width:640px;margin:0 auto;padding:8px 25px 24px;color:#57695b;font-size:13px;text-align:center}
+
+main{padding-bottom:112px}nav{position:fixed;inset:auto 0 0;background:#fffef8;border-top:1px solid #cdd6cd;z-index:3;padding:5px 12px max(6px,env(safe-area-inset-bottom))}.tabs{max-width:600px;display:flex;margin:auto;gap:6px}.tabs button{border:0;background:transparent;text-align:center;margin:0;color:#536458;font-size:15px}.tabs button[aria-current=page]{background:#e4eddf;color:#234e36;font-weight:700}.card{scroll-margin-bottom:90px}h2.module{margin:24px 0 8px;font-weight:650}.section-row{display:block;background:#fffef8;padding:16px 18px}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-row strong{font-size:19px}.line small{white-space:nowrap}.section-row .track{display:block;margin:10px 0 6px}.section-row .track i{display:block}.section-row small{font-size:13px}.sub{font-size:14px;color:#4c6054;margin:4px 0 14px}select{font:inherit;padding:7px 10px;max-width:100%;border-radius:8px;border:1px solid #9dae9d;background:#fffef8;color:inherit}h1:focus{outline:none}.shelf h1{margin:4px 0 14px}.kicker{margin-bottom:4px}summary{min-height:40px}button,textarea,summary,select{scroll-margin-block:20px 100px}.result{padding:14px 0;border-bottom:1px solid #d5dbcf}.msg{color:#653f1b}
+</style>
+<header><span class="brand">LearnLoop</span><span class="study">Exploratory design</span></header>
+<main id="main"></main><nav aria-label="Main"><div class="tabs" id="tabs"></div></nav>
+<script>
+const modules = ['Signal flags','Map room'];
+// Each section contains two fictional rules and one genuine three-step procedure.
+const sections = [
+ {name:'Flags in play',module:0,ideas:[
+ ['Amber flag','An amber flag pauses play. Play resumes when the bell rings.','An amber flag appears. What happens first?',['Finish the round','Pause play','Pass the turn'],1,'What does amber mean, and when can play resume?'],
+ ['Blue flag','A blue flag passes the turn to the player on your left.','Who takes the turn after a blue flag?',['You','The player on the right','The player on the left'],2,'What does the blue flag tell the team to do?']],order:['Pause play','Bell rings','Resume play'],orderPrompt:'How does play restart after amber?'},
+ {name:'Changing the caller',module:0,ideas:[
+ ['White flag','When white goes up, the caller names a successor. The successor echoes the call before taking over.','What does the successor do before taking over?',['Echo the call','Ring the bell','Lower a blue flag'],0,'How does the caller hand over a turn?'],
+ ['Violet flag','Violet cancels the handover. The original caller keeps the turn.','A handover is cancelled. Who calls next?',['The successor','The original caller','The scorekeeper'],1,'What happens when the violet flag goes up?']],order:['Name a successor','Echo the call','Take over'],orderPrompt:'Arrange the handover.'},
+ {name:'Reading the legend',module:1,ideas:[
+ ['Hollow circle','On this game map, a hollow circle marks a station. Read its letter before choosing the matching station card.','What does a hollow circle represent?',['A path','A station','A gate'],1,'How do you find a station and choose its card?'],
+ ['Dotted line','A dotted line is a footpath. Only the walking token may follow it.','Which token can take a dotted path?',['The cart','The boat','The walking token'],2,'What does a dotted line mean on this map?']],order:['Find the hollow circle','Read its letter','Choose the matching card'],orderPrompt:'How do you choose the right station card?'},
+ {name:'Planning a crossing',module:1,ideas:[
+ ['The ferry','At a ferry, take a blue ticket. Give it to the keeper before moving your token across.','What do you give the keeper?',['A blue ticket','A station card','A violet flag'],0,'How do you cross using the ferry?'],
+ ['The bridge','A striped bridge permits one token at a time. Wait until the bridge is clear.','A token is on the striped bridge. What do you do?',['Join it','Wait for it to clear','Use a blue ticket'],1,'When may your token enter the striped bridge?']],order:['Take a blue ticket','Give it to the keeper','Move across'],orderPrompt:'Arrange the ferry crossing.'}
+];
+const sequence=[['read',0],['choice',0],['read',1],['choice',1],['order',0],['recall',1],['recall',0]];
+const key='learnloop-exploratory-sections-v2';
+function fresh(){return {steps:sequence.slice(),index:0,seen:[],scores:[null,null],weak:[],pieces:[],draft:'',feedback:'',compare:false,history:[],started:false}}
+let db={active:0,filter:'all',items:sections.map(fresh)},storageOK=true;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.items?.length===sections.length&&sections[saved.active])db=saved}catch{storageOK=false}
+let view='Sections';
+const main=document.querySelector('main');
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{storageOK=false}}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function btn(label,action,value='',cls=''){return '<button type="button" class="'+cls+'" data-action="'+action+'" data-value="'+value+'">'+label+'</button>'}
+function heading(label,text){return '<div class="kicker">'+label+'</div><h1 tabindex="-1">'+text+'</h1>'}
+function meter(n){return '<span class="track" aria-hidden="true"><i style="width:'+n+'%"></i></span>'}
+const pct=s=>Math.round(s.seen.length*100/sequence.length);
+function sectionRow(sec,i){
+ const s=db.items[i],action=s.index>=s.steps.length?'See results':s.started?'Resume':'Start';
+ return btn('<span class="line"><strong>'+sec.name+'</strong><small>'+pct(s)+'% complete</small></span>'+meter(pct(s))+'<small>'+action+' · '+s.seen.length+' of 7 activities done'+(s.weak.length?' · '+s.weak.length+' to revisit':'')+'</small>','open',i,'section-row')
+}
+function shelf(){return '<div class="shelf">'+heading('Your library','Sections')+'<label for="module">Browse modules </label><select id="module"><option value="all">All modules</option>'+modules.map((m,j)=>'<option value="'+j+'" '+(String(j)===db.filter?'selected':'')+'>'+m+'</option>').join('')+'</select>'+modules.map((m,j)=>db.filter!=='all'&&db.filter!==String(j)?'':'<h2 class="module">'+m+'</h2>'+sections.map((sec,i)=>sec.module===j?sectionRow(sec,i):'').join('')).join('')+'</div>'}
+function source(sec,i){return '<details><summary>Read the source</summary><small>Fictional game guide · '+sec.name+'</small><p>'+sec.ideas[i][1]+'</p></details>'}
+function latest(s){return s.history.at(-1)}
+function progress(){const done=db.items.filter(s=>pct(s)===100).length;return heading('Your library','Progress')+'<p>'+done+' of '+sections.length+' sections completed.</p>'+sections.map((sec,i)=>{const s=db.items[i],h=latest(s);return '<div class="result"><strong>'+sec.name+'</strong><div>'+pct(s)+'% of activities complete</div><small>'+(h?h.known+' of 2 recalled at last check · '+s.history.length+' completed rounds':'Recall check pending')+'</small>'+ (h?'<details><summary>Review history</summary>'+s.history.slice().reverse().map(r=>'<p>'+esc(new Date(r.date).toLocaleString())+' · '+r.known+'/2 recalled · '+r.skipped+' skipped</p>').join('')+'</details>':'')+btn(s.index===s.steps.length?'Open results':s.started?'Resume section':'Start section','open',i)+'</div>'}).join('')}
+function study(){
+ const sec=sections[db.active],s=db.items[db.active],sectionName=modules[sec.module]+' / '+sec.name;
+ if(s.index===s.steps.length){
+  const known=s.scores.filter(x=>x==='Recalled').length;
+  return heading(sectionName,'Section results')+'<p><strong>'+known+' of 2 ideas recalled without hints</strong> at their latest check.</p>'+sec.ideas.map((v,i)=>'<div class="row"><span>'+v[0]+'</span><strong>'+esc(s.scores[i]||'Unchecked')+'</strong></div>').join('')+'<p class="sub">'+pct(s)+'% of activities complete · '+s.history.length+' review rounds</p>'+(s.weak.length?btn('Relearn weak ideas','relearn','','primary'):'')+btn('Quick review both ideas','quick')+btn('Repeat section','repeat')+btn('Choose another section','tab','Sections','minor')
+ }
+ const [mode,i]=s.steps[s.index],idea=sec.ideas[i],skip=btn('Skip for now','skip','','minor');
+ let body='';
+ if(s.feedback)body=heading('Practice feedback',s.feedback)+'<div class="feedback">'+(mode==='order'?sec.order.join(' → '):idea[1])+'</div>'+source(sec,i)+btn('Continue','next','','primary');
+ else if(s.compare)body=heading('Check your recall','Did you remember the key ideas?')+(s.draft?'<p><small>Your answer</small><br>'+esc(s.draft)+'</p>':'')+'<div class="feedback">'+idea[1]+'</div>'+source(sec,i)+btn('I remembered it all','known','','primary')+btn('I missed part of it','missed');
+ else if(mode==='read')body=heading('Read the rule',idea[0])+'<p>'+idea[1]+'</p>'+source(sec,i)+btn('Continue','next','','primary');
+ else if(mode==='choice')body=heading('Choose an answer',idea[2])+idea[3].map((o,j)=>btn(o,'choice',j)).join('')+skip;
+ else if(mode==='order')body=heading('Tap the steps in order',sec.orderPrompt)+'<p aria-live="polite">'+(s.pieces.length?s.pieces.map(j=>sec.order[j]).join(' → '):'Choose the first step.')+'</p>'+[1,2,0].filter(j=>!s.pieces.includes(j)).map(j=>btn(sec.order[j],'piece',j)).join('')+(s.pieces.length?btn('Start the order again','clear','','minor'):'')+skip;
+ else body=heading('From memory',idea[5])+'<label for="reply">Your answer</label><textarea id="reply">'+esc(s.draft)+'</textarea>'+btn('Compare my answer','compare','','primary')+btn('I answered aloud','spoken')+skip;
+ return '<p class="sub">'+sectionName+' · '+(s.index+1)+' of '+s.steps.length+'</p>'+meter(100*s.index/s.steps.length)+body
+}
+function render(){
+ const s=db.items[db.active];
+ document.querySelector('#tabs').innerHTML=['Study','Sections','Progress'].map(t=>'<button data-action="tab" data-value="'+t+'" '+(view===t?'aria-current="page"':'')+'>'+t+'</button>').join('');
+ main.innerHTML=(view==='Sections'?shelf():'<div class="card">'+(view==='Study'?study():progress())+'</div>')+(!storageOK?'<p class="msg">Browser storage is unavailable. This visit still works.</p>':'');
+ const compare=main.querySelector('[data-action=compare]');if(compare)compare.disabled=!s.draft.trim();main.querySelector('h1')?.focus({preventScroll:true});window.scrollTo(0,0)
+}
+function flag(s,i){if(!s.weak.includes(i))s.weak.push(i)}
+function advance(s){
+ const [mode,i]=s.steps[s.index],id=sequence.findIndex(([m,j])=>m===mode&&j===i);
+ if(id>=0&&!s.seen.includes(id))s.seen.push(id);
+ s.index++;s.feedback='';s.draft='';s.pieces=[];s.compare=false;
+ if(s.index===s.steps.length)s.history.push({date:new Date().toISOString(),known:s.scores.filter(x=>x==='Recalled').length,skipped:s.scores.filter(x=>x==='Skipped').length})
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const a=b.dataset.action,v=b.dataset.value,n=Number(v),s=db.items[db.active],sec=sections[db.active],[mode,i]=s.steps[s.index]||[];
+ if(a==='open'){db.active=n;db.items[n].started=true;view='Study'}
+ if(a==='tab'){view=v;if(v==='Study')s.started=true}
+ if(a==='next')advance(s);
+ if(a==='skip'){flag(s,i);if(mode==='recall')s.scores[i]='Skipped';advance(s)}
+ if(a==='choice'){const ok=n===sec.ideas[i][4];if(!ok)flag(s,i);s.feedback=ok?'That’s right.':'Take another look.'}
+ if(a==='piece'){s.pieces.push(n);if(s.pieces.length===3){const ok=s.pieces.every((x,j)=>x===j);if(!ok)flag(s,i);s.feedback=ok?'You have the sequence.':'Here’s the sequence.'}}
+ if(a==='clear')s.pieces=[];
+ if(a==='spoken'||a==='compare')s.compare=true;
+ if(a==='known'||a==='missed'){s.scores[i]=a==='known'?'Recalled':'Needs practice';if(a==='known')s.weak=s.weak.filter(x=>x!==i);else flag(s,i);advance(s)}
+ if(['repeat','relearn','quick'].includes(a)){const ids=a==='relearn'?s.weak.slice():[0,1];s.steps=a==='repeat'?sequence.slice():[...(a==='relearn'?ids.map(j=>['read',j]):[]),...ids.map(j=>['recall',j])];s.index=0;s.feedback='';s.pieces=[];s.draft='';s.compare=false}
+ save();render()
+});
+main.addEventListener('change',e=>{if(e.target.id==='module'){db.filter=e.target.value;save();render();document.querySelector('#module').focus()}});
+main.addEventListener('input',e=>{if(e.target.id==='reply'){db.items[db.active].draft=e.target.value;main.querySelector('[data-action=compare]').disabled=!e.target.value.trim();save()}});
+render()
+</script></html>
