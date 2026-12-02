@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## Independent design-review handoff pinned — December 1
+
+Prepared docs/reviews/LEARNLOOP-DR-2026-12-01-01-handoff.md in response to Refinery's handoff request. Review target remains build/local-prototype at full commit9b8023150e6f2e49e3253b9a6b33dacd4aa6654b; deployed app identity remains the separately dated November30 source1ff42455a178164cc72eca59a561df735f583bbf. This documentation does not assert fresh production state or adoption approval.
+
+A source-only archive and isolated synthetic review copy were prepared under D:/Codex/LearnLoop/tests/LEARNLOOP-DR-2026-12-01-01-20261202T003725332Z. Exact archive hash, runtime/dependency checks, feature map, known limitations, continuity pointers and disposition route are in the handoff. Local fictional hosted-preview smoke passed root200/anonymous-state401/fictional-identity200; the process was stopped. No production requests, real Google identity, private learner data, new product implementation or deployed changes were used. Refinery's independent findings remain pending; Sam decides accept/reject/defer and scope before any adoption.
+
+
 ## Private pilot live; both Google accounts verified — November 30
 
 Live https://learn.allstreetlabs.com. Publication reloaded Caddy at SHA703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b and enabled the isolated loopback app at boot. Default-validated HTTPS, anonymous private-state401/local-profile404, public assets, no-store/CSP, existing-service health and authenticated HQ UI passed. Both real approved Google accounts opened their separate existing24-item libraries; sign-out, primary re-login and reload passed. The390px responsive Today/review/source-context views checked out with no horizontal overflow and0practice attempts/grades. Actual Android is not claimed.
@@ -19,6 +26,7 @@ Original HQ item cmwl65dld00014v92tk0dd7rr brief/current-state/strategy/next gat
 | LL-N05 | OPEN: actual Android/Chrome shared progress, entry/aloud comfort, opted-in offline/reconnect, native JSON save/file input, install/update/draft survival. Record device and browser versions. Desktop390px responsive check passed. |
 | LL-N06 | OPEN: Sam's item/distractor review and matched delayed-recall trial; content quality and usability remain separate. |
 | LL-N03 | LATER: shared-set ownership/corrections/grants; personal account libraries already work. More invitations require a separate decision. |
+| LL-DR01 | Review handoff ready for LEARNLOOP-DR-2026-12-01-01 against pinned9b802315. Independent findings and Sam disposition pending; no design/build adoption or production change. |
 | LL-OPS01 | OPEN owner housekeeping: reconcile existing HQ concept lifecycle/product/task/report lineage without duplicates. Brief/current state and Primary repo link are already saved/read back. |
 | LL-NAME-01 | LATER before wider promotion: distinctive public naming review; preserve IDs and exports. |
 
