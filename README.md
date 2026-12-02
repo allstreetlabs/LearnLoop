@@ -2,6 +2,8 @@
 
 ## Development build: section learning
 
+Latest corrected implementation: bc101f0e9ad2179c33ac0a6914e4a6186aa8da37, with all five section-review findings addressed locally and 58 tests passing. [Independent recheck packet](docs/reviews/section-flow-recheck-2026-12-02.md). Deployment remains separate and pending Sam’s decision after recheck.
+
 Sam’s approved section flow is implemented on build/local-prototype for design verification; it is **not yet deployed**. The real app now opens Study / Sections / Progress, lets you begin or resume any of six source-linked data-center sections, mixes readings with guided checks before unaided answers, and offers weak/skipped relearning. Checked choices, editable sequences and terminology matches retain their feedback until Continue. Due recall revisits ideas across all sections without a preceding answer reveal. Existing personal libraries and schedules are preserved.
 
 See [implementation handoff](docs/reviews/section-flow-implementation-2026-12-02.md) and [data/scheduling decision](docs/decisions/007-account-backed-section-rounds.md) for exact evidence and limits. Accepted round progress syncs by account; raw answer drafts stay on the device. Section checks require a shared connection. The live pilot described below remains the November 30 build.

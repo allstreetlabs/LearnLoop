@@ -1,6 +1,6 @@
 # Section-flow verification findings — corrected build handoff
 
-Owner: LearnLoop MVP Development. Branch: build/local-prototype. Date: December 2, 2026. Implementation revision will be pinned after the reviewed source commit. Deployment is separate and pending Sam’s decision after independent recheck.
+Owner: LearnLoop MVP Development. Branch: build/local-prototype. Date: December 2, 2026. Corrected implementation source: **bc101f0e9ad2179c33ac0a6914e4a6186aa8da37**. This later pin changes documentation only. Deployment is separate and pending Sam’s decision after independent recheck.
 
 ## Authority and evidence boundary
 
