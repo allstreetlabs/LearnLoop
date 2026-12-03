@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## Independent clean-format recheck received — December 3
+
+Design Review independently passed the approved core journeys on source 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345; its own 69/69 candidate tests passed. [Pinned independent report](https://github.com/allstreetlabs/LearnLoop/blob/848c1b5fcc0139eafe44635e9b12f69382f3a63e/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/clean-format-recheck.md). The report covers the synthetic three-course library, responsive layout, guided/late recall, independent helpers, feedback, drafts, progress/weak/quick/due behavior and real Library tools. This is independent local evidence, not physical Android or learning-effect acceptance.
+
+**CF-01 (P3): recommend the proposed correction; OPEN for Sam's selection.** Compare and checked fill-in feedback currently pair the correct term with the parent lesson example. Recommend reconstructing the completed sentence from the authored template in both states and placing the parent example behind Read the source. For Spanish lodging 8/11 the result should be “Quiero una habitación que dé al patio.” Keep the gap-specific rubric and practice-only credit. This is a technical recommendation, not implementation, closure or a release decision. See [build-lane disposition](docs/reviews/clean-format-disposition-2026-12-03.md).
+
+This receipt changes documentation only. The reviewed runtime/source pin is preserved; tests were not repeated for this documentation-only receipt. No learner data, local runtime, hosting or deployment action occurred. Sam retains separate release authority; the earlier review dispositions and backup-compatibility constraint remain in force.
+
+
 ## Approved clean format implemented locally — December 2
 
 Sam's clean light ferry format is implemented at 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345, on build/local-prototype. Reference packet: 57798ad2213f375a7c6bbcd41c733e533c80acd8; dated human authority is Design Review turn 01a23a5e-ef27-7123-80fd-dcadd050d0a2. Cream cards, bottom Study / Sections / Progress, guided-first readings/choices/ordering/matching, late spoken/written recall, independent passage helpers and the three real Library tools destinations are now in the app. The optional three-course review library has 52 items, 15 sections and 15 written defaults among 123 questions (12.2%). Existing learner libraries are not reseeded or auto-imported.

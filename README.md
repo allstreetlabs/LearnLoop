@@ -2,7 +2,7 @@
 
 ## Development build: clean guided learning
 
-Approved clean-format source: 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345. The light phone-first app keeps Study / Sections / Progress at the bottom, introduces ideas through reading and guided checks, and uses occasional late writing with spoken recall. [Runnable three-course review and compatibility handoff](docs/reviews/clean-format-implementation-2026-12-02.md). 69 tests and 20 syntax checks passed; independent recheck is pending. Local implementation only; deployment remains Sam's separate decision.
+Approved clean-format source: 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345. The light phone-first app keeps Study / Sections / Progress at the bottom, introduces ideas through reading and guided checks, and uses occasional late writing with spoken recall. [Runnable three-course review and compatibility handoff](docs/reviews/clean-format-implementation-2026-12-02.md). 69 tests and 20 syntax checks passed; [independent core-journey recheck passed](https://github.com/allstreetlabs/LearnLoop/blob/848c1b5fcc0139eafe44635e9b12f69382f3a63e/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/clean-format-recheck.md) with one P3 fill-in feedback proposal open for Sam. The runtime remains the reviewed source. Local implementation only; deployment remains Sam's separate decision.
 
 ## Earlier section build
 
