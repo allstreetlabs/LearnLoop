@@ -1,5 +1,10 @@
 # Complete clean/B1 pilot — release preparation
 
+## Apply hold: shared-helper and boot guards under correction — December 3
+
+HQ source review confirmed that the original installed shared helper hard-pins the old adapter, and the old boot-enabled app could restart before off-host acceptance. Both earlier unexecuted Sam-home continuation entry points have been withdrawn to preserved held filenames. The live app remains1ff42455 and no catalog/service/helper switch has run. Do not execute the83e1326/8d097e0 continuation or any earlier apply command. Protected138-file staging remains valid. Corrected code will coordinate the exact helper admission digest with the adapter/unit/current, make timer restart require the real helper-to-adapter admission chain, disable only the owned LearnLoop boot entry until attested publication, and preserve the original enablement. New real-admission tests and HQ/Intel review are required before a replacement command is issued. Earlier mocked-backup rehearsals did not cover the shared-helper admission pin.
+
+
 ## Protected staging passed; attended continuation rehearsed — December 3
 
 Sam's root staging receipt verified138files for appdf475976 at /var/backups/learnloop/upgrade-20261203T103000Z, manifest4dcc0760..., with active release still1ff42455. His preceding root read also confirmed the expected unit/adapter/shared-helper/drop-in/Caddy hashes and healthy existing service/backup/timer states. No app switch or catalog import has run.
@@ -94,8 +99,6 @@ Continuation supplements are pinned by manifestb23c4804dda0f97ba03af045462b30928
 
 The following attended command performs the already-approved private upgrade. LearnLoop will be temporarily unavailable while stopped for provisioning, backup and D recovery. HQ/Intel/apex remain running. The root operator restores the existing backup timer only when an old/new release capture context is consistent, and leaves the new app stopped until recovery attestation. On an unexpected phase/file change it stops and requires inspection rather than blind retry. Do not rerun an earlier installer or use a symlink-only switch.
 
-~~~bash
-sudo /usr/bin/python3 -I -B -c 'import os,stat,hashlib,sys; p=sys.argv[1]; f=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK); s=os.fstat(f); assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=65536, "Unexpected operator file"; b=os.read(f,65537); os.close(f); assert len(b)==s.st_size and hashlib.sha256(b).hexdigest()=="218566e5c6c6111716ed68471ff125c2969c3a0fb264cf379d7fac5e39d80b84", "Operator hash differs; stop"; sys.argv=sys.argv[1:]; exec(compile(b,p,"exec"),{"__file__":p,"__name__":"__main__","PINNED_OPERATOR_BYTES":b})' '/home/sam/learnloop-upgrade-20261203T103000Z/continue-upgrade-v2.py' apply
-~~~
+> The previous apply command was withdrawn before execution. Await the corrected reviewed continuation.
 
 Return the safe JSON progress/result; passwords only in the terminal. Actual cloud retrieval may take several minutes. After successful private-ready output, retrieve only recovery-export.enc and deployment-result.json through the existing pinned SSH connection into the restricted D private upgrade directory. Verify/decrypt/recover with the packaged app and scripts/verify-upgrade-recovery.ps1; compare the actual snapshot/checkpoint receipt. Only after that actual D acceptance provide the hash-pinned root publish command with its exact verified-snapshot and verified-source-sha arguments. No renewed deployment approval is needed within Sam's already-authorized complete release, but technical/recovery gates must pass.

@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## Apply hold: shared-helper and boot guards under correction — December 3
+
+HQ source review confirmed that the original installed shared helper hard-pins the old adapter, and the old boot-enabled app could restart before off-host acceptance. Both earlier unexecuted Sam-home continuation entry points have been withdrawn to preserved held filenames. The live app remains1ff42455 and no catalog/service/helper switch has run. Do not execute the83e1326/8d097e0 continuation or any earlier apply command. Protected138-file staging remains valid. Corrected code will coordinate the exact helper admission digest with the adapter/unit/current, make timer restart require the real helper-to-adapter admission chain, disable only the owned LearnLoop boot entry until attested publication, and preserve the original enablement. New real-admission tests and HQ/Intel review are required before a replacement command is issued. Earlier mocked-backup rehearsals did not cover the shared-helper admission pin.
+
+
 ## Protected staging passed; attended continuation rehearsed — December 3
 
 Sam's root staging receipt verified138files for appdf475976 at /var/backups/learnloop/upgrade-20261203T103000Z, manifest4dcc0760..., with active release still1ff42455. His preceding root read also confirmed the expected unit/adapter/shared-helper/drop-in/Caddy hashes and healthy existing service/backup/timer states. No app switch or catalog import has run.

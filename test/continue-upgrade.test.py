@@ -1,8 +1,9 @@
-"""Linux/D fixture rehearsal. Systemd/cloud/UID boundaries are mocked; real catalog CLI/SQLite/file switches run."""
+"""Linux/D fixture rehearsal. Systemd/cloud/UID metadata are mocked; actual pinned helper admission and real catalog CLI/SQLite/file switches run."""
 import contextlib,hashlib,importlib.util,io,json,os,pathlib,pwd,shutil,sqlite3,subprocess,tempfile,unittest
 from unittest.mock import patch
 REPO=pathlib.Path(__file__).resolve().parents[1]
 PACKAGE=pathlib.Path('/mnt/d/Codex/LearnLoop/releases/pilot-b1-20261203-df4759762c80')
+OLD_PACKAGE=pathlib.Path('/mnt/d/Codex/LearnLoop/releases/pilot-20261128')
 FIXTURE=pathlib.Path('/mnt/d/Codex/LearnLoop/tests/upgrade-continuation-20261203/before.sqlite')
 NODE=pathlib.Path('/mnt/d/Codex/LearnLoop/tests/runtime-v24.22.3/node-v24.22.3-linux-x64/bin/node')
 def module():
@@ -15,17 +16,19 @@ def copy_db(source,target):
 class Rehearsal:
  def __init__(self):
   self.temp=tempfile.TemporaryDirectory(prefix='learnloop-upgrade-rehearsal-');self.home=pathlib.Path(self.temp.name);self.n=module();n=self.n
-  n.ROOT=self.home/'operator';n.ROOT.mkdir();n.STAGE=self.home/'sam-stage';n.STAGE.mkdir();n.RELEASE=self.home/'releases'/n.SOURCE;n.RELEASE.parent.mkdir();(n.RELEASE.parent/n.OLD).mkdir()
+  n.ROOT=self.home/'operator';n.ROOT.mkdir();n.STAGE=self.home/'sam-stage';n.STAGE.mkdir();n.RELEASE=self.home/'releases'/n.SOURCE;n.RELEASE.parent.mkdir();shutil.copytree(OLD_PACKAGE/'app',n.RELEASE.parent/n.OLD)
   n.CURRENT=self.home/'current';n.CURRENT.symlink_to(n.RELEASE.parent/n.OLD,target_is_directory=True)
   for key in ['UNIT','ADAPTER','HELPER','DROPIN','CADDY','ENV']:setattr(n,key,self.home/key.lower())
   n.NODE=NODE;n.DATA=self.home/'data/learnloop.sqlite';copy_db(FIXTURE,n.DATA)
   n.UNIT.write_bytes((PACKAGE/'upgrade-materials/learnloop.service.before').read_bytes());n.ADAPTER.write_bytes((REPO/'deploy/asl-hq/backup/learnloop-backup.py').read_bytes());n.OLD_ADAPTER=n.sha(n.ADAPTER)
-  for p in [n.HELPER,n.DROPIN,n.CADDY,n.ENV]:p.write_bytes(b'SYNTHETIC local fixture configuration')
+  for p in [n.DROPIN,n.CADDY,n.ENV]:p.write_bytes(b'SYNTHETIC local fixture configuration')
+  n.HELPER.write_bytes((OLD_PACKAGE/'backup-addition-reviewed/hq-scheduled-backup.py').read_bytes());n.HELPER.chmod(0o600);n.ADAPTER.chmod(0o644)
+  n.BOOT_LINK=self.home/'wants/learnloop.service';n.BOOT_LINK.parent.mkdir();n.BOOT_LINK.symlink_to(n.UNIT);self.enabled='enabled'
   n.ENV.chmod(0o640)
-  n.UNCHANGED={p:n.sha(p) for p in [n.HELPER,n.DROPIN,n.CADDY,NODE]}
+  n.UNCHANGED={p:n.sha(p) for p in [n.DROPIN,n.CADDY,NODE]}
   shutil.copytree(PACKAGE/'app',n.ROOT/'candidate-app')
   for name in ['learnloop.service','learnloop-backup.py']:shutil.copyfile(PACKAGE/'upgrade-materials'/name,n.ROOT/name)
-  for name in ['base-operator.py','encrypt-recovery.mjs','recovery-public.pem']:shutil.copyfile(PACKAGE/'upgrade-materials'/name,n.ROOT/name)
+  for name in ['base-operator.py','encrypt-recovery.mjs','recovery-public.pem','hq-scheduled-backup.py']:shutil.copyfile(PACKAGE/'upgrade-materials'/name,n.ROOT/name)
   original={'__name__':'fixture_original','__file__':str(REPO/'deploy/asl-hq/install-pilot.py')};exec(compile((REPO/'deploy/asl-hq/install-pilot.py').read_bytes(),original['__file__'],'exec'),original);original['ROOT']=n.ROOT;n.base=original
   self.services={'learnloop.service':'active','asl-hq-encrypted-backup.service':'inactive','asl-hq-encrypted-backup.timer':'active'};self.backup=0;self.calls=[];self.healthChecks=0;self.failBeforeApply=False;self.concurrentAdapter=False
   def protected(path):
@@ -33,20 +36,45 @@ class Rehearsal:
    if path!=NODE and not path.resolve().is_relative_to(self.home):raise AssertionError('Fixture tried to escape isolated paths')
    return path
   self.real_load=n.load;n.protected=protected
-  def context():
+  def context(extension=None):
    new=n.CURRENT.resolve()==n.RELEASE
    if n.sha(n.UNIT)!=(n.NEW_UNIT if new else n.OLD_UNIT) or n.sha(n.ADAPTER)!=(n.NEW_ADAPTER if new else n.OLD_ADAPTER):raise ValueError('Fixture rejects mixed release/backup context')
+   if extension is not None:
+    release=n.CURRENT.resolve();sums=release/'SHA256SUMS'
+    if release.name!=extension['SOURCE_COMMIT'] or n.sha(sums)!=extension['SUMS_SHA256']:raise ValueError('Actual admitted adapter does not match release')
+    entries=sums.read_text().splitlines()
+    if len(entries)!=(138 if new else 119):raise ValueError('Actual admitted release count differs')
+    for line in entries:
+     digest,name=line.split('  ',1)
+     if n.sha(release/name)!=digest:raise ValueError('Actual admitted release bytes differ')
    return n.CURRENT.resolve()
   def capture(root):
    context();copy_db(n.DATA,root/'checkpoint/learnloop.sqlite')
+  self.admissions=0
+  def shared_helper():
+   helper=self.real_load(n.HELPER,'actual_pinned_shared_helper');original_path=helper['Path'];helper['Path']=lambda value:n.ADAPTER if str(value)=='/usr/local/libexec/learnloop-backup.py' else original_path(value)
+   # Only UID/ancestor metadata are fixture substitutes. The installed admission function/read_file/hash/compile remain real.
+   def file_metadata(path,mode):
+    if path!=n.ADAPTER or not path.is_file() or path.is_symlink() or path.stat().st_mode&0o777!=mode:raise ValueError('Invalid fixture adapter metadata')
+   helper['protected']=file_metadata
+   return helper
+  self.raw_helper=shared_helper
   def load(path,name):
-   if path==n.ADAPTER:return {'release_context':context,'capture':capture}
+   if path==n.HELPER:
+    helper=shared_helper();real_admission=helper['learnloop_extension']
+    def admitted():
+     self.admissions+=1;extension=real_admission() # Exact old/new helper admission executes here, never mocked successful.
+     extension['release_context']=lambda:context(extension);extension['capture']=capture
+     return extension
+    helper['learnloop_extension']=admitted
+    return helper
    return self.real_load(path,name)
   n.load=load;n.run=self.run;n.state=lambda unit:self.services[unit];n.prop=self.prop
   n.pwd=type('FixturePwd',(),{'getpwnam':staticmethod(lambda name:pwd.getpwuid(os.getuid()))})
   original['run']=self.run;original['share_file']=self.share;original['recover_from_cloud']=self.retrieve;original['health']=self.health;original['verify_private_unit']=lambda:context()
  def close(self):self.temp.cleanup()
  def prop(self,unit,key):
+  if key=='UnitFileState':return self.enabled
   if key=='InvocationID':return '%032x'%self.backup
   if key=='Result':return 'success'
   if key=='ExecMainStatus':return '0'
@@ -63,6 +91,12 @@ class Rehearsal:
   if argv[0]=='systemctl':
    if argv[1]=='daemon-reload':return b''
    action,unit=argv[1:3]
+   if action in ('enable','disable'):
+    if unit!='learnloop.service':raise AssertionError('Only own boot service may change')
+    self.enabled='enabled' if action=='enable' else 'disabled'
+    if action=='enable':self.n.BOOT_LINK.symlink_to(self.n.UNIT)
+    else:self.n.BOOT_LINK.unlink()
+    return b''
    if unit=='asl-hq-encrypted-backup.service':self.backup+=1;return b''
    self.services[unit]='inactive' if action=='stop' else 'active';return b''
   raise AssertionError('Unexpected external command: '+repr(argv))
@@ -81,13 +115,13 @@ class UpgradeChecks(unittest.TestCase):
  def test_full_stopped_app_import_switch_retrieval_and_publication_attestation(self):
   f=self.fixture();n=f.n;f.apply();result=json.loads((n.ROOT/'deployment-result.json').read_text())
   self.assertEqual(result['counts']['items'],154);self.assertEqual(result['counts']['users'],2);self.assertEqual(result['preservation']['newItems'],104)
-  self.assertFalse(result['appStarted']);self.assertEqual(f.services['learnloop.service'],'inactive');self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'active');self.assertEqual(f.backup,2)
+  self.assertFalse(result['appStarted']);self.assertEqual(f.services['learnloop.service'],'inactive');self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'active');self.assertEqual(f.backup,2);self.assertEqual(f.enabled,'disabled');self.assertFalse(n.BOOT_LINK.exists());self.assertGreater(f.admissions,3)
   self.assertEqual(n.CURRENT.resolve(),n.RELEASE);self.assertEqual(n.sha(n.UNIT),n.NEW_UNIT);self.assertEqual(n.sha(n.ADAPTER),n.NEW_ADAPTER)
   self.assertEqual(n.rows(n.ROOT/'before-upgrade/checkpoint/learnloop.sqlite')['hosted_sessions'],n.rows(n.DATA)['hosted_sessions']);self.assertEqual(n.rows(n.ROOT/'before-upgrade/checkpoint/learnloop.sqlite')['accepted_actions'],n.rows(n.DATA)['accepted_actions'])
   with self.assertRaisesRegex(ValueError,'attestation differs'):n.publish('0'*64,result['checkpointSha256'])
   self.assertEqual(f.services['learnloop.service'],'inactive')
   with contextlib.redirect_stdout(io.StringIO()):n.publish(result['snapshot'],result['checkpointSha256'])
-  self.assertEqual(f.services['learnloop.service'],'active');self.assertGreater(f.healthChecks,0)
+  self.assertEqual(f.services['learnloop.service'],'active');self.assertGreater(f.healthChecks,0);self.assertEqual(f.enabled,'enabled');self.assertEqual(n.BOOT_LINK.resolve(),n.UNIT)
   self.assertTrue(all('caddy' not in ' '.join(call) for call in f.calls));self.assertEqual(json.loads((n.ROOT/'publication-result.json').read_text())['status'],'published-awaiting-live-acceptance')
  def test_import_failure_preserves_old_state_and_restores_timer_without_publication(self):
   f=self.fixture();n=f.n;prior=n.rows(n.DATA);f.failBeforeApply=True
@@ -116,11 +150,52 @@ class UpgradeChecks(unittest.TestCase):
   f=self.fixture();n=f.n;f.apply();result=json.loads((n.ROOT/'deployment-result.json').read_text());n.ENV.write_bytes(b'CHANGED SYNTHETIC private configuration')
   with self.assertRaisesRegex(ValueError,'readiness'):n.publish(result['snapshot'],result['checkpointSha256'])
   self.assertEqual(f.services['learnloop.service'],'inactive')
+ def test_actual_pinned_helper_admission_accepts_only_old_old_or_new_new(self):
+  f=self.fixture();n=f.n
+  old=n.ADAPTER.read_bytes();new=(n.ROOT/'learnloop-backup.py').read_bytes();helper_old=n.HELPER.read_bytes();helper_new=(n.ROOT/'hq-scheduled-backup.py').read_bytes()
+  self.assertEqual(n.sha(n.HELPER),n.OLD_HELPER)
+  self.assertEqual(helper_new.replace(n.NEW_ADAPTER.encode(),n.OLD_ADAPTER.encode()),helper_old)
+  for helper,adapter,allowed,source in [(helper_old,old,True,n.OLD),(helper_old,new,False,None),(helper_new,old,False,None),(helper_new,new,True,n.SOURCE)]:
+   n.HELPER.write_bytes(helper);n.ADAPTER.write_bytes(adapter)
+   actual=f.raw_helper()['learnloop_extension']
+   if allowed:self.assertEqual(actual()['SOURCE_COMMIT'],source)
+   else:
+    with self.assertRaisesRegex(ValueError,'extension changed'):actual()
+ def test_real_helper_admission_failure_prevents_timer_restoration(self):
+  f=self.fixture();n=f.n;f.apply();n.HELPER.write_bytes((OLD_PACKAGE/'backup-addition-reviewed/hq-scheduled-backup.py').read_bytes());f.services['asl-hq-encrypted-backup.timer']='inactive'
+  with self.assertRaisesRegex(ValueError,'extension changed'):f.raw_helper()['learnloop_extension']()
+  record=json.loads((n.ROOT/'upgrade-state.json').read_text());record['timerPaused']=True
+  with self.assertRaises(ValueError):n.maintain_timer(record)
+  self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'inactive')
+ def test_unknown_shared_helper_bytes_are_never_overwritten(self):
+  f=self.fixture();n=f.n;f.apply();n.HELPER.write_bytes(b'UNKNOWN concurrent shared-helper owner edit');prior=n.HELPER.read_bytes()
+  with self.assertRaises(ValueError):n.switch_files()
+  self.assertEqual(n.HELPER.read_bytes(),prior)
+ def test_private_ready_is_boot_disabled_even_across_a_simulated_reboot(self):
+  f=self.fixture();n=f.n;f.apply();self.assertEqual(f.enabled,'disabled');self.assertFalse(n.BOOT_LINK.exists())
+  f.services['learnloop.service']='active' if f.enabled=='enabled' else 'inactive'
+  self.assertEqual(f.services['learnloop.service'],'inactive');result=json.loads((n.ROOT/'deployment-result.json').read_text())
+  with self.assertRaises(ValueError):n.publish('0'*64,result['checkpointSha256'])
+  self.assertEqual(f.enabled,'disabled')
+ def test_original_disabled_boot_state_is_preserved_at_publish(self):
+  f=self.fixture();n=f.n;f.enabled='disabled';n.BOOT_LINK.unlink();f.apply();result=json.loads((n.ROOT/'deployment-result.json').read_text())
+  with contextlib.redirect_stdout(io.StringIO()):n.publish(result['snapshot'],result['checkpointSha256'])
+  self.assertEqual(f.enabled,'disabled');self.assertFalse(n.BOOT_LINK.exists());self.assertEqual(f.services['learnloop.service'],'active')
+ def test_boot_restore_failure_stops_and_disables_only_own_service(self):
+  f=self.fixture();n=f.n;f.apply();result=json.loads((n.ROOT/'deployment-result.json').read_text());original_run=f.run
+  def failed_enable(argv,**kwargs):
+   output=original_run(argv,**kwargs)
+   if list(map(str,argv))==['systemctl','enable','learnloop.service']:raise RuntimeError('SYNTHETIC failure after enable')
+   return output
+  n.run=failed_enable
+  with self.assertRaisesRegex(RuntimeError,'after enable'):
+   with contextlib.redirect_stdout(io.StringIO()):n.publish(result['snapshot'],result['checkpointSha256'])
+  self.assertEqual(f.enabled,'disabled');self.assertEqual(f.services['learnloop.service'],'inactive');self.assertFalse(n.BOOT_LINK.exists())
  def test_publish_startup_failure_keeps_latest_data_and_stops_only_learnloop(self):
   f=self.fixture();n=f.n;f.apply();prior=n.rows(n.DATA);result=json.loads((n.ROOT/'deployment-result.json').read_text());n.time=type('FastClock',(),{'sleep':staticmethod(lambda seconds:None)})
   def fail():raise RuntimeError('SYNTHETIC startup rejection')
   n.base['health']=fail
   with self.assertRaisesRegex(RuntimeError,'startup rejection'):
    with contextlib.redirect_stdout(io.StringIO()):n.publish(result['snapshot'],result['checkpointSha256'])
-  self.assertEqual(f.services['learnloop.service'],'inactive');self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'active');self.assertEqual(n.rows(n.DATA),prior)
+  self.assertEqual(f.services['learnloop.service'],'inactive');self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'active');self.assertEqual(n.rows(n.DATA),prior);self.assertEqual(f.enabled,'disabled')
 if __name__=='__main__':unittest.main()
