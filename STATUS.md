@@ -4,7 +4,7 @@
 
 Sam’s complete-local-app exploration now has course-title search, favorite stars and an All courses / Favorites filter on the real Sections shelf. Library item search and all normal menus remain. Favorites are optional per-account learning-set metadata; no SQL migration/reseed, learning events or schedule changes. Title/query filters do not share state across accounts. Palettes unchanged.
 
-62/62 tests and all 19 package syntax checks passed on D, with normal browser checks for title search, keyboard star/filter, reload persistence, empty recovery, independent Library search, 17-second focus/selection retention and 320px/390px layout. The owning synthetic preview is stopped. See docs/reviews/course-shelf-local-2026-12-02.md for run/compatibility notes. Design Review owns the separately prepared course material and interaction recheck. This is local prototype scope; production adoption and deployment remain separate. Source revision will be pinned after commit.
+62/62 tests and all 19 package syntax checks passed on D, with normal browser checks for title search, keyboard star/filter, reload persistence, empty recovery, independent Library search, 17-second focus/selection retention and 320px/390px layout. The owning synthetic preview is stopped. See docs/reviews/course-shelf-local-2026-12-02.md for run/compatibility notes. Design Review owns the separately prepared course material and interaction recheck. This is local prototype scope; production adoption and deployment remain separate. Runnable source is 4bb485aef23b3a3978e60737d77a983f609448de on build/local-prototype, ready for the local multi-course review.
 
 ## Independent recheck passed — December 2
 

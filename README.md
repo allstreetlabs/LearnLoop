@@ -2,7 +2,10 @@
 
 ## Development build: section learning
 
-Latest corrected implementation: bc101f0e9ad2179c33ac0a6914e4a6186aa8da37, with all five section-review findings now independently verified and 58 tests passing. [Independent recheck packet](docs/reviews/section-flow-recheck-2026-12-02.md). Deployment remains separate and pending Sam’s decision after recheck.
+Additional local exploration: course-title search and per-account favorite stars/filter, application 4bb485aef23b3a3978e60737d77a983f609448de, 62 tests passing. [Runnable local course-shelf handoff](docs/reviews/course-shelf-local-2026-12-02.md). Library item search and menus remain; extra course material is being prepared separately. This addition is not production adoption or a deployment approval.
+
+
+Independently verified section implementation: bc101f0e9ad2179c33ac0a6914e4a6186aa8da37, with all five section-review findings now independently verified and 58 tests passing. [Independent recheck packet](docs/reviews/section-flow-recheck-2026-12-02.md). Deployment remains separate and pending Sam’s decision after recheck.
 
 Sam’s approved section flow is implemented on build/local-prototype for design verification; it is **not yet deployed**. The real app now opens Study / Sections / Progress, lets you begin or resume any of six source-linked data-center sections, mixes readings with guided checks before unaided answers, and offers weak/skipped relearning. Checked choices, editable sequences and terminology matches retain their feedback until Continue. Due recall revisits ideas across all sections without a preceding answer reveal. Existing personal libraries and schedules are preserved.
 

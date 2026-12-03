@@ -1,6 +1,6 @@
 # Local course search and favorites — runnable handoff
 
-Owner: LearnLoop MVP Development. Date: December 2, 2026. Branch: build/local-prototype. Source revision will be pinned after commit. Local exploration only; production adoption and deployment remain separate decisions.
+Owner: LearnLoop MVP Development. Date: December 2, 2026. Branch: build/local-prototype. Runnable application source: **4bb485aef23b3a3978e60737d77a983f609448de**. This later pin changes documentation only. Local exploration only; production adoption and deployment remain separate decisions.
 
 ## Request and scope
 
