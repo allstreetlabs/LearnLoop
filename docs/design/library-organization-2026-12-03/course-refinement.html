@@ -1,12 +1,13 @@
 <div id="ll-course-preview" aria-label="LearnLoop library navigation preview">
   <style>
-    #ll-course-preview { --ll-paper:#f4f2e9; --ll-ink:#153e42; --ll-soft:#e4eddf; --ll-line:#c9d3c7; --ll-white:#fffef9; --ll-green:#286346; color:var(--ll-ink); font:16px/1.5 system-ui,sans-serif; color-scheme:light; }
+    #ll-course-preview { --ll-paper:#f4f2e9; --ll-ink:#21392f; --ll-soft:#e4eddf; --ll-line:#c9d3c7; --ll-white:#fffef8; --ll-green:#275d41; color:var(--ll-ink); font:17px/1.48 "Segoe UI",system-ui,sans-serif; color-scheme:light; }
     #ll-course-preview * { box-sizing:border-box; }
-    #ll-course-preview .ll-shell { background:var(--ll-paper); max-width:820px; margin:auto; min-height:690px; display:flex; flex-direction:column; }
-    #ll-course-preview .ll-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 28px; }
+    #ll-course-preview .ll-shell { background:var(--ll-paper); margin:auto; min-height:690px; display:flex; flex-direction:column; }
+    #ll-course-preview.ll-standalone .ll-shell { min-height:100svh; }
+    #ll-course-preview .ll-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px clamp(18px,4vw,36px); width:min(100%,640px); margin-inline:auto; }
     #ll-course-preview .ll-brand { font-weight:700; letter-spacing:-.8px; font-size:21px; }
     #ll-course-preview .ll-preview { font-size:12px; }
-    #ll-course-preview .ll-main { padding:18px 28px 30px; flex:1; }
+    #ll-course-preview .ll-main { padding:12px clamp(18px,4vw,36px) 24px; width:min(100%,640px); margin-inline:auto; flex:1; }
     #ll-course-preview h1 { font:400 40px/1.15 Georgia,serif; margin:4px 0 16px; letter-spacing:-1px; }
     #ll-course-preview h2 { font:400 25px/1.2 Georgia,serif; margin:22px 0 12px; }
     #ll-course-preview p { margin:0 0 12px; }
@@ -16,7 +17,7 @@
     #ll-course-preview button { cursor:pointer; }
     #ll-course-preview button:focus-visible,#ll-course-preview input:focus-visible,#ll-course-preview summary:focus-visible { outline:3px solid #6b8a69; outline-offset:3px; }
     #ll-course-preview .ll-button { min-height:44px; padding:10px 16px; border:1px solid #9db09d; border-radius:9px; background:var(--ll-white); }
-    #ll-course-preview .ll-primary { background:var(--ll-ink); color:var(--ll-white); border-color:var(--ll-ink); }
+    #ll-course-preview .ll-primary { background:var(--ll-green); color:var(--ll-white); border-color:var(--ll-green); }
     #ll-course-preview .ll-link { background:none; border:0; padding:8px 0; text-align:left; text-decoration:underline; text-underline-offset:4px; min-height:44px; }
     #ll-course-preview .ll-title-button { background:none; border:0; padding:0; text-align:left; font:400 26px/1.25 Georgia,serif; min-height:44px; }
     #ll-course-preview .ll-search { display:flex; gap:8px; margin:18px 0 22px; }
@@ -37,7 +38,7 @@
     #ll-course-preview .ll-meter { height:5px; background:#e3e7df; margin:12px 0 8px; border-radius:4px; overflow:hidden; }
     #ll-course-preview .ll-meter span { display:block; height:100%; background:var(--ll-green); }
     #ll-course-preview .ll-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; margin-bottom:14px; }
-    #ll-course-preview .ll-breadcrumb button { border:0; padding:4px 0; min-height:44px; background:none; text-decoration:underline; text-underline-offset:3px; }
+    #ll-course-preview .ll-breadcrumb button { border:0; padding:4px 0; min-width:44px; min-height:44px; background:none; text-decoration:underline; text-underline-offset:3px; }
     #ll-course-preview .ll-tools { margin-top:28px; border-top:1px solid var(--ll-line); padding-top:14px; }
     #ll-course-preview summary { cursor:pointer; min-height:44px; padding:10px 0; }
     #ll-course-preview .ll-tool-links { display:grid; gap:4px; }
@@ -45,25 +46,26 @@
     #ll-course-preview .ll-section strong { font-weight:600; }
     #ll-course-preview .ll-section small { display:block; font-size:13px; margin-top:3px; }
     #ll-course-preview .ll-section .ll-end { font-size:13px; white-space:nowrap; }
-    #ll-course-preview .ll-nav { display:flex; background:var(--ll-white); border-top:1px solid var(--ll-line); padding:8px 12px; gap:8px; }
-    #ll-course-preview .ll-nav button { flex:1; min-height:48px; border:0; border-radius:10px; background:none; font-family:Georgia,serif; }
+    #ll-course-preview .ll-nav { position:sticky; bottom:0; z-index:2; justify-content:center; display:flex; background:var(--ll-white); border-top:1px solid var(--ll-line); padding:8px 12px; gap:8px; }
+    #ll-course-preview .ll-nav button { flex:1 1 0; max-width:196px; min-height:46px; border:0; border-radius:10px; background:none; font:inherit; font-size:15px; }
     #ll-course-preview .ll-nav button[aria-current=page] { background:var(--ll-soft); font-weight:700; }
     #ll-course-preview .ll-reading { font:400 24px/1.6 Georgia,serif; padding:18px 0; }
     #ll-course-preview .ll-inline-status { min-height:22px; font-size:13px; margin-top:12px; }
     #ll-course-preview .ll-card-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; max-width:340px; }
     #ll-course-preview .ll-card-actions .ll-button { padding:10px 8px; font-size:14px; white-space:nowrap; }
-    #ll-course-preview .ll-lesson-card { background:var(--ll-white); border:1px solid var(--ll-line); border-radius:24px; padding:32px 36px; max-width:680px; margin:0 auto; }
-    #ll-course-preview .ll-lesson-top { display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    #ll-course-preview .ll-lesson-card .ll-card-actions { max-width:none; grid-template-columns:1fr; }
+    #ll-course-preview .ll-lesson-card { background:var(--ll-white); border:1px solid var(--ll-line); border-radius:20px; padding:clamp(20px,5vw,38px); box-shadow:0 8px 28px #23432c0b; max-width:680px; margin:0 auto; }
+    #ll-course-preview .ll-lesson-top { display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:0; }
     #ll-course-preview .ll-lesson-top .ll-meta { margin:10px 0 0; }
     #ll-course-preview .ll-lesson-progress { display:block; appearance:none; width:100%; height:5px; border:0; background:#dfe6d8; color:#36704c; border-radius:5px; margin:10px 0 18px; }
     #ll-course-preview .ll-lesson-progress::-webkit-progress-bar { background:#dfe6d8; border-radius:5px; }
     #ll-course-preview .ll-lesson-progress::-webkit-progress-value { background:#36704c; border-radius:5px; }
     #ll-course-preview .ll-lesson-progress::-moz-progress-bar { background:#36704c; border-radius:5px; }
     #ll-course-preview .ll-all-sections { flex:none; font-size:13px; white-space:nowrap; min-height:44px; padding:8px 0 8px 10px; border:0; background:none; text-decoration:underline; text-underline-offset:4px; }
-    #ll-course-preview .ll-lesson-card h1 { margin:10px 0 24px; font-size:42px; }
+    #ll-course-preview .ll-lesson-card h1 { margin:14px 0 20px; font:500 clamp(32px,6vw,46px)/1.08 Georgia,serif; letter-spacing:-1.1px; }
     #ll-course-preview .ll-match { margin:0 0 20px; }
     #ll-course-preview .ll-match strong { display:block; margin-bottom:2px; }
-    #ll-course-preview .ll-result { font-size:1.25em; line-height:1; vertical-align:-.04em; margin-left:4px; }
+    #ll-course-preview .ll-result { width:1em;height:1em;vertical-align:-.12em;margin-inline-start:.22em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round; }
     #ll-course-preview .ll-correct { color:#19723e; }
     #ll-course-preview .ll-incorrect { color:#b63a32; }
     #ll-course-preview .ll-example { background:#edf3e7; padding:16px; border-radius:10px; margin:24px 0 8px; }
@@ -71,34 +73,748 @@
     #ll-course-preview .ll-continue { display:block; width:100%; margin-top:28px; background:var(--ll-green); border-color:var(--ll-green); font-weight:600; }
     #ll-course-preview .ll-lesson-footer { max-width:680px; margin:12px auto 0; }
     #ll-course-preview .ll-lesson-footer .ll-breadcrumb { margin:0; gap:10px; }
-    @media(max-width:500px) { #ll-course-preview .ll-lesson-card { padding:20px; border-radius:20px; } #ll-course-preview .ll-lesson-card h1 { font-size:34px; } #ll-course-preview .ll-lesson-top { gap:6px; } #ll-course-preview .ll-lesson-top .ll-meta { font-size:12px; } #ll-course-preview .ll-all-sections { font-size:12px; } }
+    @media(max-width:500px) { #ll-course-preview .ll-lesson-card { padding:20px; border-radius:20px; }  #ll-course-preview .ll-lesson-top { gap:6px; } #ll-course-preview .ll-lesson-top .ll-meta { font-size:12px; } #ll-course-preview .ll-all-sections { font-size:12px; } }
+    #ll-course-preview .ll-nav { padding-bottom:max(6px,env(safe-area-inset-bottom)); }
+    #ll-course-preview .ll-section { display:block; }
+    #ll-course-preview .ll-section-title { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+    #ll-course-preview .ll-section-title>span { font-size:13px; white-space:nowrap; }
+    #ll-course-preview .ll-section progress { width:100%; height:5px; display:block; margin:7px 0 4px; border:0; border-radius:6px; overflow:hidden; appearance:none; background:#dfe6d8; }
+    #ll-course-preview .ll-section progress::-webkit-progress-bar { background:#dfe6d8; }
+    #ll-course-preview .ll-section progress::-webkit-progress-value { background:#36704c; }
+    #ll-course-preview .ll-section progress::-moz-progress-bar { background:#36704c; }
+    #ll-course-preview .ll-passage {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+    #ll-course-preview .ll-passage button {min-width:44px;min-height:44px;border:0;background:transparent;font-size:13px;color:var(--ll-green)}
+    #ll-course-preview .ll-options {border:0;padding:0;margin:0;min-width:0}
+    #ll-course-preview .ll-options legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    #ll-course-preview .ll-options label {display:flex;align-items:baseline;gap:9px;min-height:46px;border:1px solid #9dae9d;border-radius:10px;margin:8px 0;padding:10px 12px}
+    #ll-course-preview .ll-options label:has(:checked) {background:var(--ll-soft);border-color:var(--ll-green)}
+    #ll-course-preview .ll-options input {accent-color:var(--ll-green)}
+    #ll-course-preview .ll-continue:disabled {opacity:.55}
+    #ll-course-preview :is(button,input,summary,h1) {scroll-margin-block:12px 76px}
     #ll-course-preview .ll-check-option { display:block; margin:10px 0; }
     #ll-course-preview .ll-check-option input { margin-right:10px; }
     @media(max-width:500px) { #ll-course-preview .ll-header { padding:18px; } #ll-course-preview .ll-main { padding:12px 18px 24px; } #ll-course-preview h1 { font-size:35px; } #ll-course-preview .ll-subject-grid { grid-template-columns:1fr; } #ll-course-preview .ll-subject { min-height:120px; } #ll-course-preview .ll-course { padding:16px; } #ll-course-preview .ll-search { flex-wrap:wrap; } #ll-course-preview .ll-search input { flex:1 1 170px; } }
   </style>
   <div class="ll-shell">
-    <header class="ll-header"><span class="ll-brand">LearnLoop</span><span class="ll-preview">Design preview · example progress</span></header>
+    <header class="ll-header"><span class="ll-brand">LearnLoop</span><span class="ll-preview">Design preview · sample data</span></header>
     <main class="ll-main"></main>
     <nav class="ll-nav" aria-label="Main menu"><button type="button" data-nav="study">Study</button><button type="button" data-nav="library" aria-current="page">Library</button><button type="button" data-nav="progress">Progress</button></nav>
   </div>
   <script>
   (()=>{
     const root=document.getElementById('ll-course-preview'),main=root.querySelector('.ll-main');
+    if(window===window.top)root.classList.add('ll-standalone');
     const subjects=[{id:'languages',name:'Languages',icon:'languages',hint:'Spanish and conversation'},{id:'industry',name:'Industry',icon:'factory',hint:'Projects, systems and operations'},{id:'technology',name:'Technology',icon:'shield-check',hint:'Digital safety and computing'}];
-    const courses=[{id:'spanish',subject:'languages',title:'B1 Spanish',subtitle:'Conversaciones en Colombia',sections:['Conocernos en Bogotá','Rutinas y cambios','Salud y ejercicio','Dinero, ahorro e inversión','Reuniones y proyectos','Emociones y relaciones','Recuerdos y anécdotas','Compras y comida','Viajes y transporte','Vivienda y convivencia','Invitaciones y planes','Aprender y mirar al futuro'],items:36,total:144,covered:7,recall:0},{id:'datacenters',subject:'industry',title:'How data center projects work',subtitle:'Understand the flow from site to operations',sections:['The project lifecycle','Power and site readiness','Design and physical systems','Who does what','Procurement and construction','Commissioning and handover','Airflow and cooling'],items:28,total:112,covered:0,recall:0},{id:'cyber',subject:'technology',title:'Cybersecurity',subtitle:'Everyday digital safety',sections:['Accounts and identity','Messages and phishing','Devices and updates','Data and recovery'],items:12,total:48,covered:0,recall:0}];
-    const defaults={page:'lesson',subject:'languages',course:'spanish',section:0,query:'',favorites:false,stars:['spanish'],step:7,checked:false,choice:'',positions:{spanish:{section:0,step:7}},lessonEntry:'Resumed',lessonView:'matches'};
+    const courses=[
+  {
+    "id": "spanish",
+    "subject": "languages",
+    "title": "B1 Spanish",
+    "subtitle": "Conversaciones en Colombia",
+    "items": 36,
+    "sections": [
+      "Conocernos en Bogotá",
+      "Rutinas y cambios",
+      "Salud y ejercicio",
+      "Dinero, ahorro e inversión",
+      "Reuniones y proyectos",
+      "Emociones y relaciones",
+      "Recuerdos y anécdotas",
+      "Compras y comida",
+      "Viajes y transporte",
+      "Vivienda y convivencia",
+      "Invitaciones y planes",
+      "Aprender y mirar al futuro"
+    ],
+    "total": 144,
+    "covered": 7,
+    "recall": 0,
+    "samples": [
+      {
+        "name": "Conocernos en Bogotá",
+        "activities": 12,
+        "title": "Una presentación",
+        "example": "Soy de Cali y vivo en Bogotá desde febrero.",
+        "note": "«Desde» introduce el momento en que empezó algo que continúa.",
+        "question": "Tu amiga llegó en marzo y sigue aquí. ¿Cómo lo cuenta?",
+        "options": [
+          "Vivo aquí desde marzo.",
+          "Me voy a mudar en marzo.",
+          "Viví aquí hasta marzo."
+        ],
+        "right": 0,
+        "source": "Conocernos en Bogotá · diálogo de LearnLoop",
+        "locator": "Una presentación"
+      },
+      {
+        "name": "Rutinas y cambios",
+        "activities": 12,
+        "title": "Un día normal",
+        "example": "Me levanto a las seis, desayuno y salgo de la casa a las siete.",
+        "note": "«Me levanto» indica quién se levanta. «Salgo» es la forma de «salir» con «yo».",
+        "question": "Tu horario se repite de lunes a viernes. ¿Cómo lo describes?",
+        "options": [
+          "Suelo salir a las siete.",
+          "Ayer salí a las siete por única vez.",
+          "Mañana voy a salir por primera vez."
+        ],
+        "right": 0,
+        "source": "Rutinas y cambios · diálogo de LearnLoop",
+        "locator": "Un día normal"
+      },
+      {
+        "name": "Salud y ejercicio",
+        "activities": 12,
+        "title": "Antes y ayer",
+        "example": "Antes nadaba los sábados. Ayer caminé media hora por el parque.",
+        "note": "«Nadaba» expresa una costumbre pasada. «Caminé» presenta una salida terminada.",
+        "question": "Jugabas fútbol cada viernes; ayer probaste otra actividad. ¿Cómo lo cuentas?",
+        "options": [
+          "Antes jugaba fútbol y ayer monté en bici.",
+          "Mañana jugaré fútbol y montaré en bici.",
+          "Sigo jugando fútbol todos los viernes sin cambiar."
+        ],
+        "right": 0,
+        "source": "Salud y ejercicio · diálogo de LearnLoop",
+        "locator": "Antes y ayer"
+      },
+      {
+        "name": "Dinero, ahorro e inversión",
+        "activities": 12,
+        "title": "Una meta de ahorro",
+        "example": "Estoy ahorrando para un curso. Ahora llevo almuerzo en vez de comprarlo todos los días.",
+        "note": "«Para» presenta la meta. «En vez de» introduce lo que sustituyes.",
+        "question": "Quieres explicar para qué guardas dinero. ¿Qué frase expresa la meta?",
+        "options": [
+          "Ahorro para visitar a mi familia.",
+          "Ayer pagué el recibo del agua.",
+          "Mi hermana me prestó su tarjeta."
+        ],
+        "right": 0,
+        "source": "Dinero, ahorro e inversión · diálogo de LearnLoop",
+        "locator": "Una meta de ahorro"
+      },
+      {
+        "name": "Reuniones y proyectos",
+        "activities": 12,
+        "title": "Dar un avance",
+        "example": "Ayer terminamos el informe, pero todavía falta revisar las cifras.",
+        "note": "«Ya» señala que algo se completó. «Todavía falta» señala trabajo pendiente.",
+        "question": "La propuesta está lista y falta la firma. ¿Qué le dices al cliente?",
+        "options": [
+          "Ya tenemos la propuesta; solo falta firmarla.",
+          "Todavía no empezamos la propuesta.",
+          "Firmamos antes de preparar la propuesta."
+        ],
+        "right": 0,
+        "source": "Reuniones y proyectos · diálogo de LearnLoop",
+        "locator": "Dar un avance"
+      },
+      {
+        "name": "Emociones y relaciones",
+        "activities": 12,
+        "title": "Decir cómo te sentiste",
+        "example": "Me sentí confundido porque llegué al café y no encontré a nadie.",
+        "note": "«Me sentí» cuenta tu reacción en un momento concreto. Puedes cambiar el adjetivo al hablar de ti.",
+        "question": "Quieres explicar tu emoción sin acusar a nadie. ¿Qué dices?",
+        "options": [
+          "Me preocupé cuando no supe de ustedes.",
+          "Ustedes nunca piensan en nadie.",
+          "Lo hicieron para molestarme."
+        ],
+        "right": 0,
+        "source": "Emociones y relaciones · diálogo de LearnLoop",
+        "locator": "Decir cómo te sentiste"
+      },
+      {
+        "name": "Recuerdos y anécdotas",
+        "activities": 12,
+        "title": "Poner la escena",
+        "example": "Cuando era niña, pasaba las vacaciones en la finca de mis abuelos. Era pequeña y fresca.",
+        "note": "El imperfecto ayuda a pintar el escenario de un recuerdo.",
+        "question": "Quieres contar una costumbre de tu infancia. ¿Cómo empiezas?",
+        "options": [
+          "De niño iba al río cada verano.",
+          "Ayer fui al río por primera vez.",
+          "El próximo verano iré al río."
+        ],
+        "right": 0,
+        "source": "Recuerdos y anécdotas · diálogo de LearnLoop",
+        "locator": "Poner la escena"
+      },
+      {
+        "name": "Compras y comida",
+        "activities": 12,
+        "title": "Elegir en la plaza",
+        "example": "¿Me vende tres mangos maduros? Los necesito para el almuerzo de hoy.",
+        "note": "«Los» reemplaza a «los mangos». «Maduros» concuerda con el nombre en género y número.",
+        "question": "Necesitas aguacates para comer hoy. ¿Qué pides?",
+        "options": [
+          "¿Tiene dos aguacates maduros?",
+          "¿Tiene dos aguacates que maduren la otra semana?",
+          "¿Me guarda dos aguacates para el otro mes?"
+        ],
+        "right": 0,
+        "source": "Compras y comida · diálogo de LearnLoop",
+        "locator": "Elegir en la plaza"
+      },
+      {
+        "name": "Viajes y transporte",
+        "activities": 12,
+        "title": "Pedir indicaciones",
+        "example": "Disculpe, ¿dónde tomo el bus para el centro? ¿Hay algún letrero en la parada?",
+        "note": "«Disculpe» es una manera de iniciar una pregunta de usted a alguien que no conoces.",
+        "question": "No sabes dónde bajarte. ¿Qué pregunta te ayuda?",
+        "options": [
+          "¿En qué parada me bajo para ir al museo?",
+          "¿De qué color era el bus de ayer?",
+          "¿A qué hora cierran el museo?"
+        ],
+        "right": 0,
+        "source": "Viajes y transporte · diálogo de LearnLoop",
+        "locator": "Pedir indicaciones"
+      },
+      {
+        "name": "Vivienda y convivencia",
+        "activities": 12,
+        "title": "Buscar un lugar",
+        "example": "Busco un apartamento que tenga buena luz y quede cerca del trabajo para poder ir a pie.",
+        "note": "«Que tenga» y «que quede» expresan características de un lugar que todavía buscas.",
+        "question": "Todavía no encontraste apartamento. ¿Cómo expresas tu requisito?",
+        "options": [
+          "Necesito uno que tenga dos cuartos.",
+          "El que ya compré tiene dos cuartos.",
+          "Mi apartamento anterior tenía dos cuartos."
+        ],
+        "right": 0,
+        "source": "Vivienda y convivencia · diálogo de LearnLoop",
+        "locator": "Buscar un lugar"
+      },
+      {
+        "name": "Invitaciones y planes",
+        "activities": 12,
+        "title": "Proponer una salida",
+        "example": "¿Te animas a ir a la feria del libro el sábado? Nos podemos encontrar en la entrada.",
+        "note": "«¿Te animas a…?» es una invitación cercana. Después de «a» va un infinitivo.",
+        "question": "Quieres invitar a un amigo sin dar una orden. ¿Qué dices?",
+        "options": [
+          "¿Te animas a venir al concierto?",
+          "Tienes que venir al concierto.",
+          "Ya viniste al concierto."
+        ],
+        "right": 0,
+        "source": "Invitaciones y planes · diálogo de LearnLoop",
+        "locator": "Proponer una salida"
+      },
+      {
+        "name": "Aprender y mirar al futuro",
+        "activities": 12,
+        "title": "Contar una experiencia",
+        "example": "He practicado con vecinos del barrio. El martes pasado hablé con Marta en la tienda.",
+        "note": "«He practicado» resume una experiencia. «Hablé» la sitúa en un momento concreto del pasado.",
+        "question": "Quieres mencionar una conversación de ayer. ¿Qué frase la sitúa en ese momento?",
+        "options": [
+          "Ayer conversé con el portero.",
+          "Mañana conversaré con el portero.",
+          "Converso con el portero todos los días."
+        ],
+        "right": 0,
+        "source": "Aprender y mirar al futuro · diálogo de LearnLoop",
+        "locator": "Contar una experiencia"
+      }
+    ]
+  },
+  {
+    "id": "datacenters",
+    "subject": "industry",
+    "title": "How data center projects work",
+    "subtitle": "From site selection to operations",
+    "items": 28,
+    "sections": [
+      "Lifecycle and dependencies",
+      "Feasibility and enabling conditions",
+      "Physical systems and interfaces",
+      "Roles and handoffs",
+      "Design procurement and construction",
+      "Commissioning handover and operations",
+      "Air management · FEMP course companion"
+    ],
+    "total": 91,
+    "covered": 0,
+    "recall": 0,
+    "samples": [
+      {
+        "name": "Lifecycle and dependencies",
+        "activities": 13,
+        "title": "Lifecycle and dependencies",
+        "example": "Needs and feasibility → design → procurement/construction → verification → handover/operation. Decisions and evidence link the stages; changed assumptions can send work back.",
+        "note": "Each stage produces decisions, deliverables or evidence needed downstream.",
+        "question": "Which description best captures the route to an operating facility?",
+        "options": [
+          "Needs and feasibility feed design and delivery; verification and handover connect the result to operation, with feedback between stages.",
+          "Construction starts, then the owner defines performance needs.",
+          "Every stage finishes permanently before any other stage can begin."
+        ],
+        "right": 0,
+        "source": "EPA ENERGY STAR specification language for commercial new construction",
+        "locator": "Printed pages 2–5, pre-design through operation"
+      },
+      {
+        "name": "Feasibility and enabling conditions",
+        "activities": 13,
+        "title": "Feasibility and enabling conditions",
+        "example": "Check power access, network connectivity, the cooling approach and resource needs, expansion space, and the site's land-use or permitting context.",
+        "note": "A parcel must support the intended facility and its external dependencies.",
+        "question": "What is a useful first view of site suitability?",
+        "options": [
+          "Power, connectivity, cooling resources, expansion space and site constraints all need consideration.",
+          "Enough land means the main suitability question is settled.",
+          "Every data center requires exactly the same water and network arrangement."
+        ],
+        "right": 0,
+        "source": "DOE data centers for Tribal economic development FAQ",
+        "locator": "What makes a good site for a data center; How much land does a data center use"
+      },
+      {
+        "name": "Physical systems and interfaces",
+        "activities": 13,
+        "title": "Physical systems and interfaces",
+        "example": "The UPS supports continuity through short interruptions and power disturbances; a generator can support a longer loss of the normal supply when the designed backup arrangement takes over.",
+        "note": "They address related but different parts of power continuity.",
+        "question": "Which distinction between UPS and generator is useful at this level?",
+        "options": [
+          "UPS supports short interruptions and disturbances; designed generator backup can cover a longer normal-supply loss.",
+          "A UPS and generator have identical functions and transfer behavior.",
+          "A generator makes any short-interruption support unnecessary."
+        ],
+        "right": 0,
+        "source": "IBM What is a data center",
+        "locator": "Power supply and cable management"
+      },
+      {
+        "name": "Roles and handoffs",
+        "activities": 13,
+        "title": "Roles and handoffs",
+        "example": "The owner sets and accepts requirements; designers develop the solution; contractors deliver and document installation/testing; the commissioning provider coordinates verification against the agreed goals.",
+        "note": "Clear interfaces prevent responsibility from disappearing between organizations.",
+        "question": "Which role map is the most useful starting point?",
+        "options": [
+          "Owner: requirements and acceptance; designers: solution; contractors: delivery; commissioning provider: verification coordination.",
+          "The commissioning provider automatically designs and installs every system.",
+          "Once design begins, the owner no longer contributes requirements or acceptance."
+        ],
+        "right": 0,
+        "source": "WBDG roles and responsibilities in the commissioning process",
+        "locator": "The Commissioning Management Team; Architect; Engineer; Contractor/Construction Manager"
+      },
+      {
+        "name": "Design procurement and construction",
+        "activities": 13,
+        "title": "Design procurement and construction",
+        "example": "It presents proposed equipment or execution details for the required review against the project documents, helping turn design requirements into a coordinated delivery proposal.",
+        "note": "Product selection and fabrication details need a review interface.",
+        "question": "What is the purpose of a product-data or shop-drawing submittal?",
+        "options": [
+          "Present proposed delivery details for the required review against project requirements.",
+          "Automatically rewrite the contract without a separate change route.",
+          "Replace every design requirement with the supplier's normal product."
+        ],
+        "right": 0,
+        "source": "EJCDC shop drawings and submittals Part 1 definition purpose and necessity",
+        "locator": "What are and are not Submittals; discussion following contract-form definitions"
+      },
+      {
+        "name": "Commissioning handover and operations",
+        "activities": 13,
+        "title": "Commissioning handover and operations",
+        "example": "Whether the components interact correctly as the intended facility system under the agreed conditions.",
+        "note": "Interfaces and control responses can fail even when components work alone.",
+        "question": "All components pass individual start-up checks. What is still unproven?",
+        "options": [
+          "Their combined interactions and performance under the facility's intended conditions.",
+          "Individual passes establish the integrated system's performance.",
+          "No evidence of any component function exists yet."
+        ],
+        "right": 0,
+        "source": "Schneider Electric Data Center Projects Commissioning White Paper 148",
+        "locator": "Printed pages 2–3, Definition of commissioning and Figure 2"
+      },
+      {
+        "name": "Air management · FEMP course companion",
+        "activities": 13,
+        "title": "Air through a rack",
+        "example": "Cool supply air reaches the front inlet, passes through the equipment, and exits into the hot return path.",
+        "note": "",
+        "question": "Where should supply air enter a front-to-back server rack?",
+        "options": [
+          "The front inlet",
+          "The hot return path",
+          "The rear exhaust outlet"
+        ],
+        "right": 0,
+        "source": "U.S. Department of Energy · Best Practices Guide for Energy-Efficient Data Center Design",
+        "locator": "Chapter 4 · Air Management, including Figure 4-1"
+      }
+    ]
+  },
+  {
+    "id": "cyber",
+    "subject": "technology",
+    "title": "Cybersecurity",
+    "subtitle": "Everyday digital safety",
+    "items": 12,
+    "sections": [
+      "Protect accounts",
+      "Recognise suspicious messages",
+      "Keep devices current",
+      "Recover important files"
+    ],
+    "total": 40,
+    "covered": 0,
+    "recall": 0,
+    "samples": [
+      {
+        "name": "Protect accounts",
+        "activities": 10,
+        "title": "A separate password for email",
+        "example": "A leaked password from another service will not also open your email. Email often controls resets for other accounts.",
+        "note": "Protecting the recovery channel limits how far a single breach can spread.",
+        "question": "A shopping account password leaks. What helps keep the same leak from opening your email?",
+        "options": [
+          "Using a different password for email",
+          "Using the same password with a different username",
+          "Saving the shop’s sign-in page as a bookmark"
+        ],
+        "right": 0,
+        "source": "UK NCSC · Protect your accounts",
+        "locator": "Protect your accounts"
+      },
+      {
+        "name": "Recognise suspicious messages",
+        "activities": 10,
+        "title": "A parcel-fee text",
+        "example": "Leave the message link alone and check the order through the carrier’s known app or website.",
+        "note": "An independently opened service lets you check the claim without trusting the sender’s link.",
+        "question": "Where should you check whether the carrier really needs a payment?",
+        "options": [
+          "In the carrier’s app you open yourself",
+          "In the payment form linked in the text",
+          "In a reply to the number that sent the text"
+        ],
+        "right": 0,
+        "source": "The Open University · Cyber security attacks and phishing",
+        "locator": "Cyber security attacks and phishing"
+      },
+      {
+        "name": "Keep devices current",
+        "activities": 10,
+        "title": "Updates from the vendor",
+        "example": "An update can fix known weaknesses in the installed software. Apply it through the device or vendor’s normal update channel.",
+        "note": "Security fixes matter even when the update adds no visible features.",
+        "question": "Why install a security update?",
+        "options": [
+          "It can fix a known weakness in installed software",
+          "It creates a backup of all personal files",
+          "It verifies the identity of future email senders"
+        ],
+        "right": 0,
+        "source": "UK NCSC · Protect your devices",
+        "locator": "Protect your devices"
+      },
+      {
+        "name": "Recover important files",
+        "activities": 10,
+        "title": "A backup you can reach",
+        "example": "Keep a separate backup you can access from another device and check that it contains the photos.",
+        "note": "The backup and the way to access it must survive loss of the original device.",
+        "question": "Which copy can help you recover photos after losing the phone?",
+        "options": [
+          "A separate backup accessible from another device",
+          "A second album on the same phone",
+          "A shortcut to the photos on the phone"
+        ],
+        "right": 0,
+        "source": "UK NCSC · Protect your data",
+        "locator": "Protect your data"
+      }
+    ]
+  }
+];
+    const translations=new Map([
+  [
+    "Soy de Cali y vivo en Bogotá desde febrero.",
+    "I’m from Cali and I’ve lived in Bogotá since February."
+  ],
+  [
+    "«Desde» introduce el momento en que empezó algo que continúa.",
+    "Desde introduces the starting point of something that is still going on."
+  ],
+  [
+    "Tu amiga llegó en marzo y sigue aquí. ¿Cómo lo cuenta?",
+    "Your friend arrived in March and is still here. How does she put it?"
+  ],
+  [
+    "Tu amiga llegó en marzo y sigue aquí.",
+    "Your friend arrived in March and is still here."
+  ],
+  [
+    "¿Cómo lo cuenta?",
+    "How does she put it?"
+  ],
+  [
+    "¿Qué dices?",
+    "What do you say?"
+  ],
+  [
+    "Me levanto a las seis, desayuno y salgo de la casa a las siete.",
+    "I get up at six, have breakfast, and leave home at seven."
+  ],
+  [
+    "«Me levanto» indica quién se levanta. «Salgo» es la forma de «salir» con «yo».",
+    "Me levanto says who gets up. Salgo is the yo form of salir."
+  ],
+  [
+    "Tu horario se repite de lunes a viernes. ¿Cómo lo describes?",
+    "Your schedule repeats Monday through Friday. How do you describe it?"
+  ],
+  [
+    "Tu horario se repite de lunes a viernes.",
+    "Your schedule repeats Monday through Friday."
+  ],
+  [
+    "¿Cómo lo describes?",
+    "How do you describe it?"
+  ],
+  [
+    "Antes nadaba los sábados. Ayer caminé media hora por el parque.",
+    "I used to swim on Saturdays. Yesterday I walked through the park for half an hour."
+  ],
+  [
+    "«Nadaba» expresa una costumbre pasada. «Caminé» presenta una salida terminada.",
+    "Nadaba describes a past habit. Caminé presents one completed outing."
+  ],
+  [
+    "Jugabas fútbol cada viernes; ayer probaste otra actividad. ¿Cómo lo cuentas?",
+    "You used to play soccer every Friday; yesterday you tried a different activity. How do you say it?"
+  ],
+  [
+    "Jugabas fútbol cada viernes; ayer probaste otra actividad.",
+    "You used to play soccer every Friday; yesterday you tried a different activity."
+  ],
+  [
+    "¿Cómo lo cuentas?",
+    "How do you say it?"
+  ],
+  [
+    "Estoy ahorrando para un curso. Ahora llevo almuerzo en vez de comprarlo todos los días.",
+    "I’m saving for a course. Now I bring lunch instead of buying it every day."
+  ],
+  [
+    "«Para» presenta la meta. «En vez de» introduce lo que sustituyes.",
+    "Para introduces a goal. En vez de introduces what you’re replacing."
+  ],
+  [
+    "Quieres explicar para qué guardas dinero. ¿Qué frase expresa la meta?",
+    "You want to explain why you’re setting money aside. Which sentence gives your goal?"
+  ],
+  [
+    "Quieres explicar para qué guardas dinero.",
+    "You want to explain why you’re setting money aside."
+  ],
+  [
+    "¿Qué frase expresa la meta?",
+    "Which sentence gives your goal?"
+  ],
+  [
+    "Ayer terminamos el informe, pero todavía falta revisar las cifras.",
+    "We finished the report yesterday, but we still need to check the figures."
+  ],
+  [
+    "«Ya» señala que algo se completó. «Todavía falta» señala trabajo pendiente.",
+    "Ya signals that something is done. Todavía falta marks work that remains."
+  ],
+  [
+    "La propuesta está lista y falta la firma. ¿Qué le dices al cliente?",
+    "The proposal is ready and the signature is pending. What do you tell the client?"
+  ],
+  [
+    "La propuesta está lista y falta la firma.",
+    "The proposal is ready and the signature is pending."
+  ],
+  [
+    "¿Qué le dices al cliente?",
+    "What do you tell the client?"
+  ],
+  [
+    "Me sentí confundido porque llegué al café y no encontré a nadie.",
+    "I felt confused because I got to the café and no one was there."
+  ],
+  [
+    "«Me sentí» cuenta tu reacción en un momento concreto. Puedes cambiar el adjetivo al hablar de ti.",
+    "Me sentí gives your reaction at a particular moment. You can change the adjective to describe yourself."
+  ],
+  [
+    "Quieres explicar tu emoción sin acusar a nadie. ¿Qué dices?",
+    "You want to explain your emotion without accusing anyone. What do you say?"
+  ],
+  [
+    "Quieres explicar tu emoción sin acusar a nadie.",
+    "You want to explain your emotion without accusing anyone."
+  ],
+  [
+    "Cuando era niña, pasaba las vacaciones en la finca de mis abuelos. Era pequeña y fresca.",
+    "When I was little, I spent vacations at my grandparents’ farm. It was small and cool."
+  ],
+  [
+    "El imperfecto ayuda a pintar el escenario de un recuerdo.",
+    "The imperfect helps set the scene for a memory."
+  ],
+  [
+    "Quieres contar una costumbre de tu infancia. ¿Cómo empiezas?",
+    "You want to describe a childhood habit. How do you start?"
+  ],
+  [
+    "Quieres contar una costumbre de tu infancia.",
+    "You want to describe a childhood habit."
+  ],
+  [
+    "¿Cómo empiezas?",
+    "How do you start?"
+  ],
+  [
+    "¿Me vende tres mangos maduros? Los necesito para el almuerzo de hoy.",
+    "Could you sell me three ripe mangoes? I need them for lunch today."
+  ],
+  [
+    "«Los» reemplaza a «los mangos». «Maduros» concuerda con el nombre en género y número.",
+    "Los replaces los mangos. Maduros agrees with the noun in gender and number."
+  ],
+  [
+    "Necesitas aguacates para comer hoy. ¿Qué pides?",
+    "You need avocados to eat today. What do you ask for?"
+  ],
+  [
+    "Necesitas aguacates para comer hoy.",
+    "You need avocados to eat today."
+  ],
+  [
+    "¿Qué pides?",
+    "What do you ask for?"
+  ],
+  [
+    "Disculpe, ¿dónde tomo el bus para el centro? ¿Hay algún letrero en la parada?",
+    "Excuse me, where can I catch the bus downtown? Is there a sign at the stop?"
+  ],
+  [
+    "«Disculpe» es una manera de iniciar una pregunta de usted a alguien que no conoces.",
+    "Disculpe is a polite usted form for starting a question with someone you don’t know."
+  ],
+  [
+    "No sabes dónde bajarte. ¿Qué pregunta te ayuda?",
+    "You don’t know where to get off. Which question helps?"
+  ],
+  [
+    "No sabes dónde bajarte.",
+    "You don’t know where to get off."
+  ],
+  [
+    "¿Qué pregunta te ayuda?",
+    "Which question helps?"
+  ],
+  [
+    "Busco un apartamento que tenga buena luz y quede cerca del trabajo para poder ir a pie.",
+    "I’m looking for an apartment with good light that’s near work so I can walk there."
+  ],
+  [
+    "«Que tenga» y «que quede» expresan características de un lugar que todavía buscas.",
+    "Que tenga and que quede express qualities of a place you’re still looking for."
+  ],
+  [
+    "Todavía no encontraste apartamento. ¿Cómo expresas tu requisito?",
+    "You haven’t found an apartment yet. How do you state your requirement?"
+  ],
+  [
+    "Todavía no encontraste apartamento.",
+    "You haven’t found an apartment yet."
+  ],
+  [
+    "¿Cómo expresas tu requisito?",
+    "How do you state your requirement?"
+  ],
+  [
+    "¿Te animas a ir a la feria del libro el sábado? Nos podemos encontrar en la entrada.",
+    "Would you like to go to the book fair on Saturday? We can meet at the entrance."
+  ],
+  [
+    "«¿Te animas a…?» es una invitación cercana. Después de «a» va un infinitivo.",
+    "¿Te animas a…? is a friendly invitation. Use an infinitive after a."
+  ],
+  [
+    "Quieres invitar a un amigo sin dar una orden. ¿Qué dices?",
+    "You want to invite a friend without giving an order. What do you say?"
+  ],
+  [
+    "Quieres invitar a un amigo sin dar una orden.",
+    "You want to invite a friend without giving an order."
+  ],
+  [
+    "He practicado con vecinos del barrio. El martes pasado hablé con Marta en la tienda.",
+    "I’ve practiced with neighbors. Last Tuesday I spoke to Marta at the store."
+  ],
+  [
+    "«He practicado» resume una experiencia. «Hablé» la sitúa en un momento concreto del pasado.",
+    "He practicado sums up an experience. Hablé places an event at a specific past moment."
+  ],
+  [
+    "Quieres mencionar una conversación de ayer. ¿Qué frase la sitúa en ese momento?",
+    "You want to mention a conversation from yesterday. Which sentence places it at that time?"
+  ],
+  [
+    "Quieres mencionar una conversación de ayer.",
+    "You want to mention a conversation from yesterday."
+  ],
+  [
+    "¿Qué frase la sitúa en ese momento?",
+    "Which sentence places it at that time?"
+  ]
+]);
+    const initial={page:'lesson',subject:'languages',course:'spanish',section:0,query:'',favorites:false,stars:['spanish'],
+      positions:{spanish:{section:0}}, drafts:{'spanish/0':{step:7,view:'matches',choice:null,checked:true}}};
     const old=window.openai?.widgetState?.privateContent;
-    let state={...defaults,...(old&&old.version===1?old.state:{})};
-    const design={heading:'Subjects',layout:'Cards',continueOnLibrary:false,...(old&&old.version===1?old.design:{})};
+    let state=old?.version===2?old.state:structuredClone(initial);
+    const design={heading:'Subjects',layout:'Cards',continueOnLibrary:false,...(old?.version===2?old.design:{})};
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const course=()=>courses.find(c=>c.id===state.course)||courses[0];
     const subject=id=>subjects.find(s=>s.id===id)||subjects[0];
     const percent=c=>Math.round(100*c.covered/c.total);
     const started=c=>c.covered>0||!!state.positions?.[c.id];
-    function save(){window.openai?.setWidgetState({modelContent:{concept:'Library → Subjects → Courses → Sections',screen:state.page,subject:subject(state.subject).name,course:course().title,subjectHeading:design.heading,subjectLayout:design.layout,continueOnLibrary:design.continueOnLibrary},privateContent:{version:1,state,design}})?.catch(()=>{});}
-    function crumbs(c){return `<div class="ll-breadcrumb"><button data-nav="library">Library</button><span>›</span><button data-subject="${c.subject}">${esc(subject(c.subject).name)}</button><span>›</span><span>${esc(c.title)}</span></div>`;}
+    function save(){window.openai?.setWidgetState({modelContent:{concept:'Library → Subjects → Courses → Sections',screen:state.page,subject:subject(state.subject).name,course:course().title,subjectHeading:design.heading,subjectLayout:design.layout,continueOnLibrary:design.continueOnLibrary},privateContent:{version:2,state,design}})?.catch(()=>{});}
+    const draftFor=(c,index)=>state.drafts[c.id+'/'+index];
+    const lesson=()=>draftFor(course(),state.section);
+    function openLesson(id,index){
+      state.course=id;
+      const c=course();
+      state.subject=c.subject;
+      state.section=index??state.positions[id]?.section??0;
+      state.positions[id]={section:state.section};
+      const key=id+'/'+state.section;
+      state.drafts[key]??={view:'reading',step:0,checked:false,choice:null};
+      state.page='lesson';
+    }
+    function crumbs(c){
+      const last=state.page==='lesson'?'<button data-course="'+c.id+'">'+esc(c.title)+'</button>':'<span aria-current="page">'+esc(c.title)+'</span>';
+      return '<nav aria-label="Breadcrumb" class="ll-breadcrumb"><button data-nav="library">Library</button><span aria-hidden="true">›</span><button data-subject="'+c.subject+'">'+esc(subject(c.subject).name)+'</button><span aria-hidden="true">›</span>'+last+'</nav>';
+    }
+    function sectionRow(c,name,index){
+      const saved=draftFor(c,index),count=c.id==='spanish'&&index===0?7:0,total=c.samples[index].activities;
+      return `<button class="ll-section" data-section="${index}"><span class="ll-section-title"><strong>${esc(name)}</strong><span>${Math.round(count*100/total)}%</span></span><progress value="${count}" max="${total}" aria-label="Activity coverage"></progress><span class="ll-section-title"><small>${count} of ${total} activities covered</small><span class="ll-end">${saved?'Resume':'Start'} ›</span></span></button>`;
+    }
+    function passage(text,part,tag='p'){
+      if(!translations.has(text))return '<'+tag+'>'+esc(text)+'</'+tag+'>';
+      return '<div class="ll-passage"><'+tag+' id="ll-'+part+'"><span lang="es">'+esc(text)+'</span><span lang="en" hidden>'+esc(translations.get(text))+'</span></'+tag+'><button data-translate="'+part+'" aria-controls="ll-'+part+'" aria-label="English translation for '+part+'" aria-pressed="false">EN</button></div>';
+    }
     function meter(c){return `<div class="ll-meter" role="progressbar" aria-label="Activities covered" aria-valuemin="0" aria-valuemax="${c.total}" aria-valuenow="${c.covered}"><span style="width:${percent(c)}%"></span></div><p class="ll-meta">${percent(c)}% covered · ${c.covered} of ${c.total} activities</p>`;}
-    function card(c,progress=false){return `<article class="ll-course"><div class="ll-course-head"><div><p class="ll-eyebrow ll-muted">${esc(subject(c.subject).name)} · ${c.sections.length} sections</p><button class="ll-title-button" data-course="${c.id}">${esc(c.title)}</button></div><button class="ll-star" data-star="${c.id}" aria-label="${state.stars.includes(c.id)?'Unstar':'Star'} ${esc(c.title)}" aria-pressed="${state.stars.includes(c.id)}">${state.stars.includes(c.id)?'★':'☆'}</button></div><p class="ll-muted">${esc(c.subtitle)}</p>${started(c)?meter(c):'<p class="ll-meta">Not started</p>'}${progress?`<p class="ll-meta">Unaided recall: ${c.recall} of ${c.items} ideas<br>Last section: ${esc(c.sections[state.positions?.[c.id]?.section??0])} · activity ${(state.positions?.[c.id]?.step??0)+1} of 12</p>`:''}<div class="ll-actions ll-card-actions"><button class="ll-button ll-primary" data-start="${c.id}">${started(c)?'Resume':'Start course'} →</button><button class="ll-button" data-course="${c.id}">View sections</button></div></article>`;}
+    function card(c,progress=false){return `<article class="ll-course"><div class="ll-course-head"><div><p class="ll-eyebrow ll-muted">${esc(subject(c.subject).name)} · ${c.sections.length} sections</p><button class="ll-title-button" data-course="${c.id}">${esc(c.title)}</button></div><button class="ll-star" data-star="${c.id}" aria-label="${state.stars.includes(c.id)?'Unstar':'Star'} ${esc(c.title)}" aria-pressed="${state.stars.includes(c.id)}">${state.stars.includes(c.id)?'★':'☆'}</button></div><p class="ll-muted">${esc(c.subtitle)}</p>${started(c)?meter(c):'<p class="ll-meta">Not started</p>'}${progress?`<p class="ll-meta">Unaided recall: ${c.recall} of ${c.items} ideas<br>Last section: ${esc(c.sections[state.positions?.[c.id]?.section??0])} · activity ${(draftFor(c,state.positions[c.id].section)?.step??0)+1} of ${c.samples[state.positions[c.id].section].activities}</p>`:''}<div class="ll-actions ll-card-actions"><button class="ll-button ll-primary" data-start="${c.id}">${started(c)?'Resume':'Start course'} →</button><button class="ll-button" data-course="${c.id}">View sections</button></div></article>`;}
     function tools(){return '<details class="ll-tools"><summary>Library tools</summary><div class="ll-tool-links"><button class="ll-link" data-tool="Items & sources">Items & sources</button><button class="ll-link" data-tool="Add material">Add material</button><button class="ll-link" data-tool="Import, backup & account">Import, backup & account</button></div></details>';}
     function render(){
       const c=course();let html='';
@@ -109,29 +825,37 @@
       }else if(state.page==='subject'){
         html=`<div class="ll-breadcrumb"><button data-nav="library">Library</button><span>›</span><span>${esc(subject(state.subject).name)}</span></div><p class="ll-eyebrow">Courses</p><h1>${esc(subject(state.subject).name)}</h1>${courses.filter(c=>c.subject===state.subject).map(c=>card(c)).join('')}`;
       }else if(state.page==='course'){
-        html=`${crumbs(c)}<p class="ll-eyebrow">${esc(c.subtitle)}</p><h1>${esc(c.title)}</h1>${meter(c)}<p class="ll-meta">Unaided recall: ${c.recall} of ${c.items} ideas</p><div class="ll-actions ll-card-actions"><button class="ll-button ll-primary" data-start="${c.id}">${started(c)?'Resume':'Start course'} →</button></div><h2>Sections</h2>${c.sections.map((s,i)=>`<button class="ll-section" data-section="${i}"><span><strong>${i+1}. ${esc(s)}</strong><small>${i===0&&c.covered>0?'7 of 12 activities covered · recall pending':i===(state.positions?.[c.id]?.section??-1)?'In progress · saved place':'Not started'}</small></span><span class="ll-end">${i===(state.positions?.[c.id]?.section??-1)?'Resume':'Start'} ›</span></button>`).join('')}`;
+        html=`<p class="ll-eyebrow">${esc(c.subtitle)}</p><h1>${esc(c.title)}</h1>${meter(c)}<p class="ll-meta">Unaided recall: ${c.recall} of ${c.items} ideas</p><div class="ll-actions ll-card-actions"><button class="ll-button ll-primary" data-start="${c.id}">${started(c)?'Resume':'Start course'} →</button></div><h2>Sections</h2>${c.sections.map((name,i)=>sectionRow(c,name,i)).join('')}`;
       }else if(state.page==='progress'){
         const active=courses.filter(started);html=`<p class="ll-eyebrow">Your learning</p><h1>Progress</h1><p class="ll-muted">Pick up a course you have already started.</p>${active.map(c=>card(c,true)).join('')||'<p>Start a course from your Library to see it here.</p>'}`;
       }else if(state.page==='study'){
         html=`<p class="ll-eyebrow">Your next session</p><h1>Study</h1><h2>Continue learning</h2>${courses.filter(started).map(c=>card(c)).join('')}<button class="ll-link" data-nav="library">Browse your Library →</button>`;
       }else if(state.page==='lesson'){
-        const spanish=c.id==='spanish',s=c.sections[state.section];
-        const yes='<span class="ll-result ll-correct" aria-label="Correct">✓</span>',no='<span class="ll-result ll-incorrect" aria-label="Incorrect">×</span>';
+        const sample=c.samples[state.section],s=sample.name,draft=lesson(),total=sample.activities;
+        const mark=ok=>'<svg class="ll-result '+(ok?'ll-correct':'ll-incorrect')+'" viewBox="0 0 24 24" role="img" aria-label="'+(ok?'Correct':'Incorrect')+'"><path d="'+(ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20')+'"/></svg>';
+        const yes=mark(true),no=mark(false);
+        const source='<details class="ll-source"><summary>Read the source</summary><strong>'+esc(sample.source)+'</strong><p>'+esc(sample.locator)+'</p><p>'+esc(sample.note)+'</p></details>';
+        const next='<button class="ll-button ll-primary ll-continue" data-next-lesson>Continue</button>';
         let content='';
-        if(spanish&&state.section===0&&state.lessonView==='matches'){
+        if(draft.view==='matches'){
           content=`<p class="ll-eyebrow"><strong>Practice feedback</strong></p><h1>Compare your matches.</h1><div class="ll-match"><strong>ser curioso</strong><div>andar en bicicleta ${no}</div><div>querer saber más ${yes}</div></div><div class="ll-match"><strong>estar de afán</strong><div>andar en bicicleta ${no}</div><div>tener prisa ${yes}</div></div><div class="ll-match"><strong>montar en bici</strong><div>tener prisa ${no}</div><div>andar en bicicleta ${yes}</div></div><div class="ll-example">Los domingos monto en bici. ¿Y a ti qué te gusta hacer?</div><details class="ll-source"><summary>Read the source</summary><p>Conocernos en Bogotá · Conversational examples</p><p>Ser curioso: querer saber más. Estar de afán: tener prisa. Montar en bici: andar en bicicleta.</p></details><button class="ll-button ll-primary ll-continue" data-next-lesson>Continue</button>`;
-        }else if(spanish&&state.section===0&&state.lessonView==='reading'){
-          content=`<p class="ll-eyebrow"><strong>Read & understand</strong></p><h1>How long have you lived here?</h1><p class="ll-reading">«Llevo dos años viviendo en Bogotá.»</p><p>Use <strong>llevar + a period of time + gerund</strong> for an activity that began in the past and continues now.</p><div class="ll-example">I have been living in Bogotá for two years.</div><button class="ll-button ll-primary ll-continue" data-next-lesson>Continue</button>`;
-        }else if(spanish&&state.section===0){
-          content=`<p class="ll-eyebrow"><strong>${state.checked?'Practice feedback':'Practice'}</strong></p><h1>${state.checked?'Compare your answer.':'What does it mean?'}</h1><p class="ll-reading">«Llevo dos años viviendo en Bogotá.»</p>${state.checked?`<p>${state.choice==='duration'?'I have lived in Bogotá for two years. '+yes:'I am moving to Bogotá in two years. '+no}</p>${state.choice!=='duration'?`<p>I have lived in Bogotá for two years. ${yes}</p>`:''}<div class="ll-example">The sentence describes an ongoing duration.</div><button class="ll-button ll-primary ll-continue" data-next-lesson>Continue</button>`:`<label class="ll-check-option"><input type="radio" name="meaning" value="duration" ${state.choice==='duration'?'checked':''}>I have lived in Bogotá for two years.</label><label class="ll-check-option"><input type="radio" name="meaning" value="future" ${state.choice==='future'?'checked':''}>I am moving to Bogotá in two years.</label><div class="ll-inline-status" role="status"></div><button class="ll-button ll-primary ll-continue" data-check>Check answer</button>`}`;
+        }else if(draft.view==='end'){
+          content='<p class="ll-eyebrow">Navigation preview</p><h1>End of this sample.</h1><button class="ll-button ll-primary ll-continue" data-course="'+c.id+'">View sections</button><button class="ll-link" data-replay>Try the sample again</button>';
+        }else if(draft.view==='reading'){
+          content='<p class="ll-eyebrow"><strong>Read the idea</strong></p><h1>'+esc(sample.title)+'</h1>'+passage(sample.example,'example')+passage(sample.note,'explanation')+source+next;
+        }else if(draft.checked){
+          const ok=draft.choice===sample.right;
+          content='<p class="ll-eyebrow"><strong>Practice feedback</strong></p><h1>'+(ok?'That’s right.':'Take another look.')+mark(ok)+'</h1><p>Your choice · '+esc(sample.options[draft.choice])+'</p>'+(ok?'':'<p>Correct choice · '+esc(sample.options[sample.right])+yes+'</p>')+'<div class="ll-example">'+esc(sample.example)+'</div>'+source+next;
         }else{
-          content=`<p class="ll-eyebrow"><strong>Read & understand</strong></p><h1>${esc(s)}</h1><p class="ll-reading">The existing reading and practice cards stay here.</p><p class="ll-meta">${state.lessonEntry} · Section ${state.section+1}</p><button class="ll-button ll-primary ll-continue" data-course="${c.id}">Continue</button>`;
+          const split=sample.question.indexOf(' ¿'),context=sample.question.slice(0,split),question=sample.question.slice(split+1);
+          const prompt=split>=0&&translations.has(context)?passage(context,'context')+passage(question,'question','h1'):passage(sample.question,'question','h1');
+          content='<p class="ll-eyebrow"><strong>Choose an answer</strong></p>'+prompt+'<fieldset class="ll-options"><legend>Choose one</legend>'+sample.options.map((option,i)=>'<label><input type="radio" name="meaning" value="'+i+'" '+(draft.choice===i?'checked':'')+'>'+esc(option)+'</label>').join('')+'</fieldset><button class="ll-button ll-primary ll-continue" data-check '+(draft.choice===null?'disabled':'')+'>Check answer</button>';
         }
-        html=`<article class="ll-lesson-card"><div class="ll-lesson-top"><p class="ll-meta">${esc(c.title)} / ${esc(s)} · ${state.step+1} of 12</p><button class="ll-all-sections" data-course="${c.id}">All sections</button></div><progress class="ll-lesson-progress" aria-label="Section activity progress" aria-valuetext="${state.step} of 12 activities advanced" value="${state.step}" max="12">${state.step} of 12</progress>${content}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
+        html=`<article class="ll-lesson-card"><div class="ll-lesson-top"><p class="ll-meta">${esc(c.title)} / ${esc(s)} · ${draft.step+1} of ${total}</p><button class="ll-all-sections" data-course="${c.id}">All sections</button></div><progress class="ll-lesson-progress" aria-label="Section activity progress" aria-valuetext="${draft.step} of ${total} activities advanced" value="${draft.step}" max="${total}">${draft.step} of ${total}</progress>${content}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
       }else if(state.page==='tool'){
         html=`<div class="ll-breadcrumb"><button data-nav="library">‹ Library</button></div><p class="ll-eyebrow">Library tools</p><h1>${esc(state.tool||'Library tools')}</h1><p>The existing ${esc((state.tool||'library').toLowerCase())} workflow remains accessible here.</p><p class="ll-meta ll-muted">Navigation preview only.</p>`;
       }
-      if(state.page==='course')html=`<article class="ll-lesson-card">${html.replace(crumbs(c),'')}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
+      if(state.page==='course')html=`<article class="ll-lesson-card">${html}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
       main.innerHTML=html;
       const active=['subject','course','tool'].includes(state.page)?'library':state.page==='lesson'?'study':state.page;
       root.querySelectorAll('[data-nav]').forEach(b=>{if(b.closest('.ll-nav')){if(b.dataset.nav===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});
@@ -139,22 +863,50 @@
     }
     root.addEventListener('click',e=>{
       const b=e.target.closest('button');if(!b)return;
-      if(b.dataset.nav){state.page=b.dataset.nav;state.query='';state.favorites=false;}
+      if(b.dataset.nav){state.page=b.dataset.nav;}
       else if(b.dataset.subject){state.subject=b.dataset.subject;state.page='subject';}
       else if(b.dataset.course){state.course=b.dataset.course;state.subject=course().subject;state.page='course';}
-      else if(b.dataset.start){state.course=b.dataset.start;state.subject=course().subject;state.lessonEntry=started(course())?'Resumed':'Started';const position=state.positions?.[state.course]||{section:0,step:0};state.section=position.section;state.step=position.step;state.positions={...state.positions,[state.course]:position};state.page='lesson';state.checked=false;state.choice='';}
-      else if(b.dataset.section!==undefined){state.section=Number(b.dataset.section);state.step=state.section===0&&course().covered>0?7:0;state.positions={...state.positions,[state.course]:{section:state.section,step:state.step}};state.lessonEntry='Opened';state.page='lesson';state.checked=false;state.choice='';}
+      else if(b.dataset.start)openLesson(b.dataset.start);
+      else if(b.dataset.section!==undefined)openLesson(state.course,Number(b.dataset.section));
       else if(b.dataset.star){state.stars=state.stars.includes(b.dataset.star)?state.stars.filter(id=>id!==b.dataset.star):[...state.stars,b.dataset.star];}
       else if(b.hasAttribute('data-favorites'))state.favorites=!state.favorites;
       else if(b.dataset.tool){state.tool=b.dataset.tool;state.page='tool';}
-      else if(b.hasAttribute('data-next-lesson')){state.lessonView=state.lessonView==='matches'?'reading':state.lessonView==='reading'?'choice':'matches';state.step=(state.step+1)%12;state.checked=false;state.choice='';state.positions={...state.positions,[state.course]:{section:state.section,step:state.step}};}
-      else if(b.hasAttribute('data-check')){if(!state.choice){const status=main.querySelector('[role=status]');status.textContent='Choose a meaning first.';return;}state.checked=true;}
+      else if(b.dataset.translate){
+        const [es,en]=root.querySelector('#ll-'+b.dataset.translate).children;
+        es.hidden=!es.hidden;en.hidden=!es.hidden;b.textContent=es.hidden?'ES':'EN';
+        b.setAttribute('aria-pressed',String(es.hidden));return;
+      }else if(b.hasAttribute('data-replay')){
+        Object.assign(lesson(),{step:0,view:'reading',checked:false,choice:null});
+      }else if(b.hasAttribute('data-next-lesson')){
+        const draft=lesson();
+        if(draft.view==='choice'){draft.step++;draft.view='end';}
+        else {draft.step++;draft.view=draft.view==='matches'?'reading':'choice';draft.choice=null;draft.checked=false;}
+      }else if(b.hasAttribute('data-check'))lesson().checked=true;
       else return;
       render();save();
+      if(b.dataset.star||b.hasAttribute('data-favorites')){
+        const replacement=b.dataset.star?main.querySelector('[data-star="'+b.dataset.star+'"]'):null;
+        (replacement||main.querySelector('[data-favorites]'))?.focus();
+      }else if(b.classList.contains('ll-all-sections')){
+        main.querySelector('[data-section="'+state.section+'"]').focus();
+      }else{
+        const heading=main.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});root.scrollIntoView({block:'start'});
+      }
     });
-    root.addEventListener('input',e=>{if(e.target.matches('[type=search]')){state.query=e.target.value;const position=e.target.selectionStart;render();const input=main.querySelector('[type=search]');input.focus();if(input.type!=='search')input.setSelectionRange(position,position);save();}});
-    root.addEventListener('change',e=>{if(e.target.name==='meaning'){state.choice=e.target.value;state.checked=false;save();}});
-    window.addEventListener('openai:set_globals',e=>{const saved=e.detail?.globals?.widgetState?.privateContent;if(saved?.version===1){state={...defaults,...saved.state};render();}});
+    root.addEventListener('input',e=>{
+      if(e.target.type!=='search')return;
+      state.query=e.target.value;const caret=e.target.selectionStart;render();
+      const input=main.querySelector('[type=search]');input.focus({preventScroll:true});if(caret!==null)input.setSelectionRange(caret,caret);save();
+    });
+    root.addEventListener('change',e=>{
+      if(e.target.name!=='meaning')return;
+      lesson().choice=Number(e.target.value);main.querySelector('[data-check]').disabled=false;save();
+    });
+    window.addEventListener('openai:set_globals',e=>{
+      const saved=e.detail?.globals?.widgetState?.privateContent;
+      if(saved?.version!==2||JSON.stringify(saved.state)===JSON.stringify(state))return;
+      state=saved.state;Object.assign(design,saved.design);render();
+    });
     render();
     if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>{render();save();}});tweak.addSelect(design,'heading',{label:'Library heading',options:['Subjects','Fields of study']});tweak.addSelect(design,'layout',{label:'Subject layout',options:['Cards','Rows']});tweak.addToggle(design,'continueOnLibrary',{label:'Also show Continue learning in Library'});}
   })();

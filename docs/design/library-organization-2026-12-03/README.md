@@ -1,5 +1,20 @@
 # Library organization — navigation proposal, December 3
 
+## Independent design refinement for Sam
+
+The [interactive candidate](course-refinement.html) opens on matching feedback. Try **All sections** to see the stacked list and its activity bars. **Library → Languages** offers **Resume** and **View sections** side by side. **Progress → Resume** returns to the saved activity. The previous revision is pinned at `ad318ee2847d3ce42b5f533d289610b7201377fe`. The [original proposal](preview.html) is also available.
+
+| Observation at ad318ee | Change in this mockup | Independent check |
+| --- | --- | --- |
+| At 320 × 650 the opening menu ended at pixel 982, and at pixel 1577 on the section list. | Keep Study, Library and Progress at the bottom while scrolling. Use the live cream card width, typography, green action and text-sized result marks. | Screenshot inspection and bounds checks at 320 × 650, 390 × 840 and 1180 × 840. The opening and section-list menus reached the viewport bottom at each size. Metadata wrapped beside All sections without overlap. |
+| Opening a section again or resuming through Progress cleared the choice and its feedback. | Keep a separate example draft for each section and a last-visited section for each course. Retain the selected answer before Check and the checked answer afterward. | Left a choice, resumed it via Progress, checked it, visited another section and reopened the original with feedback intact. Verified correct and missed choices. |
+| Redrawing a page dropped keyboard focus onto the document. | Focus the new heading after navigation, the current row after All sections and the surviving control after an unstar. | Used Enter to open and check; Tab from the feedback heading reached Read the source and Enter expanded it. Paired actions stayed on one row at all three widths with at least 44px of height. |
+| Section rows lacked percentages, and the technical section labels and activity counts were illustrative. | Use section names, denominators and reading/choice excerpts from deployed source df475976. Show percent and count on each row. | Saw 58% (7/12) on the example section, 5% (7/144) for its course and 0/36 for unaided recall. Checking a choice kept the session meter at 9/12; Continue advanced it to 10. |
+
+The bar stays visible through feedback, including when returning to a checked answer. All section and course evidence here is fictional. The short sample uses a matching result, a reading and a choice to exercise navigation. The live authored sequence, saved drafts, delayed recall and scheduling rules remain requirements for any later implementation. Physical Android, assistive technology and host state across devices have not been tested.
+
+**Disposition.** Ready for Sam to try and decide on next-version adoption. Subject names and the optional Continue learning block on Library are still open. The default keeps that shortcut on Study and Progress. This revision changes the mockup and its review notes only.
+
 ## Progress-bar fidelity and Design Review handoff
 
 Sam explicitly requested retaining the progress bar, bringing this mockup as close as possible to the live app, then sending it to the existing Design Review chat for fine-tuning. Scope remains design refinement, not next-version implementation or deployment.
