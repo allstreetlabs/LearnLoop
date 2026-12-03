@@ -1,5 +1,10 @@
 # LearnLoop build handoff
 
+## Final immediate-before-write gates passed — December 3
+
+Final continuation source1382572a35f819d4eee625a282dcac6b00e3ca44, operatorSHAea41eabd8bd0f39040bb9d7b0d81ccc2427b520ec373f446558d5f0e14597bdd, passed17rehearsals. It adds a repeated old baseline after the initial backup, and refuses pin writes unless the app is inactive, its boot entry disabled, the backup timer paused, no backup active, and shared/runtime baselines unchanged. Core helper admission/boot fixes are the same as HQ-cleared5005df5. HQ turn01a23ba9 cleared that scoped source review; final stricter-only guard readback is requested. Intel turn01a23bae explicitly acknowledged FEC→86453a93 admission-only change with no active/queued helper/backup/service edits and conflict hold through recovery. Corrected v3operator, v3supplement manifest and helper candidate are staged/transfer-hash-verified, NOT executed. Both older entry points remain withdrawn. New actual cloud backup, D recovery and publication remain pending; current live source is still1ff42455.
+
+
 ## Corrected helper-chain and boot guards passed local recheck — December 3
 
 Corrected continuation source5005df518f39e649c817516d87cb66beaf96c4f1 (operatorSHA7fe8a3ae...) passed15rehearsals plus2helper-renderer checks. Tests now execute the actual pinned shared-helper admission function for old/old,new/new and both mixed pairs, verify actual119/138-file release manifests, refuse concurrent helper changes and block timer restart on broken admission. LearnLoop boot entry is disabled before the private upgrade; original enablement is restored only after successful attested publication, with reboot/original-disabled/partial-enable-failure coverage. Shared helper candidate86453a93... changes only the old-to-new adapter-admission digest; HQ/Connector capture behavior and backup schedule/drop-in remain unchanged. This necessarily supersedes the earlier expectation that the shared helper would stay unchanged. HQ source-review hold remains pending corrected readback. Old entrypoints remain withdrawn; no replacement apply command or live switch has run.
