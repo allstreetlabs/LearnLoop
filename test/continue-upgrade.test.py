@@ -105,6 +105,10 @@ class UpgradeChecks(unittest.TestCase):
   f=self.fixture();n=f.n;f.apply();prior=n.rows(n.DATA);calls=len(f.calls)
   with self.assertRaises(ValueError):f.apply()
   self.assertEqual(n.rows(n.DATA),prior);self.assertEqual(len(f.calls),calls)
+ def test_active_backup_blocks_all_release_pin_writes(self):
+  f=self.fixture();n=f.n;f.apply();prior=[n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.CURRENT.resolve()];f.services['asl-hq-encrypted-backup.service']='active'
+  with self.assertRaisesRegex(ValueError,'Backup is active'):n.switch_files()
+  self.assertEqual([n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.CURRENT.resolve()],prior)
  def test_backup_requires_new_invocation_and_unique_snapshot(self):
   f=self.fixture();n=f.n;n.prop=lambda unit,key:'1'*32 if key=='InvocationID' else 'success' if key=='Result' else '0'
   with self.assertRaisesRegex(ValueError,'invocation'):n.combined_backup()

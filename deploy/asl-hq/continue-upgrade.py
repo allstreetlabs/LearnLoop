@@ -159,6 +159,7 @@ def combined_backup():
  return {'invocation':invocation,'snapshot':snapshots[0]}
 
 def switch_files():
+ if state('asl-hq-encrypted-backup.service')!='inactive':raise ValueError('Backup is active; no release-pin writes')
  # Each write compares exact old/new bytes, preserving any unrecognized concurrent edit.
  protected(RELEASE)
  for target,new,oldsha,newsha in [(UNIT,ROOT/'learnloop.service',OLD_UNIT,NEW_UNIT),(ADAPTER,ROOT/'learnloop-backup.py',OLD_ADAPTER,NEW_ADAPTER)]:
