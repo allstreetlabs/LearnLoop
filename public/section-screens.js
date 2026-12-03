@@ -104,7 +104,8 @@ export function studyView(lib,r,draft,sources,dueCount=0){
  const skip=cmd('Skip for now','skip','minor');
  if(result){
   const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
-  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':'<div class="answer-box">'+esc(c.answer)+'</div>'+sources(c).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
+  const gapAnswer=step.kind==='exercise'&&ex?.kind==='cloze'?'<strong>'+esc(clozeParts(ex.template).answer)+'</strong><br>':'';
+  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':'<div class="answer-box">'+gapAnswer+esc(c.answer)+'</div>'+sources(c).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
  }
  let body='';
  if(step.kind==='read'){

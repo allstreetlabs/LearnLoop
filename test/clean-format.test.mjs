@@ -66,5 +66,5 @@ test('gap self-check asks about the supplied gap, and remains practice without r
  assert.match(html,/I supplied the missing word or phrase before checking/);assert.equal((html.match(/data-lesson-point=/g)||[]).length,1);
  assert(!html.includes('Indica qué buscas.'));
  action(l,{command:'check',sessionId:r.id,sessionVersion:r.version,rating:'Good',method:'typed',missed:[]});
- assert.equal(r.results.at(-1).outcome,'matched');assert.deepEqual(l.items,before);assert.equal(l.events.filter(e=>e.kind==='recall').length,0);validateBackup(makeBackup(l));
+ assert.match(studyView(l,r,{},()=>''),/<strong>dé<\/strong>/);assert.equal(r.results.at(-1).outcome,'matched');assert.deepEqual(l.items,before);assert.equal(l.events.filter(e=>e.kind==='recall').length,0);validateBackup(makeBackup(l));
 });
