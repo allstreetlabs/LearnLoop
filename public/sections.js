@@ -4,6 +4,11 @@ const content=i=>i.revisions.at(-1);
 export function sections(lib){
   return lib.sets.map(set=>({...set,sections:[...new Set(lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order).map(i=>content(i).section||'My notes'))].map(title=>({id:JSON.stringify([set.id,title]),setId:set.id,title,items:lib.items.filter(i=>i.setId===set.id&&(content(i).section||'My notes')===title).sort((a,b)=>a.order-b.order)}))}));
 }
+const courseTitle=value=>String(value??'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('en').trim().replace(/\s+/g,' ');
+export function courseShelf(lib,{query='',favoritesOnly=false}={}){
+ const title=courseTitle(query);
+ return sections(lib).filter(course=>(!favoritesOnly||course.favorite===true)&&courseTitle(course.title).includes(title));
+}
 export function findSection(lib,id){return sections(lib).flatMap(m=>m.sections).find(s=>s.id===id);}
 export function extraFor(item){
   const c=content(item);

@@ -1,5 +1,11 @@
 # LearnLoop build handoff
 
+## Local course browsing prototype — December 2
+
+Sam’s complete-local-app exploration now has course-title search, favorite stars and an All courses / Favorites filter on the real Sections shelf. Library item search and all normal menus remain. Favorites are optional per-account learning-set metadata; no SQL migration/reseed, learning events or schedule changes. Title/query filters do not share state across accounts. Palettes unchanged.
+
+62/62 tests and all 19 package syntax checks passed on D, with normal browser checks for title search, keyboard star/filter, reload persistence, empty recovery, independent Library search, 17-second focus/selection retention and 320px/390px layout. The owning synthetic preview is stopped. See docs/reviews/course-shelf-local-2026-12-02.md for run/compatibility notes. Design Review owns the separately prepared course material and interaction recheck. This is local prototype scope; production adoption and deployment remain separate. Source revision will be pinned after commit.
+
 ## Independent recheck passed — December 2
 
 Design Review independently passed all five selected findings on application bc101f0e9ad2179c33ac0a6914e4a6186aa8da37 against approved demo 8e2c169. Evidence is pinned at 78d982c497b29ffa53201765d1bc505d02c60b79 in docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/REVIEW.md, December 2 independent recheck entry. The lane verified latest cross-round progress/weakness, rapid keyboard editing/submission/focus, section quick review and saved drafts/history, shelf goals/percentage, and visible SVG marks in the light theme. Correct orders have one list. Independently: 58/58 tests, 19 package syntax checks, individual matching and two-set due recall passed.

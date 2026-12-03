@@ -55,6 +55,7 @@ let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
 let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
 let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={},lessonFocusAfterRender='';
+let shelfQuery='',favoritesOnly=false,shelfFocusAfterRender='';
 function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
 async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
 async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
@@ -65,6 +66,7 @@ let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=fal
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('learnloop-account'):null;
 function lockHosted(){
   accountGeneration++;
+  shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';
   lessonSessionId='';lessonDraft={};lessonDraftKey='';setDraft={};
   hostedUnlocked=false;
   connected=false;authNeeded=true;lib=null;pending=[];practice=null;drill=null;formValue=null;paceDraft=null;backupText='';importDraft='';preview=null;view='today';
@@ -111,7 +113,7 @@ async function activateProfile(input){
   ownerId=result.library.ownerId;profile=result.profile;
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
-  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
+  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
   await accept(result);await sync();await loadLessonDraft();render(true);
 }
 function status(i) {
@@ -260,14 +262,16 @@ function dataScreen() {
   return dataView({lib,profile,pending,connected,preview,fileMode,storagePersistent,backupText,importDraft,authMode});
 }
 function render(focus=false) {
+  const shelfInput=!focus&&view==='sections'&&document.activeElement?.id==='course-search'?{start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
   let content;
   if(authMode==='google'&&!lib)content=signInScreen();
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
   else if(!lib) content=`<div class="card hero"><p class="eyebrow">A little, remembered well</p><h1>Welcome to LearnLoop.</h1><p>Review an idea, check your understanding, then recall it in your own words.</p><button class="btn primary" data-do="open">Open local library →</button><p class="small muted section">24 source-linked starting items about how data center projects work. One personal library, saved on this computer.</p></div>`;
-  else content = view==='sections'?sectionsView(lib,sources):view==='progress'?progressView(lib):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
   app.innerHTML=shell(content);
   if(busy) app.querySelectorAll('button').forEach(b=>b.disabled=true);
   if(focus){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);}
+  else if(shelfInput){const input=app.querySelector('#course-search');if(input){input.focus({preventScroll:true});if(Number.isInteger(shelfInput.start))input.setSelectionRange(shelfInput.start,shelfInput.end);}}
 }
 async function startItem(i) {
   if(!available(i))throw new Error('This item is not available yet.');
@@ -309,6 +313,8 @@ app.addEventListener('click',async event=>{
     error='';
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
     if(b.dataset.nav){event.preventDefault();await navigate(b.dataset.nav);return;}
+    if(b.dataset.courseFilter){favoritesOnly=b.dataset.courseFilter==='favorites';render();app.querySelector('[data-course-filter="'+b.dataset.courseFilter+'"]')?.focus();return;}
+    if(b.dataset.favoriteSet){const set=lib.sets.find(s=>s.id===b.dataset.favoriteSet);if(!set)throw new Error('This course is no longer available. Refresh Sections.');busy=true;ownsBusy=true;await act('favoriteSet',{setId:set.id,favorite:set.favorite!==true});shelfFocusAfterRender=set.id;return;}
     if(b.dataset.filter){filter=b.dataset.filter;render();app.querySelector(`[data-filter="${filter}"]`)?.focus();return;}
     if(b.dataset.lessonSection){busy=true;ownsBusy=true;await beginLesson(b.dataset.lessonSection,b.dataset.lessonMode,b.dataset.restart==='true');return;}
     if(b.dataset.lessonResume){await chooseLesson(b.dataset.lessonResume);return;}
@@ -336,6 +342,8 @@ app.addEventListener('click',async event=>{
     if(b.dataset.rating){const p=practice,c=current(p.item);busy=true;ownsBusy=true;await act('recall',{rating:b.dataset.rating,method:p.method,missed:c.required_points.map((_,n)=>n).filter(n=>!p.points.has(n))},p.item,p.version,p.epoch);await save({[`attempt:${p.item.id}`]:null});sessionCount++;practice=null;await next(p.item.id);return;}
     if(b.dataset.resolve){busy=true;ownsBusy=true;await act('resolve',{conflictId:b.dataset.resolve,resolution:b.dataset.resolution},lib.items.find(i=>i.id===selected));render();return;}
     switch(b.dataset.do){
+      case 'clear-course-search':shelfQuery='';render();app.querySelector('#course-search')?.focus();break;
+      case 'reset-course-shelf':shelfQuery='';favoritesOnly=false;render();app.querySelector('#course-search')?.focus();break;
       case 'google-login':await rawSave({nextOfflineConsent:!!document.querySelector('#offline-consent')?.checked});window.location.assign('/auth/google/start');break;
       case 'signout':await keepAttempt();pending=await read('pending')||[];view='signout';render(true);break;
       case 'confirm-signout':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work before clearing this device.');busy=true;ownsBusy=true;await request('/api/logout',{});accountChannel?.postMessage('signed-out');lockHosted();await new Promise((resolve,reject)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error);}).catch(()=>{});window.location.replace('/');break;
@@ -373,11 +381,12 @@ app.addEventListener('click',async event=>{
       }
     }
   }catch(e){error=e.message;render();}
-  finally{if(ownsBusy){busy=false;render();if(lessonFocusAfterRender){app.querySelector(lessonFocusAfterRender==='feedback'?'.lesson-card .feedback':'#main')?.focus();lessonFocusAfterRender='';}}}
+  finally{if(ownsBusy){busy=false;render();if(lessonFocusAfterRender){app.querySelector(lessonFocusAfterRender==='feedback'?'.lesson-card .feedback':'#main')?.focus();lessonFocusAfterRender='';}if(shelfFocusAfterRender){(app.querySelector('[data-favorite-set="'+CSS.escape(shelfFocusAfterRender)+'"]')||app.querySelector('[data-course-filter="favorites"]'))?.focus();shelfFocusAfterRender='';}}}
 });
 app.addEventListener('input',async e=>{
   try{
-    if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;await keepLessonDraft();}
+    if(e.target.id==='course-search'){shelfQuery=e.target.value;render();}
+    else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;await keepLessonDraft();}
     else if(e.target.closest('#set-form')){setDraft=Object.fromEntries(new FormData(e.target.form));await save({setDraft});}
     else if(e.target.id==='gap-response'){drill.response=e.target.value;const b=app.querySelector('[data-do=check-extra]');if(b)b.disabled=!drill.response.trim();}
     else if(e.target.id==='pasted-json'){importDraft=e.target.value;preview=null;app.querySelector('[data-do=apply-file]')?.setAttribute('disabled','');}
