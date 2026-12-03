@@ -16,7 +16,7 @@ if(git('status','--porcelain'))throw new Error('Commit reviewed source/docs befo
 const r=relative(root,resolve(output));if(!r||(r!=='..'&&!r.startsWith('..'+sep)&&!isAbsolute(r)))throw new Error('Keep generated artifacts outside the source checkout.');
 const sourceCommit=git('rev-parse','HEAD'),stage=join(output,'app'),downloads=join(output,'dependency-archives');
 mkdirSync(stage,{recursive:true});mkdirSync(downloads);
-const exact=new Set(['server.mjs','package.json','pnpm-lock.yaml','scripts/assert-hosted-ready.mjs','scripts/prepare-recovery.mjs','scripts/capture-data.mjs']);
+const exact=new Set(['server.mjs','package.json','pnpm-lock.yaml','scripts/assert-hosted-ready.mjs','scripts/prepare-recovery.mjs','scripts/capture-data.mjs','scripts/provision-pilot-catalog.mjs']);
 const sourcePaths=git('ls-tree','-r','--name-only','HEAD').split('\n').filter(p=>exact.has(p)||['lib/','public/','content/','deploy/asl-hq/'].some(prefix=>p.startsWith(prefix)));
 for(const path of sourcePaths){if(path.includes('..')||path.endsWith('.sqlite')||path.includes('/.env'))throw new Error('Unexpected release path.');const dest=join(stage,path);mkdirSync(resolve(dest,'..'),{recursive:true});writeFileSync(dest,execFileSync('git',['show',`${sourceCommit}:${path}`],{cwd:root}));}
 const pkg=JSON.parse(readFileSync(join(stage,'package.json'),'utf8')),lock=readFileSync(join(stage,'pnpm-lock.yaml'),'utf8');

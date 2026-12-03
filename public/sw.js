@@ -1,5 +1,5 @@
-const CACHE = 'learnloop-ferry-guided-v2';
-const SHELL = ['/guided-content.js','/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'learnloop-ferry-b1-v1';
+const SHELL = ['/pilot-guidance.js','/guided-content.js','/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 // A new worker waits for existing tabs to close; never reload a live answer.
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

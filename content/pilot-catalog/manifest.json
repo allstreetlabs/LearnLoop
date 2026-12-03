@@ -1,0 +1,23 @@
+{
+  "schema": "learnloop.pilot-catalog/1",
+  "entries": [
+    {
+      "key": "data-center-air",
+      "version": 1,
+      "file": "data-center-air.json",
+      "sha256": "00c3c4ea2b346fd6eed3d90c9be83ded27bb8a9f461b8a3bcef64a954877ce0c"
+    },
+    {
+      "key": "cybersecurity",
+      "version": 1,
+      "file": "cybersecurity.json",
+      "sha256": "fae4e0eaadf3308127be82a98bdcf87926f57aa4fa92865cd13941e7a7a5a684"
+    },
+    {
+      "key": "spanish-b1",
+      "version": 1,
+      "file": "spanish-b1.json",
+      "sha256": "df7a8bc668506dc7b8b676a38544523d21cf16d15822afa1eb82b108875e6c33"
+    }
+  ]
+}

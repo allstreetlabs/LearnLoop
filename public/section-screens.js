@@ -1,3 +1,4 @@
+import {pilotPassages} from './pilot-guidance.js';
 import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints } from './sections.js';
 import { clozeParts } from './learning.js';
 
@@ -64,6 +65,13 @@ export function progressView(lib,dueCount=0){
  return '<div class="shelf">'+heading('Your library','Progress')+reviewDue+(practiced.length?'<p>'+total+' '+(total===1?'idea':'ideas')+' recalled without hints across '+practiced.length+' '+(practiced.length===1?'section.':'sections.')+'</p>'+practiced.map(({c,s})=>'<div class="progress-group"><small>'+compactTitle(c)+'</small>'+sectionRow(lib,s,true)+'</div>').join(''):'<p>Your first section will appear here as soon as you start it.</p>'+nav('Choose a section','sections','primary'))+disclosure('delayed','Recall after a day',delayed.length?'<p>'+delayed.filter(e=>e.rating!=='Again').length+' of '+delayed.length+' scheduled attempts recalled after at least 24 hours.</p>':'<p>No delayed checks yet. Return to Study when a scheduled review is due.</p>')+'</div>';
 }
 
+function answerReference(c,gap,sources){
+ const reference=gap?esc(gap.before)+'<strong>'+esc(gap.answer)+'</strong>'+esc(gap.after):esc(c.answer);
+ const source=sources(c);
+ const context=gap?source.replace('<summary>Read the source</summary>','<summary>Read the source</summary><p>Lesson example · '+esc(c.answer)+'</p>'):source;
+ return '<div class="answer-box">'+reference+'</div>'+context;
+}
+
 function feedback(step,c,ex,r,draft){
  if(r.outcome==='skipped') return heading('Saved for relearning','Skipped for now.');
  if(step.kind==='read')return heading('Reading','Ready to practise?');
@@ -104,8 +112,8 @@ export function studyView(lib,r,draft,sources,dueCount=0){
  const skip=cmd('Skip for now','skip','minor');
  if(result){
   const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
-  const gapAnswer=step.kind==='exercise'&&ex?.kind==='cloze'?'<strong>'+esc(clozeParts(ex.template).answer)+'</strong><br>':'';
-  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':'<div class="answer-box">'+gapAnswer+esc(c.answer)+'</div>'+sources(c).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
+  const gap=step.kind==='exercise'&&ex?.kind==='cloze'?clozeParts(ex.template):null;
+  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':answerReference(c,gap,sources).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
  }
  let body='';
  if(step.kind==='read'){
@@ -119,7 +127,7 @@ export function studyView(lib,r,draft,sources,dueCount=0){
  }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question)+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
  else {
   const gap=step.kind==='exercise'?clozeParts(ex.template):null,points=selfCheckPoints(step,c,ex);
-  if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+'<div class="answer-box">'+(gap?'<strong>'+esc(gap.answer)+'</strong><br>':'')+esc(c.answer)+'</div>'+sources(c)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
+  if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+answerReference(c,gap,sources)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
   else {
    const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
    const written=!!draft.response||writtenSteps(lib,r).has(step.id);
@@ -138,7 +146,7 @@ function orderedOptions(options,seed){
 }
 
 // Local, authored alternatives. Exact passage keys prevent a revised text from inheriting an old translation.
-const englishPassages = new Map([
+const englishPassages = new Map([...pilotPassages,
  ['No conoces todavía el hotel. Pide uno con recepción las 24 horas.','You don’t know the hotel yet. Ask for one with a 24-hour front desk.'],
  ['Ya conoces el hotel Sol. Explica a una amiga por qué lo recomiendas.','You already know the Hotel Sol. Explain to a friend why you recommend it.'],
  ['El único alojamiento disponible queda lejos. Negocia una alternativa sin perder el requisito del transporte.','The only available accommodation is far away. Negotiate an alternative while keeping your transportation requirement.'],

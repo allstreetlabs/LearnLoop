@@ -1,3 +1,4 @@
+import {pilotCards} from './pilot-guidance.js';
 const cards = {
   "No conoces todavía el hotel. Pide uno con recepción las 24 horas.": {
     "answer": "Busco un hotel que tenga recepción las veinticuatro horas.",
@@ -740,6 +741,6 @@ const cards = {
   }
 };
 export function guidedCard(c){
- const card=cards[c.prompt];
+ const card=cards[c.prompt]||pilotCards[c.prompt];
  return c.revision===1 && card?.answer===c.answer ? card : undefined;
 }

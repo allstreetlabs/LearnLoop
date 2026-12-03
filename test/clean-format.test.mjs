@@ -68,3 +68,24 @@ test('gap self-check asks about the supplied gap, and remains practice without r
  action(l,{command:'check',sessionId:r.id,sessionVersion:r.version,rating:'Good',method:'typed',missed:[]});
  assert.match(studyView(l,r,{},()=>''),/<strong>dé<\/strong>/);assert.equal(r.results.at(-1).outcome,'matched');assert.deepEqual(l.items,before);assert.equal(l.events.filter(e=>e.kind==='recall').length,0);validateBackup(makeBackup(l));
 });
+
+test('CF-01 reconstructs the authored gap sentence in comparison and correct/missed feedback, retaining the parent example only in source context',()=>{
+ for(const rating of ['Good','Again']){
+  const l=fixture(),s=sections(l).flatMap(c=>c.sections).find(s=>s.title==='Buscar alojamiento');
+  const begun=action(l,{command:'begin',sectionId:s.id}),r=l.lessonSessions.find(r=>r.id===begun.sessionId);
+  while(!(r.plan[r.cursor].kind==='exercise'&&extraFor(l.items.find(i=>i.id===r.plan[r.cursor].itemId))?.kind==='cloze')){
+   action(l,{command:'check',sessionId:r.id,sessionVersion:r.version,skip:true});action(l,{command:'continue',sessionId:r.id,sessionVersion:r.version});
+  }
+  const c=current(l.items.find(i=>i.id===r.plan[r.cursor].itemId)),source=()=>'<details><summary>Read the source</summary><a href="https://example.org/source">Source</a></details>';
+  const compare=studyView(l,r,{revealed:true,response:'SYNTHETIC gap',method:'typed',points:[]},source);
+  const before=structuredClone(l.items);
+  action(l,{command:'check',sessionId:r.id,sessionVersion:r.version,rating,method:'typed',missed:rating==='Good'?[]:[0]});
+  const feedback=studyView(l,r,{},source);
+  for(const html of [compare,feedback]){
+   assert.match(html,/<div class="answer-box">Quiero una habitación que <strong>dé<\/strong> al patio\.<\/div>/);
+   assert(!html.slice(html.indexOf('<div class="answer-box">'),html.indexOf('</div>',html.indexOf('<div class="answer-box">'))).includes(esc(c.answer)));
+   assert(html.slice(html.indexOf('<summary>Read the source</summary>')).includes('<p>Lesson example · '+esc(c.answer)+'</p>'));
+  }
+  assert.match(feedback,/Continue/);assert.deepEqual(l.items,before);assert.equal(l.events.filter(e=>e.kind==='recall').length,0);validateBackup(makeBackup(l));
+ }
+});
