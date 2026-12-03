@@ -191,6 +191,9 @@ def combined_backup():
 
 def switch_files():
  if state('asl-hq-encrypted-backup.service')!='inactive':raise ValueError('Backup is active; no release-pin writes')
+ if state('asl-hq-encrypted-backup.timer')!='inactive' or state('learnloop.service')!='inactive':raise ValueError('Expected stopped app and paused timer before release-pin writes')
+ check_boot('disabled')
+ for path,digest in UNCHANGED.items():verified(path,digest)
  # Each write compares exact old/new bytes, preserving any unrecognized concurrent edit.
  protected(RELEASE)
  for target,new,oldsha,newsha,mode in [(UNIT,ROOT/'learnloop.service',OLD_UNIT,NEW_UNIT,0o644),(ADAPTER,ROOT/'learnloop-backup.py',OLD_ADAPTER,NEW_ADAPTER,0o644),(HELPER,ROOT/'hq-scheduled-backup.py',OLD_HELPER,NEW_HELPER,0o600)]:
@@ -239,6 +242,7 @@ def apply_upgrade():
    with (ROOT/name).open('xb') as f:f.write(path.read_bytes())
    (ROOT/name).chmod(0o600)
   if (ROOT/'hq-scheduled-backup.py').read_bytes().replace(NEW_ADAPTER.encode(),OLD_ADAPTER.encode())!=HELPER.read_bytes():raise ValueError('Shared helper differs beyond one reviewed admission pin')
+  baseline(False)
   checkpoint(record,'disable-owned-boot-entry-until-attested-publication');record['bootDisabled']=True;write_json(ROOT/'upgrade-state.json',record);disable_own_boot(OLD_UNIT)
   checkpoint(record,'stop-only-learnloop-for-final-capture')
   record['timerPaused']=True;write_json(ROOT/'upgrade-state.json',record);run(['systemctl','stop','asl-hq-encrypted-backup.timer'])

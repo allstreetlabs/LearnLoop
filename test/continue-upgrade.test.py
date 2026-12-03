@@ -150,6 +150,16 @@ class UpgradeChecks(unittest.TestCase):
   f=self.fixture();n=f.n;f.apply();result=json.loads((n.ROOT/'deployment-result.json').read_text());n.ENV.write_bytes(b'CHANGED SYNTHETIC private configuration')
   with self.assertRaisesRegex(ValueError,'readiness'):n.publish(result['snapshot'],result['checkpointSha256'])
   self.assertEqual(f.services['learnloop.service'],'inactive')
+ def test_active_app_or_unpaused_timer_blocks_all_release_pin_writes(self):
+  f=self.fixture();n=f.n;f.apply();prior=[n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.HELPER.read_bytes(),n.CURRENT.resolve()]
+  with self.assertRaisesRegex(ValueError,'stopped app and paused timer'):n.switch_files()
+  f.services['asl-hq-encrypted-backup.timer']='inactive';f.services['learnloop.service']='active'
+  with self.assertRaisesRegex(ValueError,'stopped app and paused timer'):n.switch_files()
+  self.assertEqual([n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.HELPER.read_bytes(),n.CURRENT.resolve()],prior)
+ def test_shared_baseline_drift_is_refused_before_release_pin_writes(self):
+  f=self.fixture();n=f.n;f.apply();f.services['asl-hq-encrypted-backup.timer']='inactive';n.CADDY.write_bytes(b'SYNTHETIC other owner updated Caddy');prior=[n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.HELPER.read_bytes(),n.CURRENT.resolve()]
+  with self.assertRaises(ValueError):n.switch_files()
+  self.assertEqual([n.UNIT.read_bytes(),n.ADAPTER.read_bytes(),n.HELPER.read_bytes(),n.CURRENT.resolve()],prior)
  def test_actual_pinned_helper_admission_accepts_only_old_old_or_new_new(self):
   f=self.fixture();n=f.n
   old=n.ADAPTER.read_bytes();new=(n.ROOT/'learnloop-backup.py').read_bytes();helper_old=n.HELPER.read_bytes();helper_new=(n.ROOT/'hq-scheduled-backup.py').read_bytes()
@@ -168,7 +178,7 @@ class UpgradeChecks(unittest.TestCase):
   with self.assertRaises(ValueError):n.maintain_timer(record)
   self.assertEqual(f.services['asl-hq-encrypted-backup.timer'],'inactive')
  def test_unknown_shared_helper_bytes_are_never_overwritten(self):
-  f=self.fixture();n=f.n;f.apply();n.HELPER.write_bytes(b'UNKNOWN concurrent shared-helper owner edit');prior=n.HELPER.read_bytes()
+  f=self.fixture();n=f.n;f.apply();f.services['asl-hq-encrypted-backup.timer']='inactive';n.HELPER.write_bytes(b'UNKNOWN concurrent shared-helper owner edit');prior=n.HELPER.read_bytes()
   with self.assertRaises(ValueError):n.switch_files()
   self.assertEqual(n.HELPER.read_bytes(),prior)
  def test_private_ready_is_boot_disabled_even_across_a_simulated_reboot(self):
