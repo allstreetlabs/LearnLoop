@@ -1,5 +1,10 @@
 # Verification and limits
 
+## Corrected helper-chain and boot guards passed local recheck — December 3
+
+Corrected continuation source5005df518f39e649c817516d87cb66beaf96c4f1 (operatorSHA7fe8a3ae...) passed15rehearsals plus2helper-renderer checks. Tests now execute the actual pinned shared-helper admission function for old/old,new/new and both mixed pairs, verify actual119/138-file release manifests, refuse concurrent helper changes and block timer restart on broken admission. LearnLoop boot entry is disabled before the private upgrade; original enablement is restored only after successful attested publication, with reboot/original-disabled/partial-enable-failure coverage. Shared helper candidate86453a93... changes only the old-to-new adapter-admission digest; HQ/Connector capture behavior and backup schedule/drop-in remain unchanged. This necessarily supersedes the earlier expectation that the shared helper would stay unchanged. HQ source-review hold remains pending corrected readback. Old entrypoints remain withdrawn; no replacement apply command or live switch has run.
+
+
 ## Protected staging passed; attended continuation rehearsed — December 3
 
 Sam's root staging receipt verified138files for appdf475976 at /var/backups/learnloop/upgrade-20261203T103000Z, manifest4dcc0760..., with active release still1ff42455. His preceding root read also confirmed the expected unit/adapter/shared-helper/drop-in/Caddy hashes and healthy existing service/backup/timer states. No app switch or catalog import has run.

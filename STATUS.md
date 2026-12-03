@@ -1,5 +1,10 @@
 # LearnLoop active state
 
+## Corrected helper-chain and boot guards passed local recheck — December 3
+
+Corrected continuation source5005df518f39e649c817516d87cb66beaf96c4f1 (operatorSHA7fe8a3ae...) passed15rehearsals plus2helper-renderer checks. Tests now execute the actual pinned shared-helper admission function for old/old,new/new and both mixed pairs, verify actual119/138-file release manifests, refuse concurrent helper changes and block timer restart on broken admission. LearnLoop boot entry is disabled before the private upgrade; original enablement is restored only after successful attested publication, with reboot/original-disabled/partial-enable-failure coverage. Shared helper candidate86453a93... changes only the old-to-new adapter-admission digest; HQ/Connector capture behavior and backup schedule/drop-in remain unchanged. This necessarily supersedes the earlier expectation that the shared helper would stay unchanged. HQ source-review hold remains pending corrected readback. Old entrypoints remain withdrawn; no replacement apply command or live switch has run.
+
+
 ## Apply hold: shared-helper and boot guards under correction — December 3
 
 HQ source review confirmed that the original installed shared helper hard-pins the old adapter, and the old boot-enabled app could restart before off-host acceptance. Both earlier unexecuted Sam-home continuation entry points have been withdrawn to preserved held filenames. The live app remains1ff42455 and no catalog/service/helper switch has run. Do not execute the83e1326/8d097e0 continuation or any earlier apply command. Protected138-file staging remains valid. Corrected code will coordinate the exact helper admission digest with the adapter/unit/current, make timer restart require the real helper-to-adapter admission chain, disable only the owned LearnLoop boot entry until attested publication, and preserve the original enablement. New real-admission tests and HQ/Intel review are required before a replacement command is issued. Earlier mocked-backup rehearsals did not cover the shared-helper admission pin.
