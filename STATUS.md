@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Library hierarchy mockup for review — December 3
+
+Sam requested Library → Subjects → Courses → Sections, with Start/Resume and View sections on courses and active-course shortcuts in Progress. A separate clickable light-style mockup and design decisions are backed up in [the navigation proposal](docs/design/library-organization-2026-12-03/README.md). Default groups are Languages, Industry and Technology; global course search/Favorites and Library tools remain accessible. Synthetic navigation checks pass; browser/phone layout and Sam's design disposition remain open. This is mockup-only work, not implementation or release approval. Live source remains df475976; no live data, application code, schema or hosting changes.
+
 ## Live clean/B1 pilot accepted — December 3, 2026
 
 The complete authorized release is live at https://learn.allstreetlabs.com on source **df4759762c8044dd978a0545106fc603003e23c7**. Sam's attended `publish` receipt passed service isolation (private paths denied, proc hidden); fresh pinned-key SSH independently confirms the exact immutable current release, active/enabled LearnLoop service, successful inactive backup service and active/enabled backup timer. Unit acc85cc9, adapter 85cab9f0 and shared helper 86453a93 are the installed coordinated pins; Caddy 703d67e4 and drop-in c8af35d0 are unchanged. The root receipt establishes the protected helper pin; it is not readable by the unprivileged SSH account.
