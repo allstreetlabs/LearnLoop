@@ -1,6 +1,10 @@
 # LearnLoop
 
-## Development build: section learning
+## Development build: clean guided learning
+
+Approved clean-format source: 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345. The light phone-first app keeps Study / Sections / Progress at the bottom, introduces ideas through reading and guided checks, and uses occasional late writing with spoken recall. [Runnable three-course review and compatibility handoff](docs/reviews/clean-format-implementation-2026-12-02.md). 69 tests and 20 syntax checks passed; independent recheck is pending. Local implementation only; deployment remains Sam's separate decision.
+
+## Earlier section build
 
 Additional local exploration: course-title search and per-account favorite stars/filter, application 4bb485aef23b3a3978e60737d77a983f609448de, 62 tests passing. [Runnable local course-shelf handoff](docs/reviews/course-shelf-local-2026-12-02.md). Library item search and menus remain; extra course material is being prepared separately. This addition is not production adoption or a deployment approval.
 

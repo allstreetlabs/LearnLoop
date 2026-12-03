@@ -1,5 +1,14 @@
 # MVP backlog and release boundaries
 
+## Approved clean format implemented locally — December 2
+
+Sam's clean light ferry format is implemented at 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345, on build/local-prototype. Reference packet: 57798ad2213f375a7c6bbcd41c733e533c80acd8; dated human authority is Design Review turn 01a23a5e-ef27-7123-80fd-dcadd050d0a2. Cream cards, bottom Study / Sections / Progress, guided-first readings/choices/ordering/matching, late spoken/written recall, independent passage helpers and the three real Library tools destinations are now in the app. The optional three-course review library has 52 items, 15 sections and 15 written defaults among 123 questions (12.2%). Existing learner libraries are not reseeded or auto-imported.
+
+69/69 tests, 20 package syntax checks, preview-helper syntax and diff whitespace checks passed on D. Synthetic Chrome checks covered Spanish helper independence, target-language answers, sequence editing/final-tile focus/explicit checking, retained feedback, late gap checks, spoken recall entry, navigation/reload draft recovery, favorites/search, technical source/plain-English helper and real Library/Add/Data routes. The 320px file-picker overflow and gap-specific rubric were corrected and rechecked. These are owning-lane results; independent Design Review recheck is pending. Physical Android, TalkBack, soft keyboard and learning benefit remain unverified.
+
+Saved earlier rounds remain resumable; an explicit new-guided-round action keeps their drafts/history. Repeat starts a new round. Recognition, gap practice, coverage, unaided recall and delayed recall stay distinct; FSRS/auth/storage parameters are unchanged. No deployment, production-data action or infrastructure change occurred. See [clean-format implementation handoff](reviews/clean-format-implementation-2026-12-02.md) for the safe isolated repeat path, compatibility limits and next owner. Sam decides release after independent recheck.
+
+
 ## Design-preview continuity received — December 2
 
 Daily maintenance synchronized the clean working branch to Design Review’s documentation-only 04b3c6e699ae94976acfb9dd8089672b398c2f5b. Its docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/ferry-first-preview.md reports Sam selecting the light ferry demo as the visual/navigation baseline; detailed course placement remains proposed. It reports a separate 52-item/15-section local preview and a subsequent correction placing authored guided checks before imported lessons’ written tasks. These are Design Review’s reported preview checks, not new owning-lane verification or deployed features.

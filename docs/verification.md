@@ -1,5 +1,14 @@
 # Verification and limits
 
+## Approved clean format implemented locally — December 2
+
+Sam's clean light ferry format is implemented at 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345, on build/local-prototype. Reference packet: 57798ad2213f375a7c6bbcd41c733e533c80acd8; dated human authority is Design Review turn 01a23a5e-ef27-7123-80fd-dcadd050d0a2. Cream cards, bottom Study / Sections / Progress, guided-first readings/choices/ordering/matching, late spoken/written recall, independent passage helpers and the three real Library tools destinations are now in the app. The optional three-course review library has 52 items, 15 sections and 15 written defaults among 123 questions (12.2%). Existing learner libraries are not reseeded or auto-imported.
+
+69/69 tests, 20 package syntax checks, preview-helper syntax and diff whitespace checks passed on D. Synthetic Chrome checks covered Spanish helper independence, target-language answers, sequence editing/final-tile focus/explicit checking, retained feedback, late gap checks, spoken recall entry, navigation/reload draft recovery, favorites/search, technical source/plain-English helper and real Library/Add/Data routes. The 320px file-picker overflow and gap-specific rubric were corrected and rechecked. These are owning-lane results; independent Design Review recheck is pending. Physical Android, TalkBack, soft keyboard and learning benefit remain unverified.
+
+Saved earlier rounds remain resumable; an explicit new-guided-round action keeps their drafts/history. Repeat starts a new round. Recognition, gap practice, coverage, unaided recall and delayed recall stay distinct; FSRS/auth/storage parameters are unchanged. No deployment, production-data action or infrastructure change occurred. See [clean-format implementation handoff](reviews/clean-format-implementation-2026-12-02.md) for the safe isolated repeat path, compatibility limits and next owner. Sam decides release after independent recheck.
+
+
 ## December 2 — independent recheck passed
 
 Design Review report 78d982c497b29ffa53201765d1bc505d02c60b79 independently passed all five fixes on bc101f0, including light-theme mark sizing, rapid keyboard input, saved quick-review drafts/history, the older-round progress regression and coverage/goals. Its own 58/58 tests, 19 syntax checks, matching and two-set due recall passed. This is independent local/synthetic evidence; physical Android/TalkBack/soft keyboard and deployment remain separate. No app change or repeated test run was needed for this documentation-only receipt.
