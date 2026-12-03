@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## Design-preview continuity received — December 2
+
+Daily maintenance synchronized the clean working branch to Design Review’s documentation-only 04b3c6e699ae94976acfb9dd8089672b398c2f5b. Its docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/ferry-first-preview.md reports Sam selecting the light ferry demo as the visual/navigation baseline; detailed course placement remains proposed. It reports a separate 52-item/15-section local preview and a subsequent correction placing authored guided checks before imported lessons’ written tasks. These are Design Review’s reported preview checks, not new owning-lane verification or deployed features.
+
+The owning app source still matches 4bb485aef23b3a3978e60737d77a983f609448de. This sync added no application/content-pack implementation; preview code, prepared course data and local libraries were not copied or inspected. Prior 62-test evidence remains tied to its existing source pin. Integration/source handoff and product decisions belong to subsequent authorized work, not this maintenance run. No tests were repeated for documentation-only continuity, no private checkpoint was needed, and deployment/production adoption remain separate.
+
+
 ## Local course browsing prototype — December 2
 
 Sam’s complete-local-app exploration now has course-title search, favorite stars and an All courses / Favorites filter on the real Sections shelf. Library item search and all normal menus remain. Favorites are optional per-account learning-set metadata; no SQL migration/reseed, learning events or schedule changes. Title/query filters do not share state across accounts. Palettes unchanged.
