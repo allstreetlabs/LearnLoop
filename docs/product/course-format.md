@@ -22,6 +22,8 @@ GET/api/courses/export?id=<courseId> exports a managed course owned by the curre
 
 Course/section names, description, subject, order and membership are organizational metadata in the course definition. Renaming a section or moving an unchanged idea must not create an idea revision or reset its due date. Current coverage/recall follow the unchanged idea/revision/activity IDs across section moves; frozen historical rounds keep their original plan. A substantive idea/source/practice change still counts as a changed idea and restarts that idea's learning. A completed course opens View results; Repeat section is explicit.
 
+After an addition, historical completion does not imply all current material has been learned. Continue starts the new/uncompleted current ideas using the existing planner; earlier rounds/evidence/due dates remain intact. A current unfinished round resumes first. Completed skipped checks remain in relearning. Once the added work finishes, the course returns to View results; Repeat section deliberately uses all current ideas.
+
 The offline operator importer uses the same service; it is for an authorized process with access to that database, not an external agent bypass. On a fictional local library, for example:
 
 ```powershell

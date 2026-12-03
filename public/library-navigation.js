@@ -1,4 +1,4 @@
-import {sections,sectionEvidence,sessionCurrent,courseShelf} from './sections.js';
+import {sections,sectionEvidence,sessionCurrent,courseShelf,remainingLearningItems} from './sections.js';
 import {DEFAULT_SUBJECTS,subjectFor} from './course-schema.js';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(label,attrs,style='')=>`<button type="button" class="${style}" ${attrs}>${label}</button>`;
@@ -12,7 +12,7 @@ export function courseTarget(lib,courseId,preferred){
  if(!course.sections.length)return {kind:'empty',label:'Add material'};
  const round=currentCourseRound(lib,courseId,preferred);if(round)return {kind:'resume',round,label:'Resume'};
  const totals=courseTotals(lib,course);if(totals.total>0&&totals.covered===totals.total)return {kind:'results',label:'View results'};
- const section=course.sections.find(s=>!(lib.lessonSessions||[]).some(r=>r.sectionId===s.id&&r.mode==='learn'&&r.completedAt&&sessionCurrent(lib,r)));
+ const section=course.sections.find(s=>remainingLearningItems(lib,s).length);
  if(section)return {kind:'begin',section,label:(lib.lessonSessions||[]).some(r=>course.sections.some(s=>s.id===r.sectionId))?'Continue course':'Start course'};
  return {kind:'results',label:'View results'};
 }

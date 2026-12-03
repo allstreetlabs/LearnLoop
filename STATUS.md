@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Original eight findings closed; SC-09 continuation fix awaiting recheck — December 3
+
+Independent Design Review [bc4b2ebb](https://github.com/allstreetlabs/LearnLoop/blob/bc4b2ebb70d0e33122981a4d203d4eaa9b27234f/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md) closed SC-01–08 on04494cf, including its own genuine due-review/rename reproduction. It found SC-09: a finished course gained material but offered results instead of Continue. Accepted/fixed locally: expanded sections and course/Progress actions now route to new-only learning plans, keeping earlier completion/history/due state; explicit Repeat remains full-section. [Disposition/replay](docs/reviews/structure-course-builder-continuation-2026-12-03.md). 86 tests,29 package/2 browser syntax checks and both synthetic browser helpers pass. New exact pin is returned to Design Review; SC-09 independent closure and Sam's separate release decision remain pending. No production/access/data/deployment changes; new actual courses remain later work.
+
 ## Eight structural review fixes — awaiting independent recheck, December 3
 
 Design Review's [99af4b0 report](https://github.com/allstreetlabs/LearnLoop/blob/99af4b0bbd976cb1ee8901e46d669a7beee6f1ee/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-recheck.md) found eight issues on 04c722e. All are accepted and fixed on build/structure-course-builder: unchanged idea progress/schedules survive section renames/moves; phone preview controls keep focus in view; option feedback is shown; authored helpers declare purpose/languages; expired notices clear; completed courses open results; global search headings reflect scope; the active meter describes activity position. [Disposition and safe replay](docs/reviews/structure-course-builder-fixes-2026-12-03.md).

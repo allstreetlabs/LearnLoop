@@ -1,5 +1,7 @@
 # Structural/course-builder review — build disposition
 
+Subsequent independent decision: [bc4b2ebb closed SC-01–08 on04494cf](https://github.com/allstreetlabs/LearnLoop/blob/bc4b2ebb70d0e33122981a4d203d4eaa9b27234f/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md). [New SC-09 disposition/recheck](structure-course-builder-continuation-2026-12-03.md). The original owning-lane packet below remains pinned history; it does not itself close the new finding or authorize release.
+
 December 3, 2026. Owner: LearnLoop MVP Development. All eight findings on reviewed source **04c722e7c43df8d1670f78e7562b77f993068f0c** are accepted within Sam's authorized local structural/course-builder scope. The correction commit containing this record is the new review target; use the full SHA supplied in the handoff rather than a moving branch. Branch: **build/structure-course-builder**. The independent report remains unchanged at [99af4b0](https://github.com/allstreetlabs/LearnLoop/blob/99af4b0bbd976cb1ee8901e46d669a7beee6f1ee/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-recheck.md).
 
 These are build-lane fixes and verification, **not independent closure or release approval**. Design Review should recheck all eight. Sam decides deployment afterward. No production, Google-access, real learner, host, shared backup or new-course action occurred. Last verified live source remains df4759762c8044dd978a0545106fc603003e23c7.

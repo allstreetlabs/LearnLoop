@@ -1,5 +1,5 @@
 import {pilotPassages} from './pilot-guidance.js';
-import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints } from './sections.js';
+import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints, remainingLearningItems } from './sections.js';
 import { clozeParts } from './learning.js';
 import {libraryNavigation,courseCard,breadcrumbs} from './library-navigation.js';
 
@@ -34,10 +34,11 @@ function history(rounds) {
 
 function sectionRow(lib,s,showResults) {
  const e=sectionEvidence(lib,s), rounds=roundsFor(lib,s);
- const existing=rounds.findLast(r=>r.mode==='learn'&&sessionCurrent(lib,r));
- const action=existing?.completedAt?'See results':existing?'Resume':'Start';
+ const existing=rounds.findLast(r=>r.mode==='learn'&&!r.completedAt&&sessionCurrent(lib,r))||rounds.findLast(r=>r.mode==='learn'&&sessionCurrent(lib,r));
+ const expanded=existing?.completedAt&&remainingLearningItems(lib,s).length>0;
+ const action=expanded?'Continue':existing?.completedAt?'See results':existing?'Resume':'Start';
  const row='<span class="line"><strong>'+esc(s.title)+'</strong><small>'+e.percent+'% covered</small></span>'+meter(e.covered,e.total)+'<span class="line"><small>'+fraction(e)+'</small><span class="row-action">'+action+' ›</span></span>';
- const start=existing?resume(row,existing,'section-row'):launch(s,row,'learn','section-row');
+ const start=existing&&!expanded?resume(row,existing,'section-row'):launch(s,row,'learn','section-row');
  const tools=launch(s,'Quick review · recall only','quick','text-link')+(e.weak.length?launch(s,'Relearn '+e.weak.length+' to revisit','weak','text-link'):'');
  return '<div class="section-entry">'+start+disclosure('practice-'+s.id,showResults?'Recall &amp; history':'Review options','<p>'+esc(sectionGoal(s))+'</p><p>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints · '+e.weak.length+' to revisit</p>'+tools+(showResults?history(rounds):''))+'</div>';
 }

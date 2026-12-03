@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## SC-09 added-material continuation — local fix, independent recheck pending
+
+SC-01–08 independently closed on04494cf at reportbc4b2ebb. New P2 SC-09 accepted/fixed: adding ideas to a completed section offers Continue from its row/course/Progress, begins only new/uncompleted current ideas, preserves prior evidence/cards/due/history and returns to results after completion. Full Repeat stays explicit. [Acceptance and replay](reviews/structure-course-builder-continuation-2026-12-03.md). 86 tests and both local Chrome helpers pass; Design Review must recheck the new pin before Sam's separate deployment approval.
+
 ## Structural review SC-01–08 — fixed locally, independent recheck pending
 
 All eight findings in independent report99af4b0 on source04c722e are accepted. [Build disposition / regression replay](reviews/structure-course-builder-fixes-2026-12-03.md) records each acceptance criterion. P1 progress preservation now has a real SQLite/HTTP due-recall regression across section renames, reordering and unchanged-idea moves; a substantive correction still resets only that idea. Other fixes cover preview keyboard/phone positioning, per-option feedback, explicit translation/plain helper metadata, nonblocking/cleared notices, completion-aware course actions, global search/Favorites labels and session-position accessibility. 85 tests and both synthetic real-app browser helpers pass. Independent Design Review must return a new verified pin before Sam's separate deployment decision. No new courses/public signup/marketing work started.

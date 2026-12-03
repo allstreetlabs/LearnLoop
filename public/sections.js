@@ -55,6 +55,13 @@ export function sessionCurrent(lib,s){
   const section=findSection(lib,s.sectionId);
   return !!section&&s.plan.every(step=>section.items.some(i=>i.id===step.itemId&&content(i).revision===step.revision));
 }
+// A completed round remains historical evidence when its section grows. Only
+// current activities absent from completed learning plans need a new lesson.
+// Skipped checks stay in relearning rather than restarting the whole course.
+export function remainingLearningItems(lib,section){
+ const finished=new Set((lib.lessonSessions||[]).filter(r=>r.mode==='learn'&&r.completedAt).flatMap(r=>r.plan.map(step=>step.id)));
+ return section.items.filter(item=>lessonPlan({items:[item]}).some(step=>!finished.has(step.id))).map(item=>item.id);
+}
 // Owner-wide acceptance order is independent of round creation and wall-clock ties.
 // Legacy results use timestamps; an unknowable exact tie conservatively keeps a
 // miss/skip, followed by stable session ID and activity position for determinism.

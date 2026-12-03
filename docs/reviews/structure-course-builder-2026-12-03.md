@@ -1,5 +1,7 @@
 # Structural/course-builder implementation — independent review handoff
 
+Latest: SC-01–08 independently closed on04494cf at reportbc4b2ebb. The new SC-09 added-material continuation defect is corrected locally; [current disposition/replay](structure-course-builder-continuation-2026-12-03.md). 86 tests and both browser helpers pass. Use the latest exact correction SHA delivered to Design Review; independent SC-09 closure and deployment remain pending.
+
 Branch: build/structure-course-builder. Base:13a80fb15c397181eabdff9d582e47d8fd023597. Owner: LearnLoop MVP Development. Sam's December3 instruction authorizes local implementation/testing and Design Review before deployment; new courses come afterward. Use the exact source commit sent with this packet, not a moving branch. Production is not the review target; last verified live source is df4759762c8044dd978a0545106fc603003e23c7.
 
 Independent review of 04c722e found eight issues, including the P1 section-rename progress reset. All are accepted and corrected locally; [build disposition and updated regression evidence](structure-course-builder-fixes-2026-12-03.md). The correction pin supplied with this packet supersedes 04c722e as the new review target. Independent closure is pending; deployment remains held.

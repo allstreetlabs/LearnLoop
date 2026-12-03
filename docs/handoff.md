@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## SC-09 continuation recheck
+
+Independent reportbc4b2ebb closed all SC-01–08 on04494cf, then found an added-material shortcut defect. [SC-09 build disposition](reviews/structure-course-builder-continuation-2026-12-03.md) accepts/fixes it with shared pending-idea planning and course/section/Progress Continue actions. 86 tests,29+2 syntax checks and both isolated real-entry browser helpers pass. Use the exact new correction SHA supplied to Design Review on build/structure-course-builder; preserve earlier reports. Independent SC-09 decision is pending, deployment held. Live DF/learners/provider/shared backup remain untouched; no actual new courses.
+
 ## Structural review corrections — independent recheck pending
 
 Worktree D:/Codex/LearnLoop/work/structure-20261203, branch build/structure-course-builder. Reviewed04c722e remains preserved; the new correction commit containing [all eight dispositions](reviews/structure-course-builder-fixes-2026-12-03.md) is the next target, identified by full SHA in the Design Review handoff. All SC-01–08 are accepted/fixed locally. 85 tests,29 package/2 browser syntax checks and both isolated real-app browser scripts pass. Recheck the original P1 due/progress reproduction, long phone preview focus and all other findings; independent ledger99af4b0 is unchanged. Do not deploy before the returned independent decision and Sam's release approval. Live DF pilot, two-account access and learner data remain untouched. Shared-sync gets the new exact source/review pointers; HQ retains operational authority and SAMOS navigation/provenance.
