@@ -26,3 +26,5 @@ Sam requested roughly 10–20% typing and a reversible English switch for the Sp
 
 Each Spanish reading example and explanation has its own EN control. When a choice presents a situation followed by a question, each can be flipped independently. Single prompts have a single switch. Options and tiles stay in Spanish. Selected technical passages use the same interaction for a plain-English explanation. Checks inspected the rendered activities for all 15 sections and exercised the toggles, keyboard operation, unchanged options and spoken self-check in an isolated local browser profile.
 
+Sam approved the clean format, reduced typing and passage toggles for MVP implementation. The receiving lane has a reproducible [design handoff](approved-local-format/README.md). The standards-reference idea remains exploratory.
+

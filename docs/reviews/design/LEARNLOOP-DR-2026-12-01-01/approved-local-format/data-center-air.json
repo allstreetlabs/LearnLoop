@@ -1,0 +1,107 @@
+{
+  "schema_version": "learnloop.content-review/0.1",
+  "title": "How data center projects work",
+  "sources": [
+    {
+      "id": "guide",
+      "title": "U.S. Department of Energy · Best Practices Guide for Energy-Efficient Data Center Design",
+      "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
+      "scope": "Air-management concepts; individual facilities differ.",
+      "excerpt": "Original LearnLoop scenarios for tracing supply and return air."
+    },
+    {
+      "id": "training",
+      "title": "FEMP · Data Center Energy Efficiency: Air Management",
+      "url": "https://datacenters.lbl.gov/demand-training",
+      "scope": "Course listing and enrollment link from Berkeley Lab.",
+      "excerpt": "Optional on-demand course for additional study."
+    }
+  ],
+  "items": [
+    {
+      "section": "Air management · FEMP course companion",
+      "prompt": "Trace the intended air path through a front-to-back, air-cooled server rack.",
+      "answer": "Cool supply air reaches the front inlet, passes through the equipment, and exits into the hot return path.",
+      "required_points": [
+        "Identify the cold inlet.",
+        "Follow the flow through equipment to the hot return."
+      ],
+      "source_refs": [
+        {
+          "source_id": "guide",
+          "locator": "Chapter 4 · Air Management, including Figure 4-1"
+        },
+        {
+          "source_id": "training",
+          "locator": "Data Center Energy Efficiency: Air Management"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Follow the intended airflow.",
+        "steps": [
+          "Cold supply reaches the inlet",
+          "Air passes through the server",
+          "Warm exhaust enters the return path"
+        ]
+      }
+    },
+    {
+      "section": "Air management · FEMP course companion",
+      "prompt": "Supply air returns to a cooling unit without passing through IT equipment. What is this called, and what was lost?",
+      "answer": "This is bypass air. Cooling and fan effort moved air that did not collect heat from the equipment.",
+      "required_points": [
+        "Identify bypass.",
+        "Explain that the air missed the IT load."
+      ],
+      "source_refs": [
+        {
+          "source_id": "guide",
+          "locator": "Chapter 4 · Air Management, including Figure 4-1"
+        },
+        {
+          "source_id": "training",
+          "locator": "Data Center Energy Efficiency: Air Management"
+        }
+      ]
+    },
+    {
+      "section": "Air management · FEMP course companion",
+      "prompt": "Warm exhaust finds its way back to a rack inlet. Name the problem and distinguish it from bypass.",
+      "answer": "This is recirculation. Exhaust re-enters the intake; in bypass, supply air misses the equipment.",
+      "required_points": [
+        "Identify recirculation.",
+        "Distinguish the two air paths."
+      ],
+      "source_refs": [
+        {
+          "source_id": "guide",
+          "locator": "Chapter 4 · Air Management, including Figure 4-1"
+        },
+        {
+          "source_id": "training",
+          "locator": "Data Center Energy Efficiency: Air Management"
+        }
+      ]
+    },
+    {
+      "section": "Air management · FEMP course companion",
+      "prompt": "A room average looks acceptable, yet one rack reports a high inlet temperature. Where would you investigate?",
+      "answer": "Check the inlet at that rack and look for a local path that mixes exhaust into its intake. A room average can hide that condition.",
+      "required_points": [
+        "Check conditions at the affected inlet.",
+        "Investigate local mixing or recirculation."
+      ],
+      "source_refs": [
+        {
+          "source_id": "guide",
+          "locator": "Chapter 4 · Air Management, including Figure 4-1"
+        },
+        {
+          "source_id": "training",
+          "locator": "Data Center Energy Efficiency: Air Management"
+        }
+      ]
+    }
+  ]
+}

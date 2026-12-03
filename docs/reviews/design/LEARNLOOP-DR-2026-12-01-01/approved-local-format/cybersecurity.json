@@ -1,0 +1,292 @@
+{
+  "schema_version": "learnloop.content-review/0.1",
+  "title": "Cybersecurity · Everyday digital safety",
+  "sources": [
+    {
+      "id": "U1",
+      "title": "UK NCSC · Protect your accounts",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts",
+      "scope": "Original LearnLoop practice. Open the source for the underlying guidance.",
+      "excerpt": "Practice scenarios for personal digital safety."
+    },
+    {
+      "id": "U2",
+      "title": "The Open University · Cyber security attacks and phishing",
+      "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=80038&section=_unit2.2.3",
+      "scope": "Original LearnLoop practice. Open the source for the underlying guidance.",
+      "excerpt": "Practice scenarios for personal digital safety."
+    },
+    {
+      "id": "U3",
+      "title": "UK NCSC · Protect your devices",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices",
+      "scope": "Original LearnLoop practice. Open the source for the underlying guidance.",
+      "excerpt": "Practice scenarios for personal digital safety."
+    },
+    {
+      "id": "U4",
+      "title": "UK NCSC · Protect your data",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data",
+      "scope": "Original LearnLoop practice. Open the source for the underlying guidance.",
+      "excerpt": "Practice scenarios for personal digital safety."
+    },
+    {
+      "id": "course",
+      "title": "The Open University · Introduction to cyber security: stay safe online",
+      "url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/",
+      "scope": "Full external course. LearnLoop includes original short companion exercises.",
+      "excerpt": "Optional full course with additional background and activities."
+    }
+  ],
+  "items": [
+    {
+      "section": "Protect accounts",
+      "prompt": "Why give your email account a password you use nowhere else?",
+      "answer": "A leaked password from another service will not also open your email. Email often controls resets for other accounts.",
+      "explanation": "Protecting the recovery channel limits how far a single breach can spread.",
+      "required_points": [
+        "Explain the risk of reuse.",
+        "Identify email as a recovery channel."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Protect your accounts"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Protect accounts",
+      "prompt": "How can a password manager help when you add a new service?",
+      "answer": "Generate a unique password, save it under that service and protect the manager with a strong unlock method.",
+      "explanation": "The learner can use unique credentials without memorising every one.",
+      "required_points": [
+        "Generate and store a unique credential.",
+        "Protect access to the manager itself."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Protect your accounts"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Protect accounts",
+      "prompt": "You receive a sign-in approval you did not initiate. What do you do?",
+      "answer": "Deny the request. Open the service independently, review recent activity and secure the account if needed.",
+      "explanation": "An unexpected approval is a reason to verify the request before granting access.",
+      "required_points": [
+        "Decline the unexpected approval.",
+        "Review the account using a trusted route."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Protect your accounts"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recognise suspicious messages",
+      "prompt": "A text demands a small parcel fee today. How can you check it safely?",
+      "answer": "Leave the message link alone and check the order through the carrier’s known app or website.",
+      "explanation": "An independently opened service lets you check the claim without trusting the sender’s link.",
+      "required_points": [
+        "Avoid the supplied link.",
+        "Use an independently known channel."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "Cyber security attacks and phishing"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recognise suspicious messages",
+      "prompt": "A message contains your name and an old address. What does that prove about the sender?",
+      "answer": "It shows access to those details. It does not establish that the sender represents the organisation.",
+      "explanation": "Personalised details can come from public sources or earlier disclosures.",
+      "required_points": [
+        "Describe what the details show.",
+        "Verify the sender separately."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "Cyber security attacks and phishing"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recognise suspicious messages",
+      "prompt": "A colleague forwards a questionable invoice. Describe a safe response before any payment.",
+      "answer": "Pause the payment, confirm the request using an established contact route and report the message using the workplace process.",
+      "explanation": "Using a known route breaks dependence on the conversation that may be misleading.",
+      "required_points": [
+        "Pause payment.",
+        "Verify independently and report."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "Cyber security attacks and phishing"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Keep devices current",
+      "prompt": "What is the security purpose of installing a vendor update?",
+      "answer": "An update can fix known weaknesses in the installed software. Apply it through the device or vendor’s normal update channel.",
+      "explanation": "Security fixes matter even when the update adds no visible features.",
+      "required_points": [
+        "Connect updates to fixes.",
+        "Use a trusted update channel."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "Protect your devices"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Keep devices current",
+      "prompt": "A web page says your browser is outdated and offers an installer. How do you check?",
+      "answer": "Close the prompt and open the browser’s own update page or the operating system’s software updater.",
+      "explanation": "The browser or operating system can tell you whether an update is actually available.",
+      "required_points": [
+        "Leave the unsolicited prompt.",
+        "Use the built-in update check."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "Protect your devices"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Keep devices current",
+      "prompt": "A device has stopped receiving security updates. What should its owner plan for?",
+      "answer": "Check the vendor’s support status, then plan a supported upgrade or replacement and transfer important data safely.",
+      "explanation": "A working device can still have software that no longer receives security fixes.",
+      "required_points": [
+        "Verify support status.",
+        "Plan a supported alternative."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "Protect your devices"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recover important files",
+      "prompt": "You have photos on a phone and no other copy. What would make them recoverable after losing it?",
+      "answer": "Keep a separate backup you can access from another device and check that it contains the photos.",
+      "explanation": "The backup and the way to access it must survive loss of the original device.",
+      "required_points": [
+        "Use a separate recoverable copy.",
+        "Verify access and contents."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Protect your data"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recover important files",
+      "prompt": "Why test a restore after a backup reports success?",
+      "answer": "Restore a sample file and open it. That checks that the copy is readable and the recovery steps actually work.",
+      "explanation": "A success notice alone cannot show that you can recover what you need.",
+      "required_points": [
+        "Restore a sample safely.",
+        "Verify that the restored file opens."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Protect your data"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ]
+    },
+    {
+      "section": "Recover important files",
+      "prompt": "Put a simple backup check in order.",
+      "answer": "Choose an important file, make a separate backup, then restore and inspect a sample.",
+      "explanation": "This is a verification exercise for a personal backup.",
+      "required_points": [
+        "Choose what must survive.",
+        "Verify a recoverable copy."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Protect your data"
+        },
+        {
+          "source_id": "course",
+          "locator": "OpenLearn course navigation and related study"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arrange a personal backup check.",
+        "steps": [
+          "Identify the files to protect",
+          "Create a separate backup",
+          "Restore and inspect a sample"
+        ]
+      }
+    }
+  ]
+}

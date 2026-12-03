@@ -1,0 +1,1312 @@
+diff --git a/lib/lessons.mjs b/lib/lessons.mjs
+index 066b9dc..e01880d 100644
+--- a/lib/lessons.mjs
++++ b/lib/lessons.mjs
+@@ -1,4 +1,4 @@
+-import {findSection,lessonPlan,gradeLesson,extraFor,sessionCurrent,sectionEvidence} from '../public/sections.js';
++import {findSection,lessonPlan,gradeLesson,extraFor,sessionCurrent,sectionEvidence,lessonContent} from '../public/sections.js';
+ const insist=(ok,message)=>{if(!ok)throw new Error(message);};
+ export function lessonAction(lib,a,now,schedule){
+   const sessions=lib.lessonSessions||[];
+@@ -24,7 +24,7 @@ export function lessonAction(lib,a,now,schedule){
+   }else{
+     insist(a.command==='check','Unsupported section action.');insist(s.results.length===s.cursor,'This answer was already checked. Continue when ready.');
+     const item=lib.items.find(i=>i.id===step.itemId),c=item.revisions.at(-1);
+-    const result={...gradeLesson(step,c,{...a,exercise:extraFor(item)}),stepId:step.id,itemId:item.id,revision:c.revision,kind:step.kind,at:now};
++    const result={...gradeLesson(step,lessonContent(c),{...a,exercise:extraFor(item)}),stepId:step.id,itemId:item.id,revision:c.revision,kind:step.kind,at:now};
+     if(step.kind==='recall'&&result.outcome!=='skipped')Object.assign(result,schedule(item,result,s));
+     lib.lessonSequence=(lib.lessonSequence||0)+1;result.acceptedSeq=lib.lessonSequence;
+     s.results.push(result);
+@@ -50,7 +50,7 @@ export function validateLessons(lib,assert){
+       const r=s.results[n];if(!r)continue;
+       assert(r.stepId===step.id&&r.itemId===step.itemId&&r.revision===step.revision&&r.kind===step.kind&&['read','matched','review','skipped'].includes(r.outcome)&&Number.isFinite(+new Date(r.at)),'Invalid section result.');
+       if(r.acceptedSeq!==undefined){assert(Number.isSafeInteger(r.acceptedSeq)&&r.acceptedSeq>0&&r.acceptedSeq<=lib.lessonSequence&&!accepted.has(r.acceptedSeq),'Invalid section result acceptance sequence.');accepted.add(r.acceptedSeq);}
+-      if(r.optionId!==undefined)assert(step.kind==='choice'&&c.choice?.options.some(o=>o.id===r.optionId),'Invalid section option.');
++      if(r.optionId!==undefined)assert(step.kind==='choice'&&lessonContent(c).choice?.options.some(o=>o.id===r.optionId),'Invalid section option.');
+       if(r.selection!==undefined)assert(Array.isArray(r.selection)&&r.selection.length<=8&&r.selection.every(n=>Number.isInteger(n)&&n>=0&&n<8),'Invalid section selection.');
+       if(r.rating!==undefined)assert(['Again','Hard','Good','Easy'].includes(r.rating)&&['typed','aloud','unknown'].includes(r.method)&&Array.isArray(r.missed)&&r.missed.every(n=>Number.isInteger(n)&&n>=0&&n<c.required_points.length),'Invalid section self-check.');
+       if(r.scheduled!==undefined)assert(typeof r.scheduled==='boolean'&&typeof r.scheduleReason==='string'&&r.scheduleReason.length<=500,'Invalid section scheduling result.');
+diff --git a/public/app.js b/public/app.js
+index 90e504a..08254ec 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -50,7 +50,7 @@ async function changePending(change) {
+   });
+ }
+ let lib = null, pending = [], device, connected = false, authNeeded = false, busy = false, syncing = false;
+-let view = 'today', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
++let view = 'sections', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
+ let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
+ let fileMode='import';
+ let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
+@@ -113,7 +113,7 @@ async function activateProfile(input){
+   ownerId=result.library.ownerId;profile=result.profile;
+   await rawSave({activeOwner:ownerId});
+   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
+-  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
++  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='sections';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
+   await accept(result);await sync();await loadLessonDraft();render(true);
+ }
+ function status(i) {
+@@ -193,14 +193,19 @@ async function act(type, data = {}, item = null, version = item?.version, epoch
+   if(lastRejected?.id===action.id)throw new Error(lastRejected.message);
+   return action;
+ }
+-function shell(content, title = '') {
+-  const count = pending.length;
+-  const syncLabel = authMode==='google'&&!lib?'Sign in':count ? `${count} pending` : connected ? 'Shared library saved' : 'Offline copy';
+-  return `<div class="shell"><aside class="rail"><a class="brand" href="#today" data-nav="today"><img src="/icon.svg" alt="">LearnLoop</a><nav class="nav" aria-label="Main">${[['today','Study'],['sections','Sections'],['progress','Progress']].map(([id,label]) => `<button data-nav="${id}" ${view === id ? 'aria-current="page"' : ''}>${label}</button>`).join('')}</nav><div class="rail-foot small muted"><p>Learn it. Recall it.<br>Return when it matters.</p><p>${authMode==='google'?'Private learning account':'Personal prototype · local mode'}</p></div></aside><div class="workspace"><header class="topbar"><div class="row secondary-nav" aria-label="Library tools"><button class="plain" data-nav="library">Library</button><button class="plain" data-nav="lab">Practice</button><button class="plain" data-nav="add">Add</button><button class="plain" data-nav="data">Data &amp; account</button></div><button class="sync ${count || !connected ? 'pending' : ''}" data-nav="data"><span class="dot"></span>${esc(syncLabel)}</button></header><main class="page ${view === 'practice' ? 'narrow' : ''}" id="main" tabindex="-1">${error ? `<div class="error-box" role="alert">${esc(error)} <button class="plain" data-do="clear-error">Dismiss</button></div>` : ''}${authNeeded && authMode!=='google' ? `<div class="callout">${lib ? 'Reconnect to share progress. Pending work is kept.' : 'This prototype uses one private library on this computer.'} <button class="plain" data-do="open">Open local library</button></div>` : ''}${content}</main></div></div>`;
++function shell(content){
++ const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences'];
++ const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
++ const tabs=[['today','Study'],['sections','Sections'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
++ const message=error?'<div role="alert" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
++ const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
++ const secondary=sectionViews.includes(view)&&view!=='sections';
++ const back=secondary?'<button class="text-link back" data-nav="sections">‹ Sections</button>':'';
++ return '<header><span class="brand">LearnLoop</span><span class="study">Exploratory design</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main><nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>';
+ }
+ function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
+ function sources(c) {
+-  return `<details><summary>Sources &amp; context</summary><p class="small muted">${esc(c.basis?.replaceAll('_',' ') || 'Personal note')} · revision ${c.revision}. Sources were checked during authoring; links are not monitored.</p>${c.source_refs.map(ref => { const s = lib.sources.find(s => s.id === ref.source_id); if (!s) return '<p>Source missing. Review this item.</p>'; return `<div class="source">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : `<strong>${esc(s.title)} · unverified note</strong>`}<p>${esc(ref.locator)}</p><p class="muted">${esc(s.version)}${s.checked_on ? ` · checked ${esc(s.checked_on)}` : ''}</p><p class="muted">${esc(s.scope)}</p>${s.excerpt ? `<details><summary>Saved excerpt</summary><p class="preserve">${esc(s.excerpt)}</p></details>` : ''}</div>`; }).join('')}<p class="small muted">${esc(c.variation)}</p></details>`;
++  return `<details><summary>Read the source</summary><p class="small muted">${esc(c.basis?.replaceAll('_',' ') || 'Personal note')} · revision ${c.revision}. Sources were checked during authoring; links are not monitored.</p>${c.source_refs.map(ref => { const s = lib.sources.find(s => s.id === ref.source_id); if (!s) return '<p>Source missing. Review this item.</p>'; return `<div class="source">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : `<strong>${esc(s.title)} · unverified note</strong>`}<p>${esc(ref.locator)}</p><p class="muted">${esc(s.version)}${s.checked_on ? ` · checked ${esc(s.checked_on)}` : ''}</p><p class="muted">${esc(s.scope)}</p>${s.excerpt ? `<details><summary>Saved excerpt</summary><p class="preserve">${esc(s.excerpt)}</p></details>` : ''}</div>`; }).join('')}<p class="small muted">${esc(c.variation)}</p></details>`;
+ }
+ function row(i) { return `<button class="item-row" data-item="${esc(i.id)}"><span class="item-meta"><span>${esc(i.id.startsWith('DCF-') ? i.id : 'My note')} · ${esc(stageName[i.stage])}</span><span>${esc(status(i))}</span></span><strong>${esc(current(i).prompt)}</strong></button>`; }
+ function today() {
+@@ -261,14 +266,22 @@ function editor() {
+ function dataScreen() {
+   return dataView({lib,profile,pending,connected,preview,fileMode,storagePersistent,backupText,importDraft,authMode});
+ }
++let foldState=new Map(),foldOwner='',lastShellView='';
+ function render(focus=false) {
+   const shelfInput=!focus&&view==='sections'&&document.activeElement?.id==='course-search'?{start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
+   let content;
+   if(authMode==='google'&&!lib)content=signInScreen();
+   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
+-  else if(!lib) content=`<div class="card hero"><p class="eyebrow">A little, remembered well</p><h1>Welcome to LearnLoop.</h1><p>Review an idea, check your understanding, then recall it in your own words.</p><button class="btn primary" data-do="open">Open local library →</button><p class="small muted section">24 source-linked starting items about how data center projects work. One personal library, saved on this computer.</p></div>`;
+-  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
++  else if(!lib) content='<article class="card"><div class="kicker">Your library</div><h1>LearnLoop</h1><button class="primary" data-do="open">Open local library</button></article>';
++  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
++  if(foldOwner!==ownerId){foldState=new Map();foldOwner=ownerId;}
++  else for(const el of app.querySelectorAll('details[data-fold]'))foldState.set(lastShellView+'|'+el.dataset.fold,el.open);
++  lastShellView=view;
+   app.innerHTML=shell(content);
++  for(const el of app.querySelectorAll('details[data-fold]')){
++    const key=view+'|'+el.dataset.fold;
++    if(foldState.has(key)&&!(view==='sections'&&shelfQuery&&el.dataset.fold.startsWith('course-')))el.open=foldState.get(key);
++  }
+   if(busy) app.querySelectorAll('button').forEach(b=>b.disabled=true);
+   if(focus){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);}
+   else if(shelfInput){const input=app.querySelector('#course-search');if(input){input.focus({preventScroll:true});if(Number.isInteger(shelfInput.start))input.setSelectionRange(shelfInput.start,shelfInput.end);}}
+@@ -312,6 +325,24 @@ app.addEventListener('click',async event=>{
+   try {
+     error='';
+     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
++    if(b.dataset.passage){
++      const [original,alternate]=document.getElementById(b.dataset.passage).children;
++      const showAlternate=!original.hidden;
++      original.hidden=showAlternate;alternate.hidden=!showAlternate;
++      b.setAttribute('aria-pressed',String(showAlternate));
++      b.textContent=b.dataset.originalLabel||(b.dataset.originalLabel=b.textContent);
++      if(showAlternate)b.textContent=original.lang==='es'?'ES':'Original';
++      return;
++    }
++    if(b.hasAttribute('data-read-next')){
++      busy=true;ownsBusy=true;await lessonCommand('check');await lessonCommand('continue');return;
++    }
++    if(b.hasAttribute('data-direct-choice')){
++      busy=true;ownsBusy=true;await lessonCommand('check',{optionId:b.dataset.directChoice});return;
++    }
++    if(b.hasAttribute('data-spoken')){
++      lessonDraft.method='aloud';lessonDraft.revealed=true;lessonDraft.points||=[];await keepLessonDraft();render(true);return;
++    }
+     if(b.dataset.nav){event.preventDefault();await navigate(b.dataset.nav);return;}
+     if(b.dataset.courseFilter){favoritesOnly=b.dataset.courseFilter==='favorites';render();app.querySelector('[data-course-filter="'+b.dataset.courseFilter+'"]')?.focus();return;}
+     if(b.dataset.favoriteSet){const set=lib.sets.find(s=>s.id===b.dataset.favoriteSet);if(!set)throw new Error('This course is no longer available. Refresh Sections.');busy=true;ownsBusy=true;await act('favoriteSet',{setId:set.id,favorite:set.favorite!==true});shelfFocusAfterRender=set.id;return;}
+@@ -386,7 +417,7 @@ app.addEventListener('click',async event=>{
+ app.addEventListener('input',async e=>{
+   try{
+     if(e.target.id==='course-search'){shelfQuery=e.target.value;render();}
+-    else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;await keepLessonDraft();}
++    else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;const compare=app.querySelector('[data-lesson-command=reveal]');if(compare)compare.disabled=!lessonDraft.response.trim();await keepLessonDraft();}
+     else if(e.target.closest('#set-form')){setDraft=Object.fromEntries(new FormData(e.target.form));await save({setDraft});}
+     else if(e.target.id==='gap-response'){drill.response=e.target.value;const b=app.querySelector('[data-do=check-extra]');if(b)b.disabled=!drill.response.trim();}
+     else if(e.target.id==='pasted-json'){importDraft=e.target.value;preview=null;app.querySelector('[data-do=apply-file]')?.setAttribute('disabled','');}
+diff --git a/public/guided-content.js b/public/guided-content.js
+new file mode 100644
+index 0000000..1dee411
+--- /dev/null
++++ b/public/guided-content.js
+@@ -0,0 +1,745 @@
++const cards = {
++  "No conoces todavía el hotel. Pide uno con recepción las 24 horas.": {
++    "answer": "Busco un hotel que tenga recepción las veinticuatro horas.",
++    "title": "Un hotel por encontrar",
++    "choice": {
++      "question": "Buscas un hotel cualquiera con piscina. ¿Qué frase expresa ese requisito?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Busco un hotel que tenga piscina.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Busco el hotel que ya reservé.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "El hotel donde estoy tiene piscina.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Ya conoces el hotel Sol. Explica a una amiga por qué lo recomiendas.": {
++    "answer": "Te recomiendo el hotel Sol, que tiene recepción toda la noche.",
++    "title": "Un hotel conocido",
++    "choice": {
++      "question": "¿Qué frase describe un hotel que ya conoces?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "El hotel Sol, que tiene terraza, está cerca.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Busco uno que tenga terraza.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Ojalá encuentre uno con terraza.",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Forma la recomendación. Empieza con «Te recomiendo».",
++      "steps": [
++        "Te recomiendo",
++        "el hotel Sol,",
++        "que tiene",
++        "recepción toda la noche."
++      ]
++    }
++  },
++  "El único alojamiento disponible queda lejos. Negocia una alternativa sin perder el requisito del transporte.": {
++    "answer": "Me serviría uno más alejado siempre que hubiera un autobús nocturno. ¿Podría comprobarlo?",
++    "title": "Una condición para aceptar",
++    "choice": {
++      "question": "El hotel está lejos. Solo te sirve con transporte nocturno. ¿Qué dices?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Lo aceptaría siempre que hubiera un autobús nocturno.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Lo aceptaría aunque no hubiera transporte.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Lo acepto porque ya reservé el autobús.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "No llegó el paquete y nadie sabe por qué. Propón una explicación sin presentarla como un hecho.": {
++    "answer": "Quizá se haya retrasado el reparto por la lluvia.",
++    "title": "Una explicación posible",
++    "choice": {
++      "question": "¿Qué respuesta presenta la lluvia como una posible causa del retraso?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Tal vez se haya retrasado por la lluvia.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Sé que se retrasó por la lluvia.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "La lluvia retrasó el envío, sin duda.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Es de noche y la luz de la biblioteca sigue encendida. Da dos explicaciones posibles.": {
++    "answer": "Puede que quede alguien estudiando o que se hayan olvidado de apagarla.",
++    "title": "Dos hipótesis",
++    "choice": {
++      "question": "Ves una luz encendida. ¿Qué frase deja abiertas dos explicaciones?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Tal vez quede alguien o quizá hayan olvidado apagarla.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Alguien sigue allí, seguro.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Ya confirmaron que nadie la apagó.",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Forma una hipótesis. Empieza con «Puede».",
++      "steps": [
++        "Puede",
++        "que quede",
++        "alguien",
++        "estudiando."
++      ]
++    }
++  },
++  "Una compañera afirma que el tren se canceló. Solo has visto que lleva retraso. Respóndele con cautela.": {
++    "answer": "Puede que lo hayan cancelado, pero el panel solo indica un retraso. Voy a preguntar.",
++    "title": "Lo observado y lo supuesto",
++    "choice": {
++      "question": "El panel indica retraso. ¿Qué puedes afirmar con certeza?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "El tren lleva retraso.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "El tren se ha cancelado.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "El tren ya ha salido.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Sabes que está lloviendo. Explica por qué mantienes un plan al aire libre.": {
++    "answer": "Aunque está lloviendo, mantendremos la visita porque hay zonas cubiertas.",
++    "title": "Una dificultad real",
++    "choice": {
++      "question": "Ves la lluvia. ¿Qué frase reconoce ese hecho y mantiene el plan?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Aunque está lloviendo, iremos.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Si llueve mañana, decidiremos.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Como está lloviendo, cancelamos la visita.",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Reconoce primero la lluvia y después expresa el plan.",
++      "steps": [
++        "Aunque",
++        "está lloviendo,",
++        "mantendremos",
++        "la visita."
++      ]
++    }
++  },
++  "La votación será mañana. Expresa que mantendrás tu postura incluso si pierdes.": {
++    "answer": "Aunque pierda la votación, seguiré defendiendo la propuesta.",
++    "title": "Una dificultad hipotética",
++    "choice": {
++      "question": "Todavía no se ha votado. ¿Qué frase trata la derrota como una posibilidad?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Aunque pierda, seguiré defendiendo mi propuesta.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Como ya perdí, retiraré mi propuesta.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Perdí, pero sigo aquí.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Responde a alguien que quiere ampliar el horario del museo. Concede una ventaja y formula una objeción.": {
++    "answer": "Es cierto que vendría más gente. Sin embargo, antes de ampliar el horario habría que contratar personal.",
++    "title": "Una ventaja y una objeción",
++    "choice": {
++      "question": "¿Qué respuesta reconoce una ventaja antes de plantear una objeción?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Vendría más gente. Sin embargo, necesitaríamos más personal.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Vendría más gente. Además, crecerían los ingresos.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Haría falta personal. Por eso rechazo la idea.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Ayer no viste el aviso y perdiste el tren. Explica qué habría cambiado.": {
++    "answer": "Si hubiera visto el aviso, habría salido antes.",
++    "title": "Un tren perdido",
++    "choice": {
++      "question": "Ayer perdiste el tren. ¿Qué frase imagina un pasado distinto?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Si hubiera visto el aviso, habría salido antes.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Si veo el aviso, saldré antes.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Vi el aviso y salí antes.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Transforma «No reservamos y nos quedamos sin mesa» en una hipótesis contraria a los hechos.": {
++    "answer": "Si hubiéramos reservado, habríamos conseguido una mesa.",
++    "title": "Una reserva imaginada",
++    "choice": {
++      "question": "No reservasteis. ¿Qué frase imagina el resultado de haber reservado?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Habríamos conseguido una mesa.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Conseguiremos una mesa mañana.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Ya habíamos conseguido una mesa.",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Forma la hipótesis. Empieza con la condición.",
++      "steps": [
++        "Si hubiéramos",
++        "reservado,",
++        "habríamos conseguido",
++        "una mesa."
++      ]
++    }
++  },
++  "Una compañera lamenta una entrega tardía. Formula una hipótesis sobre el pasado y ofrece una medida para la próxima vez.": {
++    "answer": "Si hubiéramos repartido las tareas antes, habríamos entregado a tiempo. La próxima vez podemos fijar dos revisiones.",
++    "title": "Aprender de una entrega tardía",
++    "choice": {
++      "question": "¿Qué opción combina una hipótesis pasada con una medida futura?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Si hubiéramos repartido el trabajo, habríamos llegado. La próxima vez fijaremos revisiones.",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Repartiremos el trabajo y fijaremos revisiones mañana.",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Lo repartimos ayer y lo entregamos a tiempo.",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Why give your email account a password you use nowhere else?": {
++    "answer": "A leaked password from another service will not also open your email. Email often controls resets for other accounts.",
++    "title": "A separate password for email",
++    "choice": {
++      "question": "A shopping account password leaks. What helps keep the same leak from opening your email?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Using a different password for email",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Using the same password with a different username",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Saving the shop’s sign-in page as a bookmark",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "How can a password manager help when you add a new service?": {
++    "answer": "Generate a unique password, save it under that service and protect the manager with a strong unlock method.",
++    "title": "Using a password manager",
++    "choice": {
++      "question": "What should the manager generate for a newly added service?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "A unique password for that service",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "A copy of your email password",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "The password you use to unlock the manager",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "You receive a sign-in approval you did not initiate. What do you do?": {
++    "answer": "Deny the request. Open the service independently, review recent activity and secure the account if needed.",
++    "title": "An unexpected approval request",
++    "choice": {
++      "question": "Your phone asks you to approve a sign-in you didn’t start. What comes first?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Deny the request",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Approve it to see the details",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Wait for a second request and approve that one",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Put the response to an unexpected sign-in request in order.",
++      "steps": [
++        "Deny the unexpected request",
++        "Open the service independently",
++        "Review recent activity and secure the account if needed"
++      ]
++    }
++  },
++  "A text demands a small parcel fee today. How can you check it safely?": {
++    "answer": "Leave the message link alone and check the order through the carrier’s known app or website.",
++    "title": "A parcel-fee text",
++    "choice": {
++      "question": "Where should you check whether the carrier really needs a payment?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "In the carrier’s app you open yourself",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "In the payment form linked in the text",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "In a reply to the number that sent the text",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "A message contains your name and an old address. What does that prove about the sender?": {
++    "answer": "It shows access to those details. It does not establish that the sender represents the organisation.",
++    "title": "Personal details in a message",
++    "choice": {
++      "question": "A sender knows your old address. What can you conclude?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "The sender has access to that detail",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "The sender works for the named organisation",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "The payment instructions have been verified",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "A colleague forwards a questionable invoice. Describe a safe response before any payment.": {
++    "answer": "Pause the payment, confirm the request using an established contact route and report the message using the workplace process.",
++    "title": "An unexpected invoice",
++    "choice": {
++      "question": "Which contact route would independently confirm an unexpected invoice?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "A number already on file for the supplier",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "The new number in the invoice footer",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "The reply-to address in the unexpected message",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Arrange the response to a questionable invoice.",
++      "steps": [
++        "Pause the payment",
++        "Verify through an established contact",
++        "Report through the workplace process"
++      ]
++    }
++  },
++  "What is the security purpose of installing a vendor update?": {
++    "answer": "An update can fix known weaknesses in the installed software. Apply it through the device or vendor’s normal update channel.",
++    "title": "Updates from the vendor",
++    "choice": {
++      "question": "Why install a security update?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "It can fix a known weakness in installed software",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "It creates a backup of all personal files",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "It verifies the identity of future email senders",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "A web page says your browser is outdated and offers an installer. How do you check?": {
++    "answer": "Close the prompt and open the browser’s own update page or the operating system’s software updater.",
++    "title": "Checking an update prompt",
++    "choice": {
++      "question": "A website offers a browser update. Where can you verify it?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "The browser’s built-in update page",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "The installer offered by the website",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "The website’s list of recent updates",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "A device has stopped receiving security updates. What should its owner plan for?": {
++    "answer": "Check the vendor’s support status, then plan a supported upgrade or replacement and transfer important data safely.",
++    "title": "When device support ends",
++    "choice": {
++      "question": "A phone still works but stops receiving security fixes. What should the owner check first?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "The vendor’s support status for that model",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Whether its screen is in good condition",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "How many apps still open",
++          "correct": false
++        }
++      ]
++    },
++    "extra": {
++      "kind": "sequence",
++      "question": "Plan for a device reaching the end of security support.",
++      "steps": [
++        "Confirm the support status",
++        "Choose a supported upgrade or replacement",
++        "Transfer important data safely"
++      ]
++    }
++  },
++  "You have photos on a phone and no other copy. What would make them recoverable after losing it?": {
++    "answer": "Keep a separate backup you can access from another device and check that it contains the photos.",
++    "title": "A backup you can reach",
++    "choice": {
++      "question": "Which copy can help you recover photos after losing the phone?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "A separate backup accessible from another device",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "A second album on the same phone",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "A shortcut to the photos on the phone",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Why test a restore after a backup reports success?": {
++    "answer": "Restore a sample file and open it. That checks that the copy is readable and the recovery steps actually work.",
++    "title": "Testing a restore",
++    "choice": {
++      "question": "What verifies that a particular backed-up file is usable?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Restore a sample and open it",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Check that a backup notification appeared",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Count the files on the original device",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Put a simple backup check in order.": {
++    "answer": "Choose an important file, make a separate backup, then restore and inspect a sample.",
++    "title": "Checking a backup",
++    "choice": {
++      "question": "After making a separate backup, what checks recovery?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Restore and inspect a sample",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Rename the source folder",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Move the only original into the backup",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Trace the intended air path through a front-to-back, air-cooled server rack.": {
++    "answer": "Cool supply air reaches the front inlet, passes through the equipment, and exits into the hot return path.",
++    "title": "Air through a rack",
++    "choice": {
++      "question": "Where should supply air enter a front-to-back server rack?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "The front inlet",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "The hot return path",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "The rear exhaust outlet",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Supply air returns to a cooling unit without passing through IT equipment. What is this called, and what was lost?": {
++    "answer": "This is bypass air. Cooling and fan effort moved air that did not collect heat from the equipment.",
++    "title": "Bypass air",
++    "choice": {
++      "question": "Cool air gets back to the cooling unit without collecting IT heat. What happened?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Bypass",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Recirculation",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Normal heat removal",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "Warm exhaust finds its way back to a rack inlet. Name the problem and distinguish it from bypass.": {
++    "answer": "This is recirculation. Exhaust re-enters the intake; in bypass, supply air misses the equipment.",
++    "title": "Recirculated exhaust",
++    "choice": {
++      "question": "Warm air leaving a rack gets drawn back into its inlet. Which term fits?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "Recirculation",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Bypass",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Unmixed supply",
++          "correct": false
++        }
++      ]
++    }
++  },
++  "A room average looks acceptable, yet one rack reports a high inlet temperature. Where would you investigate?": {
++    "answer": "Check the inlet at that rack and look for a local path that mixes exhaust into its intake. A room average can hide that condition.",
++    "title": "A hot inlet",
++    "choice": {
++      "question": "The room average is fine but one server inlet is hot. Where should you look first?",
++      "options": [
++        {
++          "id": "guided-0",
++          "text": "At that rack’s inlet and nearby exhaust paths",
++          "correct": true
++        },
++        {
++          "id": "guided-1",
++          "text": "Only at the room average sensor",
++          "correct": false
++        },
++        {
++          "id": "guided-2",
++          "text": "Only at the cooling unit’s rated capacity",
++          "correct": false
++        }
++      ]
++    }
++  }
++};
++export function guidedCard(c){
++ const card=cards[c.prompt];
++ return c.revision===1 && card?.answer===c.answer ? card : undefined;
++}
+diff --git a/public/index.html b/public/index.html
+index fa68a5d..8757856 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -1,5 +1,5 @@
+ <!doctype html>
+ <html lang="en">
+-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#286346"><meta name="description" content="A quiet place to learn, recall, and return."><title>LearnLoop</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/app.js" type="module"></script></head>
++<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#286346"><meta name="description" content="A quiet place to learn, recall, and return."><title>LearnLoop · Clean local preview</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/app.js" type="module"></script></head>
+ <body><div id="app"><main class="loading"><h1>LearnLoop</h1><p>Opening your library…</p></main></div><div id="notice" role="status" aria-live="polite"></div></body>
+ </html>
+diff --git a/public/section-screens.js b/public/section-screens.js
+index aef9085..88bdb29 100644
+--- a/public/section-screens.js
++++ b/public/section-screens.js
+@@ -1,65 +1,226 @@
+-import {sections,findSection,sectionEvidence,sessionCurrent,extraFor,sectionGoal,courseShelf} from './sections.js';
+-import {clozeParts} from './learning.js';
+-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+-const current=i=>i.revisions.at(-1);
+-const position=text=>{let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+-const mark=ok=>`<svg class="answer-mark ${ok?'correct':'incorrect'}" viewBox="0 0 24 24" role="img" aria-label="${ok?'Correct':'Incorrect'}" focusable="false"><path d="${ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20'}"/></svg>`;
+-const coverage=e=>`<p class="muted">${e.percent}% coverage · ${e.covered}/${e.total} activities</p><progress class="section-coverage" value="${e.covered}" max="${e.total}" aria-label="Activity coverage: ${e.percent}% (${e.covered} of ${e.total})"></progress>`;
+-const history=(lib,section)=>`<section class="section"><h2>Section history</h2>${(lib.lessonSessions||[]).filter(s=>s.sectionId===section.id).slice(-8).reverse().map(s=>`<div class="history"><strong>${s.mode==='quick'?'Quick review':s.mode==='weak'?'Relearning':'Section round'}</strong> · ${esc(new Date(s.createdAt).toLocaleString())}<p>${s.completedAt?'Finished':'In progress'} · ${s.results.filter(r=>r.outcome!=='skipped').length}/${s.plan.length} activities attempted · Unaided ${s.results.filter(r=>r.kind==='recall'&&r.outcome==='matched').length}/${s.plan.filter(r=>r.kind==='recall').length}</p><button class="plain" data-lesson-resume="${esc(s.id)}">View round</button></div>`).join('')}</section>`;
+-const button=(section,label,mode='learn',restart=false)=>`<button class="btn ${mode==='learn'?'primary':''}" data-lesson-section="${esc(section.id)}" data-lesson-mode="${mode}" ${restart?'data-restart="true"':''}>${esc(label)}</button>`;
+-const favoriteButton=(course,connected,pending)=>{
+- const saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===course.id),label=(course.favorite?'Remove ':'Add ')+course.title+(course.favorite?' from favorites':' to favorites');
+- return `<button class="btn favorite-toggle" data-favorite-set="${esc(course.id)}" aria-pressed="${course.favorite===true}" aria-label="${esc(label)}" title="${esc(label)}" ${!connected||saving?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.78 5.64L21 9.46l-4.5 4.39L17.56 20 12 17.07 6.44 20l1.06-6.15L3 9.46l6.22-.82L12 3z"/></svg></button>${saving?'<span class="small muted">Saving favorite…</span>':''}`;
+-};
+-const shelfControls=(lib,courses,query,favoritesOnly)=>`<div class="shelf-controls"><label for="course-search">Search courses</label><div class="row"><input class="grow" id="course-search" type="search" maxlength="200" placeholder="Search course titles" value="${esc(query)}"><button class="btn" data-do="clear-course-search" ${query?'':'disabled'}>Clear</button></div><div class="filter" aria-label="Course view">${[['all','All courses'],['favorites','Favorites']].map(([value,label])=>`<button data-course-filter="${value}" aria-pressed="${favoritesOnly===(value==='favorites')}">${label}</button>`).join('')}</div><p class="small muted" role="status" aria-live="polite" aria-atomic="true">${courses.length} of ${lib.sets.length} ${lib.sets.length===1?'course':'courses'}${favoritesOnly?' · favorites':''}</p></div>`;
+-export function sectionsView(lib,sources,{query='',favoritesOnly=false,connected=true,pending=[]}={}){
++import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent } from './sections.js';
++import { clozeParts } from './learning.js';
++
++export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++const current = item => item.revisions.at(-1);
++const starterTopics=[
++ 'From project need to handover','Planning for verification','Two workstreams, two milestones','When the owner’s needs change',
++ 'What a site needs','The cost beyond the purchase price','A substation near the site','Water and fiber access',
++ 'UPS and generator roles','Power for cooling','Coordinating cooling units','When the IT load rises',
++ 'Who does what','Owner requirements and design decisions','Who resolves a design issue','Handing over a change',
++ 'Equipment submittals','Review before fabrication','A proposed substitution','Documenting installed changes',
++ 'From components to systems','Three readiness questions','Factory and site testing','Evidence for handover'
++];
++const button = (label, attrs, style='') => '<button type="button" class="'+style+'" '+attrs+'>'+label+'</button>';
++const nav = (label, dest, style='minor') => button(label,'data-nav="'+dest+'"',style);
++const cmd = (label, action, style='primary', disabled=false) => button(label,'data-lesson-command="'+action+'" '+(disabled?'disabled':''),style);
++const launch = (s, label, mode='learn', style='') => button(label,'data-lesson-section="'+esc(s.id)+'" data-lesson-mode="'+mode+'"',style);
++const heading = (kicker,title) => '<div class="kicker">'+esc(kicker)+'</div><h1>'+title+'</h1>';
++const card = body => '<article class="card lesson-card">'+body+'</article>';
++const meter = (n,total) => '<progress aria-label="Activities covered" value="'+n+'" max="'+Math.max(total,1)+'"></progress>';
++const mark = ok => '<svg class="answer-mark '+(ok?'correct':'incorrect')+'" viewBox="0 0 24 24" role="img" aria-label="'+(ok?'Correct':'Incorrect')+'"><path d="'+(ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20')+'"/></svg>';
++const resume = (label,r,style='primary') => button(label,'data-lesson-resume="'+esc(r.id)+'"',style);
++const roundsFor = (lib,s) => (lib.lessonSessions||[]).filter(r=>r.sectionId===s.id);
++const disclosure = (id,title,body,open=false) => '<details data-fold="'+esc(id)+'" '+(open?'open':'')+'><summary>'+title+'</summary>'+body+'</details>';
++const compactTitle = course => esc(course.title.split(' · ')[0]);
++const fraction = e => e.covered+' of '+e.total+' activities covered';
++
++function history(rounds) {
++ return rounds.slice().reverse().map(r=>'<div class="history">'+resume(esc(new Date(r.createdAt).toLocaleDateString())+' · '+(r.mode==='quick'?'Quick review':r.mode==='weak'?'Relearning':'Section round')+' · '+(r.completedAt?'Finished':'In progress'),r,'text-link')+'</div>').join('');
++}
++
++function sectionRow(lib,s,showResults) {
++ const e=sectionEvidence(lib,s), rounds=roundsFor(lib,s);
++ const existing=rounds.findLast(r=>r.mode==='learn'&&sessionCurrent(lib,r));
++ const action=existing?.completedAt?'See results':existing?'Resume':'Start';
++ const row='<span class="line"><strong>'+esc(s.title)+'</strong><small>'+e.percent+'% covered</small></span>'+meter(e.covered,e.total)+'<span class="line"><small>'+fraction(e)+'</small><span class="row-action">'+action+' ›</span></span>';
++ const start=existing?resume(row,existing,'section-row'):launch(s,row,'learn','section-row');
++ const tools=launch(s,'Quick review · recall only','quick','text-link')+(e.weak.length?launch(s,'Relearn '+e.weak.length+' to revisit','weak','text-link'):'');
++ return '<div class="section-entry">'+start+disclosure('practice-'+s.id,showResults?'Recall &amp; history':'Review options','<p>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints · '+e.weak.length+' to revisit</p>'+tools+(showResults?history(rounds):''))+'</div>';
++}
++
++export function sectionsView(lib,_sources,{query='',favoritesOnly=false,connected=true,pending=[]}={}) {
+  const courses=courseShelf(lib,{query,favoritesOnly});
+- return `<p class="eyebrow">Your learning library</p><h1>Find your next section.</h1><p class="muted">Begin anywhere. Read a little, practise with support, then answer without the cues. Coverage and recall measure different things.</p>${shelfControls(lib,courses,query,favoritesOnly)}${!courses.length?`<div class="empty"><p>${favoritesOnly?(query?'No favorite courses match this title.':'No favorites yet. Star a course in All courses.'):'No courses match this title.'}</p><button class="btn" data-do="reset-course-shelf">Show all courses</button></div>`:''}${courses.map(module=>`<section class="section"><div class="course-heading"><h2>${esc(module.title)}</h2>${favoriteButton(module,connected,pending)}</div>${module.description?`<p>${esc(module.description)}</p>`:''}<div class="stack">${module.sections.map(s=>{
+- const e=sectionEvidence(lib,s),active=(lib.lessonSessions||[]).findLast(r=>r.sectionId===s.id&&r.mode==='learn'&&!r.completedAt&&sessionCurrent(lib,r));
+- return `<article class="card"><h3>${esc(s.title)}</h3><p class="section-goal">${esc(sectionGoal(s))}</p>${coverage(e)}<p class="muted">Unaided self-check ${e.recalled}/${e.recallTotal} ideas</p><div class="row">${button(s,active?'Resume section':e.covered?'Practise section again':'Begin section')}${button(s,'Quick review','quick')}${e.weak.length?button(s,`Relearn ${e.weak.length} weak / skipped`,'weak',true):''}</div><details><summary>Section overview &amp; source-linked material</summary><p>Guided choices${s.items.some(i=>extraFor(i)?.kind==='sequence')?', editable ordering':''}${s.items.some(i=>extraFor(i)?.kind==='match')?', terminology matching':''}, then an unaided self-check. No earlier section is required.</p>${s.items.map(i=>`<div class="source"><h3>${esc(current(i).prompt)}</h3><p>${esc(current(i).answer)}</p>${sources(current(i))}</div>`).join('')}</details></article>`;
+- }).join('')||'<p>No items yet. Add a source-linked idea to create your first section.</p>'}</div></section>`).join('')}<div class="actions"><button class="btn" data-nav="add">Add material</button><button class="btn" data-do="sets">Manage learning sets</button></div>`;
++ const search='<div class="browse"><label class="sr" for="course-search">Search courses</label><input type="text" role="searchbox" id="course-search" placeholder="Search courses" maxlength="200" value="'+esc(query)+'">'+button('★ Favorites','data-course-filter="'+(favoritesOnly?'all':'favorites')+'" aria-pressed="'+favoritesOnly+'"','favorite-filter')+'</div>';
++ const groups=courses.map(c=>{
++  const coverage=c.sections.map(s=>sectionEvidence(lib,s));
++  const done=coverage.reduce((n,e)=>n+e.covered,0);
++  const total=coverage.reduce((n,e)=>n+e.total,0);
++  const label=c.sections.length+' sections'+(done?' · '+Math.round(done*100/total)+'% covered':'');
++  const saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===c.id);
++  const star=button(c.favorite?'★':'☆','data-favorite-set="'+esc(c.id)+'" aria-pressed="'+!!c.favorite+'" aria-label="'+esc((c.favorite?'Unstar ':'Star ')+c.title)+'" '+(!connected||saving?'disabled':''),'star');
++  return '<div class="course">'+disclosure('course-'+c.id,compactTitle(c)+'<small>'+label+'</small>',c.sections.map(s=>sectionRow(lib,s,false)).join('')||'<p>No sections yet.</p>',Boolean(query))+star+'</div>';
++ }).join('');
++ const empty='<p>'+ (favoritesOnly?'No favorites match. Star a course to keep it here.':'No matching courses.')+'</p>'+button('Show all courses','data-do="reset-course-shelf"','text-link');
++ const tools=disclosure('library-tools','Library tools',nav('Find an item or edit its source','library','text-link')+nav('Add material','add','text-link')+nav('Import, backup &amp; account','data','text-link'));
++ return '<div class="shelf">'+heading('Your library','Sections')+search+'<div role="status" class="sr">'+courses.length+' courses</div>'+ (groups||empty)+tools+'</div>';
+ }
+-export function studyView(lib,session,draft,sources){
+- if(!session){
+-  const active=(lib.lessonSessions||[]).findLast(s=>!s.completedAt&&sessionCurrent(lib,s));
+-  return `<p class="eyebrow">Small steps, lasting understanding</p><h1>A little learning, in your own words.</h1><div class="card hero"><h2>${active?'Pick up where you left off.':'Choose something to understand.'}</h2><p>Short source-linked readings and varied checks lead to answers without cues. A section round is practice; delayed recall is measured separately.</p><div class="actions">${active?`<button class="btn primary" data-lesson-resume="${esc(active.id)}">Resume ${esc(findSection(lib,active.sectionId)?.title)}</button>`:'<button class="btn primary" data-nav="sections">Browse sections</button>'}</div></div><div class="card section"><h2>Return to scheduled recall.</h2><p>Answer due ideas across all your sections without rereading the answer first. If none are due, choose a section to practise.</p><button class="btn" data-do="start-due">Start due recall</button><button class="plain" data-do="preferences">Adjust learning pace</button></div>`;
++
++export function progressView(lib,dueCount=0){
++ const practiced=sections(lib).flatMap(c=>c.sections.map(s=>({c,s}))).filter(({s})=>roundsFor(lib,s).length);
++ const delayed=lib.events.filter(e=>e.kind==='recall'&&e.learningContext!=='section_same_session'&&e.before?.last_review&&(+new Date(e.at)-+new Date(e.before.last_review))>=86400000);
++ const total=practiced.reduce((n,{s})=>n+sectionEvidence(lib,s).recalled,0);
++ const reviewDue=dueCount?button('Review '+dueCount+' due','data-do="start-due"','primary'):'';
++ return '<div class="shelf">'+heading('Your library','Progress')+reviewDue+(practiced.length?'<p>'+total+' '+(total===1?'idea':'ideas')+' recalled without hints across '+practiced.length+' '+(practiced.length===1?'section.':'sections.')+'</p>'+practiced.map(({c,s})=>'<div class="progress-group"><small>'+compactTitle(c)+'</small>'+sectionRow(lib,s,true)+'</div>').join(''):'<p>Your first section will appear here as soon as you start it.</p>'+nav('Choose a section','sections','primary'))+disclosure('delayed','Recall after a day',delayed.length?'<p>'+delayed.filter(e=>e.rating!=='Again').length+' of '+delayed.length+' scheduled attempts recalled after at least 24 hours.</p>':'<p>No delayed checks yet. Return to Study when a scheduled review is due.</p>')+'</div>';
++}
++
++function feedback(step,c,ex,r,draft){
++ if(r.outcome==='skipped') return heading('Saved for relearning','Skipped for now.');
++ if(step.kind==='read')return heading('Reading','Ready to practise?');
++ const ok=r.outcome==='matched';
++ if(step.kind==='exercise'&&ex.kind==='sequence'){
++  const list=ids=>'<ol class="ordered-answer">'+ids.map(i=>'<li>'+esc(ex.steps[i])+'</li>').join('')+'</ol>';
++  return heading('Practice feedback',ok?'You have the sequence.':'Compare the two orders.')+'<h2>Your order'+mark(ok)+'</h2>'+list(r.selection)+(ok?'':'<h2>Correct order'+mark(true)+'</h2>'+list(ex.steps.map((_,i)=>i)));
+  }
+- const section=findSection(lib,session.sectionId),e=section?sectionEvidence(lib,section):null;
+- if(!sessionCurrent(lib,session))return `<h1>This section has a correction.</h1><p>Your previous round and draft remain preserved. Begin a fresh round using the corrected material.</p><button class="btn primary" data-nav="sections">Open Sections</button>`;
+- if(session.completedAt)return `<p class="eyebrow">${session.mode==='quick'?'Quick review finished':'Section round finished'}</p><h1>${esc(section.title)}</h1><div class="card"><h2>You made time to practise.</h2><p>This round: ${session.results.filter(r=>r.outcome!=='skipped').length}/${session.plan.length} activities attempted · Unaided ${session.results.filter(r=>r.kind==='recall'&&r.outcome==='matched').length}/${session.plan.filter(r=>r.kind==='recall').length} ideas.</p>${coverage(e)}<p>Latest section unaided self-check: ${e.recalled}/${e.recallTotal} ideas. Same-session results do not prove delayed retention.</p><div class="row">${button(section,'Quick review','quick')}${e.weak.length?button(section,'Relearn weak / skipped','weak',true):''}</div>${e.weak.length?`<p class="section">${e.weak.length} weak or skipped ideas are ready for relearning.</p>`:'<p class="section">No weak or skipped ideas remain in this section’s latest checks.</p>'}<div class="actions"><button class="btn primary" data-nav="sections">Choose another section</button><button class="btn" data-nav="progress">See progress</button></div></div>${history(lib,section)}`;
++ if(step.kind==='exercise'&&ex.kind==='match')return heading('Practice feedback',ok?'The pairs match.':'Compare your matches.')+ex.pairs.map(([term,correct],i)=>'<p><strong>'+esc(term)+'</strong><br>'+esc(ex.pairs[r.selection[i]][1])+mark(r.selection[i]===i)+(r.selection[i]===i?'':'<br>'+esc(correct)+mark(true))+'</p>').join('');
++ const choice=step.kind==='choice'?c.choice.options.find(o=>o.id===r.optionId):null;
++ return heading('Practice feedback',(ok?'That’s right.':'Take another look.')+mark(ok))+(choice?'<p>Your choice · '+esc(choice.text)+'</p>'+(!ok?'<p>Correct choice · '+esc(c.choice.options.find(o=>o.correct).text)+mark(true)+'</p>':''):draft.response?'<p>Your answer · '+esc(draft.response)+'</p>':'');
++}
+ 
+- const step=session.plan[session.cursor],item=lib.items.find(i=>i.id===step.itemId),c=current(item),result=session.results[session.cursor],ex=extraFor(item);
+- const read=step.kind==='read',open=['explain','recall'].includes(step.kind)||(step.kind==='exercise'&&ex.kind==='cloze');
+- const title=read?'Read & connect':step.kind==='choice'?'Check your understanding':step.kind==='exercise'?'Practise the moving pieces':step.kind==='recall'?'Answer without cues':'Explain in your own words';
+- let body='';
+- if(read)body=`<h2>${esc(c.prompt)}</h2><p class="answer preserve">${esc(c.answer)}</p><p class="preserve">${esc(c.explanation)}</p>${sources(c)}`;
+- else if(step.kind==='choice'){
+-  const options=[...c.choice.options].sort((a,b)=>position(session.id+step.id+a.id)-position(session.id+step.id+b.id));
+-  body=`<h2>${esc(c.choice.question)}</h2><fieldset><legend class="sr">Choose an answer</legend>${options.map(o=>`<label class="option ${(result?.optionId||draft.optionId)===o.id?'chosen':''}"><input type="radio" name="lesson-choice" value="${esc(o.id)}" ${(result?.optionId||draft.optionId)===o.id?'checked':''} ${result?'disabled':''}><span>${esc(o.text)}</span>${result&&(o.correct||result.optionId===o.id)?mark(o.correct):''}</label>`).join('')}</fieldset>`;
+- }else if(step.kind==='exercise'&&ex.kind==='sequence'){
+-  const order=result?.selection||draft.order||[],remaining=ex.steps.map((_,n)=>n).filter(n=>!order.includes(n)).sort((a,b)=>b-a);
+-  body=`<h2>${esc(ex.kind==='sequence'&&item.id==='DCF-01'?'Put the stages in order.':ex.question)}</h2>${item.id==='DCF-01'?`<p class="muted">${esc(ex.question)}</p>`:''}<h3>Your order ${result&&result.outcome!=='skipped'?mark(result.outcome==='matched'):''}</h3><ol class="tile-answer">${order.map((n,pos)=>`<li><button class="btn sequence-tile" data-lesson-remove="${pos}" ${result?'disabled':''} aria-label="Remove step ${pos+1}: ${esc(ex.steps[n])}">${esc(ex.steps[n])}${!result?'<span aria-hidden="true"> ×</span>':''}</button></li>`).join('')||'<li class="muted">Choose the first step below.</li>'}</ol><div class="stack">${remaining.map(n=>`<button class="btn sequence-tile" data-lesson-tile="${n}" ${result?'disabled':''}>${esc(ex.steps[n])}</button>`).join('')}</div>${result&&result.outcome==='review'?`<h3 class="section">Correct order ${mark(true)}</h3><ol>${ex.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`;
+- }else if(step.kind==='exercise'&&ex.kind==='match'){
+-  const values=result?.selection||draft.matches||[];
+-  body=`<h2>${esc(ex.question)}</h2>${ex.pairs.map(([term,answer],n)=>`<label for="lesson-match-${n}">${esc(term)} ${result&&result.outcome!=='skipped'?mark(values[n]===n):''}</label><select id="lesson-match-${n}" data-lesson-match="${n}" ${result?'disabled':''}><option value="">Choose a meaning</option>${ex.pairs.map((_,i)=>ex.pairs.length-1-i).map(i=>`<option value="${i}" ${values[n]===i?'selected':''}>${esc(ex.pairs[i][1])}</option>`).join('')}</select>${result&&values[n]!==n&&result.outcome!=='skipped'?`<p class="match-correction">${mark(true)} ${esc(answer)}</p>`:''}`).join('')}`;
+- }else if(open){
+-  const prompt=step.kind==='exercise'&&ex.kind==='cloze'?`${clozeParts(ex.template).before} […] ${clozeParts(ex.template).after}`:c.prompt;
+-  body=`<h2>${esc(prompt)}</h2><p class="muted">${step.kind==='recall'?(session.mode==='quick'?'Try before revealing. Quick review is optional practice; it does not change scheduled return times.':'Try before revealing. Other material has intervened; this is still same-session practice.'):'Explain first, then compare with the saved reference.'}</p><label for="lesson-response">Your answer (kept only on this device)</label><textarea id="lesson-response" ${draft.revealed||result?'readonly':''}>${esc(draft.response||'')}</textarea>${result&&result.outcome!=='skipped'?`<p>Your answer ${mark(result.outcome==='matched')}</p>`:''}${!result?`<label class="check"><input id="lesson-aloud" type="checkbox" ${draft.method==='aloud'?'checked':''} ${draft.revealed?'disabled':''}>I answered aloud instead</label>`:''}`;
+-  if(draft.revealed||result){
+-   body+=`<div class="answer-box"><h3>Saved reference ${mark(true)}</h3><p class="preserve">${esc(c.answer)}</p>${step.kind==='exercise'&&ex.kind==='cloze'?`<p>Hidden term: ${esc(clozeParts(ex.template).answer)}</p>`:''}<p>${esc(c.explanation)}</p></div><fieldset><legend>Ideas I recalled before revealing</legend>${c.required_points.map((p,n)=>`<label class="check"><input type="checkbox" data-lesson-point="${n}" ${(draft.points||[]).includes(n)?'checked':''} ${result?'disabled':''}>${esc(p)}</label>`).join('')}</fieldset><p class="small muted">Self-check your meaning; no AI or exact-text grading. Missing or guessed ideas require Again.</p>`;
+-  }else body+='<div class="actions"><button class="btn primary" data-lesson-command="reveal">Compare answer</button><button class="btn" data-lesson-command="unknown">I don’t know yet</button></div>';
++// Reading and feedback screens are excluded from the question budget.
++export function writtenSteps(lib,round){
++ const questions=round.plan.filter(step=>step.kind!=='read');
++ const items=new Map(lib.items.map(item=>[item.id,item]));
++ const gaps=questions.filter(step=>step.kind==='exercise'&&extraFor(items.get(step.itemId))?.kind==='cloze');
++ const recall=questions.filter(step=>step.kind==='recall').reverse();
++ const budget=Math.max(1,Math.round(questions.length*0.15));
++ return new Set([...gaps,...recall].slice(0,budget).map(step=>step.id));
++}
++export function studyView(lib,r,draft,sources,dueCount=0){
++ const all=lib.lessonSessions||[];
++ if(!r){
++  const prev=all.findLast(r=>!r.completedAt&&sessionCurrent(lib,r));
++  return card(heading('Your study','Study')+(prev?'<p>'+esc(prev.title)+'</p>'+resume('Resume section',prev):nav('Choose a section','sections','primary'))+(dueCount?button('Review '+dueCount+' due','data-do="start-due"'):'<p class="sub centered">No scheduled reviews due.</p>'));
++ }
++ if(!r.completedAt && r.plan.some(step=>step.kind==='explain') && findSection(lib,r.sectionId))return card(heading('Guided practice','Start with a reading.')+'<p>This section now uses choices before written recall. Your earlier checks are saved in history.</p>'+launch(findSection(lib,r.sectionId),'Start guided section','learn','primary'));
++ if(!sessionCurrent(lib,r))return card(heading('Source updated','This section has a correction.')+'<p>Open the current section to study the revised material. Your earlier round stays in history.</p>'+nav('Choose a section','sections','primary'));
++ const section=findSection(lib,r.sectionId),course=lib.sets.find(s=>s.id===section.setId);
++ const context=compactTitle(course)+' / '+esc(section.title);
++ if(r.completedAt){
++  const e=sectionEvidence(lib,section),rounds=roundsFor(lib,section);
++  return card('<p class="sub">'+context+'</p>'+heading(r.mode==='quick'?'Quick review':'Your section','Section results')+'<p><strong>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints</strong> at their latest check.</p>'+meter(e.covered,e.total)+'<p class="sub">'+fraction(e)+' · '+rounds.filter(r=>r.completedAt).length+' completed rounds</p>'+(e.weak.length?launch(section,'Relearn '+e.weak.length+' to revisit','weak','primary'):'')+launch(section,'Quick review · recall only','quick',e.weak.length?'':'primary')+launch(section,'Repeat section')+nav('Choose another section','sections')+disclosure('result-history','Review history',history(rounds)));
+  }
+- let footer='';
++ const step=r.plan[r.cursor],item=lib.items.find(i=>i.id===step.itemId),c=lessonContent(current(item)),ex=extraFor(item),result=r.results[r.cursor];
++ const top='<p class="sub">'+context+' · '+(r.cursor+1)+' of '+r.plan.length+'</p>';
++ const skip=cmd('Skip for now','skip','minor');
+  if(result){
+-  footer=`<div class="feedback ${['review','skipped'].includes(result.outcome)?'miss':''}" role="status" tabindex="-1"><strong>${result.outcome==='skipped'?'Skipped — saved for relearning':result.outcome==='read'?'Reading covered':result.outcome==='matched'?`${mark(true)} Checked`:`${mark(false)} Keep practising`}</strong>${!read&&result.outcome!=='skipped'?`<p>${esc(c.explanation)}</p>`:''}${result.scheduleReason?`<p>${esc(result.scheduleReason)}</p>`:!read?'<p>Guided activity only. No recall schedule changed.</p>':''}</div><div class="actions"><button class="btn primary" data-lesson-command="continue">Continue</button></div>`;
+- }else{
+-  const checkLabel=read?'I’ve read this':step.kind==='exercise'&&ex.kind==='sequence'?'Check order':step.kind==='exercise'&&ex.kind==='match'?'Check matches':'Check answer';
+-  const ready=read||step.kind==='choice'&&!!draft.optionId||step.kind==='exercise'&&(ex.kind==='sequence'?(draft.order||[]).length===ex.steps.length:ex.kind==='match'?ex.pairs.every((_,n)=>Number.isInteger((draft.matches||[])[n])):true);
+-  footer=`<div class="actions">${open?draft.revealed?['Again','Hard','Good','Easy'].map(r=>`<button class="btn ${r==='Good'?'primary':''}" data-lesson-rating="${r}" ${r!=='Again'&&((draft.points||[]).length!==c.required_points.length||draft.method==='unknown')?'disabled':''}>${r}</button>`).join(''):'' :`<button class="btn primary" data-lesson-command="check" ${ready?'':'disabled'}>${checkLabel}</button>`}<button class="btn" data-lesson-command="skip">Skip for relearning</button></div>`;
++  const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
++  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':'<div class="answer-box">'+esc(c.answer)+'</div>'+sources(c).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
++ }
++ let body='';
++ if(step.kind==='read'){
++  const topic=c.readingTitle||(/^DCF-\d+$/.test(item.id)&&c.revision===1?starterTopics[Number(item.id.slice(4))-1]:null)||section.title;
++  body=heading('Read the idea',esc(topic))+passage(c.answer,'example')+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub'):'')+sources(c)+button('Continue','data-read-next','primary');
++ }
++ else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question)+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
++ else if(step.kind==='exercise'&&ex.kind==='sequence'){
++  const order=draft.order||[], tiles=ex.steps.map((_,n)=>n).reverse().filter(n=>!order.includes(n));
++  body=promptHeading('Sequence practice',ex.question)+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
++ }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question)+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
++ else {
++  const gap=step.kind==='exercise'?clozeParts(ex.template):null;
++  if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+'<div class="answer-box">'+(gap?'<strong>'+esc(gap.answer)+'</strong><br>':'')+esc(c.answer)+'</div>'+sources(c)+'<fieldset><legend>Ideas I recalled</legend>'+c.required_points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==c.required_points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
++  else {
++   const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
++   const written=!!draft.response||writtenSteps(lib,r).has(step.id);
++   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt);
++   if(written)body+='<label for="lesson-response">Your answer</label><textarea id="lesson-response">'+esc(draft.response||'')+'</textarea>'+cmd('Compare my answer','reveal','primary',!draft.response?.trim())+button('I answered aloud','data-spoken','minor');
++   else body+='<p>Say your answer to yourself, then check it.</p>'+button('I answered · Compare','data-spoken','primary');
++   body+=cmd('I don’t know yet','unknown','minor')+skip;
++  }
+  }
+- return `<div class="row between"><p class="eyebrow">${esc(section.title)}</p><button class="plain" data-nav="sections">All sections</button></div><p class="muted">Activity ${session.cursor+1}/${session.plan.length} · ${esc(title)}${session.mode==='weak'?' · Relearning':session.mode==='quick'?' · Quick review':''}</p><progress class="lesson-progress" value="${session.cursor}" max="${session.plan.length}" aria-label="Activities completed this round"></progress><article class="card lesson-card">${body}${footer}</article>${!read&&(draft.revealed||result||!open)?sources(c):''}`;
++ return card(top+meter(r.cursor,r.plan.length)+body);
+ }
+-export function progressView(lib){
+- const modules=sections(lib),recalls=lib.events.filter(e=>e.kind==='recall'),delayed=recalls.filter(e=>e.learningContext!=='section_same_session'&&e.before?.last_review&&+new Date(e.at)-+new Date(e.before.last_review)>=86400000);
+- return `<p class="eyebrow">Evidence, not just completion</p><h1>See what is sticking.</h1><p>Coverage counts distinct activities attempted, excluding skips. Unaided self-check counts each idea’s latest section recall. Neither proves delayed retention.</p><div class="card"><h2>Delayed scheduled recall</h2><p>${delayed.filter(e=>e.rating!=='Again').length}/${delayed.length} successful attempts after at least 24 hours, outside guided section rounds.</p><button class="btn primary" data-do="start-due">Practise due recall across sections</button></div>${modules.map(m=>`<section class="section"><h2>${esc(m.title)}</h2><div class="stack">${m.sections.map(s=>{const e=sectionEvidence(lib,s);return `<article class="card"><h3>${esc(s.title)}</h3>${coverage(e)}<p>Unaided ${e.recalled}/${e.recallTotal} · Weak / skipped ${e.weak.length}</p><div class="row">${button(s,'Open / resume')}${button(s,'Quick review','quick')}${e.weak.length?button(s,'Relearn weak / skipped','weak',true):''}</div></article>`;}).join('')}</div></section>`).join('')}<section class="section"><h2>Recent section rounds</h2>${(lib.lessonSessions||[]).slice(-12).reverse().map(s=>`<div class="history"><strong>${esc(findSection(lib,s.sectionId)?.title||s.title||'Earlier section')}</strong> · ${esc(new Date(s.createdAt).toLocaleString())}<p>${s.completedAt?'Finished':'In progress'} · ${s.results.filter(r=>r.outcome!=='skipped').length}/${s.plan.length} attempted${!sessionCurrent(lib,s)?' · earlier content revision':''}</p><button class="plain" data-lesson-resume="${esc(s.id)}">View round</button></div>`).join('')||'<p>No section rounds yet.</p>'}</section>`;
++
++function orderedOptions(options,seed){
++ const weight=id=>{let h=2166136261;for(const ch of seed+id)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;};
++ return [...options].sort((a,b)=>weight(a.id)-weight(b.id));
++}
++
++// Local, authored alternatives. Exact passage keys prevent a revised text from inheriting an old translation.
++const englishPassages = new Map([
++ ['No conoces todavía el hotel. Pide uno con recepción las 24 horas.','You don’t know the hotel yet. Ask for one with a 24-hour front desk.'],
++ ['Ya conoces el hotel Sol. Explica a una amiga por qué lo recomiendas.','You already know the Hotel Sol. Explain to a friend why you recommend it.'],
++ ['El único alojamiento disponible queda lejos. Negocia una alternativa sin perder el requisito del transporte.','The only available accommodation is far away. Negotiate an alternative while keeping your transportation requirement.'],
++ ['No llegó el paquete y nadie sabe por qué. Propón una explicación sin presentarla como un hecho.','The package hasn’t arrived and nobody knows why. Suggest an explanation without presenting it as a fact.'],
++ ['Es de noche y la luz de la biblioteca sigue encendida. Da dos explicaciones posibles.','It’s nighttime and the library light is still on. Give two possible explanations.'],
++ ['Una compañera afirma que el tren se canceló. Solo has visto que lleva retraso. Respóndele con cautela.','A colleague says the train was canceled. You’ve only seen that it’s delayed. Give her a cautious reply.'],
++ ['Sabes que está lloviendo. Explica por qué mantienes un plan al aire libre.','You know it’s raining. Explain why you’re keeping your outdoor plans.'],
++ ['La votación será mañana. Expresa que mantendrás tu postura incluso si pierdes.','The vote is tomorrow. Say that you’ll stand by your position even if you lose.'],
++ ['Responde a alguien que quiere ampliar el horario del museo. Concede una ventaja y formula una objeción.','Respond to someone who wants to extend the museum’s hours. Acknowledge a benefit and raise an objection.'],
++ ['Ayer no viste el aviso y perdiste el tren. Explica qué habría cambiado.','Yesterday you missed the notice and the train. Explain what would have changed.'],
++ ['Transforma «No reservamos y nos quedamos sin mesa» en una hipótesis contraria a los hechos.','Turn “We didn’t book and were left without a table” into a statement imagining a different past.'],
++ ['Una compañera lamenta una entrega tardía. Formula una hipótesis sobre el pasado y ofrece una medida para la próxima vez.','A colleague regrets a late delivery. Imagine a different past and suggest one thing to do next time.'],
++ ['Quiero una habitación que […] al patio.','I want a room that […] the courtyard.'],
++ ['Es posible que el mensajero se […] equivocado de calle.','It’s possible the courier […] taken the wrong street.'],
++ ['Aunque mañana […]\u002c saldremos a la hora prevista.','Even if it […] tomorrow, we’ll leave at the planned time.'],
++ ['Si nos […] avisado, habríamos cambiado de andén.','If they […] warned us, we would have changed platforms.'],
++ ['Buscas un hotel cualquiera con piscina.','You’re looking for any hotel with a pool.'],
++ ['¿Qué frase expresa ese requisito?','Which sentence expresses that requirement?'],
++ ['¿Qué frase describe un hotel que ya conoces?','Which sentence describes a hotel you already know?'],
++ ['El hotel está lejos. Solo te sirve con transporte nocturno.','The hotel is far away. It only works for you if there is transportation at night.'],
++ ['¿Qué dices?','What do you say?'],
++ ['¿Qué respuesta presenta la lluvia como una posible causa del retraso?','Which response suggests rain as a possible cause of the delay?'],
++ ['Ves una luz encendida.','You see a light on.'],['¿Qué frase deja abiertas dos explicaciones?','Which sentence leaves two possible explanations open?'],
++ ['El panel indica retraso.','The board shows a delay.'],['¿Qué puedes afirmar con certeza?','What can you say for certain?'],
++ ['Ves la lluvia.','You can see the rain.'],['¿Qué frase reconoce ese hecho y mantiene el plan?','Which sentence acknowledges that fact and keeps the plan in place?'],
++ ['Todavía no se ha votado.','The vote hasn’t taken place yet.'],['¿Qué frase trata la derrota como una posibilidad?','Which sentence treats losing as a possibility?'],
++ ['¿Qué respuesta reconoce una ventaja antes de plantear una objeción?','Which response acknowledges an advantage before raising an objection?'],
++ ['Ayer perdiste el tren.','Yesterday you missed the train.'],['¿Qué frase imagina un pasado distinto?','Which sentence imagines a different past?'],
++ ['No reservasteis.','You didn’t make a reservation.'],['¿Qué frase imagina el resultado de haber reservado?','Which sentence imagines what would have happened if you had booked?'],
++ ['¿Qué opción combina una hipótesis pasada con una medida futura?','Which option combines a hypothesis about the past with a future action?'],
++ ['Busco un hotel que tenga recepción las veinticuatro horas.','I’m looking for a hotel with a 24-hour front desk.'],
++ ['Expresa una necesidad y describe un hotel aún sin identificar.','This expresses a need and describes a hotel you haven’t identified yet.'],
++ ['Te recomiendo el hotel Sol, que tiene recepción toda la noche.','I recommend the Hotel Sol, which has a front desk open all night.'],
++ ['El indicativo presenta una característica conocida de un lugar concreto.','The indicative describes a known feature of a specific place.'],
++ ['Me serviría uno más alejado siempre que hubiera un autobús nocturno. ¿Podría comprobarlo?','One farther away would work for me as long as there were a night bus. Could you check?'],
++ ['Hay varias respuestas válidas. La condición debe dejar claro cuándo aceptarías la alternativa.','Several answers work. The condition should make clear when you would accept the alternative.'],
++ ['Quizá se haya retrasado el reparto por la lluvia.','Perhaps the delivery was delayed by the rain.'],
++ ['La hipótesis se refiere a algo que ya pudo haber ocurrido.','The hypothesis refers to something that may already have happened.'],
++ ['Puede que quede alguien estudiando o que se hayan olvidado de apagarla.','Someone may still be studying, or they may have forgotten to turn it off.'],
++ ['Una misma observación admite explicaciones distintas.','The same observation can have different explanations.'],
++ ['Puede que lo hayan cancelado, pero el panel solo indica un retraso. Voy a preguntar.','They may have canceled it, but the board only shows a delay. I’ll ask.'],
++ ['Distingue lo observado de lo que todavía es una conjetura.','Distinguish what you observed from what is still a guess.'],
++ ['Aunque está lloviendo, mantendremos la visita porque hay zonas cubiertas.','Although it’s raining, we’ll go ahead with the visit because there are covered areas.'],
++ ['Si presentas la lluvia como un hecho, puedes usar indicativo.','When you present the rain as a fact, you can use the indicative.'],
++ ['Aunque pierda la votación, seguiré defendiendo la propuesta.','Even if I lose the vote, I’ll keep defending the proposal.'],
++ ['El subjuntivo permite presentar una situación todavía hipotética.','The subjunctive lets you describe a situation that is still hypothetical.'],
++ ['Es cierto que vendría más gente. Sin embargo, antes de ampliar el horario habría que contratar personal.','It’s true that more people would come. However, we’d need to hire staff before extending the hours.'],
++ ['Una concesión específica facilita que la objeción sea comprensible.','Acknowledging a specific advantage makes the objection easier to understand.'],
++ ['Si hubiera visto el aviso, habría salido antes.','If I had seen the notice, I would have left earlier.'],
++ ['La condición y su consecuencia se sitúan en un pasado que ya no se puede cambiar.','Both the condition and its consequence belong to a past that can no longer be changed.'],
++ ['Si hubiéramos reservado, habríamos conseguido una mesa.','If we had booked, we would have gotten a table.'],
++ ['También vale «hubiésemos reservado». Se evalúan el tiempo y el sentido.','«Hubiésemos reservado» also works. What matters is the tense and the meaning.'],
++ ['Si hubiéramos repartido las tareas antes, habríamos entregado a tiempo. La próxima vez podemos fijar dos revisiones.','If we had divided the work earlier, we would have delivered on time. Next time we can schedule two check-ins.'],
++ ['Alterna una reflexión retrospectiva y una propuesta que todavía se puede aplicar.','Pair a reflection on the past with a suggestion you can still put into practice.'],
++ ['Forma la recomendación. Empieza con «Te recomiendo».','Build the recommendation. Start with “I recommend.”'],
++ ['Forma una hipótesis. Empieza con «Puede».','Build a hypothesis. Start with “Puede” (“It may be…”).'],
++ ['Reconoce primero la lluvia y después expresa el plan.','First acknowledge the rain, then state the plan.'],
++ ['Forma la hipótesis. Empieza con la condición.','Build the hypothesis. Start with the condition.']
++]);
++const plainPassages = new Map([
++ ['Needs and feasibility → design → procurement/construction → verification → handover/operation. Decisions and evidence link the stages; changed assumptions can send work back.','First check what is needed and whether it can work. Design it, buy and build it, test it, then hand it over. New information can send the team back a step.'],
++ ['Each stage produces decisions, deliverables or evidence needed downstream.','Each stage gives the next team decisions, work or proof it needs.'],
++ ['Which description best captures the route to an operating facility?','Which answer best describes how a project goes from an idea to a working data center?'],
++ ['The UPS supports continuity through short interruptions and power disturbances; a generator can support a longer loss of the normal supply when the designed backup arrangement takes over.','A UPS keeps equipment powered through a brief interruption. A generator can supply power for longer once the backup system takes over.'],
++ ['How do OPR and BOD relate?','How do the owner’s project requirements and the basis of design fit together?'],
++ ['The OPR describes the outcomes and criteria the owner needs. The BOD explains the design team\'s technical approach for meeting them.','One document says what the owner needs. The other explains how the design will meet those needs.'],
++ ['A leaked password from another service will not also open your email. Email often controls resets for other accounts.','If a shopping password leaks, a different email password helps keep your inbox safe. Your inbox often lets you reset other passwords.'],
++ ['Protecting the recovery channel limits how far a single breach can spread.','Keeping your inbox safe helps stop one stolen account from putting others at risk.'],
++ ['A shopping account password leaks. What helps keep the same leak from opening your email?','Someone learns your shopping password. What helps keep them out of your inbox?']
++]);
++function passage(text,part,tag='p',cls=''){
++ const translated=englishPassages.has(text),alt=translated?englishPassages.get(text):plainPassages.get(text);
++ const attrs=cls?' class="'+cls+'"':'';
++ if(!alt)return '<'+tag+attrs+'>'+esc(text)+'</'+tag+'>';
++ const id='passage-'+part, label=translated?'EN':'Simpler';
++ return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span lang="'+(translated?'es':'en')+'">'+esc(text)+'</span><span lang="en" hidden>'+esc(alt)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+(translated?'English translation':'Plain English')+' for '+part+'"', 'passage-toggle')+'</div>';
+ }
++function promptHeading(kicker,text){
++ const split=text.indexOf(' ¿');
++ const context=split>=0?text.slice(0,split):'';
++ const question=split>=0?text.slice(split+1):text;
++ const hasContext=englishPassages.has(context)&&englishPassages.has(question);
++ return '<div class="kicker">'+esc(kicker)+'</div>'+(hasContext?passage(context,'context','p','prompt-context')+passage(question,'question','h1'):passage(text,'question','h1'));
++}
++
+diff --git a/public/sections.js b/public/sections.js
+index 07881da..0a95265 100644
+--- a/public/sections.js
++++ b/public/sections.js
+@@ -1,6 +1,11 @@
+-// Shared section plans. Starter extras interpret cited revision 1; no generated quizzes.
++import {guidedCard} from './guided-content.js';
++// Authored guided checks belong to their exact source revision.
+ export const lessonVersion=1;
+ const content=i=>i.revisions.at(-1);
++export function lessonContent(c){
++  const card=guidedCard(c);
++  return card ? {...c,choice:c.choice||card.choice,readingTitle:card.title} : c;
++}
+ export function sections(lib){
+   return lib.sets.map(set=>({...set,sections:[...new Set(lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order).map(i=>content(i).section||'My notes'))].map(title=>({id:JSON.stringify([set.id,title]),setId:set.id,title,items:lib.items.filter(i=>i.setId===set.id&&(content(i).section||'My notes')===title).sort((a,b)=>a.order-b.order)}))}));
+ }
+@@ -13,20 +18,34 @@ export function findSection(lib,id){return sections(lib).flatMap(m=>m.sections).
+ export function extraFor(item){
+   const c=content(item);
+   if(c.practice)return c.practice;
++  const guided=guidedCard(c);
++  if(guided?.extra)return guided.extra;
+   if(c.revision!==1||c.changeReason!=='Sam authorized personal prototype using these 24 items on November 24, 2026. Not expert reviewed.')return null;
+   if(item.id==='DCF-01')return {kind:'sequence',question:'Order this simplified dependency chain. Real workstreams overlap; this is not a universal construction programme.',steps:['Define needs and test feasibility','Develop and coordinate the design','Procure and construct','Verify performance and hand over for operation']};
+   if(item.id==='DCF-09')return {kind:'match',question:'Match each power system to its role in the source-linked explanation.',pairs:[['UPS','Bridges a short interruption while continuity is maintained'],['Generator','Supports a longer loss of normal power after starting']]};
+   if(item.id==='DCF-14')return {kind:'match',question:'Match the document to its purpose.',pairs:[['Owner’s project requirements','Needed outcomes and acceptance criteria'],['Basis of design','Technical approach used to meet those requirements']]};
++  if(item.id==='DCF-08')return {kind:'match',question:'Match each site feature to the question it helps answer.',pairs:[['Water access','Could the planned cooling approach work here?'],['Fiber access','Can the site meet its network connectivity needs?']]};
++  if(item.id==='DCF-18')return {kind:'sequence',question:'Arrange the equipment submittal process.',steps:['Prepare the proposed equipment details','Review the proposal against the project documents','Proceed with fabrication after the required approvals']};
++  if(item.id==='DCF-22')return {kind:'match',question:'Match each check to the evidence it provides.',pairs:[['Component check','An individual piece of equipment functions'],['Integrated test','Systems work together under the agreed conditions']]};
+   return null;
+ }
+ export function lessonPlan(section,onlyIds,mode='learn'){
+   const items=onlyIds?section.items.filter(i=>onlyIds.includes(i.id)):section.items;
+   const step=(i,kind)=>({id:`${i.id}:${content(i).revision}:${kind}`,itemId:i.id,revision:content(i).revision,kind});
+   if(mode==='quick')return items.map(i=>step(i,'recall'));
+-  return [...items.flatMap(i=>[step(i,'read'),step(i,content(i).choice?'choice':'explain'),...(extraFor(i)?[step(i,'exercise')]:[])]),...items.map(i=>step(i,'recall'))];
++  const guided=items.flatMap(i=>{
++    const activities=[step(i,'read')];
++    if(lessonContent(content(i)).choice)activities.push(step(i,'choice'));
++    const exercise=extraFor(i);
++    if(exercise && exercise.kind!=='cloze')activities.push(step(i,'exercise'));
++    return activities;
++  });
++  const gaps=items.filter(i=>extraFor(i)?.kind==='cloze').map(i=>step(i,'exercise'));
++  return [...guided,...gaps,...items.map(i=>step(i,'recall'))];
+ }
+ export function sessionCurrent(lib,s){
+   const section=findSection(lib,s.sectionId);
++  if(!s.completedAt && s.mode!=='quick' && s.plan.some(step=>step.kind==='explain'))return false;
+   return !!section&&s.plan.every(step=>section.items.some(i=>i.id===step.itemId&&content(i).revision===step.revision));
+ }
+ // Owner-wide acceptance order is independent of round creation and wall-clock ties.
+diff --git a/public/style.css b/public/style.css
+index 5fd4ccf..5a88b85 100644
+--- a/public/style.css
++++ b/public/style.css
+@@ -1,35 +1,15 @@
+-@layer base,layout,components;
+-@layer base {
+-  :root { color-scheme: light dark; --bg:light-dark(#f5f7f2,#141c17);--paper:light-dark(#fff,#1c2820);--ink:light-dark(#20342a,#eef4ee);--muted:light-dark(#5c6e61,#b2c4b6);--line:light-dark(#dce5db,#3b4b3f);--green:light-dark(#286346,#a7d7b5);--on-green:light-dark(#fff,#122a1b);--soft:light-dark(#e7f0e5,#2b4031);--warm:light-dark(#f5edda,#443b28);--red:light-dark(#994c39,#f0b49d) }
+-  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:3px}h1,h2,h3,p{margin:0 0 14px}h1{font-size:32px;line-height:1.16;letter-spacing:-.9px}h2{font-size:23px;line-height:1.3;letter-spacing:-.45px}h3{font-size:17px}p:last-child{margin-bottom:0}small,.small{font-size:13px}input:not([type=checkbox]):not([type=radio]),textarea,select{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}textarea{min-height:125px;resize:vertical}label{display:block;font-weight:600;margin:18px 0 6px}fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:650;margin-bottom:8px}input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--green);flex-shrink:0}hr{border:0;border-top:1px solid var(--line);margin:24px 0}ul,ol{padding-left:22px}details{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}summary{cursor:pointer;min-height:44px;color:var(--green);font-weight:600}time{font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:750;color:var(--muted);margin-bottom:12px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+-}
+-@layer layout {
+-  .shell{max-width:1200px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100dvh}.rail{padding:38px 24px;border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:34px}.brand{color:var(--ink);font-size:23px;letter-spacing:-.7px;font-weight:750;text-decoration:none;display:flex;align-items:center;gap:10px}.brand img{width:30px;height:30px}.nav{display:flex;flex-direction:column;gap:8px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:12px 16px;border-radius:11px;min-height:48px;font-weight:600}.nav button[aria-current=page]{background:var(--soft);color:var(--green)}.rail-foot{margin-top:auto}.workspace{padding:32px 50px 70px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px}.page{max-width:720px;margin:auto}.page.narrow{max-width:630px}.stack{display:flex;flex-direction:column;gap:16px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.section{margin-top:32px}.loading{max-width:600px;margin:15vh auto;padding:24px}#notice{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 32px));z-index:20;background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:12px;box-shadow:0 6px 25px #0002;display:none}#notice.visible{display:block}
+-  @media(max-width:760px){.shell{display:block}.rail{height:auto;position:static;border:0;padding:20px 20px 0;gap:0}.rail .brand{font-size:21px}.rail-foot{display:none}.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;flex-direction:row;justify-content:space-around;gap:0;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}.nav button{padding:10px 9px;text-align:center;min-width:54px;font-size:12px}.workspace{padding:20px 20px 112px}.topbar{margin-bottom:26px;font-size:12px}.topbar .local-label{display:none}h1{font-size:29px}h2{font-size:22px}.card{padding:22px!important}.grid2{grid-template-columns:1fr}.ratings{grid-template-columns:1fr 1fr!important}.flow span{font-size:11px!important}.flow{gap:5px!important}#notice{bottom:88px}.section{margin-top:26px}}
+-  @media(prefers-reduced-motion:no-preference){button,a{transition:background .14s,color .14s}.card{animation:appear .18s ease-out}@keyframes appear{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}}
+-}
+-@layer components {
+-  .card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:28px}.hero{background:var(--soft);border-color:transparent}.hero h1{max-width:440px}.hero .primary{margin-top:8px}.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:11px 16px;min-height:46px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{background:var(--soft)}.primary{background:var(--green);color:var(--on-green);border-color:var(--green)}.primary:hover{background:var(--ink);color:var(--bg)}.plain{border:0;background:none;color:var(--green);padding:10px 0;min-height:44px;font-weight:600;text-align:left}.wide{width:100%}.pill{font-size:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:var(--soft);color:var(--green)}.pill.warning{background:var(--warm);color:var(--ink)}.sync{background:none;border:0;color:var(--muted);padding:8px 0;min-height:44px;display:inline-flex;align-items:center;gap:7px;font-size:13px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.sync.pending .dot{background:var(--red)}.metric{padding:20px 0}.metric strong{font-size:30px;line-height:1;display:block;margin-bottom:7px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-bottom:1px solid var(--line)}.stats .small{line-height:1.3;display:block}.item-row{width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:17px 18px;border-radius:13px;display:flex;flex-direction:column;gap:8px;min-height:80px}.item-row:hover{background:var(--soft)}.item-row strong{font-size:15px;font-weight:600;line-height:1.5}.item-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.flow{display:flex;align-items:center;gap:10px;margin:0 0 25px}.flow span{flex:1;border-top:3px solid var(--line);padding-top:7px;font-size:12px;color:var(--muted)}.flow span.active{color:var(--green);border-color:var(--green);font-weight:700}.answer{font-size:18px;line-height:1.65}.answer-box{border-left:3px solid var(--green);padding:4px 0 4px 18px;margin:20px 0}.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:12px 0;margin:0;min-height:46px}.check input{margin-top:3px}.option{display:flex;text-align:left;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;margin:10px 0;min-height:55px;font-weight:400}.option:hover{background:var(--soft)}.option.chosen{border:2px solid var(--green)}.option .letter{border:1px solid var(--line);border-radius:8px;min-width:29px;height:29px;text-align:center;font-size:13px;line-height:27px;flex-shrink:0}.feedback{background:var(--soft);padding:16px;border-radius:12px;margin:18px 0}.feedback.miss{background:var(--warm)}.ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.ratings .btn{flex-direction:column;gap:3px;padding:12px 8px;align-items:flex-start;font-size:14px}.ratings small{font-weight:400;font-size:11px;color:inherit}.source{font-size:13px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.source:first-of-type{border-top:0}.callout{background:var(--warm);border-radius:12px;padding:15px;font-size:14px}.badge{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:2px 5px;margin-right:7px}.actions{margin-top:23px;display:flex;gap:10px;flex-wrap:wrap}.actions .primary{flex:1}.error{color:var(--red)}.error-box{border:1px solid var(--red);border-radius:12px;padding:16px;margin:18px 0}.steps{display:flex;gap:12px;padding:15px 0;border-top:1px solid var(--line)}.steps b{color:var(--green);width:22px;flex-shrink:0}.empty{padding:30px 0;text-align:center}.file-input{padding:12px 0!important;border:0!important}.history{font-size:13px;color:var(--muted);padding:10px 0;border-top:1px solid var(--line)}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter button{border:1px solid var(--line);border-radius:22px;padding:8px 12px;background:var(--paper);color:var(--muted);font-size:13px;min-height:40px}.filter button[aria-pressed=true]{background:var(--soft);color:var(--green)}
+-  .set-controls{margin:0 0 26px}.set-controls label{margin-top:0;font-size:13px;color:var(--muted)}.set-controls select{width:0!important;min-width:150px}.profile-bar{margin-bottom:18px;font-size:13px;color:var(--muted)}
+-  [hidden]{display:none!important}.filter button{min-height:44px}.authoring-options{background:var(--bg);padding:16px;border:1px solid var(--line);border-radius:12px}.compact-text{min-height:80px}.gap-context{font-size:22px;line-height:1.8;margin:26px 0;overflow-wrap:anywhere}.gap{padding:2px 14px;background:var(--soft);color:var(--green);border-bottom:2px dashed var(--green);border-radius:5px}.process-list{list-style:none;padding:0;margin:24px 0}.process-list li{margin:12px 0}.process-step{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:13px}.process-number{font-size:13px;font-weight:700;color:var(--green)}.move-controls{display:flex;gap:6px}.icon-btn{min-width:44px;min-height:44px;padding:8px 12px}.missed-ideas{margin:8px 12px 0}.json-text{font-family:ui-monospace,monospace;font-size:13px;min-height:240px;max-height:420px}.mode-guide h2{font-size:20px}
+-  @media(max-width:420px){.process-step{grid-template-columns:24px minmax(0,1fr)}.move-controls{grid-column:2;justify-self:end}.nav button{padding-inline:6px;min-width:50px}.gap-context{font-size:20px}.row .grow{min-width:0}}
+-  .exercise-title{font-size:26px;line-height:1.25}@media(max-width:420px){.exercise-title{font-size:24px}.actions{display:grid;grid-template-columns:minmax(0,1fr)}.actions .btn{width:100%}}
+-}
+ 
+-@layer components {
+- .answer-mark{display:inline-block;font-size:1em;line-height:1;font-weight:750;vertical-align:baseline;flex-shrink:0}.answer-mark.correct{color:light-dark(#246b3f,#91dfa8)}.answer-mark.incorrect{color:light-dark(#b32930,#ff9d9d)}
+- .lesson-progress{width:100%;height:8px;accent-color:var(--green);margin:0 0 22px}.tile-answer{padding-left:24px}.tile-answer li{margin:10px 0}.sequence-tile{width:100%;text-align:left;justify-content:space-between;white-space:normal;overflow-wrap:anywhere}.match-correction{margin:8px 0;color:var(--green)}.lesson-card h2{font-size:1.35rem}.section-goal{color:var(--muted)}.secondary-nav{gap:16px}.secondary-nav .plain{font-size:.875rem}.nav button{font-size:1rem}.small,.source,.history{font-size:.875rem}
+- .topbar{flex-wrap:wrap}.lesson-card{overflow-wrap:anywhere}.lesson-card .option input{margin:0}.lesson-card .option span:not(.answer-mark){flex:1}.lesson-card .answer-box{margin-bottom:24px}
+- .nav button{min-width:80px}
+- @media(max-width:760px){.secondary-nav{gap:14px}.topbar{gap:4px;margin-bottom:18px}.nav button{font-size:.95rem}.workspace{padding:16px 16px 112px}.rail{padding-inline:16px}.lesson-card{padding:20px!important}.actions{gap:12px}}
+-}
++*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#21392f;font:17px/1.48 "Segoe UI",system-ui,sans-serif}header,main{max-width:640px;margin:auto;padding:20px clamp(18px,4vw,36px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:700;letter-spacing:-1px}.study{font-size:13px;color:#506359}main{padding-top:12px}.card{background:#fffef8;border:1px solid #d1d7c9;border-radius:20px;padding:clamp(20px,5vw,38px);box-shadow:0 8px 28px #23432c0b}.kicker{color:#526b58;font-size:13px;font-weight:650}.track{height:5px;background:#dfe6d8;border-radius:10px;margin:10px 0 24px}.track i{display:block;height:100%;background:#36704c;border-radius:10px}h1{font:500 clamp(32px,6vw,46px)/1.08 Georgia,serif;letter-spacing:-1.1px;margin:14px 0 20px}h2{font-size:19px;margin:12px 0 5px}p{margin:10px 0 18px}button,textarea{font:inherit}button{background:#fffef8;color:inherit;border:1px solid #9dae9d;border-radius:10px;width:100%;padding:12px 14px;margin:4px 0;min-height:46px;text-align:left;cursor:pointer}button:hover{background:#e9efe3}button.primary{background:#275d41;color:white;border-color:#275d41;text-align:center;font-weight:650}button.minor{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;text-align:center}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9c5718;outline-offset:3px}.feedback{background:#edf3e7;padding:14px 16px;border-radius:10px;margin:12px 0}.answer{color:#354f3f}.flag{display:inline-block;width:44px;height:33px;border-left:3px solid #284a34;margin:8px 0 0;position:relative}.flag:after{content:"";display:block;width:40px;height:20px;background:var(--flag);clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%)}details{margin:15px 0}summary{cursor:pointer;padding:6px 0}textarea{display:block;width:100%;min-height:86px;padding:10px;border:1px solid #98a996;border-radius:8px;color:inherit;background:white}.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #dae0d4}.row strong{text-align:right}small{color:#536458}footer{max-width:640px;margin:0 auto;padding:8px 25px 24px;color:#57695b;font-size:13px;text-align:center}
+ 
+-@layer components{#notice{position:fixed;top:12px;bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0}.lesson-card .tile-answer{padding-left:20px}.lesson-card .tile-answer li{min-width:0}}
+-
+-@layer components {
+- .answer-mark{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.section-coverage{display:block;width:100%;height:8px;accent-color:var(--green);margin:0 0 16px}.lesson-card .feedback:focus{outline:2px solid var(--green);outline-offset:4px}
++main{padding-bottom:112px}nav{position:fixed;inset:auto 0 0;background:#fffef8;border-top:1px solid #cdd6cd;z-index:3;padding:5px 12px max(6px,env(safe-area-inset-bottom))}.tabs{max-width:600px;display:flex;margin:auto;gap:6px}.tabs button{border:0;background:transparent;text-align:center;margin:0;color:#536458;font-size:15px}.tabs button[aria-current=page]{background:#e4eddf;color:#234e36;font-weight:700}.card{scroll-margin-bottom:90px}h2.module{margin:24px 0 8px;font-weight:650}.section-row{display:block;background:#fffef8;padding:16px 18px}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-row strong{font-size:19px}.line small{white-space:nowrap}.section-row .track{display:block;margin:10px 0 6px}.section-row .track i{display:block}.section-row small{font-size:13px}.sub{font-size:14px;color:#4c6054;margin:4px 0 14px}select{font:inherit;padding:7px 10px;max-width:100%;border-radius:8px;border:1px solid #9dae9d;background:#fffef8;color:inherit}h1:focus{outline:none}.shelf h1{margin:4px 0 14px}.kicker{margin-bottom:4px}summary{min-height:40px}button,textarea,summary,select{scroll-margin-block:20px 100px}.result{padding:14px 0;border-bottom:1px solid #d5dbcf}.msg{color:#653f1b}
++.goal{display:block;margin:6px 0;color:#40584a}.row-action{float:right;color:#275d41;font-weight:650}.section-detail{margin:0 0 14px;padding:0 6px}.section-detail summary{font-size:15px;color:#40584a}.tray{background:#f2f5ed;border:1px solid #cdd8c8;border-radius:12px;padding:12px;margin:6px 0 16px}.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{width:auto;margin:0;max-width:100%;overflow-wrap:anywhere}.tiles .placed{border-color:#71917b;background:#fff}.position{font-weight:700;color:#457052;margin-right:6px}.tray small{display:block;margin:6px 0}.tile-label{font-size:15px;font-weight:650;margin:14px 0 5px}.ordered-answer{padding-left:1.6em}.practice-submit{margin-top:16px}select.match{display:block;width:100%;min-height:46px;margin:4px 0 12px}button:disabled{cursor:default}.section-detail .feedback{padding-block:8px}.section-detail>button{max-width:340px}
++.answer-mark {
++ width:1em;height:1em;vertical-align:-.12em;margin-inline-start:.22em;
++ fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+ }
++.answer-mark.correct {color:#24743e}
++.answer-mark.incorrect {color:#a63f38}
+ 
+-@layer components {
+- .shelf-controls{margin:24px 0}.shelf-controls input.grow{min-width:0}.course-heading{display:flex;align-items:flex-start;gap:12px}.course-heading h2{flex:1;min-width:0;overflow-wrap:anywhere}.favorite-toggle{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:9px;color:var(--green)}.favorite-toggle svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.favorite-toggle[aria-pressed=true] svg{fill:currentColor}
+-}
++:root{color-scheme:light}body{overflow-wrap:anywhere}main:focus{outline:none}input,select{color:inherit;font:inherit}input:focus-visible,a:focus-visible{outline:3px solid #9c5718;outline-offset:3px}a{color:#275d41;text-underline-offset:3px}input[type=text],input[type=search],input[type=url],input[type=number],input:not([type]){width:100%;min-height:46px;border:1px solid #9dae9d;border-radius:9px;background:#fffef8;padding:9px 12px}input[type=checkbox],input[type=radio]{accent-color:#275d41}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}progress{display:block;appearance:none;width:100%;height:5px;border:0;background:#dfe6d8;color:#36704c;border-radius:5px;margin:10px 0 18px}progress::-webkit-progress-bar{background:#dfe6d8;border-radius:5px}progress::-webkit-progress-value{background:#36704c;border-radius:5px}progress::-moz-progress-bar{background:#36704c;border-radius:5px}.section-row progress{margin:10px 0 6px}.browse{display:flex;gap:8px;align-items:center;margin:18px 0}.browse input{min-width:0}.favorite-filter,.star{width:auto;flex-shrink:0}.favorite-filter{font-size:15px}.favorite-filter[aria-pressed=true],.star[aria-pressed=true]{background:#e4eddf;color:#245a38}.course{position:relative;border-top:1px solid #cfd7ca}.course>details{margin:0}.course>details>summary{padding:17px 54px 17px 2px;font-weight:650;min-height:64px}.course>details>summary small{display:block;font-size:14px;margin-left:20px;font-weight:400}.course .star{position:absolute;top:12px;right:0;width:44px;height:44px;min-height:44px;border:0;background:transparent;padding:0;font:28px/1 system-ui;text-align:center}.section-entry{padding:0 0 12px}.section-entry details{margin:0 0 0 8px}.section-entry summary,.shelf>details>summary{font-size:15px;color:#485d50}.section-entry details p{font-size:15px}.section-entry .row-action{font-size:15px;white-space:nowrap}.section-row strong{line-height:1.25}.text-link{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;font-size:15px;width:auto;margin:0;padding:6px 8px;min-height:44px}.shelf>details{border-top:1px solid #cfd7ca;padding-top:8px}.shelf>details .text-link{display:block}.progress-group{margin:18px 0}.progress-group>small{font-size:13px}.feedback-focus.feedback{background:transparent;padding:0;margin:0}.feedback-focus:focus{outline:none}.answer-box,.callout{padding:14px 16px;background:#edf3e7;border-radius:10px;margin:12px 0}.card .primary{margin-top:10px}.card .tiles+.primary{margin-top:18px}.answer-box,h1,h2,.preserve{white-space:pre-line}.centered{text-align:center}.check,.option{display:flex;gap:9px;align-items:baseline;padding:7px 0}.check input,.option input{flex:none}.error-box{padding:14px;border:1px solid #a63f38;border-radius:10px;margin-bottom:12px}.history{border-top:1px solid #d1d7c9}.source{padding:8px 0}.small,.muted{color:#536458;font-size:15px}fieldset{min-width:0;margin:16px 0;border:1px solid #d1d7c9;border-radius:9px}.utilities label{display:block;margin-top:10px}.utilities .row{flex-wrap:wrap}.utilities .card{margin-block:14px}.utilities .history,.utilities .item-meta,.utilities .item-meta span{display:block}.utilities .actions,.actions,.stack{display:grid;gap:5px}.utilities .section,.utilities .source{margin-top:16px}.utilities h2{font-size:20px}.back{margin-bottom:8px}.item-row strong{display:block}.msg{background:#eee7d9;padding:8px 14px}.msg .text-link{min-height:36px}#notice:not(:empty){position:fixed;bottom:76px;left:50%;transform:translateX(-50%);max-width:90%;background:#21392f;color:white;border-radius:9px;padding:8px 14px;z-index:4}.section-entry summary,.shelf summary,.card summary{min-height:44px}.line{align-items:baseline}h1{overflow-wrap:break-word}
++
++.passage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px}.passage>[id]{min-width:0}.passage-toggle{align-self:start;justify-self:end;width:auto;min-width:44px;min-height:44px;padding:4px;margin:0;background:transparent;border:0;color:#476150;font:600 12px/1.2 "Segoe UI",system-ui,sans-serif;text-align:center;letter-spacing:.03em}.passage-toggle:hover,.passage-toggle[aria-pressed=true]{background:#edf3e7}.prompt-context{font-size:18px;line-height:1.4;margin:12px 0 4px}.passage .sub{margin-top:7px}.passage h1{margin:10px 0 18px}.passage>[id] [hidden]{display:none}
+diff --git a/public/sw.js b/public/sw.js
+index 5bce925..3e2aac8 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE = 'learnloop-shell-v5';
+-const SHELL = ['/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
++const CACHE = 'learnloop-ferry-guided-v2';
++const SHELL = ['/guided-content.js','/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
+ self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
+ // A new worker waits for existing tabs to close; never reload a live answer.
+ self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+diff --git a/server.mjs b/server.mjs
+index 944f7b8..0d59f14 100644
+--- a/server.mjs
++++ b/server.mjs
+@@ -29,7 +29,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new
+     for await (const chunk of req) { size += chunk.length; if (size > 12 * 1024 * 1024) throw new Problem('File exceeds the 12 MB prototype limit.', 413); chunks.push(chunk); }
+     try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw new Problem('Invalid JSON. No changes were made.'); }
+   }
+-  const assets = { '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
++  const assets = { '/guided-content.js':['guided-content.js','text/javascript'], '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
+   const server = http.createServer(async (req, res) => {
+     const json = (code, value, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(value)); };
+     res.setHeader('Cache-Control', 'no-store');

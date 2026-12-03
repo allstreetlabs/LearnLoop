@@ -1,0 +1,248 @@
+{
+  "schema_version": "learnloop.content-review/0.1",
+  "title": "Spanish B2 · Español en situaciones",
+  "sources": [
+    {
+      "id": "U1",
+      "title": "VideoEle B2 · Un hotel que sea céntrico",
+      "url": "https://videoele.com/B2-Un-hotel-que-sea-centrico.html",
+      "scope": "Original LearnLoop companion exercises for this B2 unit. Open the source for its video, transcript and activities.",
+      "excerpt": "Ejercicios originales de práctica. Consulta la unidad de VideoEle para ver el vídeo y las actividades."
+    },
+    {
+      "id": "U2",
+      "title": "VideoEle B2 · ¿Qué habrá pasado?",
+      "url": "https://videoele.com/B2-Que-habra-pasado.html",
+      "scope": "Original LearnLoop companion exercises for this B2 unit. Open the source for its video, transcript and activities.",
+      "excerpt": "Ejercicios originales de práctica. Consulta la unidad de VideoEle para ver el vídeo y las actividades."
+    },
+    {
+      "id": "U3",
+      "title": "VideoEle B2 · A pesar de que…",
+      "url": "https://videoele.com/B2-a-pesar-de-que.html",
+      "scope": "Original LearnLoop companion exercises for this B2 unit. Open the source for its video, transcript and activities.",
+      "excerpt": "Ejercicios originales de práctica. Consulta la unidad de VideoEle para ver el vídeo y las actividades."
+    },
+    {
+      "id": "U4",
+      "title": "VideoEle B2 · Si lo hubieran sabido…",
+      "url": "https://videoele.com/B2-Si-lo-hubieran-sabido.html",
+      "scope": "Original LearnLoop companion exercises for this B2 unit. Open the source for its video, transcript and activities.",
+      "excerpt": "Ejercicios originales de práctica. Consulta la unidad de VideoEle para ver el vídeo y las actividades."
+    }
+  ],
+  "items": [
+    {
+      "section": "Buscar alojamiento",
+      "prompt": "No conoces todavía el hotel. Pide uno con recepción las 24 horas.",
+      "answer": "Busco un hotel que tenga recepción las veinticuatro horas.",
+      "explanation": "Expresa una necesidad y describe un hotel aún sin identificar.",
+      "required_points": [
+        "Indica qué buscas.",
+        "Usa «tenga» o una construcción equivalente para la característica deseada."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Un hotel que sea céntrico"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "question": "Completa la frase.",
+        "template": "Quiero una habitación que [[dé]] al patio."
+      }
+    },
+    {
+      "section": "Buscar alojamiento",
+      "prompt": "Ya conoces el hotel Sol. Explica a una amiga por qué lo recomiendas.",
+      "answer": "Te recomiendo el hotel Sol, que tiene recepción toda la noche.",
+      "explanation": "El indicativo presenta una característica conocida de un lugar concreto.",
+      "required_points": [
+        "Recomienda un hotel identificado.",
+        "Afirma una característica que conoces."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Un hotel que sea céntrico"
+        }
+      ]
+    },
+    {
+      "section": "Buscar alojamiento",
+      "prompt": "El único alojamiento disponible queda lejos. Negocia una alternativa sin perder el requisito del transporte.",
+      "answer": "Me serviría uno más alejado siempre que hubiera un autobús nocturno. ¿Podría comprobarlo?",
+      "explanation": "Hay varias respuestas válidas. La condición debe dejar claro cuándo aceptarías la alternativa.",
+      "required_points": [
+        "Acepta una alternativa de forma condicional.",
+        "Especifica qué transporte necesitas y pide confirmación."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U1",
+          "locator": "Un hotel que sea céntrico"
+        }
+      ]
+    },
+    {
+      "section": "Formular hipótesis",
+      "prompt": "No llegó el paquete y nadie sabe por qué. Propón una explicación sin presentarla como un hecho.",
+      "answer": "Quizá se haya retrasado el reparto por la lluvia.",
+      "explanation": "La hipótesis se refiere a algo que ya pudo haber ocurrido.",
+      "required_points": [
+        "Expresa incertidumbre.",
+        "Sitúa el posible retraso antes del momento actual."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "¿Qué habrá pasado?"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "question": "Completa la frase.",
+        "template": "Es posible que el mensajero se [[haya]] equivocado de calle."
+      }
+    },
+    {
+      "section": "Formular hipótesis",
+      "prompt": "Es de noche y la luz de la biblioteca sigue encendida. Da dos explicaciones posibles.",
+      "answer": "Puede que quede alguien estudiando o que se hayan olvidado de apagarla.",
+      "explanation": "Una misma observación admite explicaciones distintas.",
+      "required_points": [
+        "Ofrece dos causas distintas.",
+        "Presenta ambas como posibilidades."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "¿Qué habrá pasado?"
+        }
+      ]
+    },
+    {
+      "section": "Formular hipótesis",
+      "prompt": "Una compañera afirma que el tren se canceló. Solo has visto que lleva retraso. Respóndele con cautela.",
+      "answer": "Puede que lo hayan cancelado, pero el panel solo indica un retraso. Voy a preguntar.",
+      "explanation": "Distingue lo observado de lo que todavía es una conjetura.",
+      "required_points": [
+        "Menciona el dato comprobado.",
+        "Deja abierta la causa o propone verificarla."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U2",
+          "locator": "¿Qué habrá pasado?"
+        }
+      ]
+    },
+    {
+      "section": "Conceder y contrastar",
+      "prompt": "Sabes que está lloviendo. Explica por qué mantienes un plan al aire libre.",
+      "answer": "Aunque está lloviendo, mantendremos la visita porque hay zonas cubiertas.",
+      "explanation": "Si presentas la lluvia como un hecho, puedes usar indicativo.",
+      "required_points": [
+        "Reconoce un inconveniente real.",
+        "Da una razón concreta para mantener el plan."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "A pesar de que…"
+        }
+      ]
+    },
+    {
+      "section": "Conceder y contrastar",
+      "prompt": "La votación será mañana. Expresa que mantendrás tu postura incluso si pierdes.",
+      "answer": "Aunque pierda la votación, seguiré defendiendo la propuesta.",
+      "explanation": "El subjuntivo permite presentar una situación todavía hipotética.",
+      "required_points": [
+        "Presenta la derrota como posibilidad.",
+        "Explica qué harás en ese caso."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "A pesar de que…"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "question": "Completa la frase.",
+        "template": "Aunque mañana [[llueva]], saldremos a la hora prevista."
+      }
+    },
+    {
+      "section": "Conceder y contrastar",
+      "prompt": "Responde a alguien que quiere ampliar el horario del museo. Concede una ventaja y formula una objeción.",
+      "answer": "Es cierto que vendría más gente. Sin embargo, antes de ampliar el horario habría que contratar personal.",
+      "explanation": "Una concesión específica facilita que la objeción sea comprensible.",
+      "required_points": [
+        "Reconoce una ventaja concreta.",
+        "Introduce un coste o condición diferente."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U3",
+          "locator": "A pesar de que…"
+        }
+      ]
+    },
+    {
+      "section": "Imaginar otro pasado",
+      "prompt": "Ayer no viste el aviso y perdiste el tren. Explica qué habría cambiado.",
+      "answer": "Si hubiera visto el aviso, habría salido antes.",
+      "explanation": "La condición y su consecuencia se sitúan en un pasado que ya no se puede cambiar.",
+      "required_points": [
+        "Plantea una condición pasada que no se cumplió.",
+        "Expresa una consecuencia pasada alternativa."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Si lo hubieran sabido…"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "question": "Completa la frase.",
+        "template": "Si nos [[hubieran]] avisado, habríamos cambiado de andén."
+      }
+    },
+    {
+      "section": "Imaginar otro pasado",
+      "prompt": "Transforma «No reservamos y nos quedamos sin mesa» en una hipótesis contraria a los hechos.",
+      "answer": "Si hubiéramos reservado, habríamos conseguido una mesa.",
+      "explanation": "También vale «hubiésemos reservado». Se evalúan el tiempo y el sentido.",
+      "required_points": [
+        "Conserva la primera persona del plural.",
+        "Relaciona una reserva hipotética con una consecuencia pasada."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Si lo hubieran sabido…"
+        }
+      ]
+    },
+    {
+      "section": "Imaginar otro pasado",
+      "prompt": "Una compañera lamenta una entrega tardía. Formula una hipótesis sobre el pasado y ofrece una medida para la próxima vez.",
+      "answer": "Si hubiéramos repartido las tareas antes, habríamos entregado a tiempo. La próxima vez podemos fijar dos revisiones.",
+      "explanation": "Alterna una reflexión retrospectiva y una propuesta que todavía se puede aplicar.",
+      "required_points": [
+        "Incluye una condición pasada y su consecuencia.",
+        "Propón una acción futura concreta."
+      ],
+      "source_refs": [
+        {
+          "source_id": "U4",
+          "locator": "Si lo hubieran sabido…"
+        }
+      ]
+    }
+  ]
+}
