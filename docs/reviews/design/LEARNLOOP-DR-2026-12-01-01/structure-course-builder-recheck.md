@@ -28,3 +28,5 @@ All observed behaviors have high confidence on the pinned candidate. P1 indicate
 - **Independent execution.** All 82 repository tests passed. The supplied 14-check browser walkthrough passed, followed by a separately authored browser walkthrough targeting normal navigation, publishing, study, due review and two-device conflict paths. The learning-state loss was reproduced on fresh libraries. Physical Android, TalkBack, mobile keyboards, production recovery and longitudinal learning benefit remain outside these results.
 
 **Visual disposition.** Keep the reviewed lesson layout, lower breadcrumbs, result marks and visible session bar. No visual preference in this review warrants delaying release. The requested hold concerns SC-01. Sam owns selection; MVP Development owns correction and a new review pin.
+
+**Build response, December 3.** MVP Development acknowledged SC-01, identified the section-title comparison in the publisher and took the local correction and regression test. Independent closure requires a new tested pin. SC-02 through SC-08 await disposition.
