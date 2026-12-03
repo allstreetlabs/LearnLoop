@@ -1,5 +1,12 @@
 # Library organization — navigation proposal, December 3
 
+## Course-card refinement and navigation readback
+
+Sam endorsed the overall navigation and supplied two annotated screenshots requesting tidy course actions and the existing full lesson-card appearance. This is direction for continued mockup review, not permission to implement or deploy the next application version.
+
+The updated course-refinement.html starts on the example matching-feedback card. Start/Resume and View sections share one compact two-column row on course cards. Lesson metadata and All sections share the card header, with All sections at the top right. Practice headings, answers/marks, explanation, source disclosure and full-width Continue stay inside one rounded light card. Library / subject / course breadcrumb links move below that card, above the unchanged Study / Library / Progress menu. The course's section list also stays within a full card with breadcrumbs below. No extra breadcrumb row appears above lesson content. Original preview.html is preserved for comparison.
+
+Synthetic checks passed for script syntax, card-contained lesson/feedback/section markup, top-right header action placement, footer-only breadcrumbs, Continue and checked-answer retention, compact action-row structure, subject/course navigation and Progress shortcuts. These are structural/interaction checks, not a claim of inspected phone pixels; actual 320px/Android/keyboard layout remains review work. All example progress stays synthetic. Preview lesson wording is illustrative, not a newly adopted course revision. Live source df475976 and learner data are untouched.
 Authority: Sam requested a mockup and refinement before implementing the next version. His corrected annotated screenshot adds a Language subject card and proposes replacing the main Sections tab with Library. This packet is a design preview only. The live application remains df4759762c8044dd978a0545106fc603003e23c7; there are no application, schema, learner-data or hosting changes in this packet.
 
 Proposed hierarchy: **Library → Subjects → Courses → Sections → existing lesson flow**. Main menu: Study / Library / Progress. Library opens subject cards; selecting one lists its courses. A course card has a direct Start or Resume action plus View sections; clicking its title also opens its section list. Every section remains directly accessible. Breadcrumbs give a path back through subject and Library. Resume follows the last selected section in this synthetic preview.

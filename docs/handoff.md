@@ -1,5 +1,8 @@
 # LearnLoop build handoff
 
+## Course navigation mockup refined — December 3
+
+Sam endorsed the overall Library → Subjects → Courses → Sections direction and requested preserving the existing full lesson card. The [revised navigation packet](design/library-organization-2026-12-03/README.md) keeps course action buttons side by side, All sections at the lesson card's top right, breadcrumb links below the card, and Study / Library / Progress unchanged. Synthetic interaction/structure checks pass; phone pixels and final design disposition remain review work. This remains a mockup; no app, learner-data or deployment changes are authorized or made by this refinement. Live application is still df475976.
 ## Library hierarchy mockup for review — December 3
 
 Sam requested Library → Subjects → Courses → Sections, with Start/Resume and View sections on courses and active-course shortcuts in Progress. A separate clickable light-style mockup and design decisions are backed up in [the navigation proposal](design/library-organization-2026-12-03/README.md). Default groups are Languages, Industry and Technology; global course search/Favorites and Library tools remain accessible. Synthetic navigation checks pass; browser/phone layout and Sam's design disposition remain open. This is mockup-only work, not implementation or release approval. Live source remains df475976; no live data, application code, schema or hosting changes.
