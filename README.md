@@ -2,6 +2,8 @@
 
 ## Local 0.5 structural candidate
 
+**Independent design review complete:** final application2e639b5e85e6e36925e8f6f5710958395b36d8d6; all nine findings closed on their recorded pins. [Final independent recheck](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed).86tests and both Chrome helpers passed independently. Deployment remains Sam's separate decision and has not occurred for this structural build. Earlier pending notes below are preserved history.
+
 SC-01–08 independently passed on04494cf. The subsequent SC-09 added-material continuation issue is fixed locally and awaiting independent recheck: [disposition and repeat path](docs/reviews/structure-course-builder-continuation-2026-12-03.md). 86 tests and both synthetic browser helpers pass. Deployment remains separate and held.
 
 Independent review found eight issues on 04c722e; all are now corrected locally with85tests and both synthetic browser walkthroughs passing. [Per-ID disposition and recheck path](docs/reviews/structure-course-builder-fixes-2026-12-03.md). Independent recheck is pending; this is not a deployed release.

@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Structural/course-builder independent verification complete
+
+SC-01–08 closed on04494cf; SC-09 closed on final application2e639b5e85e6e36925e8f6f5710958395b36d8d6 at [independent report1075eb44](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed). Independent86tests, both Chrome helpers and separate course-first/Progress-first addition workflows pass. Local implementation/design-review gate is complete. Release remains unapproved and undeployed; physical Android/assistive technology and compatible release/backup/recovery checks remain. New actual course content, public access/consent and catalog expansion are subsequent scoped work.
+
 ## SC-09 added-material continuation — local fix, independent recheck pending
 
 SC-01–08 independently closed on04494cf at reportbc4b2ebb. New P2 SC-09 accepted/fixed: adding ideas to a completed section offers Continue from its row/course/Progress, begins only new/uncompleted current ideas, preserves prior evidence/cards/due/history and returns to results after completion. Full Repeat stays explicit. [Acceptance and replay](reviews/structure-course-builder-continuation-2026-12-03.md). 86 tests and both local Chrome helpers pass; Design Review must recheck the new pin before Sam's separate deployment approval.

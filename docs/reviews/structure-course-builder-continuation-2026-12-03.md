@@ -1,5 +1,7 @@
 # SC-09 — Continue after a course gains material
 
+**Independent closure received:** [report1075eb44](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed) closes SC-09 on2e639b5e85e6e36925e8f6f5710958395b36d8d6. Separate fictional course-first and Progress-first Continue runs passed all original acceptance checks, with due/history preservation, new-only learning, results and explicit full Repeat;86tests and both Chrome helpers passed independently. All nine findings now have independent closure on their recorded pins. Deployment remains separate. The original build disposition below is preserved as the packet reviewed.
+
 December 3, 2026. Build disposition: **accepted and fixed locally; independent recheck pending**. Branch build/structure-course-builder; use the full correction SHA supplied in the handoff. No deployment or real learner changes. Sam retains release authority.
 
 Design Review independently closed SC-01–08 on **04494cf5a2e43574427b5b37d56f6c2230245e21**, then found SC-09 P2 on that same pin. [Independent decisions and new finding, bc4b2ebb](https://github.com/allstreetlabs/LearnLoop/blob/bc4b2ebb70d0e33122981a4d203d4eaa9b27234f/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md). The independent ledger and earlier target are preserved.
