@@ -140,3 +140,7 @@ MVP Development owns implementation and verification. Release status and the sev
 **Regression evidence.** All 58 tests and 19 package syntax checks passed independently. Individual matching feedback and due recall across two fictional learning sets also passed. Sam’s light-theme preference is recorded; the system theme choice remains available.
 
 **Release status.** The five selected findings are verified on the pinned local candidate. Physical Android, TalkBack and soft-keyboard behavior were outside this browser recheck. Deployment requires Sam’s separate release decision. The original pilot issue dispositions remain in their own ledger above.
+
+## Clean-format candidate · December 3, 2026
+
+The independent [clean-format recheck](clean-format-recheck.md) records a pass on the approved core journeys at `97c7cc6`, with one minor open recommendation about the Spanish fill-in reference sentence. Release disposition remains with Sam.
