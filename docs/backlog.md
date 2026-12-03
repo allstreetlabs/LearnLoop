@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Structural review SC-01–08 — fixed locally, independent recheck pending
+
+All eight findings in independent report99af4b0 on source04c722e are accepted. [Build disposition / regression replay](reviews/structure-course-builder-fixes-2026-12-03.md) records each acceptance criterion. P1 progress preservation now has a real SQLite/HTTP due-recall regression across section renames, reordering and unchanged-idea moves; a substantive correction still resets only that idea. Other fixes cover preview keyboard/phone positioning, per-option feedback, explicit translation/plain helper metadata, nonblocking/cleared notices, completion-aware course actions, global search/Favorites labels and session-position accessibility. 85 tests and both synthetic real-app browser helpers pass. Independent Design Review must return a new verified pin before Sam's separate deployment decision. No new courses/public signup/marketing work started.
+
 ## Local structural/course-builder build — readying independent review, December 3
 
 Sam authorized local implementation/testing and Design Review before deployment. The isolated build is on **build/structure-course-builder**, worktree D:/Codex/LearnLoop/work/structure-20261203; base13a80fb. It implements Library → admin-managed Subjects → Courses → Sections, paired Start/Resume and View sections, full lesson cards with progress through feedback, and a private reusable course builder/import/export path. Language/Industry/Technology/Other are controlled by a server registry and operator CLI; users can choose or suggest, not create main subjects.

@@ -26,7 +26,8 @@ export function builderView(lib,editor,subjects,preview,previewIndex=0,localDraf
  }
  const publishedIds=new Set(lib.sets.find(set=>set.id===c.id)?.courseDefinition?.sections.flatMap(group=>group.ideas.map(idea=>idea.id))||[]);
  const editing=`<details><summary>Draft editing options</summary>${button('Remove draft idea','data-builder="remove-idea" '+(s.ideas.length<2||publishedIds.has(i.id)?'disabled':''))}${button('Remove draft section','data-builder="remove-section" '+(c.sections.length<2||s.ideas.some(idea=>publishedIds.has(idea.id))?'disabled':''))}${button('Undo removal','data-builder="undo" '+(editor.undo?.length?'':'disabled'))}<p class="sub">Published ideas stay in history. Undo is kept on this device.</p></details>`;
- return html.replace('</form>',editing+'</form>');
+ const helperFields=`<label for="cb-helperKind">Helper purpose</label><select id="cb-helperKind" name="helperKind">${options([['','Unspecified alternative'],['translation','Translation'],['plain','Plain language']],i.presentation?.helperKind||'')}</select>${field('sourceLanguage','Original language code · e.g. es or en',i.presentation?.sourceLanguage||'')}${field('helperLanguage','Helper language code · e.g. en',i.presentation?.helperLanguage||'')}`;
+ return html.replace('</form>',editing+'</form>').replace('<summary>Passage helpers · optional</summary>','<summary>Passage helpers · optional</summary>'+helperFields).replace('<h2>Course preview · no grades saved</h2>','<h2 id="course-preview-heading" tabindex="-1">Course preview · no grades saved</h2>');
 }
 export function collectEditor(editor,form){
  if(!form)return editor;const f=new FormData(form),c=editor.definition,s=c.sections[editor.section],i=s.ideas[editor.idea];
@@ -37,6 +38,7 @@ export function collectEditor(editor,form){
  i.required_points=String(f.get('points')||'').split('\n');
  i.source={title:String(f.get('sourceTitle')||''),url:String(f.get('sourceUrl')||''),locator:String(f.get('sourceLocator')||''),excerpt:String(f.get('sourceExcerpt')||'')};
  i.presentation=Object.fromEntries(['answerAlternative','explanationAlternative','questionAlternative','practiceAlternative'].map(k=>[k,String(f.get(k)||'')]));
+ for(const k of ['helperKind','sourceLanguage','helperLanguage'])if(f.get(k))i.presentation[k]=String(f.get(k));
  if(f.has('choiceEnabled')){
   const base=i.choice||formats.choice,old=base?.options||[{id:crypto.randomUUID(),text:'',correct:true,feedback:''},{id:crypto.randomUUID(),text:'',correct:false,feedback:''},{id:crypto.randomUUID(),text:'',correct:false,feedback:''}];
   i.choice={question:String(f.get('choiceQuestion')??base?.question??''),options:old.map((o,n)=>({...o,text:String(f.get('option-'+n)??o.text),feedback:String(f.get('feedback-'+n)??o.feedback),correct:f.has('correctOption')?Number(f.get('correctOption'))===n:o.correct}))};

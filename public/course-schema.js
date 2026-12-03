@@ -53,6 +53,9 @@ export function validateCourse(input,{draft=false,subjects=DEFAULT_SUBJECTS}={})
    insist(Array.isArray(i.required_points)&&i.required_points.length>=1&&i.required_points.length<=3,'Use 1–3 required ideas for recall.');
    insist(['auto','aloud','typed'].includes(i.recallMode??'auto'),'Choose auto, aloud or typed recall.');
    const presentation={};for(const k of ['answerAlternative','explanationAlternative','questionAlternative','practiceAlternative'])if(i.presentation?.[k])presentation[k]=string(i.presentation[k],'Passage helper',6000);
+   if(i.presentation?.helperKind){insist(['translation','plain'].includes(i.presentation.helperKind),'Choose translation or plain-language helpers.');presentation.helperKind=i.presentation.helperKind;}
+   for(const k of ['sourceLanguage','helperLanguage'])if(i.presentation?.[k]){insist(typeof i.presentation[k]==='string'&&/^[a-z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/.test(i.presentation[k])&&i.presentation[k].length<=35,'Use a language code such as es or en.');presentation[k]=i.presentation[k];}
+   if(!draft&&presentation.helperKind==='translation')insist(presentation.sourceLanguage&&presentation.helperLanguage,'Give both original and translation language codes.');
    section.ideas.push({id:i.id,prompt:string(i.prompt,'Recall prompt',1500,!draft),answer:string(i.answer,'Reading / reference answer',6000,!draft),explanation:string(i.explanation??'','Explanation',6000,false),readingTitle:string(i.readingTitle??'','Reading title',200,false),required_points:i.required_points.map(p=>string(p,'Required idea',250,!draft)),recallMode:i.recallMode??'auto',choice:validateChoice(i.choice,{draft}),practice,presentation,source:{title:string(i.source.title,'Source title',300,!draft),url,locator:string(i.source.locator??'','Source location',500,false),excerpt:string(i.source.excerpt??'','Source excerpt',20000,false)}});
   }
   out.sections.push(section);

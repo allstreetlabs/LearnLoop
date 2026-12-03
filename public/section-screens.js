@@ -20,6 +20,7 @@ const launch = (s, label, mode='learn', style='',restart=false) => button(label,
 const heading = (kicker,title) => '<div class="kicker">'+esc(kicker)+'</div><h1>'+title+'</h1>';
 const card = body => '<article class="card lesson-card">'+body+'</article>';
 const meter = (n,total) => '<progress aria-label="Activities covered" value="'+n+'" max="'+Math.max(total,1)+'"></progress>';
+const sessionMeter=(n,total)=>'<progress aria-label="Section activity progress" aria-valuetext="Activity '+(n+1)+' of '+total+'; '+n+' advanced" value="'+n+'" max="'+Math.max(total,1)+'"></progress>';
 const mark = ok => '<svg class="answer-mark '+(ok?'correct':'incorrect')+'" viewBox="0 0 24 24" role="img" aria-label="'+(ok?'Correct':'Incorrect')+'"><path d="'+(ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20')+'"/></svg>';
 const resume = (label,r,style='primary') => button(label,'data-lesson-resume="'+esc(r.id)+'"',style);
 const roundsFor = (lib,s) => (lib.lessonSessions||[]).filter(r=>r.sectionId===s.id);
@@ -43,7 +44,7 @@ function sectionRow(lib,s,showResults) {
 
 export function sectionsView(lib,_sources,options={}){return libraryNavigation(lib,options,sectionRow);}
 export function progressView(lib,dueCount=0,options={}){
- const practiced=sections(lib).flatMap(c=>c.sections.map(s=>({c,s}))).filter(({s})=>roundsFor(lib,s).length);
+ const practiced=sections(lib).flatMap(c=>c.sections.map(s=>({c,s}))).filter(({s})=>roundsFor(lib,s).length||sectionEvidence(lib,s).covered>0);
  const delayed=lib.events.filter(e=>e.kind==='recall'&&e.learningContext!=='section_same_session'&&e.before?.last_review&&(+new Date(e.at)-+new Date(e.before.last_review))>=86400000);
  const total=practiced.reduce((n,{s})=>n+sectionEvidence(lib,s).recalled,0);
  const reviewDue=dueCount?button('Review '+dueCount+' due','data-do="start-due"','primary'):'';
@@ -68,7 +69,7 @@ function feedback(step,c,ex,r,draft){
  }
  if(step.kind==='exercise'&&ex.kind==='match')return heading('Practice feedback',ok?'The pairs match.':'Compare your matches.')+ex.pairs.map(([term,correct],i)=>'<p><strong>'+esc(term)+'</strong><br>'+esc(ex.pairs[r.selection[i]][1])+mark(r.selection[i]===i)+(r.selection[i]===i?'':'<br>'+esc(correct)+mark(true))+'</p>').join('');
  const choice=step.kind==='choice'?c.choice.options.find(o=>o.id===r.optionId):null;
- return heading('Practice feedback',(ok?'That’s right.':'Take another look.')+mark(ok))+(choice?'<p>Your choice · '+esc(choice.text)+'</p>'+(!ok?'<p>Correct choice · '+esc(c.choice.options.find(o=>o.correct).text)+mark(true)+'</p>':''):draft.response?'<p>Your answer · '+esc(draft.response)+'</p>':'');
+ return heading('Practice feedback',(ok?'That’s right.':'Take another look.')+mark(ok))+(choice?'<p>Your choice · '+esc(choice.text)+'</p>'+(!ok?'<p>Correct choice · '+esc(c.choice.options.find(o=>o.correct).text)+mark(true)+'</p>':'')+'<p class="choice-explanation">'+esc(choice.feedback)+'</p>':draft.response?'<p>Your answer · '+esc(draft.response)+'</p>':'');
 }
 
 // Reading and feedback screens are excluded from the question budget.
@@ -103,31 +104,31 @@ export function studyView(lib,r,draft,sources,dueCount=0,subjects){
  if(result){
   const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
   const gap=step.kind==='exercise'&&ex?.kind==='cloze'?clozeParts(ex.template):null;
-  return wrap(top+meter(r.cursor,r.plan.length)+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':answerReference(c,gap,sources).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
+  return wrap(top+sessionMeter(r.cursor,r.plan.length)+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':answerReference(c,gap,sources).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
  }
  let body='';
  if(step.kind==='read'){
   const topic=c.readingTitle||(/^DCF-\d+$/.test(item.id)&&c.revision===1?starterTopics[Number(item.id.slice(4))-1]:null)||section.title;
-  body=heading('Read the idea',esc(topic))+passage(c.answer,'example','p','',(c.presentation?.answerAlternative||(c.courseSchema?null:undefined)))+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub',(c.presentation?.explanationAlternative||(c.courseSchema?null:undefined))):'')+sources(c)+button('Continue','data-read-next','primary');
+  body=heading('Read the idea',esc(topic))+passage(c.answer,'example','p','',authoredHelper(c,'answerAlternative'))+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub',authoredHelper(c,'explanationAlternative')):'')+sources(c)+button('Continue','data-read-next','primary');
  }
- else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question,(c.presentation?.questionAlternative||(c.courseSchema?null:undefined)))+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
+ else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question,authoredHelper(c,'questionAlternative'))+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
  else if(step.kind==='exercise'&&ex.kind==='sequence'){
   const order=draft.order||[], tiles=ex.steps.map((_,n)=>n).reverse().filter(n=>!order.includes(n));
-  body=promptHeading('Sequence practice',ex.question,c.presentation?.practiceAlternative||(c.courseSchema?null:undefined))+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
- }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question,c.presentation?.practiceAlternative||(c.courseSchema?null:undefined))+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
+  body=promptHeading('Sequence practice',ex.question,authoredHelper(c,'practiceAlternative'))+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
+ }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question,authoredHelper(c,'practiceAlternative'))+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
  else {
   const gap=step.kind==='exercise'?clozeParts(ex.template):null,points=selfCheckPoints(step,c,ex);
   if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+answerReference(c,gap,sources)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
   else {
    const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
    const written=!!draft.response||writtenSteps(lib,r).has(step.id);
-   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt,(step.kind==='exercise'?c.presentation?.practiceAlternative:null)||(c.courseSchema?null:undefined));
+   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt,step.kind==='exercise'?authoredHelper(c,'practiceAlternative'):(c.courseSchema?null:undefined));
    if(written)body+='<label for="lesson-response">Your answer</label><textarea id="lesson-response">'+esc(draft.response||'')+'</textarea>'+cmd('Compare my answer','reveal','primary',!draft.response?.trim())+button('I answered aloud','data-spoken','minor');
    else body+='<p>Say your answer to yourself, then check it.</p>'+button('I answered · Compare','data-spoken','primary');
    body+=cmd('I don’t know yet','unknown','minor')+skip;
   }
  }
- return wrap(top+meter(r.cursor,r.plan.length)+body);
+ return wrap(top+sessionMeter(r.cursor,r.plan.length)+body);
 }
 
 function orderedOptions(options,seed){
@@ -207,12 +208,16 @@ const plainPassages = new Map([
  ['Protecting the recovery channel limits how far a single breach can spread.','Keeping your inbox safe helps stop one stolen account from putting others at risk.'],
  ['A shopping account password leaks. What helps keep the same leak from opening your email?','Someone learns your shopping password. What helps keep them out of your inbox?']
 ]);
+function authoredHelper(c,key){const text=c.presentation?.[key];return text?{text,kind:c.presentation.helperKind||'alternative',sourceLanguage:c.presentation.sourceLanguage||'',helperLanguage:c.presentation.helperLanguage||''}:c.courseSchema?null:undefined;}
+const languageName=code=>({en:'English',es:'Spanish',fr:'French',de:'German',pt:'Portuguese'}[String(code).split('-')[0]]||code);
 function passage(text,part,tag='p',cls='',alternative){
  const translated=alternative!==null&&englishPassages.has(text),alt=alternative===null?null:alternative||(translated?englishPassages.get(text):plainPassages.get(text));
  const attrs=cls?' class="'+cls+'"':'';
  if(!alt)return '<'+tag+attrs+'>'+esc(text)+'</'+tag+'>';
- const id='passage-'+part, label=translated?'EN':'Simpler';
- return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span lang="'+(translated?'es':'en')+'">'+esc(text)+'</span><span lang="en" hidden>'+esc(alt)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+(translated?'English translation':'Plain English')+' for '+part+'"', 'passage-toggle')+'</div>';
+ const meta=typeof alt==='object'?alt:{text:alt,kind:translated?'translation':'plain',sourceLanguage:translated?'es':'en',helperLanguage:'en'};
+ const id='passage-'+part,label=meta.kind==='translation'?(meta.helperLanguage||'Translation').toUpperCase():meta.kind==='plain'?'Simpler':'Alternative';
+ const name=meta.kind==='translation'?languageName(meta.helperLanguage)+' translation':meta.kind==='plain'?(meta.helperLanguage==='en'?'Plain English':'Plain language'):'Alternative wording';
+ return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span'+(meta.sourceLanguage?' lang="'+esc(meta.sourceLanguage)+'"':'')+'>'+esc(text)+'</span><span'+(meta.helperLanguage?' lang="'+esc(meta.helperLanguage)+'"':'')+' hidden>'+esc(meta.text)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" data-source-label="'+esc(meta.kind==='translation'&&meta.sourceLanguage?meta.sourceLanguage.toUpperCase():'Original')+'" data-source-name="'+esc('Original '+languageName(meta.sourceLanguage)+' for '+part)+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+esc(name+' for '+part)+'"', 'passage-toggle')+'</div>';
 }
 function promptHeading(kicker,text,alternative){
  if(alternative===null)return heading(kicker,esc(text));

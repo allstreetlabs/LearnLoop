@@ -2,6 +2,8 @@
 
 Branch: build/structure-course-builder. Base:13a80fb15c397181eabdff9d582e47d8fd023597. Owner: LearnLoop MVP Development. Sam's December3 instruction authorizes local implementation/testing and Design Review before deployment; new courses come afterward. Use the exact source commit sent with this packet, not a moving branch. Production is not the review target; last verified live source is df4759762c8044dd978a0545106fc603003e23c7.
 
+Independent review of 04c722e found eight issues, including the P1 section-rename progress reset. All are accepted and corrected locally; [build disposition and updated regression evidence](structure-course-builder-fixes-2026-12-03.md). The correction pin supplied with this packet supersedes 04c722e as the new review target. Independent closure is pending; deployment remains held.
+
 ## Implemented
 
 - Study / Library / Progress with Language / Industry / Technology / Other as admin-managed subjects; course cards, paired Start/Resume + View sections, direct section access and course shortcuts in Progress. Existing per-section history/weak/quick/due controls remain reachable.
@@ -28,6 +30,7 @@ $env:LEARNLOOP_TEST_ROOT=$env:TEMP
 New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
 node --test test/*.test.mjs
 node test/support/structure-browser.mjs
+node test/support/structure-findings-browser.mjs
 ```
 
 The browser helper uses the existing Playwright runtime at C:/Users/studi/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright (override PLAYWRIGHT_MODULE if needed), fresh headless Chrome and one process-owned ephemeral loopback server. Run with the normal approved local-browser/network execution context. It closes browser/server in finally and retains only fictional fixtures/screenshots/results under the new test directory.
@@ -36,7 +39,7 @@ For an attended manual browser, use test/support/pilot-preview.mjs with the same
 
 ## Owning-lane evidence
 
-82/82 Node tests passed;29 package syntax checks and browser-helper syntax passed. Tests cover owner isolation, two-client drafts, imported publisher/subject refusal, atomic invalid imports, preview staleness, retry deduplication, source/revision retention, metadata-only reclassification, explicit changed-item relearning, broken reference refusal, admin-only registry and operator imports, plus the existing auth/recall/backup regressions. Three older shelf tests now enter their course/subject destination rather than asserting section contents at the new Subjects landing page.
+85/85 Node tests passed;29 package syntax checks and both browser-helper syntax checks passed. Tests cover the eight review corrections, actual due-queue recall preservation through section renames/moves, owner isolation, two-client drafts, imported publisher/subject refusal, atomic invalid imports, preview staleness, retry deduplication, source/revision retention, metadata-only reclassification, explicit changed-item relearning, broken reference refusal, admin-only registry and operator imports, plus the existing auth/recall/backup regressions. Three older shelf tests enter their course/subject destination rather than asserting section contents at the new Subjects landing page.
 
 Actual headless Chrome checked course actions/no horizontal overflow at320,390and1180 widths. A real-entry-point journey retained feedback/progress through All sections → Progress → Resume; manually authored a fictional three-idea choice/match/order/gap course; saved/reloaded/switch-selected drafts and inactive format fields; removed/undid an accidental draft idea; preserved a local copy while opening a newer server draft; previewed without adding grades/items; published79total items; imported a course JSON file at320px, and revised one idea while retaining the original76item IDs and content revisions. No page errors. The latest synthetic screenshots/results are under the D test-root directory named in browser output. These are owning-lane tests, not an independent pass or physical Android evidence.
 

@@ -2,6 +2,8 @@
 
 ## Local 0.5 structural candidate
 
+Independent review found eight issues on 04c722e; all are now corrected locally with85tests and both synthetic browser walkthroughs passing. [Per-ID disposition and recheck path](docs/reviews/structure-course-builder-fixes-2026-12-03.md). Independent recheck is pending; this is not a deployed release.
+
 Authorized local build on build/structure-course-builder: Library → admin-controlled Subjects → Courses → Sections, preserved lesson cards/progress, and a reusable private course builder with JSON/operator imports. [Review handoff](docs/reviews/structure-course-builder-2026-12-03.md) · [Course format](docs/product/course-format.md). This candidate is local and awaiting independent Design Review; no deployment, new courses or Google-access changes. The deployed0.4pilot below is separate.
 ## Complete clean/B1 pilot candidate
 

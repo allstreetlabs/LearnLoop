@@ -9,6 +9,7 @@ export function lessonContent(c){
 export function sections(lib){
  return lib.sets.map(set=>{
   const items=lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order), groups=new Map();
+  if(set.courseDefinition)return {...set,sections:set.courseDefinition.sections.map(s=>({id:JSON.stringify([set.id,s.id]),setId:set.id,title:s.title,items:s.ideas.map(idea=>items.find(item=>item.id===idea.id)).filter(Boolean)})).filter(s=>s.items.length)};
   for(const s of set.courseDefinition?.sections||[])groups.set(s.id,{id:JSON.stringify([set.id,s.id]),setId:set.id,title:s.title,items:[]});
   for(const i of items){const c=content(i),key=c.sectionId||c.section||'My notes';if(!groups.has(key))groups.set(key,{id:JSON.stringify([set.id,key]),setId:set.id,title:c.section||'My notes',items:[]});groups.get(key).items.push(i);}
   for(const s of set.courseDefinition?.sections||[]){const order=s.ideas.map(i=>i.id);groups.get(s.id).items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
@@ -65,7 +66,9 @@ function observationOrder(a,b){
 }
 export function sectionEvidence(lib,section){
  const plan=lessonPlan(section),valid=new Set(plan.map(s=>s.id)),covered=new Set(),recall=new Map(),latestStep=new Map(),latestCheck=new Map();
- const observations=(lib.lessonSessions||[]).filter(s=>s.sectionId===section.id).flatMap(s=>s.results.map((r,index)=>({r,sessionId:s.id,index}))).filter(o=>valid.has(o.r.stepId)).sort(observationOrder);
+ // IDs include the idea revision and activity kind. Unchanged ideas keep their
+ // evidence when an author moves them; other ideas/revisions cannot inherit it.
+ const observations=(lib.lessonSessions||[]).flatMap(s=>s.results.map((r,index)=>({r,sessionId:s.id,index}))).filter(o=>valid.has(o.r.stepId)).sort(observationOrder);
  for(const {r}of observations){
   latestStep.set(r.stepId,r);if(r.outcome!=='skipped')covered.add(r.stepId);
   if(r.kind==='recall')recall.set(r.itemId,r);

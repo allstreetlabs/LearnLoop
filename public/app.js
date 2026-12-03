@@ -5,7 +5,7 @@ import {sessionCurrent,selfCheckPoints,extraFor} from './sections.js';
 import {sectionsView,studyView,progressView} from './section-screens.js';
 import {DEFAULT_SUBJECTS,validateCourse} from './course-schema.js';
 import {builderView,createEditor,collectEditor,newIdea} from './course-builder.js';
-import {currentCourseRound} from './library-navigation.js';
+import {courseTarget} from './library-navigation.js';
 import {sections} from './sections.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -137,7 +137,7 @@ function status(i) {
   if (i.stage === 'recall' && i.card) return +new Date(i.card.due) <= now() ? 'Recall due' : `Return ${date(i.card.due)}`;
   return stageName[i.stage];
 }
-function notify(message) { const n = document.querySelector('#notice'); n.textContent = message; n.classList.add('visible'); clearTimeout(notify.timer); notify.timer = setTimeout(() => n.classList.remove('visible'), 6000); }
+function notify(message) { const n = document.querySelector('#notice'); n.textContent = message; n.classList.add('visible'); clearTimeout(notify.timer); notify.timer = setTimeout(() => {n.classList.remove('visible');n.textContent='';}, 6000); }
 async function request(path, data) {
   const generation=accountGeneration;
   const r = await fetch(path, { method: data === undefined ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store', ...(data !== undefined ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(12000) });
@@ -368,7 +368,7 @@ async function builderAction(action){
   const result=await request('/api/courses/publish',{definition:def,previewHash:builderPreview.previewHash,libraryRevision:builderPreview.libraryRevision,libraryEpoch:builderPreview.libraryEpoch,confirmation:'PUBLISH'});
   await accept(result);libraryCourseId=result.setId;librarySubjectId=def.subjectId;def.version++;builderPreview=null;await persistCourseEditor();view='sections';render(true);notify('Personal course published to your Library.');return;
  }
- await persistCourseEditor();render(true);
+ await persistCourseEditor();render(!['preview','next','previous'].includes(action));
 }
 app.addEventListener('click',async event=>{
   const b=event.target.closest('button,a[data-nav],a[data-native-backup]');if(!b||b.disabled||busy)return;
@@ -376,7 +376,7 @@ app.addEventListener('click',async event=>{
   try {
     error='';
     if(b.closest('[data-builder-preview]'))return;
-    if(b.dataset.builder){busy=true;ownsBusy=true;lessonFocusAfterRender='main';app.querySelectorAll('button').forEach(button=>button.disabled=true);await builderAction(b.dataset.builder);return;}
+    if(b.dataset.builder){busy=true;ownsBusy=true;lessonFocusAfterRender=b.dataset.builder==='preview'?'builder-preview':b.dataset.builder==='next'?'builder-next':b.dataset.builder==='previous'?'builder-previous':'main';app.querySelectorAll('button').forEach(button=>button.disabled=true);await builderAction(b.dataset.builder);return;}
     if(b.dataset.builderLocal||b.dataset.builderDraft){
       await keepCourseEditor();const id=b.dataset.builderDraft,saved=lib.courseDrafts?.find(d=>d.id===id);let editor;
       if(b.dataset.builderLocal)editor=courseEditors[b.dataset.builderLocal];
@@ -386,7 +386,7 @@ app.addEventListener('click',async event=>{
     if(b.dataset.builderEdit){const set=lib.sets.find(s=>s.id===b.dataset.builderEdit);if(!set?.courseDefinition)throw new Error('This course has no builder definition.');const definition=structuredClone(set.courseDefinition);definition.version++;await openCourseEditor(localEditorFor(set.id,definition.version)||{definition,draftVersion:lib.courseDrafts?.find(d=>d.id===set.id)?.version||0,section:0,idea:0});return;}
     if(b.dataset.builderSection!==undefined||b.dataset.builderIdea!==undefined){await keepCourseEditor();if(b.dataset.builderSection!==undefined){courseEditor.section=Number(b.dataset.builderSection);courseEditor.idea=0;}else courseEditor.idea=Number(b.dataset.builderIdea);builderPreview=null;await persistCourseEditor();render(true);return;}
     if(b.hasAttribute('data-library-home')||b.dataset.librarySubject||b.dataset.libraryCourse){await keepAttempt();await keepLessonDraft();await keepCourseEditor();libraryCourseId=b.dataset.libraryCourse||'';librarySubjectId=b.dataset.librarySubject||'';shelfQuery='';favoritesOnly=false;view='sections';render(true);if(b.classList.contains('all-sections'))app.querySelector('[data-lesson-resume="'+CSS.escape(lessonSessionId)+'"]')?.focus();return;}
-    if(b.dataset.courseResume){await keepLessonDraft();const course=sections(lib).find(c=>c.id===b.dataset.courseResume);if(!course?.sections.length)throw new Error('Add material before starting this course.');busy=true;ownsBusy=true;const round=currentCourseRound(lib,course.id,coursePositions[course.id]);if(round)await chooseLesson(round.id);else await beginLesson(course.sections[0].id,'learn',false);return;}
+    if(b.dataset.courseResume){await keepLessonDraft();const course=sections(lib).find(c=>c.id===b.dataset.courseResume);if(!course)throw new Error('This course is no longer available.');busy=true;ownsBusy=true;const target=courseTarget(lib,course.id,coursePositions[course.id]);if(target.kind==='resume')await chooseLesson(target.round.id);else if(target.kind==='begin')await beginLesson(target.section.id,'learn',false);else if(target.kind==='empty'){activeSetId=course.id;await save({selectedSet:activeSetId});await navigate('add');}else{libraryCourseId=course.id;librarySubjectId='';view='sections';render(true);}return;}
     if(b.hasAttribute('data-suggest-subject')){const result=await request('/api/subjects/suggest',{label:app.querySelector('#subject-suggestion').value});await accept(result);notify(result.message);return;}
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
     if(b.dataset.passage){
@@ -395,7 +395,8 @@ app.addEventListener('click',async event=>{
       original.hidden=showAlternate;alternate.hidden=!showAlternate;
       b.setAttribute('aria-pressed',String(showAlternate));
       b.textContent=b.dataset.originalLabel||(b.dataset.originalLabel=b.textContent);
-      if(showAlternate)b.textContent=original.lang==='es'?'ES':'Original';
+      b.dataset.originalName||=b.getAttribute('aria-label');
+      if(showAlternate){b.textContent=b.dataset.sourceLabel||'Original';b.setAttribute('aria-label',b.dataset.sourceName||'Original passage');}else b.setAttribute('aria-label',b.dataset.originalName);
       return;
     }
     if(b.hasAttribute('data-read-next')){
@@ -476,7 +477,7 @@ app.addEventListener('click',async event=>{
       }
     }
   }catch(e){error=e.message;render();}
-  finally{if(ownsBusy){busy=false;render();if(lessonFocusAfterRender){app.querySelector(lessonFocusAfterRender==='feedback'?'.lesson-card .feedback':'#main')?.focus();lessonFocusAfterRender='';}if(shelfFocusAfterRender){(app.querySelector('[data-favorite-set="'+CSS.escape(shelfFocusAfterRender)+'"]')||app.querySelector('[data-course-filter="favorites"]'))?.focus();shelfFocusAfterRender='';}}}
+  finally{if(ownsBusy){busy=false;render();if(lessonFocusAfterRender){const focus=lessonFocusAfterRender==='feedback'?'.lesson-card .feedback':lessonFocusAfterRender==='builder-preview'?'#course-preview-heading':lessonFocusAfterRender==='builder-next'?'[data-builder=next]':lessonFocusAfterRender==='builder-previous'?'[data-builder=previous]':'#main';const target=app.querySelector(focus),destination=target&&!target.disabled?target:app.querySelector('#course-preview-heading')||app.querySelector('#main');destination?.focus();if(lessonFocusAfterRender.startsWith('builder-'))destination?.scrollIntoView({block:'center'});lessonFocusAfterRender='';}if(shelfFocusAfterRender){(app.querySelector('[data-favorite-set="'+CSS.escape(shelfFocusAfterRender)+'"]')||app.querySelector('[data-course-filter="favorites"]'))?.focus();shelfFocusAfterRender='';}}}
 });
 app.addEventListener('input',async e=>{
   try{

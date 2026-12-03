@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Structural review corrections — independent recheck pending
+
+Worktree D:/Codex/LearnLoop/work/structure-20261203, branch build/structure-course-builder. Reviewed04c722e remains preserved; the new correction commit containing [all eight dispositions](reviews/structure-course-builder-fixes-2026-12-03.md) is the next target, identified by full SHA in the Design Review handoff. All SC-01–08 are accepted/fixed locally. 85 tests,29 package/2 browser syntax checks and both isolated real-app browser scripts pass. Recheck the original P1 due/progress reproduction, long phone preview focus and all other findings; independent ledger99af4b0 is unchanged. Do not deploy before the returned independent decision and Sam's release approval. Live DF pilot, two-account access and learner data remain untouched. Shared-sync gets the new exact source/review pointers; HQ retains operational authority and SAMOS navigation/provenance.
+
 ## Local structural/course-builder build — readying independent review, December 3
 
 Sam authorized local implementation/testing and Design Review before deployment. The isolated build is on **build/structure-course-builder**, worktree D:/Codex/LearnLoop/work/structure-20261203; base13a80fb. It implements Library → admin-managed Subjects → Courses → Sections, paired Start/Resume and View sections, full lesson cards with progress through feedback, and a private reusable course builder/import/export path. Language/Industry/Technology/Other are controlled by a server registry and operator CLI; users can choose or suggest, not create main subjects.

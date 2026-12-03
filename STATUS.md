@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## Eight structural review fixes — awaiting independent recheck, December 3
+
+Design Review's [99af4b0 report](https://github.com/allstreetlabs/LearnLoop/blob/99af4b0bbd976cb1ee8901e46d669a7beee6f1ee/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-recheck.md) found eight issues on 04c722e. All are accepted and fixed on build/structure-course-builder: unchanged idea progress/schedules survive section renames/moves; phone preview controls keep focus in view; option feedback is shown; authored helpers declare purpose/languages; expired notices clear; completed courses open results; global search headings reflect scope; the active meter describes activity position. [Disposition and safe replay](docs/reviews/structure-course-builder-fixes-2026-12-03.md).
+
+Owning-lane checks pass: 85 tests, 29 package + 2 browser syntax checks, both isolated real-entry Chrome walkthroughs. This does not close the independent findings. Return the exact correction pin to Design Review and await recheck; Sam decides release. All work/data are isolated on D; production remains the separately deployed DF pilot. No new courses, public signup/consent system, provider, production data or deployment changes.
+
 ## Local structural/course-builder build — independent review pending, December 3
 
 Sam authorized local implementation/testing and Design Review before deployment. The isolated build is on **build/structure-course-builder**, worktree D:/Codex/LearnLoop/work/structure-20261203; base13a80fb. It implements Library → admin-managed Subjects → Courses → Sections, paired Start/Resume and View sections, full lesson cards with progress through feedback, and a private reusable course builder/import/export path. Language/Industry/Technology/Other are controlled by a server registry and operator CLI; users can choose or suggest, not create main subjects.
