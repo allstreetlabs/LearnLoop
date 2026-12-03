@@ -1,5 +1,8 @@
 # LearnLoop build handoff
 
+## Course-authoring and public-access direction assessed — December 3
+
+Sam proposed Language, reusable course creation, agent-friendly content updates and wider Google access. [Current capabilities and proposed foundation](product/course-authoring-and-public-access.md) distinguish existing DB-backed personal imports from code-bundled guided choices/helpers. Recommend a shared versioned course schema plus editor/import/API before arbitrary rich content-only updates; no new database is needed. Running df475976 source hashes and invitation enforcement were checked read-only. Public Google signup needs isolated first-login provisioning and catalog enrollment; provider settings alone do not open this app. Language is the recommended next mockup label. This remains planning: next-version design adoption, public access and deployment have not occurred; no app/schema/learner/provider changes. AI drafting/Markdown/sharing/ratings/marketplace are phased later proposals.
 ## Design-reviewed navigation mockup ready for Sam — December 3
 
 Design Review returned **43d25caec844de471214b7f74603791f36e5e70c**, changing only the navigation preview and its review notes. [Pinned candidate and independent disposition](https://github.com/allstreetlabs/LearnLoop/blob/43d25caec844de471214b7f74603791f36e5e70c/docs/design/library-organization-2026-12-03/README.md). Build lane fetched this exact pin and verified the preview's Git blob (6a655009f6795a99c10969b33f50de56ffaf26d6), then copied it unchanged into this chat's visualization directory for Sam to try. No runtime implementation or deployment.
