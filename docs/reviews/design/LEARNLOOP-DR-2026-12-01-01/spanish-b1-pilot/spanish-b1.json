@@ -1,0 +1,884 @@
+{
+  "schema_version": "learnloop.content-review/0.1",
+  "title": "Spanish B1 · Conversaciones en Colombia",
+  "sources": [
+    {
+      "id": "B1-01",
+      "title": "Conocernos en Bogotá · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Dos vecinos nuevos se conocen en el patio.\n\n—Hola, soy Diego, el del segundo piso. ¿Hace mucho que vives por acá?\n—Soy de Cali y vivo en Bogotá desde febrero.\n\n—¿Cómo eres cuando llegas a un lugar nuevo?\n—Soy curiosa y tranquila, pero hoy estoy nerviosa por la mudanza.\n\n—¿Qué haces cuando tienes un domingo libre?\n—Los domingos monto en bici. ¿Y a ti qué te gusta hacer?\n\nVocabulario\nser curioso — querer saber más\nestar de afán — tener prisa\nmontar en bici — andar en bicicleta"
+    },
+    {
+      "id": "B1-02",
+      "title": "Rutinas y cambios · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Dos amigos se ponen al día mientras esperan el bus.\n\n—¿Cómo te alcanza el tiempo antes del trabajo?\n—Me levanto a las seis, desayuno y salgo de la casa a las siete.\n\n—¿Sigues tomando el mismo bus?\n—Normalmente voy en bus, pero esta semana estoy caminando porque cerraron la calle.\n\n—¿Cómo nos organizamos esta noche?\n—Yo lavo los platos mientras tú guardas la comida. Así terminamos más rápido.\n\nVocabulario\nlavar los platos — limpiar la vajilla\nguardar la comida — ponerla en su lugar\nbarrer el piso — limpiarlo con una escoba"
+    },
+    {
+      "id": "B1-03",
+      "title": "Salud y ejercicio · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Una amiga invita a caminar a su compañero de trabajo.\n\n—¿Siempre has salido a caminar?\n—Antes nadaba los sábados. Ayer caminé media hora por el parque.\n\n—¿Vamos a correr al parque?\n—Me duele la rodilla desde ayer. ¿Me acompañas a caminar despacio?\n\n—¿Qué hacemos si me canso antes de llegar?\n—Listo, vamos a pie. Si uno de los dos se cansa, paramos un rato.\n\nVocabulario\nla rodilla — la articulación entre el muslo y la pierna\nuna caminata — un recorrido a pie\ndescansar — hacer una pausa"
+    },
+    {
+      "id": "B1-04",
+      "title": "Dinero, ahorro e inversión · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "En una conversación sobre un curso, dos amigos comparan opciones y preparan preguntas para el banco.\n\n—¿Para qué estás guardando plata?\n—Estoy ahorrando para un curso. Ahora llevo almuerzo en vez de comprarlo todos los días.\n\n—¿Qué diferencia viste entre las dos cuentas?\n—La primera cuenta cobra una cuota cada mes. La segunda no la cobra.\n\n—¿Qué quieres averiguar sobre esa inversión?\n—¿Podría perder parte del dinero? ¿Cuándo podría retirarlo?\n\nVocabulario\nuna cuota — un cobro por un servicio\nretirar dinero — sacar fondos de una cuenta\nahorrar — guardar dinero para después"
+    },
+    {
+      "id": "B1-05",
+      "title": "Reuniones y proyectos · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Un equipo revisa una entrega con su cliente.\n\n—¿Cómo va el informe para el cliente?\n—Ayer terminamos el informe, pero todavía falta revisar las cifras.\n\n—El plazo vence el jueves. ¿Alcanzan?\n—¿Podríamos entregar el viernes en vez del jueves? Nos falta confirmar un dato.\n\n—Antes de cerrar, ¿quién se encarga de cada cosa?\n—Yo le envío el informe a Paula esta tarde y ella se lo presenta al cliente mañana.\n\nVocabulario\nel plazo — el tiempo disponible para entregar\nel informe — un documento con resultados\nlas cifras — los datos numéricos"
+    },
+    {
+      "id": "B1-06",
+      "title": "Emociones y relaciones · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Dos amigos aclaran un malentendido y acuerdan cómo hablar de él.\n\n—¿Qué pasó cuando llegaste al café?\n—Me sentí confundido porque llegué al café y no encontré a nadie.\n\n—Últimamente siento que todo se me junta.\n—Suena difícil. ¿Prefieres que te escuche o que pensemos en una solución?\n\n—¿Podemos hablar de esto ya?\n—Necesito un rato para descansar. ¿Te parece si hablamos después de cenar?\n\nVocabulario\nagobiado — con demasiadas cosas encima\naliviado — más tranquilo después de una preocupación\ndecepcionado — triste porque algo no salió como esperaba"
+    },
+    {
+      "id": "B1-07",
+      "title": "Recuerdos y anécdotas · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "En una reunión familiar, dos primos recuerdan sus vacaciones.\n\n—¿Dónde pasabas las vacaciones antes?\n—Cuando era niña, pasaba las vacaciones en la finca de mis abuelos. Era pequeña y fresca.\n\n—¿Te acuerdas de algo inesperado de esas vacaciones?\n—Estábamos jugando cartas cuando se fue la luz. Mi abuelo buscó una linterna.\n\n—¿Y cómo hicieron para entrar a la casa?\n—Primero prendimos la linterna. Al final encontramos las llaves debajo de la mesa.\n\nVocabulario\nla finca — una propiedad en el campo\nla linterna — una luz portátil\nel apagón — un corte de electricidad"
+    },
+    {
+      "id": "B1-08",
+      "title": "Compras y comida · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "En una plaza de mercado y luego en casa, dos amigos planean el almuerzo.\n\n—Buenos días, ¿qué va a llevar?\n—¿Me vende tres mangos maduros? Los necesito para el almuerzo de hoy.\n\n—¿Cuál de los dos jugos te gusta más?\n—El jugo de lulo es más ácido que el de mango. Prefiero el de mango porque es más dulce.\n\n—¿Cómo preparo los mangos que compramos?\n—Primero lava los mangos. Después pélalos y corta la pulpa en trozos.\n\nVocabulario\nmaduro — listo para comer, hablando de una fruta\nácido — de sabor parecido al del limón\npelar — quitar la cáscara"
+    },
+    {
+      "id": "B1-09",
+      "title": "Viajes y transporte · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Una visitante llega a Medellín y busca cómo visitar a una amiga.\n\n—Buenas, ¿le puedo ayudar?\n—Disculpe, ¿dónde tomo el bus para el centro? ¿Hay algún letrero en la parada?\n\n—Ese era el último bus de esta ruta.\n—Se me pasó el último bus. ¿Hay otra ruta que me deje cerca del parque?\n\n—¿Ya vas a llegar o te esperamos un poco?\n—Perdón por la demora. Hay un trancón y creo que llegaré a las siete.\n\nVocabulario\nel trancón — muchos vehículos que avanzan despacio\nel pasaje — lo que pagas por el viaje\nhacer transbordo — cambiar de vehículo durante el viaje"
+    },
+    {
+      "id": "B1-10",
+      "title": "Vivienda y convivencia · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Una persona visita un apartamento y conversa con quien vive allí.\n\n—¿Qué clase de apartamento busca?\n—Busco un apartamento que tenga buena luz y quede cerca del trabajo para poder ir a pie.\n\n—Este es el precio mensual.\n—¿El arriendo incluye el agua o se paga aparte? ¿Y cómo repartimos el recibo de la luz?\n\n—¿Hay algo que debamos arreglar?\n—La llave de la cocina gotea desde anoche. ¿Podrían revisarla mañana por la tarde?\n\nVocabulario\nel arriendo — el pago por usar una vivienda\nla fuga — una salida de agua no deseada\nel recibo — el documento que indica un cobro"
+    },
+    {
+      "id": "B1-11",
+      "title": "Invitaciones y planes · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Un grupo de amigos quiere organizar una salida el fin de semana.\n\n—Tengo libre el fin de semana. ¿Hacemos algo?\n—¿Te animas a ir a la feria del libro el sábado? Nos podemos encontrar en la entrada.\n\n—¿Te sirve el sábado a mediodía?\n—El sábado no puedo porque trabajo. ¿Qué tal si vamos el domingo por la mañana?\n\n—¿Y si mañana hace mal tiempo?\n—Mañana vamos al parque. Si llueve, nos vemos en el café de la esquina.\n\nVocabulario\nhacer una invitación — proponer una salida\nconfirmar — decir que el plan sigue en pie\naplazar — dejar algo para más tarde"
+    },
+    {
+      "id": "B1-12",
+      "title": "Aprender y mirar al futuro · diálogo de LearnLoop",
+      "scope": "Original fictional dialogue for personal B1 conversational practice. The linked curriculum describes the language functions used.",
+      "url": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/05_funciones_inventario_b1-b2.htm",
+      "excerpt": "Al final del curso, dos compañeros comparten experiencias y metas.\n\n—¿Has podido practicar fuera de clase?\n—He practicado con vecinos del barrio. El martes pasado hablé con Marta en la tienda.\n\n—El encuentro ya no es mañana; lo corrieron dos días.\n—¿Me lo podrías decir con otras palabras? Entonces, ¿la reunión se pasó para el viernes?\n\n—¿Qué quieres lograr con el español ahora?\n—Me gustaría participar más en las reuniones. Esta semana voy a preparar dos preguntas para el equipo.\n\nVocabulario\nuna meta — algo que quieres lograr\ntener soltura — expresarse con facilidad\naclarar una duda — resolver algo que no se entendió"
+    }
+  ],
+  "items": [
+    {
+      "section": "Conocernos en Bogotá",
+      "prompt": "Preséntate ante un vecino. Cuenta de dónde eres y desde cuándo vives aquí.",
+      "answer": "Soy de Cali y vivo en Bogotá desde febrero.",
+      "explanation": "«Desde» introduce el momento en que empezó algo que continúa.",
+      "required_points": [
+        "Dije de dónde soy.",
+        "Indiqué cuándo empecé a vivir aquí."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-01",
+          "locator": "Una presentación"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Vivo en este barrio [[desde]] enero.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Conocernos en Bogotá",
+      "prompt": "Describe dos rasgos tuyos y cuenta cómo te sientes hoy.",
+      "answer": "Soy curiosa y tranquila, pero hoy estoy nerviosa por la mudanza.",
+      "explanation": "«Soy» describe tu forma de ser. «Estoy» cuenta cómo te sientes en este momento.",
+      "required_points": [
+        "Describí mi carácter con dos adjetivos.",
+        "Conté cómo me siento hoy."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-01",
+          "locator": "Así soy"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «Soy paciente,».",
+        "steps": [
+          "Soy paciente,",
+          "pero hoy",
+          "estoy nervioso",
+          "por la mudanza."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Conocernos en Bogotá",
+      "prompt": "Cuenta qué haces en tu tiempo libre y hazle una pregunta a tu vecino.",
+      "answer": "Los domingos monto en bici. ¿Y a ti qué te gusta hacer?",
+      "explanation": "Una pregunta abierta invita a la otra persona a contar algo de su vida.",
+      "required_points": [
+        "Nombré una actividad habitual.",
+        "Le devolví la palabra con una pregunta."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-01",
+          "locator": "Devolver la pregunta"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Rutinas y cambios",
+      "prompt": "Describe tu rutina antes del trabajo y di a qué hora sales.",
+      "answer": "Me levanto a las seis, desayuno y salgo de la casa a las siete.",
+      "explanation": "«Me levanto» indica quién se levanta. «Salgo» es la forma de «salir» con «yo».",
+      "required_points": [
+        "Conté qué hago antes del trabajo.",
+        "Indiqué una hora de salida."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-02",
+          "locator": "Un día normal"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Cada mañana me [[levanto]] a las seis.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Rutinas y cambios",
+      "prompt": "Contrasta tu forma habitual de ir al trabajo con lo que haces esta semana.",
+      "answer": "Normalmente voy en bus, pero esta semana estoy caminando porque cerraron la calle.",
+      "explanation": "«Estoy caminando» presenta el cambio como algo temporal.",
+      "required_points": [
+        "Describí mi costumbre.",
+        "Expliqué el cambio temporal."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-02",
+          "locator": "Esta semana"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «Normalmente».",
+        "steps": [
+          "Normalmente",
+          "voy en bus,",
+          "pero esta semana",
+          "voy a pie."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Rutinas y cambios",
+      "prompt": "Propón cómo repartir dos tareas de la casa esta noche.",
+      "answer": "Yo lavo los platos mientras tú guardas la comida. Así terminamos más rápido.",
+      "explanation": "«Mientras» permite hablar de dos acciones que ocurren al mismo tiempo.",
+      "required_points": [
+        "Propuse una tarea para cada persona.",
+        "Relacioné las dos acciones."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-02",
+          "locator": "Repartir las tareas"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Salud y ejercicio",
+      "prompt": "Cuenta qué ejercicio hacías antes y qué hiciste ayer.",
+      "answer": "Antes nadaba los sábados. Ayer caminé media hora por el parque.",
+      "explanation": "«Nadaba» expresa una costumbre pasada. «Caminé» presenta una salida terminada.",
+      "required_points": [
+        "Describí un hábito pasado.",
+        "Conté una actividad de ayer."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-03",
+          "locator": "Antes y ayer"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Antes [[nadaba]] todos los sábados, pero ayer salí a caminar.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Salud y ejercicio",
+      "prompt": "Te invitan a correr. Explica dónde te duele y propón algo más suave.",
+      "answer": "Me duele la rodilla desde ayer. ¿Me acompañas a caminar despacio?",
+      "explanation": "Con una parte del cuerpo se dice «me duele»; con varias, «me duelen».",
+      "required_points": [
+        "Nombré la molestia.",
+        "Propuse una actividad más suave."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-03",
+          "locator": "Explicar una molestia"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «Me duele».",
+        "steps": [
+          "Me duele",
+          "la rodilla",
+          "desde la caminata",
+          "de ayer."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Salud y ejercicio",
+      "prompt": "Acepta una caminata y acuerda qué harán si alguien se cansa.",
+      "answer": "Listo, vamos a pie. Si uno de los dos se cansa, paramos un rato.",
+      "explanation": "Después de «si», el presente sirve para plantear una posibilidad real.",
+      "required_points": [
+        "Acepté el plan.",
+        "Dije qué haremos si alguien se cansa."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-03",
+          "locator": "Acordar un ritmo"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Dinero, ahorro e inversión",
+      "prompt": "Di para qué estás ahorrando y qué gasto cambiaste.",
+      "answer": "Estoy ahorrando para un curso. Ahora llevo almuerzo en vez de comprarlo todos los días.",
+      "explanation": "«Para» presenta la meta. «En vez de» introduce lo que sustituyes.",
+      "required_points": [
+        "Nombré mi meta.",
+        "Expliqué un cambio en mis gastos."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-04",
+          "locator": "Una meta de ahorro"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Guardo dinero [[para]] pagar el curso.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Dinero, ahorro e inversión",
+      "prompt": "Una cuenta cobra una cuota mensual y otra no. Explica la diferencia.",
+      "answer": "La primera cuenta cobra una cuota cada mes. La segunda no la cobra.",
+      "explanation": "«La» se refiere a la cuota y evita repetir la misma palabra.",
+      "required_points": [
+        "Expliqué el costo de la primera cuenta.",
+        "Lo comparé con la segunda."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-04",
+          "locator": "Comparar dos costos"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «La primera cuenta».",
+        "steps": [
+          "La primera cuenta",
+          "cobra una cuota,",
+          "pero la segunda",
+          "no la cobra."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Dinero, ahorro e inversión",
+      "prompt": "En el banco, pregunta por el riesgo de una inversión y cuándo podrías retirar el dinero.",
+      "answer": "¿Podría perder parte del dinero? ¿Cuándo podría retirarlo?",
+      "explanation": "«Podría» sirve para preguntar por una posibilidad. En «retirarlo», «lo» se refiere al dinero.",
+      "required_points": [
+        "Pregunté por una posible pérdida.",
+        "Pregunté por el momento del retiro."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-04",
+          "locator": "Preguntar antes de invertir"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Reuniones y proyectos",
+      "prompt": "Informa qué terminó tu equipo ayer y qué sigue pendiente.",
+      "answer": "Ayer terminamos el informe, pero todavía falta revisar las cifras.",
+      "explanation": "«Ya» señala que algo se completó. «Todavía falta» señala trabajo pendiente.",
+      "required_points": [
+        "Nombré un resultado terminado.",
+        "Aclaré qué queda por hacer."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-05",
+          "locator": "Dar un avance"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "El informe ya está listo, pero todavía [[falta]] revisar las cifras.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Reuniones y proyectos",
+      "prompt": "Pide un día más para la entrega y ofrece una fecha concreta.",
+      "answer": "¿Podríamos entregar el viernes en vez del jueves? Nos falta confirmar un dato.",
+      "explanation": "La pregunta con «podríamos» abre una negociación con cortesía.",
+      "required_points": [
+        "Pedí más tiempo con cortesía.",
+        "Propuse una fecha concreta."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-05",
+          "locator": "Negociar un plazo"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «¿Podríamos entregar».",
+        "steps": [
+          "¿Podríamos entregar",
+          "el informe",
+          "el viernes",
+          "en vez del jueves?"
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Reuniones y proyectos",
+      "prompt": "Confirma quién envía el informe y qué hará la otra persona después.",
+      "answer": "Yo le envío el informe a Paula esta tarde y ella se lo presenta al cliente mañana.",
+      "explanation": "En «se lo presenta», «lo» representa el informe y «se» señala a quién se lo presenta.",
+      "required_points": [
+        "Identifiqué a la persona que envía el informe.",
+        "Expliqué el siguiente paso."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-05",
+          "locator": "Cerrar una reunión"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Emociones y relaciones",
+      "prompt": "Cuenta cómo te sentiste cuando cambiaron el plan sin avisarte y explica por qué.",
+      "answer": "Me sentí confundido porque llegué al café y no encontré a nadie.",
+      "explanation": "«Me sentí» cuenta tu reacción en un momento concreto. Puedes cambiar el adjetivo al hablar de ti.",
+      "required_points": [
+        "Nombré una emoción.",
+        "La relacioné con lo que pasó."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-06",
+          "locator": "Decir cómo te sentiste"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Cuando no encontré a nadie, me [[sentí]] confundido.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Emociones y relaciones",
+      "prompt": "Tu amiga dice que está agobiada. Muéstrale que la escuchas y pregunta qué necesita.",
+      "answer": "Suena difícil. ¿Prefieres que te escuche o que pensemos en una solución?",
+      "explanation": "«¿Prefieres que…?» permite preguntar qué apoyo quiere la otra persona.",
+      "required_points": [
+        "Reconocí cómo se siente mi amiga.",
+        "Pregunté qué apoyo prefiere."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-06",
+          "locator": "Escuchar sin suponer"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «¿Prefieres».",
+        "steps": [
+          "¿Prefieres",
+          "que te escuche",
+          "o que pensemos",
+          "en una solución?"
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Emociones y relaciones",
+      "prompt": "Ahora necesitas descansar. Pide dejar la conversación para después y propón cuándo retomarla.",
+      "answer": "Necesito un rato para descansar. ¿Te parece si hablamos después de cenar?",
+      "explanation": "Una hora o un momento concreto ayuda a que «después» sea un acuerdo claro.",
+      "required_points": [
+        "Expresé lo que necesito.",
+        "Propuse un momento para retomar la charla."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-06",
+          "locator": "Poner un límite"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Recuerdos y anécdotas",
+      "prompt": "Describe dónde pasabas las vacaciones de niño y cómo era el lugar.",
+      "answer": "Cuando era niña, pasaba las vacaciones en la finca de mis abuelos. Era pequeña y fresca.",
+      "explanation": "El imperfecto ayuda a pintar el escenario de un recuerdo.",
+      "required_points": [
+        "Nombré un lugar de mi infancia.",
+        "Describí cómo era."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-07",
+          "locator": "Poner la escena"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Cuando [[era]] niña, pasaba las vacaciones en una finca.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Recuerdos y anécdotas",
+      "prompt": "Estabas haciendo algo cuando ocurrió una sorpresa. Cuenta qué pasó.",
+      "answer": "Estábamos jugando cartas cuando se fue la luz. Mi abuelo buscó una linterna.",
+      "explanation": "«Estábamos jugando» da el contexto. «Se fue» marca el hecho que cambió la situación.",
+      "required_points": [
+        "Dije qué estaba pasando.",
+        "Conté qué lo interrumpió."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-07",
+          "locator": "Algo interrumpe el plan"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «Estábamos jugando».",
+        "steps": [
+          "Estábamos jugando",
+          "en la sala",
+          "cuando se fue",
+          "la luz."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Recuerdos y anécdotas",
+      "prompt": "Cuenta en dos pasos cómo resolvieron un pequeño problema.",
+      "answer": "Primero prendimos la linterna. Al final encontramos las llaves debajo de la mesa.",
+      "explanation": "«Primero» y «al final» ayudan a la otra persona a seguir el relato.",
+      "required_points": [
+        "Ordené dos hechos del pasado.",
+        "Expliqué cómo terminó el problema."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-07",
+          "locator": "Contar el desenlace"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Compras y comida",
+      "prompt": "Pide una cantidad de fruta y explica para cuándo la necesitas.",
+      "answer": "¿Me vende tres mangos maduros? Los necesito para el almuerzo de hoy.",
+      "explanation": "«Los» reemplaza a «los mangos». «Maduros» concuerda con el nombre en género y número.",
+      "required_points": [
+        "Pedí una cantidad.",
+        "Dije para cuándo la necesito."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-08",
+          "locator": "Elegir en la plaza"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Estos mangos ya están [[maduros]]; podemos comerlos hoy.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Compras y comida",
+      "prompt": "Compara dos bebidas y explica cuál prefieres y por qué.",
+      "answer": "El jugo de lulo es más ácido que el de mango. Prefiero el de mango porque es más dulce.",
+      "explanation": "Con «más… que» comparas una característica. «El de mango» evita repetir «el jugo».",
+      "required_points": [
+        "Comparé una característica.",
+        "Justifiqué mi preferencia."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-08",
+          "locator": "Comparar sabores"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «El jugo de lulo».",
+        "steps": [
+          "El jugo de lulo",
+          "me parece",
+          "más ácido",
+          "que el de mango."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Compras y comida",
+      "prompt": "Explícale a un amigo en qué orden debe preparar la fruta para el jugo.",
+      "answer": "Primero lava los mangos. Después pélalos y corta la pulpa en trozos.",
+      "explanation": "«Pélalos» une la instrucción «pela» con el pronombre «los».",
+      "required_points": [
+        "Di dos instrucciones en orden.",
+        "Usé una forma adecuada para hablarle a un amigo."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-08",
+          "locator": "Dar instrucciones"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Viajes y transporte",
+      "prompt": "Pregunta con cortesía dónde tomar el bus y cómo reconocer la parada.",
+      "answer": "Disculpe, ¿dónde tomo el bus para el centro? ¿Hay algún letrero en la parada?",
+      "explanation": "«Disculpe» es una manera de iniciar una pregunta de usted a alguien que no conoces.",
+      "required_points": [
+        "Pregunté dónde tomar el transporte.",
+        "Pedí una señal para reconocer el lugar."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-09",
+          "locator": "Pedir indicaciones"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Disculpe, ¿en qué parada me [[bajo]] para ir al centro?",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Viajes y transporte",
+      "prompt": "Perdiste el último bus. Explica el problema y pregunta por otra ruta.",
+      "answer": "Se me pasó el último bus. ¿Hay otra ruta que me deje cerca del parque?",
+      "explanation": "«Se me pasó el bus» expresa que lo perdiste. «Me deje» describe una ruta que todavía buscas.",
+      "required_points": [
+        "Expliqué qué pasó.",
+        "Pregunté por una alternativa."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-09",
+          "locator": "Cambiar de ruta"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «Se me pasó».",
+        "steps": [
+          "Se me pasó",
+          "el último bus",
+          "y ahora busco",
+          "otra ruta."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Viajes y transporte",
+      "prompt": "Manda un mensaje con la razón del retraso, tu hora de llegada y una disculpa.",
+      "answer": "Perdón por la demora. Hay un trancón y creo que llegaré a las siete.",
+      "explanation": "«Trancón» es una palabra habitual en Colombia para una congestión de tráfico. «Llegaré» expresa una previsión.",
+      "required_points": [
+        "Expliqué la demora y me disculpé.",
+        "Di una hora o un tiempo aproximado de llegada."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-09",
+          "locator": "Avisar que vas tarde"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Vivienda y convivencia",
+      "prompt": "Describe dos cosas que buscas en un apartamento y explica una de ellas.",
+      "answer": "Busco un apartamento que tenga buena luz y quede cerca del trabajo para poder ir a pie.",
+      "explanation": "«Que tenga» y «que quede» expresan características de un lugar que todavía buscas.",
+      "required_points": [
+        "Nombré dos características deseadas.",
+        "Expliqué por qué me importa una de ellas."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-10",
+          "locator": "Buscar un lugar"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Busco un apartamento que [[tenga]] buena luz.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Vivienda y convivencia",
+      "prompt": "Pregunta qué incluye el arriendo y qué gastos van por separado.",
+      "answer": "¿El arriendo incluye el agua o se paga aparte? ¿Y cómo repartimos el recibo de la luz?",
+      "explanation": "En Colombia se usa mucho «arriendo». En México también oirás «renta» para el pago por la vivienda.",
+      "required_points": [
+        "Pregunté qué está incluido.",
+        "Pregunté cómo se paga otro gasto."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-10",
+          "locator": "Aclarar el arriendo"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «¿El arriendo».",
+        "steps": [
+          "¿El arriendo",
+          "incluye el agua",
+          "o se paga",
+          "por separado?"
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Vivienda y convivencia",
+      "prompt": "Explica un problema de la casa y sugiere cuándo podrían revisarlo.",
+      "answer": "La llave de la cocina gotea desde anoche. ¿Podrían revisarla mañana por la tarde?",
+      "explanation": "«Revisarla» se refiere a la llave. El momento concreto facilita el acuerdo.",
+      "required_points": [
+        "Identifiqué el problema.",
+        "Propuse un momento para la visita."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-10",
+          "locator": "Pedir una reparación"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Invitaciones y planes",
+      "prompt": "Invita a alguien a salir. Propón una actividad, un día y un lugar.",
+      "answer": "¿Te animas a ir a la feria del libro el sábado? Nos podemos encontrar en la entrada.",
+      "explanation": "«¿Te animas a…?» es una invitación cercana. Después de «a» va un infinitivo.",
+      "required_points": [
+        "Invité a la persona a una actividad.",
+        "Propuse un día y un lugar."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-11",
+          "locator": "Proponer una salida"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "¿Te animas [[a]] venir a la feria el sábado?",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Invitaciones y planes",
+      "prompt": "No puedes ir el sábado. Explica por qué y ofrece otra opción.",
+      "answer": "El sábado no puedo porque trabajo. ¿Qué tal si vamos el domingo por la mañana?",
+      "explanation": "«¿Qué tal si…?» introduce una alternativa con naturalidad.",
+      "required_points": [
+        "Di una razón.",
+        "Ofrecí una alternativa."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-11",
+          "locator": "Rechazar y proponer otra hora"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «El sábado».",
+        "steps": [
+          "El sábado",
+          "no puedo",
+          "porque trabajo",
+          "hasta las seis."
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Invitaciones y planes",
+      "prompt": "Confirma el plan para mañana y di qué harán si llueve.",
+      "answer": "Mañana vamos al parque. Si llueve, nos vemos en el café de la esquina.",
+      "explanation": "«Si llueve» deja abierta la posibilidad. «Como llueve» presenta la lluvia como un hecho.",
+      "required_points": [
+        "Confirmé el primer plan.",
+        "Propuse otro plan para el caso de lluvia."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-11",
+          "locator": "Dejar un plan alternativo"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Aprender y mirar al futuro",
+      "prompt": "Cuenta qué experiencia has tenido con el español y menciona una ocasión concreta.",
+      "answer": "He practicado con vecinos del barrio. El martes pasado hablé con Marta en la tienda.",
+      "explanation": "«He practicado» resume una experiencia. «Hablé» la sitúa en un momento concreto del pasado.",
+      "required_points": [
+        "Conté una experiencia.",
+        "Di un ejemplo con un momento concreto."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-12",
+          "locator": "Contar una experiencia"
+        }
+      ],
+      "practice": {
+        "kind": "cloze",
+        "template": "Ya [[he]] practicado con varios vecinos del barrio.",
+        "question": "Completa la frase."
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Aprender y mirar al futuro",
+      "prompt": "No entendiste una expresión. Pide una explicación y confirma lo que entendiste.",
+      "answer": "¿Me lo podrías decir con otras palabras? Entonces, ¿la reunión se pasó para el viernes?",
+      "explanation": "Repetir la idea con tus propias palabras ayuda a comprobar si entendiste bien.",
+      "required_points": [
+        "Pedí otra explicación.",
+        "Confirmé una interpretación concreta."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-12",
+          "locator": "Pedir que lo digan de otra manera"
+        }
+      ],
+      "practice": {
+        "kind": "sequence",
+        "question": "Arma la respuesta. Empieza con «¿Me lo podrías».",
+        "steps": [
+          "¿Me lo podrías",
+          "decir",
+          "con otras palabras,",
+          "por favor?"
+        ]
+      },
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    },
+    {
+      "section": "Aprender y mirar al futuro",
+      "prompt": "Di qué te gustaría poder hacer en español y cómo vas a practicar esta semana.",
+      "answer": "Me gustaría participar más en las reuniones. Esta semana voy a preparar dos preguntas para el equipo.",
+      "explanation": "«Me gustaría» expresa un deseo. «Voy a» anuncia una acción que piensas realizar.",
+      "required_points": [
+        "Expliqué mi meta.",
+        "Propuse una acción concreta para esta semana."
+      ],
+      "source_refs": [
+        {
+          "source_id": "B1-12",
+          "locator": "Explicar una meta"
+        }
+      ],
+      "variation": "Se aceptan otras respuestas naturales que expresen las dos ideas."
+    }
+  ]
+}

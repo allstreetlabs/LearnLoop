@@ -1,0 +1,1082 @@
+{
+  "Preséntate ante un vecino. Cuenta de dónde eres y desde cuándo vives aquí.": {
+    "answer": "Soy de Cali y vivo en Bogotá desde febrero.",
+    "title": "Una presentación",
+    "choice": {
+      "question": "Tu amiga llegó en marzo y sigue aquí. ¿Cómo lo cuenta?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Vivo aquí desde marzo.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Me voy a mudar en marzo.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Viví aquí hasta marzo.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Describe dos rasgos tuyos y cuenta cómo te sientes hoy.": {
+    "answer": "Soy curiosa y tranquila, pero hoy estoy nerviosa por la mudanza.",
+    "title": "Así soy",
+    "choice": {
+      "question": "Tu hermano suele tener paciencia, pero hoy está de afán. ¿Qué dices?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Es paciente, pero hoy tiene prisa.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Siempre tiene prisa y hoy también.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Hoy está tranquilo como siempre.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Cuenta qué haces en tu tiempo libre y hazle una pregunta a tu vecino.": {
+    "answer": "Los domingos monto en bici. ¿Y a ti qué te gusta hacer?",
+    "title": "Devolver la pregunta",
+    "choice": {
+      "question": "Alguien te habla de su afición. ¿Qué respuesta mantiene la conversación?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Cómo empezaste a bailar?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Bueno, ya me voy.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "No tengo más preguntas.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "ser curioso",
+          "querer saber más"
+        ],
+        [
+          "estar de afán",
+          "tener prisa"
+        ],
+        [
+          "montar en bici",
+          "andar en bicicleta"
+        ]
+      ]
+    }
+  },
+  "Describe tu rutina antes del trabajo y di a qué hora sales.": {
+    "answer": "Me levanto a las seis, desayuno y salgo de la casa a las siete.",
+    "title": "Un día normal",
+    "choice": {
+      "question": "Tu horario se repite de lunes a viernes. ¿Cómo lo describes?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Suelo salir a las siete.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ayer salí a las siete por única vez.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Mañana voy a salir por primera vez.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Contrasta tu forma habitual de ir al trabajo con lo que haces esta semana.": {
+    "answer": "Normalmente voy en bus, pero esta semana estoy caminando porque cerraron la calle.",
+    "title": "Esta semana",
+    "choice": {
+      "question": "Tu hermana suele cocinar, pero esta semana come afuera. ¿Qué cuenta?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Suelo cocinar, pero estos días estoy almorzando afuera.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Nunca cocino ni almuerzo afuera.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Antes almorzaba afuera y ahora siempre cocino.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Propón cómo repartir dos tareas de la casa esta noche.": {
+    "answer": "Yo lavo los platos mientras tú guardas la comida. Así terminamos más rápido.",
+    "title": "Repartir las tareas",
+    "choice": {
+      "question": "Quieres hacer dos tareas al mismo tiempo. ¿Qué propones?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Yo barro mientras tú secas los platos.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Primero barro y después seco los platos.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ayer barrí y mañana secaré los platos.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "lavar los platos",
+          "limpiar la vajilla"
+        ],
+        [
+          "guardar la comida",
+          "ponerla en su lugar"
+        ],
+        [
+          "barrer el piso",
+          "limpiarlo con una escoba"
+        ]
+      ]
+    }
+  },
+  "Cuenta qué ejercicio hacías antes y qué hiciste ayer.": {
+    "answer": "Antes nadaba los sábados. Ayer caminé media hora por el parque.",
+    "title": "Antes y ayer",
+    "choice": {
+      "question": "Jugabas fútbol cada viernes; ayer probaste otra actividad. ¿Cómo lo cuentas?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Antes jugaba fútbol y ayer monté en bici.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Mañana jugaré fútbol y montaré en bici.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Sigo jugando fútbol todos los viernes sin cambiar.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Te invitan a correr. Explica dónde te duele y propón algo más suave.": {
+    "answer": "Me duele la rodilla desde ayer. ¿Me acompañas a caminar despacio?",
+    "title": "Explicar una molestia",
+    "choice": {
+      "question": "Te molestan los dos pies. ¿Cómo se lo explicas a tu amiga?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Me duelen los pies.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Me duele un pie nada más.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ya no me molestan los pies.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Acepta una caminata y acuerda qué harán si alguien se cansa.": {
+    "answer": "Listo, vamos a pie. Si uno de los dos se cansa, paramos un rato.",
+    "title": "Acordar un ritmo",
+    "choice": {
+      "question": "Tu amiga quiere descansar si se cansa. ¿Qué respuesta respeta el acuerdo?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Si te cansas, buscamos una banca.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Aunque te canses, seguimos sin parar.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Como ya descansaste, vamos a correr.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "la rodilla",
+          "la articulación entre el muslo y la pierna"
+        ],
+        [
+          "una caminata",
+          "un recorrido a pie"
+        ],
+        [
+          "descansar",
+          "hacer una pausa"
+        ]
+      ]
+    }
+  },
+  "Di para qué estás ahorrando y qué gasto cambiaste.": {
+    "answer": "Estoy ahorrando para un curso. Ahora llevo almuerzo en vez de comprarlo todos los días.",
+    "title": "Una meta de ahorro",
+    "choice": {
+      "question": "Quieres explicar para qué guardas dinero. ¿Qué frase expresa la meta?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Ahorro para visitar a mi familia.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ayer pagué el recibo del agua.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Mi hermana me prestó su tarjeta.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Una cuenta cobra una cuota mensual y otra no. Explica la diferencia.": {
+    "answer": "La primera cuenta cobra una cuota cada mes. La segunda no la cobra.",
+    "title": "Comparar dos costos",
+    "choice": {
+      "question": "La cuota es mensual. ¿Qué pregunta aclara el costo de un año?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Cuánto pagaría en total en doce meses?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿A qué hora abre la oficina?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿En qué calle queda el banco?",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "En el banco, pregunta por el riesgo de una inversión y cuándo podrías retirar el dinero.": {
+    "answer": "¿Podría perder parte del dinero? ¿Cuándo podría retirarlo?",
+    "title": "Preguntar antes de invertir",
+    "choice": {
+      "question": "Quieres saber si el valor puede bajar. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Qué riesgo de pérdida hay?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿Dónde firmo para abrir la cuenta?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿Me imprime otro recibo?",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "una cuota",
+          "un cobro por un servicio"
+        ],
+        [
+          "retirar dinero",
+          "sacar fondos de una cuenta"
+        ],
+        [
+          "ahorrar",
+          "guardar dinero para después"
+        ]
+      ]
+    }
+  },
+  "Informa qué terminó tu equipo ayer y qué sigue pendiente.": {
+    "answer": "Ayer terminamos el informe, pero todavía falta revisar las cifras.",
+    "title": "Dar un avance",
+    "choice": {
+      "question": "La propuesta está lista y falta la firma. ¿Qué le dices al cliente?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Ya tenemos la propuesta; solo falta firmarla.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Todavía no empezamos la propuesta.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Firmamos antes de preparar la propuesta.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Pide un día más para la entrega y ofrece una fecha concreta.": {
+    "answer": "¿Podríamos entregar el viernes en vez del jueves? Nos falta confirmar un dato.",
+    "title": "Negociar un plazo",
+    "choice": {
+      "question": "La entrega es el martes y necesitas un día más. ¿Qué propones?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Podríamos entregar el miércoles?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿Podríamos adelantarla al lunes?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Confirmamos el martes sin cambios.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Confirma quién envía el informe y qué hará la otra persona después.": {
+    "answer": "Yo le envío el informe a Paula esta tarde y ella se lo presenta al cliente mañana.",
+    "title": "Cerrar una reunión",
+    "choice": {
+      "question": "La jefa necesita el resumen hoy. ¿Qué respuesta confirma el envío?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Se lo mando esta tarde.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Se lo pedí ayer a otra persona.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Tal vez lo lea la próxima semana.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "el plazo",
+          "el tiempo disponible para entregar"
+        ],
+        [
+          "el informe",
+          "un documento con resultados"
+        ],
+        [
+          "las cifras",
+          "los datos numéricos"
+        ]
+      ]
+    }
+  },
+  "Cuenta cómo te sentiste cuando cambiaron el plan sin avisarte y explica por qué.": {
+    "answer": "Me sentí confundido porque llegué al café y no encontré a nadie.",
+    "title": "Decir cómo te sentiste",
+    "choice": {
+      "question": "Quieres explicar tu emoción sin acusar a nadie. ¿Qué dices?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Me preocupé cuando no supe de ustedes.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ustedes nunca piensan en nadie.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Lo hicieron para molestarme.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Tu amiga dice que está agobiada. Muéstrale que la escuchas y pregunta qué necesita.": {
+    "answer": "Suena difícil. ¿Prefieres que te escuche o que pensemos en una solución?",
+    "title": "Escuchar sin suponer",
+    "choice": {
+      "question": "Tu amigo dice que tuvo un día pesado. ¿Qué respuesta le da espacio para hablar?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Quieres contarme qué pasó?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ya sé exactamente lo que sientes.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "No vale la pena hablar de eso.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Ahora necesitas descansar. Pide dejar la conversación para después y propón cuándo retomarla.": {
+    "answer": "Necesito un rato para descansar. ¿Te parece si hablamos después de cenar?",
+    "title": "Poner un límite",
+    "choice": {
+      "question": "Quieres retomar el tema esta noche. ¿Qué propuesta deja claro cuándo?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Hablamos a las ocho, después de comer?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Algún día lo hablaremos.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Dejemos de hablar del tema para siempre.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "agobiado",
+          "con demasiadas cosas encima"
+        ],
+        [
+          "aliviado",
+          "más tranquilo después de una preocupación"
+        ],
+        [
+          "decepcionado",
+          "triste porque algo no salió como esperaba"
+        ]
+      ]
+    }
+  },
+  "Describe dónde pasabas las vacaciones de niño y cómo era el lugar.": {
+    "answer": "Cuando era niña, pasaba las vacaciones en la finca de mis abuelos. Era pequeña y fresca.",
+    "title": "Poner la escena",
+    "choice": {
+      "question": "Quieres contar una costumbre de tu infancia. ¿Cómo empiezas?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "De niño iba al río cada verano.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ayer fui al río por primera vez.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "El próximo verano iré al río.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Estabas haciendo algo cuando ocurrió una sorpresa. Cuenta qué pasó.": {
+    "answer": "Estábamos jugando cartas cuando se fue la luz. Mi abuelo buscó una linterna.",
+    "title": "Algo interrumpe el plan",
+    "choice": {
+      "question": "La lluvia interrumpió el partido. ¿Qué frase cuenta ese momento?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Jugábamos cuando empezó a llover.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Cuando dejó de llover, empezamos a jugar.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "No jugamos porque ya estaba lloviendo.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Cuenta en dos pasos cómo resolvieron un pequeño problema.": {
+    "answer": "Primero prendimos la linterna. Al final encontramos las llaves debajo de la mesa.",
+    "title": "Contar el desenlace",
+    "choice": {
+      "question": "Ya contaste el problema. ¿Qué frase da el desenlace?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Al final pudimos entrar a la casa.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Todo empezó una tarde de julio.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "En esa época vivíamos en el campo.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "la finca",
+          "una propiedad en el campo"
+        ],
+        [
+          "la linterna",
+          "una luz portátil"
+        ],
+        [
+          "el apagón",
+          "un corte de electricidad"
+        ]
+      ]
+    }
+  },
+  "Pide una cantidad de fruta y explica para cuándo la necesitas.": {
+    "answer": "¿Me vende tres mangos maduros? Los necesito para el almuerzo de hoy.",
+    "title": "Elegir en la plaza",
+    "choice": {
+      "question": "Necesitas aguacates para comer hoy. ¿Qué pides?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Tiene dos aguacates maduros?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿Tiene dos aguacates que maduren la otra semana?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿Me guarda dos aguacates para el otro mes?",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Compara dos bebidas y explica cuál prefieres y por qué.": {
+    "answer": "El jugo de lulo es más ácido que el de mango. Prefiero el de mango porque es más dulce.",
+    "title": "Comparar sabores",
+    "choice": {
+      "question": "El primer jugo lleva menos azúcar que el segundo. ¿Qué frase conserva la comparación?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "El segundo lleva más azúcar que el primero.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Los dos llevan la misma cantidad de azúcar.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "El primero lleva más azúcar que el segundo.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Explícale a un amigo en qué orden debe preparar la fruta para el jugo.": {
+    "answer": "Primero lava los mangos. Después pélalos y corta la pulpa en trozos.",
+    "title": "Dar instrucciones",
+    "choice": {
+      "question": "Tu amigo ya lavó la fruta. ¿Qué instrucción le pide quitarle la piel?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Ahora pélala.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ahora pruébala.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ahora guárdala.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "maduro",
+          "listo para comer, hablando de una fruta"
+        ],
+        [
+          "ácido",
+          "de sabor parecido al del limón"
+        ],
+        [
+          "pelar",
+          "quitar la cáscara"
+        ]
+      ]
+    }
+  },
+  "Pregunta con cortesía dónde tomar el bus y cómo reconocer la parada.": {
+    "answer": "Disculpe, ¿dónde tomo el bus para el centro? ¿Hay algún letrero en la parada?",
+    "title": "Pedir indicaciones",
+    "choice": {
+      "question": "No sabes dónde bajarte. ¿Qué pregunta te ayuda?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿En qué parada me bajo para ir al museo?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿De qué color era el bus de ayer?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿A qué hora cierran el museo?",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Perdiste el último bus. Explica el problema y pregunta por otra ruta.": {
+    "answer": "Se me pasó el último bus. ¿Hay otra ruta que me deje cerca del parque?",
+    "title": "Cambiar de ruta",
+    "choice": {
+      "question": "Tu bus ya salió y quieres otra opción. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Pasa otro bus por ese barrio?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿A qué hora salió el que perdí?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿Me confirma que ese bus ya salió?",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Manda un mensaje con la razón del retraso, tu hora de llegada y una disculpa.": {
+    "answer": "Perdón por la demora. Hay un trancón y creo que llegaré a las siete.",
+    "title": "Avisar que vas tarde",
+    "choice": {
+      "question": "Tu amiga te espera. ¿Qué mensaje le permite ajustar su plan?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Voy tarde por el tráfico; llego en unos veinte minutos.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "La ciudad tiene muchas calles.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ayer llegué temprano a la estación.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "el trancón",
+          "muchos vehículos que avanzan despacio"
+        ],
+        [
+          "el pasaje",
+          "lo que pagas por el viaje"
+        ],
+        [
+          "hacer transbordo",
+          "cambiar de vehículo durante el viaje"
+        ]
+      ]
+    }
+  },
+  "Describe dos cosas que buscas en un apartamento y explica una de ellas.": {
+    "answer": "Busco un apartamento que tenga buena luz y quede cerca del trabajo para poder ir a pie.",
+    "title": "Buscar un lugar",
+    "choice": {
+      "question": "Todavía no encontraste apartamento. ¿Cómo expresas tu requisito?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Necesito uno que tenga dos cuartos.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "El que ya compré tiene dos cuartos.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Mi apartamento anterior tenía dos cuartos.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Pregunta qué incluye el arriendo y qué gastos van por separado.": {
+    "answer": "¿El arriendo incluye el agua o se paga aparte? ¿Y cómo repartimos el recibo de la luz?",
+    "title": "Aclarar el arriendo",
+    "choice": {
+      "question": "Quieres conocer el costo real del apartamento. ¿Qué pregunta aclara los gastos?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Qué servicios están incluidos en el arriendo?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "¿De qué color es la puerta?",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "¿Hace cuánto construyeron la casa?",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Explica un problema de la casa y sugiere cuándo podrían revisarlo.": {
+    "answer": "La llave de la cocina gotea desde anoche. ¿Podrían revisarla mañana por la tarde?",
+    "title": "Pedir una reparación",
+    "choice": {
+      "question": "Necesitas que alguien revise una fuga. ¿Qué mensaje permite organizar la visita?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Hay una fuga en el baño. Puedo recibirlos a las tres.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "En el baño hay una ventana grande.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ayer hicieron una visita a otro apartamento.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "el arriendo",
+          "el pago por usar una vivienda"
+        ],
+        [
+          "la fuga",
+          "una salida de agua no deseada"
+        ],
+        [
+          "el recibo",
+          "el documento que indica un cobro"
+        ]
+      ]
+    }
+  },
+  "Invita a alguien a salir. Propón una actividad, un día y un lugar.": {
+    "answer": "¿Te animas a ir a la feria del libro el sábado? Nos podemos encontrar en la entrada.",
+    "title": "Proponer una salida",
+    "choice": {
+      "question": "Quieres invitar a un amigo sin dar una orden. ¿Qué dices?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "¿Te animas a venir al concierto?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Tienes que venir al concierto.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ya viniste al concierto.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "No puedes ir el sábado. Explica por qué y ofrece otra opción.": {
+    "answer": "El sábado no puedo porque trabajo. ¿Qué tal si vamos el domingo por la mañana?",
+    "title": "Rechazar y proponer otra hora",
+    "choice": {
+      "question": "No puedes a las seis y quieres ver a tus amigos. ¿Qué contestas?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "A las seis no alcanzo. ¿Les sirve a las siete?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "A las seis no alcanzo y no quiero ir otro día.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Perfecto, entonces allí estaré a las seis.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Confirma el plan para mañana y di qué harán si llueve.": {
+    "answer": "Mañana vamos al parque. Si llueve, nos vemos en el café de la esquina.",
+    "title": "Dejar un plan alternativo",
+    "choice": {
+      "question": "Todavía no sabes qué tiempo hará. ¿Qué frase deja un plan alternativo?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Si hace frío, entramos al museo.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Como ya hace frío, estamos en el museo.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Ayer hizo frío cuando salimos.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "hacer una invitación",
+          "proponer una salida"
+        ],
+        [
+          "confirmar",
+          "decir que el plan sigue en pie"
+        ],
+        [
+          "aplazar",
+          "dejar algo para más tarde"
+        ]
+      ]
+    }
+  },
+  "Cuenta qué experiencia has tenido con el español y menciona una ocasión concreta.": {
+    "answer": "He practicado con vecinos del barrio. El martes pasado hablé con Marta en la tienda.",
+    "title": "Contar una experiencia",
+    "choice": {
+      "question": "Quieres mencionar una conversación de ayer. ¿Qué frase la sitúa en ese momento?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Ayer conversé con el portero.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Mañana conversaré con el portero.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Converso con el portero todos los días.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "No entendiste una expresión. Pide una explicación y confirma lo que entendiste.": {
+    "answer": "¿Me lo podrías decir con otras palabras? Entonces, ¿la reunión se pasó para el viernes?",
+    "title": "Pedir que lo digan de otra manera",
+    "choice": {
+      "question": "No entendiste la nueva fecha. ¿Qué respuesta comprueba tu interpretación?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Entonces, ¿nos vemos el jueves y no el martes?",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Perfecto, entendí todo sin problema.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Me gusta mucho este salón.",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "Di qué te gustaría poder hacer en español y cómo vas a practicar esta semana.": {
+    "answer": "Me gustaría participar más en las reuniones. Esta semana voy a preparar dos preguntas para el equipo.",
+    "title": "Explicar una meta",
+    "choice": {
+      "question": "Quieres pasar de un deseo a un plan concreto. ¿Qué dices?",
+      "options": [
+        {
+          "id": "guided-0",
+          "text": "Quiero hablar con más soltura; el viernes voy a invitar a un vecino a tomar café.",
+          "correct": true
+        },
+        {
+          "id": "guided-1",
+          "text": "Ojalá algún día hable mejor.",
+          "correct": false
+        },
+        {
+          "id": "guided-2",
+          "text": "Antes me daba pena preguntar.",
+          "correct": false
+        }
+      ]
+    },
+    "extra": {
+      "kind": "match",
+      "question": "Relaciona cada expresión con su significado.",
+      "pairs": [
+        [
+          "una meta",
+          "algo que quieres lograr"
+        ],
+        [
+          "tener soltura",
+          "expresarse con facilidad"
+        ],
+        [
+          "aclarar una duda",
+          "resolver algo que no se entendió"
+        ]
+      ]
+    }
+  }
+}

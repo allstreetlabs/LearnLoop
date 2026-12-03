@@ -15,6 +15,8 @@
 
 ## CF-01 · Show the completed sentence after a fill-in
 
+**Latest decision, December 3.** Sam approved CF-01 and requested a live test with the [expanded B1 course](spanish-b1-pilot/README.md). MVP Development acknowledged ownership of the fix and release. The selection supersedes the earlier open decision below. Independent verification of the corrected build will use the new release pin.
+
 **Minor usability finding, P3.** On Spanish B2 → Buscar alojamiento, activity 8 of 11 asks the learner to complete “Quiero una habitación que […] al patio.” After a correct self-check, the reference panel shows **dé** followed by “Busco un hotel que tenga recepción las veinticuatro horas.” That second sentence is the parent lesson example. A learner looking for confirmation of how *dé* fits the sentence sees an example using *tenga*. Confidence is high in the observed mismatch. Its effect on learning is an inference. [Synthetic screen capture](clean-gap-reference.png)
 
 **Proposed change and verification.** Reconstruct “Quiero una habitación que **dé** al patio.” from the saved fill-in template for comparison and checked feedback. Keep additional examples behind Read the source. Try a correct and a missed fill-in and verify that the completed sentence stays visible until Continue. Preserve the gap-specific rubric and guided-practice credit.
