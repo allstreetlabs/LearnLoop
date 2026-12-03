@@ -1,5 +1,14 @@
 # LearnLoop build handoff
 
+## Protected staging passed; attended continuation rehearsed — December 3
+
+Sam's root staging receipt verified138files for appdf475976 at /var/backups/learnloop/upgrade-20261203T103000Z, manifest4dcc0760..., with active release still1ff42455. His preceding root read also confirmed the expected unit/adapter/shared-helper/drop-in/Caddy hashes and healthy existing service/backup/timer states. No app switch or catalog import has run.
+
+The attended continuation is source8d097e0bf1cb944c7f6b1702662520e9175fb7b1, SHA218566e5c6c6111716ed68471ff125c2969c3a0fb264cf379d7fac5e39d80b84. Nine Linux/D rehearsals pass using the real packaged catalog CLI and fictional nonempty progress/notes/auth/session/dedupe; service/cloud/UID boundaries are mocks and remain live gates. A separate actual Windows DPAPI/decrypt/recover rehearsal preserved154fictional items/two owners and cleared2local sessions/2hosted sessions/1OAuth flow in the recovered candidate. Authenticated decryption rejected a tampered export even with its outer digest recomputed. This is synthetic recovery, not new live cloud acceptance.
+
+Intel turn01a23b6a confirmed no active/queued HQ/backup changes and holds conflicting writes. HQ source review was requested, not yet claimed passed. Guarded continuation plus public supplements are staged in Sam-home; a new v2filename preserves earlier operator bytes. Fresh public baselines: LearnLoophealth200, HQ401, Intel200, apex200. Next attended apply pauses only LearnLoop, captures its final state, adds public courses transactionally, updates consistent service/current/dedicated backup pins and retrieves a verified actual combined snapshot. New app stays stopped until independent D recovery and the separate publication attestation. Existing DB is never restored backward. Root staging is complete; deployment/provisioning/private recovery/publication are still pending. See operations/clean-b1-release-2026-12-03.md.
+
+
 ## Complete B1 pilot release candidate verified — December 3
 
 Sam selected CF-01 and authorized the complete clean-app release with data centers, cybersecurity and expanded B1 Spanish in Design Review turn 01a23b46-2ed1-78c3-aa9a-c1abaa1bc913 (user message 01a23b46-c96e-7d91-957f-87b6d9b2aa49). Source df4759762c8044dd978a0545106fc603003e23c7 implements the completed gap sentence in comparison/feedback and integrates Design Review's original B1 content e5c7a98. Independent [release recheck](https://github.com/allstreetlabs/LearnLoop/blob/6070fb57722334056c8b98d50a00da050b332595/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/spanish-b1-pilot/release-recheck.md) passed and closes CF-01 for this pin. This supersedes its earlier OPEN state; it does not close unrelated earlier issue IDs.

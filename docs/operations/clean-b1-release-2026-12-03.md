@@ -1,5 +1,14 @@
 # Complete clean/B1 pilot — release preparation
 
+## Protected staging passed; attended continuation rehearsed — December 3
+
+Sam's root staging receipt verified138files for appdf475976 at /var/backups/learnloop/upgrade-20261203T103000Z, manifest4dcc0760..., with active release still1ff42455. His preceding root read also confirmed the expected unit/adapter/shared-helper/drop-in/Caddy hashes and healthy existing service/backup/timer states. No app switch or catalog import has run.
+
+The attended continuation is source8d097e0bf1cb944c7f6b1702662520e9175fb7b1, SHA218566e5c6c6111716ed68471ff125c2969c3a0fb264cf379d7fac5e39d80b84. Nine Linux/D rehearsals pass using the real packaged catalog CLI and fictional nonempty progress/notes/auth/session/dedupe; service/cloud/UID boundaries are mocks and remain live gates. A separate actual Windows DPAPI/decrypt/recover rehearsal preserved154fictional items/two owners and cleared2local sessions/2hosted sessions/1OAuth flow in the recovered candidate. Authenticated decryption rejected a tampered export even with its outer digest recomputed. This is synthetic recovery, not new live cloud acceptance.
+
+Intel turn01a23b6a confirmed no active/queued HQ/backup changes and holds conflicting writes. HQ source review was requested, not yet claimed passed. Guarded continuation plus public supplements are staged in Sam-home; a new v2filename preserves earlier operator bytes. Fresh public baselines: LearnLoophealth200, HQ401, Intel200, apex200. Next attended apply pauses only LearnLoop, captures its final state, adds public courses transactionally, updates consistent service/current/dedicated backup pins and retrieves a verified actual combined snapshot. New app stays stopped until independent D recovery and the separate publication attestation. Existing DB is never restored backward. Root staging is complete; deployment/provisioning/private recovery/publication are still pending. See this plan and the terminal command below.
+
+
 December3,2026 (Central). **Authorized, independently verified, packaged; NOT deployed.** Owner: LearnLoop MVP Development. Sam's direct selection/release authority: Design Review turn01a23b46-2ed1-78c3-aa9a-c1abaa1bc913, message01a23b46-c96e-7d91-957f-87b6d9b2aa49. No intermediate new release without B1. Source **df4759762c8044dd978a0545106fc603003e23c7**; independent report **6070fb57722334056c8b98d50a00da050b332595**, [release recheck](../reviews/design/LEARNLOOP-DR-2026-12-01-01/spanish-b1-pilot/release-recheck.md). CF-01 is independently closed on this source.
 
 ## Candidate and preservation
@@ -74,3 +83,19 @@ sudo /usr/bin/python3 -I -B -c 'import os,stat,hashlib,sys; p=sys.argv[1]; f=os.
 ~~~
 
 Enter sudo credentials only in the terminal and return the safe JSON result. This step does not publish. After it passes, finalize and review the stopped-app additive-import/service+backup switch and off-host recovery continuation against its protected snapshot; do not improvise a symlink-only rollout.
+
+## Attended apply continuation ready (not run)
+
+Source8d097e0bf1cb944c7f6b1702662520e9175fb7b1 contains deploy/asl-hq/continue-upgrade.py and the private Windows recovery wrapper scripts/verify-upgrade-recovery.ps1. The9rehearsals include full stopped-app provisioning/switch/retrieval/publication-gate flow with actual SQLite and catalog CLI, import failure/timer restoration, preservation rejection on an altered existing grade, unknown concurrent-adapter refusal without overwrite, blind-replay rejection, new-backup invocation, active-backup pin-write refusal, config drift and startup-failure containment. Systemd/cloud/UID boundaries are mocked. Actual host isolation and cloud recovery are mandatory remaining gates.
+
+The new recovery verifier accepts the pinned138-file release manifest and sends the DPAPI-unprotected test key only through the verifier's stdin. A fresh3072-bit test encryption key is restricted to the current Windows user/SYSTEM in D's private upgrade directory; only its public key was sent to HQ. No private key, credentials or learner data went into Git. The rehearsal encrypted only fictional data. Restored candidate sessions are revoked; live sessions remain unchanged.
+
+Continuation supplements are pinned by manifestb23c4804dda0f97ba03af045462b3092829e43c616ea8da5477590ff547aa4bd: base-operator.py46f59aa..., encrypt-recovery.mjs99efcdc..., recovery-public.pem24292a5.... The continuation verifies/copies them into existing root staging and reuses source-reviewed original cloud-retrieval/isolation code. The new operator is staged at /home/sam/learnloop-upgrade-20261203T103000Z/continue-upgrade-v2.py, SHA218566e5c6c6111716ed68471ff125c2969c3a0fb264cf379d7fac5e39d80b84; its transfer hash was verified. The earlier staged continuation is preserved and must not be used.
+
+The following attended command performs the already-approved private upgrade. LearnLoop will be temporarily unavailable while stopped for provisioning, backup and D recovery. HQ/Intel/apex remain running. The root operator restores the existing backup timer only when an old/new release capture context is consistent, and leaves the new app stopped until recovery attestation. On an unexpected phase/file change it stops and requires inspection rather than blind retry. Do not rerun an earlier installer or use a symlink-only switch.
+
+~~~bash
+sudo /usr/bin/python3 -I -B -c 'import os,stat,hashlib,sys; p=sys.argv[1]; f=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK); s=os.fstat(f); assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=65536, "Unexpected operator file"; b=os.read(f,65537); os.close(f); assert len(b)==s.st_size and hashlib.sha256(b).hexdigest()=="218566e5c6c6111716ed68471ff125c2969c3a0fb264cf379d7fac5e39d80b84", "Operator hash differs; stop"; sys.argv=sys.argv[1:]; exec(compile(b,p,"exec"),{"__file__":p,"__name__":"__main__","PINNED_OPERATOR_BYTES":b})' '/home/sam/learnloop-upgrade-20261203T103000Z/continue-upgrade-v2.py' apply
+~~~
+
+Return the safe JSON progress/result; passwords only in the terminal. Actual cloud retrieval may take several minutes. After successful private-ready output, retrieve only recovery-export.enc and deployment-result.json through the existing pinned SSH connection into the restricted D private upgrade directory. Verify/decrypt/recover with the packaged app and scripts/verify-upgrade-recovery.ps1; compare the actual snapshot/checkpoint receipt. Only after that actual D acceptance provide the hash-pinned root publish command with its exact verified-snapshot and verified-source-sha arguments. No renewed deployment approval is needed within Sam's already-authorized complete release, but technical/recovery gates must pass.
