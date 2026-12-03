@@ -1,5 +1,8 @@
 # LearnLoop active state
 
+## Structure first; starter courses and optional updates next — December 3
+
+Sam explicitly placed new free A1/A2 Spanish and other general-public courses after structural changes. Do not author new packs during the structural phase. Proposed public signup uses an optional unchecked email-updates box with the verified Google email, editable interests, recorded consent and unsubscribe/withdrawal support; existing accounts are not automatically enrolled. No messages/provider/jobs/access changes. See [the sequencing and onboarding proposal](docs/product/course-authoring-and-public-access.md). Navigation adoption/public signup/structural release remain separate from catalog expansion and marketing sends.
 ## Course-authoring and public-access direction assessed — December 3
 
 Sam proposed Language, reusable course creation, agent-friendly content updates and wider Google access. [Current capabilities and proposed foundation](docs/product/course-authoring-and-public-access.md) distinguish existing DB-backed personal imports from code-bundled guided choices/helpers. Recommend a shared versioned course schema plus editor/import/API before arbitrary rich content-only updates; no new database is needed. Running df475976 source hashes and invitation enforcement were checked read-only. Public Google signup needs isolated first-login provisioning and catalog enrollment; provider settings alone do not open this app. Language is the recommended next mockup label. This remains planning: next-version design adoption, public access and deployment have not occurred; no app/schema/learner/provider changes. AI drafting/Markdown/sharing/ratings/marketplace are phased later proposals.

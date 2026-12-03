@@ -1,5 +1,8 @@
 # MVP backlog and release boundaries
 
+## Structure first; starter courses and optional updates next — December 3
+
+Sam explicitly placed new free A1/A2 Spanish and other general-public courses after structural changes. Do not author new packs during the structural phase. Proposed public signup uses an optional unchecked email-updates box with the verified Google email, editable interests, recorded consent and unsubscribe/withdrawal support; existing accounts are not automatically enrolled. No messages/provider/jobs/access changes. See [the sequencing and onboarding proposal](product/course-authoring-and-public-access.md). Navigation adoption/public signup/structural release remain separate from catalog expansion and marketing sends.
 ## Initial public catalog audiences — December 3
 
 Sam clarified Language for personal/friend use and Industry for a LinkedIn audience, refined over time. Recommend a small free catalog and versioned course-authoring foundation first, preserving progress across course updates. Stable course links/content portability prepare a later Talent Portal add-on; useful advanced paid courses or modest subscription remain later, with no payments/publication/access change made by this direction. See [the authoring/access proposal](product/course-authoring-and-public-access.md). Navigation is still awaiting next-version selection.
