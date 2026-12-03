@@ -1,6 +1,11 @@
-// Shared section plans. Starter extras interpret cited revision 1; no generated quizzes.
+import {guidedCard} from './guided-content.js';
+// Authored guided checks belong to their exact source revision.
 export const lessonVersion=1;
 const content=i=>i.revisions.at(-1);
+export function lessonContent(c){
+  const card=guidedCard(c);
+  return card ? {...c,choice:c.choice||card.choice,readingTitle:card.title} : c;
+}
 export function sections(lib){
   return lib.sets.map(set=>({...set,sections:[...new Set(lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order).map(i=>content(i).section||'My notes'))].map(title=>({id:JSON.stringify([set.id,title]),setId:set.id,title,items:lib.items.filter(i=>i.setId===set.id&&(content(i).section||'My notes')===title).sort((a,b)=>a.order-b.order)}))}));
 }
@@ -13,17 +18,30 @@ export function findSection(lib,id){return sections(lib).flatMap(m=>m.sections).
 export function extraFor(item){
   const c=content(item);
   if(c.practice)return c.practice;
+  const guided=guidedCard(c);
+  if(guided?.extra)return guided.extra;
   if(c.revision!==1||c.changeReason!=='Sam authorized personal prototype using these 24 items on November 24, 2026. Not expert reviewed.')return null;
   if(item.id==='DCF-01')return {kind:'sequence',question:'Order this simplified dependency chain. Real workstreams overlap; this is not a universal construction programme.',steps:['Define needs and test feasibility','Develop and coordinate the design','Procure and construct','Verify performance and hand over for operation']};
   if(item.id==='DCF-09')return {kind:'match',question:'Match each power system to its role in the source-linked explanation.',pairs:[['UPS','Bridges a short interruption while continuity is maintained'],['Generator','Supports a longer loss of normal power after starting']]};
   if(item.id==='DCF-14')return {kind:'match',question:'Match the document to its purpose.',pairs:[['Owner’s project requirements','Needed outcomes and acceptance criteria'],['Basis of design','Technical approach used to meet those requirements']]};
+  if(item.id==='DCF-08')return {kind:'match',question:'Match each site feature to the question it helps answer.',pairs:[['Water access','Could the planned cooling approach work here?'],['Fiber access','Can the site meet its network connectivity needs?']]};
+  if(item.id==='DCF-18')return {kind:'sequence',question:'Arrange the equipment submittal process.',steps:['Prepare the proposed equipment details','Review the proposal against the project documents','Proceed with fabrication after the required approvals']};
+  if(item.id==='DCF-22')return {kind:'match',question:'Match each check to the evidence it provides.',pairs:[['Component check','An individual piece of equipment functions'],['Integrated test','Systems work together under the agreed conditions']]};
   return null;
 }
 export function lessonPlan(section,onlyIds,mode='learn'){
   const items=onlyIds?section.items.filter(i=>onlyIds.includes(i.id)):section.items;
   const step=(i,kind)=>({id:`${i.id}:${content(i).revision}:${kind}`,itemId:i.id,revision:content(i).revision,kind});
   if(mode==='quick')return items.map(i=>step(i,'recall'));
-  return [...items.flatMap(i=>[step(i,'read'),step(i,content(i).choice?'choice':'explain'),...(extraFor(i)?[step(i,'exercise')]:[])]),...items.map(i=>step(i,'recall'))];
+  const guided=items.flatMap(i=>{
+    const activities=[step(i,'read')];
+    if(lessonContent(content(i)).choice)activities.push(step(i,'choice'));
+    const exercise=extraFor(i);
+    if(exercise && exercise.kind!=='cloze')activities.push(step(i,'exercise'));
+    return activities;
+  });
+  const gaps=items.filter(i=>extraFor(i)?.kind==='cloze').map(i=>step(i,'exercise'));
+  return [...guided,...gaps,...items.map(i=>step(i,'recall'))];
 }
 export function sessionCurrent(lib,s){
   const section=findSection(lib,s.sectionId);
@@ -54,6 +72,9 @@ export function sectionGoal(section){
  const goals={'DCF-01':'Order the project stages and explain a dependency.','DCF-05':'Assess site suitability and distinguish proximity to power from readiness.','DCF-09':'Distinguish power, cooling and control roles and explain an interface.','DCF-13':'Map responsibilities and distinguish owner requirements from design decisions.','DCF-17':'Explain submittal review and when an authorized change is needed.','DCF-21':'Distinguish component tests from integrated verification and identify handover evidence.'};
  return starter&&goals[section.items[0]?.id]||'Explain the section’s ideas in your own words and check them against the saved references.';
 }
+export function selfCheckPoints(step,c,exercise){
+ return step.kind==='exercise'&&exercise?.kind==='cloze' ? ['I supplied the missing word or phrase before checking.'] : c.required_points;
+}
 export function gradeLesson(step,c,input){
   if(input.skip===true)return {outcome:'skipped'};
   if(step.kind==='read')return {outcome:'read'};
@@ -68,7 +89,7 @@ export function gradeLesson(step,c,input){
     return {outcome:input.selection.every((n,i)=>n===i)?'matched':'review',selection:[...input.selection]};
   }
   // Attempted prose never leaves the device; open answers use an explicit rubric self-check.
-  if(!['Again','Hard','Good','Easy'].includes(input.rating)||!Array.isArray(input.missed)||input.missed.some(n=>!Number.isInteger(n)||n<0||n>=c.required_points.length))throw new Error('Compare your response with every required idea before checking.');
+  if(!['Again','Hard','Good','Easy'].includes(input.rating)||!Array.isArray(input.missed)||input.missed.some(n=>!Number.isInteger(n)||n<0||n>=selfCheckPoints(step,c,input.exercise).length))throw new Error('Compare your response with every required idea before checking.');
   if(input.rating!=='Again'&&(input.missed.length||input.method==='unknown'))throw new Error('Missing ideas or no answer must be marked Again.');
   if(!['typed','aloud','unknown'].includes(input.method))throw new Error('Choose how you attempted the answer.');
   return {outcome:input.rating==='Again'?'review':'matched',rating:input.rating,missed:[...new Set(input.missed)],method:input.method};

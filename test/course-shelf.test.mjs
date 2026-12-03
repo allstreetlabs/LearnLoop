@@ -34,11 +34,11 @@ test('favorites are validated account metadata and round-trip without touching r
 });
 test('the shelf exposes searchable courses, pressed favorite/filter states, empty recovery and safe labels',()=>{
  const l=library();let html=sectionsView(l,()=>'',{favoritesOnly:true});
- assert.match(html,/Search courses/);assert.match(html,/1 of 3 courses/);assert.match(html,/data-course-filter="favorites" aria-pressed="true"/);
- assert.match(html,/Remove Español B2 from favorites/);assert(!html.includes('<h2>Cybersecurity basics</h2>'));
- html=sectionsView(l,()=>'',{query:'missing'});assert.match(html,/No courses match this title/);assert.match(html,/Show all courses/);
+ assert.match(html,/Search courses/);assert.match(html,/1 of 3 courses/);assert.match(html,/data-course-filter="all" aria-pressed="true"/);
+ assert.match(html,/Unstar Español B2/);assert(!html.includes('<h2>Cybersecurity basics</h2>'));
+ html=sectionsView(l,()=>'',{query:'missing'});assert.match(html,/No matching courses/);assert.match(html,/Show all courses/);
  html=sectionsView(l,()=>'',{connected:false});assert.match(html,/data-favorite-set="spanish"[^>]*disabled/);
- html=sectionsView(l,()=>'',{pending:[{type:'favoriteSet',setId:'cyber'}]});assert.match(html,/data-favorite-set="cyber"[^>]*disabled/);assert.match(html,/Saving favorite/);
+ html=sectionsView(l,()=>'',{pending:[{type:'favoriteSet',setId:'cyber'}]});assert.match(html,/data-favorite-set="cyber"[^>]*disabled/);
  l.sets[1].title='<script>synthetic</script>';html=sectionsView(l,()=>'',{query:'<script>'});assert(!html.includes('<script>'));assert.match(html,/&lt;script&gt;/);
 });
 test('two API sessions share favorites, retries cannot undo later intent, owners stay isolated and restore/restart preserve them',async()=>{

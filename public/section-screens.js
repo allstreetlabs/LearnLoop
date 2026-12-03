@@ -1,65 +1,224 @@
-import {sections,findSection,sectionEvidence,sessionCurrent,extraFor,sectionGoal,courseShelf} from './sections.js';
-import {clozeParts} from './learning.js';
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const current=i=>i.revisions.at(-1);
-const position=text=>{let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
-const mark=ok=>`<svg class="answer-mark ${ok?'correct':'incorrect'}" viewBox="0 0 24 24" role="img" aria-label="${ok?'Correct':'Incorrect'}" focusable="false"><path d="${ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20'}"/></svg>`;
-const coverage=e=>`<p class="muted">${e.percent}% coverage · ${e.covered}/${e.total} activities</p><progress class="section-coverage" value="${e.covered}" max="${e.total}" aria-label="Activity coverage: ${e.percent}% (${e.covered} of ${e.total})"></progress>`;
-const history=(lib,section)=>`<section class="section"><h2>Section history</h2>${(lib.lessonSessions||[]).filter(s=>s.sectionId===section.id).slice(-8).reverse().map(s=>`<div class="history"><strong>${s.mode==='quick'?'Quick review':s.mode==='weak'?'Relearning':'Section round'}</strong> · ${esc(new Date(s.createdAt).toLocaleString())}<p>${s.completedAt?'Finished':'In progress'} · ${s.results.filter(r=>r.outcome!=='skipped').length}/${s.plan.length} activities attempted · Unaided ${s.results.filter(r=>r.kind==='recall'&&r.outcome==='matched').length}/${s.plan.filter(r=>r.kind==='recall').length}</p><button class="plain" data-lesson-resume="${esc(s.id)}">View round</button></div>`).join('')}</section>`;
-const button=(section,label,mode='learn',restart=false)=>`<button class="btn ${mode==='learn'?'primary':''}" data-lesson-section="${esc(section.id)}" data-lesson-mode="${mode}" ${restart?'data-restart="true"':''}>${esc(label)}</button>`;
-const favoriteButton=(course,connected,pending)=>{
- const saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===course.id),label=(course.favorite?'Remove ':'Add ')+course.title+(course.favorite?' from favorites':' to favorites');
- return `<button class="btn favorite-toggle" data-favorite-set="${esc(course.id)}" aria-pressed="${course.favorite===true}" aria-label="${esc(label)}" title="${esc(label)}" ${!connected||saving?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.78 5.64L21 9.46l-4.5 4.39L17.56 20 12 17.07 6.44 20l1.06-6.15L3 9.46l6.22-.82L12 3z"/></svg></button>${saving?'<span class="small muted">Saving favorite…</span>':''}`;
-};
-const shelfControls=(lib,courses,query,favoritesOnly)=>`<div class="shelf-controls"><label for="course-search">Search courses</label><div class="row"><input class="grow" id="course-search" type="search" maxlength="200" placeholder="Search course titles" value="${esc(query)}"><button class="btn" data-do="clear-course-search" ${query?'':'disabled'}>Clear</button></div><div class="filter" aria-label="Course view">${[['all','All courses'],['favorites','Favorites']].map(([value,label])=>`<button data-course-filter="${value}" aria-pressed="${favoritesOnly===(value==='favorites')}">${label}</button>`).join('')}</div><p class="small muted" role="status" aria-live="polite" aria-atomic="true">${courses.length} of ${lib.sets.length} ${lib.sets.length===1?'course':'courses'}${favoritesOnly?' · favorites':''}</p></div>`;
-export function sectionsView(lib,sources,{query='',favoritesOnly=false,connected=true,pending=[]}={}){
- const courses=courseShelf(lib,{query,favoritesOnly});
- return `<p class="eyebrow">Your learning library</p><h1>Find your next section.</h1><p class="muted">Begin anywhere. Read a little, practise with support, then answer without the cues. Coverage and recall measure different things.</p>${shelfControls(lib,courses,query,favoritesOnly)}${!courses.length?`<div class="empty"><p>${favoritesOnly?(query?'No favorite courses match this title.':'No favorites yet. Star a course in All courses.'):'No courses match this title.'}</p><button class="btn" data-do="reset-course-shelf">Show all courses</button></div>`:''}${courses.map(module=>`<section class="section"><div class="course-heading"><h2>${esc(module.title)}</h2>${favoriteButton(module,connected,pending)}</div>${module.description?`<p>${esc(module.description)}</p>`:''}<div class="stack">${module.sections.map(s=>{
- const e=sectionEvidence(lib,s),active=(lib.lessonSessions||[]).findLast(r=>r.sectionId===s.id&&r.mode==='learn'&&!r.completedAt&&sessionCurrent(lib,r));
- return `<article class="card"><h3>${esc(s.title)}</h3><p class="section-goal">${esc(sectionGoal(s))}</p>${coverage(e)}<p class="muted">Unaided self-check ${e.recalled}/${e.recallTotal} ideas</p><div class="row">${button(s,active?'Resume section':e.covered?'Practise section again':'Begin section')}${button(s,'Quick review','quick')}${e.weak.length?button(s,`Relearn ${e.weak.length} weak / skipped`,'weak',true):''}</div><details><summary>Section overview &amp; source-linked material</summary><p>Guided choices${s.items.some(i=>extraFor(i)?.kind==='sequence')?', editable ordering':''}${s.items.some(i=>extraFor(i)?.kind==='match')?', terminology matching':''}, then an unaided self-check. No earlier section is required.</p>${s.items.map(i=>`<div class="source"><h3>${esc(current(i).prompt)}</h3><p>${esc(current(i).answer)}</p>${sources(current(i))}</div>`).join('')}</details></article>`;
- }).join('')||'<p>No items yet. Add a source-linked idea to create your first section.</p>'}</div></section>`).join('')}<div class="actions"><button class="btn" data-nav="add">Add material</button><button class="btn" data-do="sets">Manage learning sets</button></div>`;
-}
-export function studyView(lib,session,draft,sources){
- if(!session){
-  const active=(lib.lessonSessions||[]).findLast(s=>!s.completedAt&&sessionCurrent(lib,s));
-  return `<p class="eyebrow">Small steps, lasting understanding</p><h1>A little learning, in your own words.</h1><div class="card hero"><h2>${active?'Pick up where you left off.':'Choose something to understand.'}</h2><p>Short source-linked readings and varied checks lead to answers without cues. A section round is practice; delayed recall is measured separately.</p><div class="actions">${active?`<button class="btn primary" data-lesson-resume="${esc(active.id)}">Resume ${esc(findSection(lib,active.sectionId)?.title)}</button>`:'<button class="btn primary" data-nav="sections">Browse sections</button>'}</div></div><div class="card section"><h2>Return to scheduled recall.</h2><p>Answer due ideas across all your sections without rereading the answer first. If none are due, choose a section to practise.</p><button class="btn" data-do="start-due">Start due recall</button><button class="plain" data-do="preferences">Adjust learning pace</button></div>`;
- }
- const section=findSection(lib,session.sectionId),e=section?sectionEvidence(lib,section):null;
- if(!sessionCurrent(lib,session))return `<h1>This section has a correction.</h1><p>Your previous round and draft remain preserved. Begin a fresh round using the corrected material.</p><button class="btn primary" data-nav="sections">Open Sections</button>`;
- if(session.completedAt)return `<p class="eyebrow">${session.mode==='quick'?'Quick review finished':'Section round finished'}</p><h1>${esc(section.title)}</h1><div class="card"><h2>You made time to practise.</h2><p>This round: ${session.results.filter(r=>r.outcome!=='skipped').length}/${session.plan.length} activities attempted · Unaided ${session.results.filter(r=>r.kind==='recall'&&r.outcome==='matched').length}/${session.plan.filter(r=>r.kind==='recall').length} ideas.</p>${coverage(e)}<p>Latest section unaided self-check: ${e.recalled}/${e.recallTotal} ideas. Same-session results do not prove delayed retention.</p><div class="row">${button(section,'Quick review','quick')}${e.weak.length?button(section,'Relearn weak / skipped','weak',true):''}</div>${e.weak.length?`<p class="section">${e.weak.length} weak or skipped ideas are ready for relearning.</p>`:'<p class="section">No weak or skipped ideas remain in this section’s latest checks.</p>'}<div class="actions"><button class="btn primary" data-nav="sections">Choose another section</button><button class="btn" data-nav="progress">See progress</button></div></div>${history(lib,section)}`;
+import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints } from './sections.js';
+import { clozeParts } from './learning.js';
 
- const step=session.plan[session.cursor],item=lib.items.find(i=>i.id===step.itemId),c=current(item),result=session.results[session.cursor],ex=extraFor(item);
- const read=step.kind==='read',open=['explain','recall'].includes(step.kind)||(step.kind==='exercise'&&ex.kind==='cloze');
- const title=read?'Read & connect':step.kind==='choice'?'Check your understanding':step.kind==='exercise'?'Practise the moving pieces':step.kind==='recall'?'Answer without cues':'Explain in your own words';
- let body='';
- if(read)body=`<h2>${esc(c.prompt)}</h2><p class="answer preserve">${esc(c.answer)}</p><p class="preserve">${esc(c.explanation)}</p>${sources(c)}`;
- else if(step.kind==='choice'){
-  const options=[...c.choice.options].sort((a,b)=>position(session.id+step.id+a.id)-position(session.id+step.id+b.id));
-  body=`<h2>${esc(c.choice.question)}</h2><fieldset><legend class="sr">Choose an answer</legend>${options.map(o=>`<label class="option ${(result?.optionId||draft.optionId)===o.id?'chosen':''}"><input type="radio" name="lesson-choice" value="${esc(o.id)}" ${(result?.optionId||draft.optionId)===o.id?'checked':''} ${result?'disabled':''}><span>${esc(o.text)}</span>${result&&(o.correct||result.optionId===o.id)?mark(o.correct):''}</label>`).join('')}</fieldset>`;
- }else if(step.kind==='exercise'&&ex.kind==='sequence'){
-  const order=result?.selection||draft.order||[],remaining=ex.steps.map((_,n)=>n).filter(n=>!order.includes(n)).sort((a,b)=>b-a);
-  body=`<h2>${esc(ex.kind==='sequence'&&item.id==='DCF-01'?'Put the stages in order.':ex.question)}</h2>${item.id==='DCF-01'?`<p class="muted">${esc(ex.question)}</p>`:''}<h3>Your order ${result&&result.outcome!=='skipped'?mark(result.outcome==='matched'):''}</h3><ol class="tile-answer">${order.map((n,pos)=>`<li><button class="btn sequence-tile" data-lesson-remove="${pos}" ${result?'disabled':''} aria-label="Remove step ${pos+1}: ${esc(ex.steps[n])}">${esc(ex.steps[n])}${!result?'<span aria-hidden="true"> ×</span>':''}</button></li>`).join('')||'<li class="muted">Choose the first step below.</li>'}</ol><div class="stack">${remaining.map(n=>`<button class="btn sequence-tile" data-lesson-tile="${n}" ${result?'disabled':''}>${esc(ex.steps[n])}</button>`).join('')}</div>${result&&result.outcome==='review'?`<h3 class="section">Correct order ${mark(true)}</h3><ol>${ex.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`;
- }else if(step.kind==='exercise'&&ex.kind==='match'){
-  const values=result?.selection||draft.matches||[];
-  body=`<h2>${esc(ex.question)}</h2>${ex.pairs.map(([term,answer],n)=>`<label for="lesson-match-${n}">${esc(term)} ${result&&result.outcome!=='skipped'?mark(values[n]===n):''}</label><select id="lesson-match-${n}" data-lesson-match="${n}" ${result?'disabled':''}><option value="">Choose a meaning</option>${ex.pairs.map((_,i)=>ex.pairs.length-1-i).map(i=>`<option value="${i}" ${values[n]===i?'selected':''}>${esc(ex.pairs[i][1])}</option>`).join('')}</select>${result&&values[n]!==n&&result.outcome!=='skipped'?`<p class="match-correction">${mark(true)} ${esc(answer)}</p>`:''}`).join('')}`;
- }else if(open){
-  const prompt=step.kind==='exercise'&&ex.kind==='cloze'?`${clozeParts(ex.template).before} […] ${clozeParts(ex.template).after}`:c.prompt;
-  body=`<h2>${esc(prompt)}</h2><p class="muted">${step.kind==='recall'?(session.mode==='quick'?'Try before revealing. Quick review is optional practice; it does not change scheduled return times.':'Try before revealing. Other material has intervened; this is still same-session practice.'):'Explain first, then compare with the saved reference.'}</p><label for="lesson-response">Your answer (kept only on this device)</label><textarea id="lesson-response" ${draft.revealed||result?'readonly':''}>${esc(draft.response||'')}</textarea>${result&&result.outcome!=='skipped'?`<p>Your answer ${mark(result.outcome==='matched')}</p>`:''}${!result?`<label class="check"><input id="lesson-aloud" type="checkbox" ${draft.method==='aloud'?'checked':''} ${draft.revealed?'disabled':''}>I answered aloud instead</label>`:''}`;
-  if(draft.revealed||result){
-   body+=`<div class="answer-box"><h3>Saved reference ${mark(true)}</h3><p class="preserve">${esc(c.answer)}</p>${step.kind==='exercise'&&ex.kind==='cloze'?`<p>Hidden term: ${esc(clozeParts(ex.template).answer)}</p>`:''}<p>${esc(c.explanation)}</p></div><fieldset><legend>Ideas I recalled before revealing</legend>${c.required_points.map((p,n)=>`<label class="check"><input type="checkbox" data-lesson-point="${n}" ${(draft.points||[]).includes(n)?'checked':''} ${result?'disabled':''}>${esc(p)}</label>`).join('')}</fieldset><p class="small muted">Self-check your meaning; no AI or exact-text grading. Missing or guessed ideas require Again.</p>`;
-  }else body+='<div class="actions"><button class="btn primary" data-lesson-command="reveal">Compare answer</button><button class="btn" data-lesson-command="unknown">I don’t know yet</button></div>';
- }
- let footer='';
- if(result){
-  footer=`<div class="feedback ${['review','skipped'].includes(result.outcome)?'miss':''}" role="status" tabindex="-1"><strong>${result.outcome==='skipped'?'Skipped — saved for relearning':result.outcome==='read'?'Reading covered':result.outcome==='matched'?`${mark(true)} Checked`:`${mark(false)} Keep practising`}</strong>${!read&&result.outcome!=='skipped'?`<p>${esc(c.explanation)}</p>`:''}${result.scheduleReason?`<p>${esc(result.scheduleReason)}</p>`:!read?'<p>Guided activity only. No recall schedule changed.</p>':''}</div><div class="actions"><button class="btn primary" data-lesson-command="continue">Continue</button></div>`;
- }else{
-  const checkLabel=read?'I’ve read this':step.kind==='exercise'&&ex.kind==='sequence'?'Check order':step.kind==='exercise'&&ex.kind==='match'?'Check matches':'Check answer';
-  const ready=read||step.kind==='choice'&&!!draft.optionId||step.kind==='exercise'&&(ex.kind==='sequence'?(draft.order||[]).length===ex.steps.length:ex.kind==='match'?ex.pairs.every((_,n)=>Number.isInteger((draft.matches||[])[n])):true);
-  footer=`<div class="actions">${open?draft.revealed?['Again','Hard','Good','Easy'].map(r=>`<button class="btn ${r==='Good'?'primary':''}" data-lesson-rating="${r}" ${r!=='Again'&&((draft.points||[]).length!==c.required_points.length||draft.method==='unknown')?'disabled':''}>${r}</button>`).join(''):'' :`<button class="btn primary" data-lesson-command="check" ${ready?'':'disabled'}>${checkLabel}</button>`}<button class="btn" data-lesson-command="skip">Skip for relearning</button></div>`;
- }
- return `<div class="row between"><p class="eyebrow">${esc(section.title)}</p><button class="plain" data-nav="sections">All sections</button></div><p class="muted">Activity ${session.cursor+1}/${session.plan.length} · ${esc(title)}${session.mode==='weak'?' · Relearning':session.mode==='quick'?' · Quick review':''}</p><progress class="lesson-progress" value="${session.cursor}" max="${session.plan.length}" aria-label="Activities completed this round"></progress><article class="card lesson-card">${body}${footer}</article>${!read&&(draft.revealed||result||!open)?sources(c):''}`;
+export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const current = item => item.revisions.at(-1);
+const starterTopics=[
+ 'From project need to handover','Planning for verification','Two workstreams, two milestones','When the owner’s needs change',
+ 'What a site needs','The cost beyond the purchase price','A substation near the site','Water and fiber access',
+ 'UPS and generator roles','Power for cooling','Coordinating cooling units','When the IT load rises',
+ 'Who does what','Owner requirements and design decisions','Who resolves a design issue','Handing over a change',
+ 'Equipment submittals','Review before fabrication','A proposed substitution','Documenting installed changes',
+ 'From components to systems','Three readiness questions','Factory and site testing','Evidence for handover'
+];
+const button = (label, attrs, style='') => '<button type="button" class="'+style+'" '+attrs+'>'+label+'</button>';
+const nav = (label, dest, style='minor') => button(label,'data-nav="'+dest+'"',style);
+const cmd = (label, action, style='primary', disabled=false) => button(label,'data-lesson-command="'+action+'" '+(disabled?'disabled':''),style);
+const launch = (s, label, mode='learn', style='',restart=false) => button(label,'data-lesson-section="'+esc(s.id)+'" data-lesson-mode="'+mode+'" '+(restart||mode==='weak'?'data-restart="true"':''),style);
+const heading = (kicker,title) => '<div class="kicker">'+esc(kicker)+'</div><h1>'+title+'</h1>';
+const card = body => '<article class="card lesson-card">'+body+'</article>';
+const meter = (n,total) => '<progress aria-label="Activities covered" value="'+n+'" max="'+Math.max(total,1)+'"></progress>';
+const mark = ok => '<svg class="answer-mark '+(ok?'correct':'incorrect')+'" viewBox="0 0 24 24" role="img" aria-label="'+(ok?'Correct':'Incorrect')+'"><path d="'+(ok?'M3 13l6 7L21 3':'M4 4l16 16M20 4L4 20')+'"/></svg>';
+const resume = (label,r,style='primary') => button(label,'data-lesson-resume="'+esc(r.id)+'"',style);
+const roundsFor = (lib,s) => (lib.lessonSessions||[]).filter(r=>r.sectionId===s.id);
+const disclosure = (id,title,body,open=false) => '<details data-fold="'+esc(id)+'" '+(open?'open':'')+'><summary>'+title+'</summary>'+body+'</details>';
+const compactTitle = course => esc(course.title.split(' · ')[0]);
+const fraction = e => e.covered+' of '+e.total+' activities covered';
+
+function history(rounds) {
+ return rounds.slice().reverse().map(r=>'<div class="history">'+resume(esc(new Date(r.createdAt).toLocaleDateString())+' · '+(r.mode==='quick'?'Quick review':r.mode==='weak'?'Relearning':'Section round')+' · '+(r.completedAt?'Finished':'In progress')+' · '+r.results.filter(s=>s.kind==='recall'&&s.outcome==='matched').length+' of '+r.plan.filter(s=>s.kind==='recall').length+' recalled',r,'text-link')+'</div>').join('');
 }
-export function progressView(lib){
- const modules=sections(lib),recalls=lib.events.filter(e=>e.kind==='recall'),delayed=recalls.filter(e=>e.learningContext!=='section_same_session'&&e.before?.last_review&&+new Date(e.at)-+new Date(e.before.last_review)>=86400000);
- return `<p class="eyebrow">Evidence, not just completion</p><h1>See what is sticking.</h1><p>Coverage counts distinct activities attempted, excluding skips. Unaided self-check counts each idea’s latest section recall. Neither proves delayed retention.</p><div class="card"><h2>Delayed scheduled recall</h2><p>${delayed.filter(e=>e.rating!=='Again').length}/${delayed.length} successful attempts after at least 24 hours, outside guided section rounds.</p><button class="btn primary" data-do="start-due">Practise due recall across sections</button></div>${modules.map(m=>`<section class="section"><h2>${esc(m.title)}</h2><div class="stack">${m.sections.map(s=>{const e=sectionEvidence(lib,s);return `<article class="card"><h3>${esc(s.title)}</h3>${coverage(e)}<p>Unaided ${e.recalled}/${e.recallTotal} · Weak / skipped ${e.weak.length}</p><div class="row">${button(s,'Open / resume')}${button(s,'Quick review','quick')}${e.weak.length?button(s,'Relearn weak / skipped','weak',true):''}</div></article>`;}).join('')}</div></section>`).join('')}<section class="section"><h2>Recent section rounds</h2>${(lib.lessonSessions||[]).slice(-12).reverse().map(s=>`<div class="history"><strong>${esc(findSection(lib,s.sectionId)?.title||s.title||'Earlier section')}</strong> · ${esc(new Date(s.createdAt).toLocaleString())}<p>${s.completedAt?'Finished':'In progress'} · ${s.results.filter(r=>r.outcome!=='skipped').length}/${s.plan.length} attempted${!sessionCurrent(lib,s)?' · earlier content revision':''}</p><button class="plain" data-lesson-resume="${esc(s.id)}">View round</button></div>`).join('')||'<p>No section rounds yet.</p>'}</section>`;
+
+function sectionRow(lib,s,showResults) {
+ const e=sectionEvidence(lib,s), rounds=roundsFor(lib,s);
+ const existing=rounds.findLast(r=>r.mode==='learn'&&sessionCurrent(lib,r));
+ const action=existing?.completedAt?'See results':existing?'Resume':'Start';
+ const row='<span class="line"><strong>'+esc(s.title)+'</strong><small>'+e.percent+'% covered</small></span>'+meter(e.covered,e.total)+'<span class="line"><small>'+fraction(e)+'</small><span class="row-action">'+action+' ›</span></span>';
+ const start=existing?resume(row,existing,'section-row'):launch(s,row,'learn','section-row');
+ const tools=launch(s,'Quick review · recall only','quick','text-link')+(e.weak.length?launch(s,'Relearn '+e.weak.length+' to revisit','weak','text-link'):'');
+ return '<div class="section-entry">'+start+disclosure('practice-'+s.id,showResults?'Recall &amp; history':'Review options','<p>'+esc(sectionGoal(s))+'</p><p>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints · '+e.weak.length+' to revisit</p>'+tools+(showResults?history(rounds):''))+'</div>';
+}
+
+export function sectionsView(lib,_sources,{query='',favoritesOnly=false,connected=true,pending=[]}={}) {
+ const courses=courseShelf(lib,{query,favoritesOnly});
+ const search='<div class="browse"><label class="sr" for="course-search">Search courses</label><input type="text" role="searchbox" id="course-search" placeholder="Search courses" maxlength="200" value="'+esc(query)+'">'+button('★ Favorites','data-course-filter="'+(favoritesOnly?'all':'favorites')+'" aria-pressed="'+favoritesOnly+'"','favorite-filter')+'</div>';
+ const groups=courses.map(c=>{
+  const coverage=c.sections.map(s=>sectionEvidence(lib,s));
+  const done=coverage.reduce((n,e)=>n+e.covered,0);
+  const total=coverage.reduce((n,e)=>n+e.total,0);
+  const label=c.sections.length+' sections'+(done?' · '+Math.round(done*100/total)+'% covered':'');
+  const saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===c.id);
+  const star=button(c.favorite?'★':'☆','data-favorite-set="'+esc(c.id)+'" aria-pressed="'+!!c.favorite+'" aria-label="'+esc((c.favorite?'Unstar ':'Star ')+c.title)+'" '+(!connected||saving?'disabled':''),'star');
+  return '<div class="course">'+disclosure('course-'+c.id,compactTitle(c)+'<small>'+label+'</small>',c.sections.map(s=>sectionRow(lib,s,false)).join('')||'<p>No sections yet.</p>',Boolean(query))+star+'</div>';
+ }).join('');
+ const empty='<p>'+ (favoritesOnly?'No favorites match. Star a course to keep it here.':'No matching courses.')+'</p>'+button('Show all courses','data-do="reset-course-shelf"','text-link');
+ const tools=disclosure('library-tools','Library tools',nav('Find an item or edit its source','library','text-link')+nav('Add material','add','text-link')+nav('Import, backup &amp; account','data','text-link'));
+ return '<div class="shelf">'+heading('Your library','Sections')+search+'<div role="status" class="sr">'+courses.length+' of '+lib.sets.length+' courses</div>'+ (groups||empty)+tools+'</div>';
+}
+
+export function progressView(lib,dueCount=0){
+ const practiced=sections(lib).flatMap(c=>c.sections.map(s=>({c,s}))).filter(({s})=>roundsFor(lib,s).length);
+ const delayed=lib.events.filter(e=>e.kind==='recall'&&e.learningContext!=='section_same_session'&&e.before?.last_review&&(+new Date(e.at)-+new Date(e.before.last_review))>=86400000);
+ const total=practiced.reduce((n,{s})=>n+sectionEvidence(lib,s).recalled,0);
+ const reviewDue=dueCount?button('Review '+dueCount+' due','data-do="start-due"','primary'):'';
+ return '<div class="shelf">'+heading('Your library','Progress')+reviewDue+(practiced.length?'<p>'+total+' '+(total===1?'idea':'ideas')+' recalled without hints across '+practiced.length+' '+(practiced.length===1?'section.':'sections.')+'</p>'+practiced.map(({c,s})=>'<div class="progress-group"><small>'+compactTitle(c)+'</small>'+sectionRow(lib,s,true)+'</div>').join(''):'<p>Your first section will appear here as soon as you start it.</p>'+nav('Choose a section','sections','primary'))+disclosure('delayed','Recall after a day',delayed.length?'<p>'+delayed.filter(e=>e.rating!=='Again').length+' of '+delayed.length+' scheduled attempts recalled after at least 24 hours.</p>':'<p>No delayed checks yet. Return to Study when a scheduled review is due.</p>')+'</div>';
+}
+
+function feedback(step,c,ex,r,draft){
+ if(r.outcome==='skipped') return heading('Saved for relearning','Skipped for now.');
+ if(step.kind==='read')return heading('Reading','Ready to practise?');
+ const ok=r.outcome==='matched';
+ if(step.kind==='exercise'&&ex.kind==='sequence'){
+  const list=ids=>'<ol class="ordered-answer">'+ids.map(i=>'<li>'+esc(ex.steps[i])+'</li>').join('')+'</ol>';
+  return heading('Practice feedback',ok?'You have the sequence.':'Compare the two orders.')+'<h2>Your order'+mark(ok)+'</h2>'+list(r.selection)+(ok?'':'<h2>Correct order'+mark(true)+'</h2>'+list(ex.steps.map((_,i)=>i)));
+ }
+ if(step.kind==='exercise'&&ex.kind==='match')return heading('Practice feedback',ok?'The pairs match.':'Compare your matches.')+ex.pairs.map(([term,correct],i)=>'<p><strong>'+esc(term)+'</strong><br>'+esc(ex.pairs[r.selection[i]][1])+mark(r.selection[i]===i)+(r.selection[i]===i?'':'<br>'+esc(correct)+mark(true))+'</p>').join('');
+ const choice=step.kind==='choice'?c.choice.options.find(o=>o.id===r.optionId):null;
+ return heading('Practice feedback',(ok?'That’s right.':'Take another look.')+mark(ok))+(choice?'<p>Your choice · '+esc(choice.text)+'</p>'+(!ok?'<p>Correct choice · '+esc(c.choice.options.find(o=>o.correct).text)+mark(true)+'</p>':''):draft.response?'<p>Your answer · '+esc(draft.response)+'</p>':'');
+}
+
+// Reading and feedback screens are excluded from the question budget.
+export function writtenSteps(lib,round){
+ const questions=round.plan.filter(step=>step.kind!=='read');
+ const items=new Map(lib.items.map(item=>[item.id,item]));
+ const gaps=questions.filter(step=>step.kind==='exercise'&&extraFor(items.get(step.itemId))?.kind==='cloze');
+ const recall=questions.filter(step=>step.kind==='recall').reverse();
+ const budget=Math.round(questions.length*0.15);
+ return new Set([...gaps,...recall].slice(0,budget).map(step=>step.id));
+}
+export function studyView(lib,r,draft,sources,dueCount=0){
+ const all=lib.lessonSessions||[];
+ if(!r){
+  const prev=all.findLast(r=>!r.completedAt&&sessionCurrent(lib,r));
+  return card(heading('Your study','Study')+(prev?'<p>'+esc(prev.title)+'</p>'+resume('Resume section',prev):nav('Choose a section','sections','primary'))+(dueCount?button('Review '+dueCount+' due','data-do="start-due"'):'<p class="sub centered">No scheduled reviews due.</p>'));
+ }
+ if(!sessionCurrent(lib,r))return card(heading('Source updated','This section has a correction.')+'<p>Open the current section to study the revised material. Your earlier round stays in history.</p>'+nav('Choose a section','sections','primary'));
+ const section=findSection(lib,r.sectionId),course=lib.sets.find(s=>s.id===section.setId);
+ const context=compactTitle(course)+' / '+esc(section.title);
+ if(r.completedAt){
+  const e=sectionEvidence(lib,section),rounds=roundsFor(lib,section);
+  return card('<p class="sub">'+context+'</p>'+heading(r.mode==='quick'?'Quick review':'Your section','Section results')+'<p><strong>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints</strong> at their latest check.</p>'+meter(e.covered,e.total)+'<p class="sub">'+fraction(e)+' · '+rounds.filter(r=>r.completedAt).length+' completed rounds</p>'+(e.weak.length?launch(section,'Relearn '+e.weak.length+' to revisit','weak','primary'):'')+launch(section,'Quick review · recall only','quick',e.weak.length?'':'primary')+launch(section,'Repeat section','learn','',true)+nav('Choose another section','sections')+disclosure('result-history','Review history',history(rounds)));
+ }
+ const step=r.plan[r.cursor],item=lib.items.find(i=>i.id===step.itemId),c=lessonContent(current(item)),ex=extraFor(item),result=r.results[r.cursor];
+ const top='<p class="sub">'+context+(r.mode==='quick'?' · Quick review':'')+' · '+(r.cursor+1)+' of '+r.plan.length+'</p>'+(r.plan.some(step=>step.kind==='explain')?'<details><summary>Saved earlier round</summary><p>Your existing draft and checks are kept. New rounds use guided practice before recall.</p>'+launch(section,'Start a new guided round','learn','text-link',true)+'</details>':'');
+ const skip=cmd('Skip for now','skip','minor');
+ if(result){
+  const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
+  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':'<div class="answer-box">'+esc(c.answer)+'</div>'+sources(c).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
+ }
+ let body='';
+ if(step.kind==='read'){
+  const topic=c.readingTitle||(/^DCF-\d+$/.test(item.id)&&c.revision===1?starterTopics[Number(item.id.slice(4))-1]:null)||section.title;
+  body=heading('Read the idea',esc(topic))+passage(c.answer,'example')+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub'):'')+sources(c)+button('Continue','data-read-next','primary');
+ }
+ else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question)+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
+ else if(step.kind==='exercise'&&ex.kind==='sequence'){
+  const order=draft.order||[], tiles=ex.steps.map((_,n)=>n).reverse().filter(n=>!order.includes(n));
+  body=promptHeading('Sequence practice',ex.question)+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
+ }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question)+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
+ else {
+  const gap=step.kind==='exercise'?clozeParts(ex.template):null,points=selfCheckPoints(step,c,ex);
+  if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+'<div class="answer-box">'+(gap?'<strong>'+esc(gap.answer)+'</strong><br>':'')+esc(c.answer)+'</div>'+sources(c)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
+  else {
+   const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
+   const written=!!draft.response||writtenSteps(lib,r).has(step.id);
+   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt);
+   if(written)body+='<label for="lesson-response">Your answer</label><textarea id="lesson-response">'+esc(draft.response||'')+'</textarea>'+cmd('Compare my answer','reveal','primary',!draft.response?.trim())+button('I answered aloud','data-spoken','minor');
+   else body+='<p>Say your answer to yourself, then check it.</p>'+button('I answered · Compare','data-spoken','primary');
+   body+=cmd('I don’t know yet','unknown','minor')+skip;
+  }
+ }
+ return card(top+meter(r.cursor,r.plan.length)+body);
+}
+
+function orderedOptions(options,seed){
+ const weight=id=>{let h=2166136261;for(const ch of seed+id)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;};
+ return [...options].sort((a,b)=>weight(a.id)-weight(b.id));
+}
+
+// Local, authored alternatives. Exact passage keys prevent a revised text from inheriting an old translation.
+const englishPassages = new Map([
+ ['No conoces todavía el hotel. Pide uno con recepción las 24 horas.','You don’t know the hotel yet. Ask for one with a 24-hour front desk.'],
+ ['Ya conoces el hotel Sol. Explica a una amiga por qué lo recomiendas.','You already know the Hotel Sol. Explain to a friend why you recommend it.'],
+ ['El único alojamiento disponible queda lejos. Negocia una alternativa sin perder el requisito del transporte.','The only available accommodation is far away. Negotiate an alternative while keeping your transportation requirement.'],
+ ['No llegó el paquete y nadie sabe por qué. Propón una explicación sin presentarla como un hecho.','The package hasn’t arrived and nobody knows why. Suggest an explanation without presenting it as a fact.'],
+ ['Es de noche y la luz de la biblioteca sigue encendida. Da dos explicaciones posibles.','It’s nighttime and the library light is still on. Give two possible explanations.'],
+ ['Una compañera afirma que el tren se canceló. Solo has visto que lleva retraso. Respóndele con cautela.','A colleague says the train was canceled. You’ve only seen that it’s delayed. Give her a cautious reply.'],
+ ['Sabes que está lloviendo. Explica por qué mantienes un plan al aire libre.','You know it’s raining. Explain why you’re keeping your outdoor plans.'],
+ ['La votación será mañana. Expresa que mantendrás tu postura incluso si pierdes.','The vote is tomorrow. Say that you’ll stand by your position even if you lose.'],
+ ['Responde a alguien que quiere ampliar el horario del museo. Concede una ventaja y formula una objeción.','Respond to someone who wants to extend the museum’s hours. Acknowledge a benefit and raise an objection.'],
+ ['Ayer no viste el aviso y perdiste el tren. Explica qué habría cambiado.','Yesterday you missed the notice and the train. Explain what would have changed.'],
+ ['Transforma «No reservamos y nos quedamos sin mesa» en una hipótesis contraria a los hechos.','Turn “We didn’t book and were left without a table” into a statement imagining a different past.'],
+ ['Una compañera lamenta una entrega tardía. Formula una hipótesis sobre el pasado y ofrece una medida para la próxima vez.','A colleague regrets a late delivery. Imagine a different past and suggest one thing to do next time.'],
+ ['Quiero una habitación que […] al patio.','I want a room that […] the courtyard.'],
+ ['Es posible que el mensajero se […] equivocado de calle.','It’s possible the courier […] taken the wrong street.'],
+ ['Aunque mañana […]\u002c saldremos a la hora prevista.','Even if it […] tomorrow, we’ll leave at the planned time.'],
+ ['Si nos […] avisado, habríamos cambiado de andén.','If they […] warned us, we would have changed platforms.'],
+ ['Buscas un hotel cualquiera con piscina.','You’re looking for any hotel with a pool.'],
+ ['¿Qué frase expresa ese requisito?','Which sentence expresses that requirement?'],
+ ['¿Qué frase describe un hotel que ya conoces?','Which sentence describes a hotel you already know?'],
+ ['El hotel está lejos. Solo te sirve con transporte nocturno.','The hotel is far away. It only works for you if there is transportation at night.'],
+ ['¿Qué dices?','What do you say?'],
+ ['¿Qué respuesta presenta la lluvia como una posible causa del retraso?','Which response suggests rain as a possible cause of the delay?'],
+ ['Ves una luz encendida.','You see a light on.'],['¿Qué frase deja abiertas dos explicaciones?','Which sentence leaves two possible explanations open?'],
+ ['El panel indica retraso.','The board shows a delay.'],['¿Qué puedes afirmar con certeza?','What can you say for certain?'],
+ ['Ves la lluvia.','You can see the rain.'],['¿Qué frase reconoce ese hecho y mantiene el plan?','Which sentence acknowledges that fact and keeps the plan in place?'],
+ ['Todavía no se ha votado.','The vote hasn’t taken place yet.'],['¿Qué frase trata la derrota como una posibilidad?','Which sentence treats losing as a possibility?'],
+ ['¿Qué respuesta reconoce una ventaja antes de plantear una objeción?','Which response acknowledges an advantage before raising an objection?'],
+ ['Ayer perdiste el tren.','Yesterday you missed the train.'],['¿Qué frase imagina un pasado distinto?','Which sentence imagines a different past?'],
+ ['No reservasteis.','You didn’t make a reservation.'],['¿Qué frase imagina el resultado de haber reservado?','Which sentence imagines what would have happened if you had booked?'],
+ ['¿Qué opción combina una hipótesis pasada con una medida futura?','Which option combines a hypothesis about the past with a future action?'],
+ ['Busco un hotel que tenga recepción las veinticuatro horas.','I’m looking for a hotel with a 24-hour front desk.'],
+ ['Expresa una necesidad y describe un hotel aún sin identificar.','This expresses a need and describes a hotel you haven’t identified yet.'],
+ ['Te recomiendo el hotel Sol, que tiene recepción toda la noche.','I recommend the Hotel Sol, which has a front desk open all night.'],
+ ['El indicativo presenta una característica conocida de un lugar concreto.','The indicative describes a known feature of a specific place.'],
+ ['Me serviría uno más alejado siempre que hubiera un autobús nocturno. ¿Podría comprobarlo?','One farther away would work for me as long as there were a night bus. Could you check?'],
+ ['Hay varias respuestas válidas. La condición debe dejar claro cuándo aceptarías la alternativa.','Several answers work. The condition should make clear when you would accept the alternative.'],
+ ['Quizá se haya retrasado el reparto por la lluvia.','Perhaps the delivery was delayed by the rain.'],
+ ['La hipótesis se refiere a algo que ya pudo haber ocurrido.','The hypothesis refers to something that may already have happened.'],
+ ['Puede que quede alguien estudiando o que se hayan olvidado de apagarla.','Someone may still be studying, or they may have forgotten to turn it off.'],
+ ['Una misma observación admite explicaciones distintas.','The same observation can have different explanations.'],
+ ['Puede que lo hayan cancelado, pero el panel solo indica un retraso. Voy a preguntar.','They may have canceled it, but the board only shows a delay. I’ll ask.'],
+ ['Distingue lo observado de lo que todavía es una conjetura.','Distinguish what you observed from what is still a guess.'],
+ ['Aunque está lloviendo, mantendremos la visita porque hay zonas cubiertas.','Although it’s raining, we’ll go ahead with the visit because there are covered areas.'],
+ ['Si presentas la lluvia como un hecho, puedes usar indicativo.','When you present the rain as a fact, you can use the indicative.'],
+ ['Aunque pierda la votación, seguiré defendiendo la propuesta.','Even if I lose the vote, I’ll keep defending the proposal.'],
+ ['El subjuntivo permite presentar una situación todavía hipotética.','The subjunctive lets you describe a situation that is still hypothetical.'],
+ ['Es cierto que vendría más gente. Sin embargo, antes de ampliar el horario habría que contratar personal.','It’s true that more people would come. However, we’d need to hire staff before extending the hours.'],
+ ['Una concesión específica facilita que la objeción sea comprensible.','Acknowledging a specific advantage makes the objection easier to understand.'],
+ ['Si hubiera visto el aviso, habría salido antes.','If I had seen the notice, I would have left earlier.'],
+ ['La condición y su consecuencia se sitúan en un pasado que ya no se puede cambiar.','Both the condition and its consequence belong to a past that can no longer be changed.'],
+ ['Si hubiéramos reservado, habríamos conseguido una mesa.','If we had booked, we would have gotten a table.'],
+ ['También vale «hubiésemos reservado». Se evalúan el tiempo y el sentido.','«Hubiésemos reservado» also works. What matters is the tense and the meaning.'],
+ ['Si hubiéramos repartido las tareas antes, habríamos entregado a tiempo. La próxima vez podemos fijar dos revisiones.','If we had divided the work earlier, we would have delivered on time. Next time we can schedule two check-ins.'],
+ ['Alterna una reflexión retrospectiva y una propuesta que todavía se puede aplicar.','Pair a reflection on the past with a suggestion you can still put into practice.'],
+ ['Forma la recomendación. Empieza con «Te recomiendo».','Build the recommendation. Start with “I recommend.”'],
+ ['Forma una hipótesis. Empieza con «Puede».','Build a hypothesis. Start with “Puede” (“It may be…”).'],
+ ['Reconoce primero la lluvia y después expresa el plan.','First acknowledge the rain, then state the plan.'],
+ ['Forma la hipótesis. Empieza con la condición.','Build the hypothesis. Start with the condition.']
+]);
+const plainPassages = new Map([
+ ['Needs and feasibility → design → procurement/construction → verification → handover/operation. Decisions and evidence link the stages; changed assumptions can send work back.','First check what is needed and whether it can work. Design it, buy and build it, test it, then hand it over. New information can send the team back a step.'],
+ ['Each stage produces decisions, deliverables or evidence needed downstream.','Each stage gives the next team decisions, work or proof it needs.'],
+ ['Which description best captures the route to an operating facility?','Which answer best describes how a project goes from an idea to a working data center?'],
+ ['The UPS supports continuity through short interruptions and power disturbances; a generator can support a longer loss of the normal supply when the designed backup arrangement takes over.','A UPS keeps equipment powered through a brief interruption. A generator can supply power for longer once the backup system takes over.'],
+ ['How do OPR and BOD relate?','How do the owner’s project requirements and the basis of design fit together?'],
+ ['The OPR describes the outcomes and criteria the owner needs. The BOD explains the design team\'s technical approach for meeting them.','One document says what the owner needs. The other explains how the design will meet those needs.'],
+ ['A leaked password from another service will not also open your email. Email often controls resets for other accounts.','If a shopping password leaks, a different email password helps keep your inbox safe. Your inbox often lets you reset other passwords.'],
+ ['Protecting the recovery channel limits how far a single breach can spread.','Keeping your inbox safe helps stop one stolen account from putting others at risk.'],
+ ['A shopping account password leaks. What helps keep the same leak from opening your email?','Someone learns your shopping password. What helps keep them out of your inbox?']
+]);
+function passage(text,part,tag='p',cls=''){
+ const translated=englishPassages.has(text),alt=translated?englishPassages.get(text):plainPassages.get(text);
+ const attrs=cls?' class="'+cls+'"':'';
+ if(!alt)return '<'+tag+attrs+'>'+esc(text)+'</'+tag+'>';
+ const id='passage-'+part, label=translated?'EN':'Simpler';
+ return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span lang="'+(translated?'es':'en')+'">'+esc(text)+'</span><span lang="en" hidden>'+esc(alt)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+(translated?'English translation':'Plain English')+' for '+part+'"', 'passage-toggle')+'</div>';
+}
+function promptHeading(kicker,text){
+ const split=text.indexOf(' ¿');
+ const context=split>=0?text.slice(0,split):'';
+ const question=split>=0?text.slice(split+1):text;
+ const hasContext=englishPassages.has(context)&&englishPassages.has(question);
+ return '<div class="kicker">'+esc(kicker)+'</div>'+(hasContext?passage(context,'context','p','prompt-context')+passage(question,'question','h1'):passage(text,'question','h1'));
 }

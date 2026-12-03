@@ -1,7 +1,7 @@
 import {pace,validatePace,exerciseFromForm,clozeParts,checkCloze,checkOrder,shuffledOrder} from './learning.js';
 import {practiceFields,practiceLibrary,drillScreen,preferencesScreen,dataView} from './screens.js';
 import {canOpenOffline,signInScreen,signOutScreen} from './account.js';
-import {sessionCurrent} from './sections.js';
+import {sessionCurrent,selfCheckPoints,extraFor} from './sections.js';
 import {sectionsView,studyView,progressView} from './section-screens.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,7 +50,7 @@ async function changePending(change) {
   });
 }
 let lib = null, pending = [], device, connected = false, authNeeded = false, busy = false, syncing = false;
-let view = 'today', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
+let view = 'sections', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
 let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
 let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
@@ -113,7 +113,7 @@ async function activateProfile(input){
   ownerId=result.library.ownerId;profile=result.profile;
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
-  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='today';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
+  practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='sections';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
   await accept(result);await sync();await loadLessonDraft();render(true);
 }
 function status(i) {
@@ -193,14 +193,19 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
   if(lastRejected?.id===action.id)throw new Error(lastRejected.message);
   return action;
 }
-function shell(content, title = '') {
-  const count = pending.length;
-  const syncLabel = authMode==='google'&&!lib?'Sign in':count ? `${count} pending` : connected ? 'Shared library saved' : 'Offline copy';
-  return `<div class="shell"><aside class="rail"><a class="brand" href="#today" data-nav="today"><img src="/icon.svg" alt="">LearnLoop</a><nav class="nav" aria-label="Main">${[['today','Study'],['sections','Sections'],['progress','Progress']].map(([id,label]) => `<button data-nav="${id}" ${view === id ? 'aria-current="page"' : ''}>${label}</button>`).join('')}</nav><div class="rail-foot small muted"><p>Learn it. Recall it.<br>Return when it matters.</p><p>${authMode==='google'?'Private learning account':'Personal prototype · local mode'}</p></div></aside><div class="workspace"><header class="topbar"><div class="row secondary-nav" aria-label="Library tools"><button class="plain" data-nav="library">Library</button><button class="plain" data-nav="lab">Practice</button><button class="plain" data-nav="add">Add</button><button class="plain" data-nav="data">Data &amp; account</button></div><button class="sync ${count || !connected ? 'pending' : ''}" data-nav="data"><span class="dot"></span>${esc(syncLabel)}</button></header><main class="page ${view === 'practice' ? 'narrow' : ''}" id="main" tabindex="-1">${error ? `<div class="error-box" role="alert">${esc(error)} <button class="plain" data-do="clear-error">Dismiss</button></div>` : ''}${authNeeded && authMode!=='google' ? `<div class="callout">${lib ? 'Reconnect to share progress. Pending work is kept.' : 'This prototype uses one private library on this computer.'} <button class="plain" data-do="open">Open local library</button></div>` : ''}${content}</main></div></div>`;
+function shell(content){
+ const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences'];
+ const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
+ const tabs=[['today','Study'],['sections','Sections'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
+ const message=error?'<div role="alert" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
+ const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
+ const secondary=sectionViews.includes(view)&&view!=='sections';
+ const back=secondary?'<button class="text-link back" data-nav="sections">‹ Sections</button>':'';
+ return '<header><span class="brand">LearnLoop</span><span class="study">Your learning</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main><nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>';
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
 function sources(c) {
-  return `<details><summary>Sources &amp; context</summary><p class="small muted">${esc(c.basis?.replaceAll('_',' ') || 'Personal note')} · revision ${c.revision}. Sources were checked during authoring; links are not monitored.</p>${c.source_refs.map(ref => { const s = lib.sources.find(s => s.id === ref.source_id); if (!s) return '<p>Source missing. Review this item.</p>'; return `<div class="source">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : `<strong>${esc(s.title)} · unverified note</strong>`}<p>${esc(ref.locator)}</p><p class="muted">${esc(s.version)}${s.checked_on ? ` · checked ${esc(s.checked_on)}` : ''}</p><p class="muted">${esc(s.scope)}</p>${s.excerpt ? `<details><summary>Saved excerpt</summary><p class="preserve">${esc(s.excerpt)}</p></details>` : ''}</div>`; }).join('')}<p class="small muted">${esc(c.variation)}</p></details>`;
+  return `<details><summary>Read the source</summary><p class="small muted">${esc(c.basis?.replaceAll('_',' ') || 'Personal note')} · revision ${c.revision}. Sources were checked during authoring; links are not monitored.</p>${c.source_refs.map(ref => { const s = lib.sources.find(s => s.id === ref.source_id); if (!s) return '<p>Source missing. Review this item.</p>'; return `<div class="source">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>` : `<strong>${esc(s.title)} · unverified note</strong>`}<p>${esc(ref.locator)}</p><p class="muted">${esc(s.version)}${s.checked_on ? ` · checked ${esc(s.checked_on)}` : ''}</p><p class="muted">${esc(s.scope)}</p>${s.excerpt ? `<details><summary>Saved excerpt</summary><p class="preserve">${esc(s.excerpt)}</p></details>` : ''}</div>`; }).join('')}<p class="small muted">${esc(c.variation)}</p></details>`;
 }
 function row(i) { return `<button class="item-row" data-item="${esc(i.id)}"><span class="item-meta"><span>${esc(i.id.startsWith('DCF-') ? i.id : 'My note')} · ${esc(stageName[i.stage])}</span><span>${esc(status(i))}</span></span><strong>${esc(current(i).prompt)}</strong></button>`; }
 function today() {
@@ -256,19 +261,27 @@ function endScreen() {
 }
 function editor() {
   const c=formValue||{}; const editing=view==='edit';
-  return `<p class="eyebrow">${editing?'Keep the source clear':'Bring something you’re learning'}</p><h1>${editing?'Correct this item.':'Capture one useful idea.'}</h1><p class="muted">Paste a note or passage, add a source link, then write one prompt in your own words. Links are saved as references; pages and PDFs aren’t fetched.</p><form id="item-form" class="card"><label for="sourceTitle">Source or note title</label><input id="sourceTitle" name="sourceTitle" maxlength="300" value="${esc(c.sourceTitle)}" required><label for="url">Source link <span class="muted small">optional</span></label><input id="url" name="url" type="url" placeholder="https://…" value="${esc(c.url)}"><label for="excerpt">Your note or pasted passage</label><textarea id="excerpt" name="excerpt" maxlength="20000">${esc(c.excerpt)}</textarea>${!editing?'<button type="button" class="plain" data-do="capture">Save note for later</button>':''}<hr><label for="item-set">Learning set</label><select id="item-set" name="setId">${lib.sets.map(s=>`<option value="${esc(s.id)}" ${s.id===(c.setId||activeSetId||lib.sets[0].id)?'selected':''}>${esc(s.title)}</option>`).join('')}</select><label for="prompt">Recall prompt</label><textarea id="prompt" name="prompt" maxlength="1500" placeholder="What would you want to recall without looking?" required>${esc(c.prompt)}</textarea><label for="answer">Reference answer</label><textarea id="answer" name="answer" maxlength="6000" required>${esc(c.answer)}</textarea><label for="points">Required ideas <span class="small muted">one per line, 1–3</span></label><textarea id="points" name="points" required>${esc((c.required_points||[]).join('\n'))}</textarea><label for="explanation">Why it matters <span class="muted small">optional</span></label><textarea id="explanation" name="explanation" maxlength="6000">${esc(c.explanation)}</textarea><label for="locator">Page, section or passage</label><input id="locator" name="locator" maxlength="500" value="${esc(c.locator)}">${practiceFields(c)}<label for="changeReason">${editing?'What did you correct?':'Review note'}</label><input id="changeReason" name="changeReason" maxlength="1000" value="${esc(c.changeReason || (editing?'':'Personal note, ready for my review'))}" required><p class="small muted section">${editing?'A new immutable revision will be saved. Learning restarts from Review; old attempts keep their original answers and sources.':'New personal notes start with Review and then free recall. Multiple-choice checks are currently authored only for the 24-item starter set.'}</p><div class="actions"><button class="btn primary" type="submit" ${connected?'':'disabled'}>${editing?'Save correction & restart learning':'Save recall item'}</button><button class="btn" type="button" data-nav="library">Cancel</button></div>${!connected?'<p class="small error section">Reconnect to add an item. You can still capture a note for later.</p>':''}</form>`;
+  return `<p class="eyebrow">${editing?'Keep the source clear':'Bring something you’re learning'}</p><h1>${editing?'Correct this item.':'Capture one useful idea.'}</h1><p class="muted">Paste a note or passage, add a source link, then write one prompt in your own words. Links are saved as references; pages and PDFs aren’t fetched.</p><form id="item-form" class="card"><label for="sourceTitle">Source or note title</label><input id="sourceTitle" name="sourceTitle" maxlength="300" value="${esc(c.sourceTitle)}" required><label for="url">Source link <span class="muted small">optional</span></label><input id="url" name="url" type="url" placeholder="https://…" value="${esc(c.url)}"><label for="excerpt">Your note or pasted passage</label><textarea id="excerpt" name="excerpt" maxlength="20000">${esc(c.excerpt)}</textarea>${!editing?'<button type="button" class="plain" data-do="capture">Save note for later</button>':''}<hr><label for="item-set">Learning set</label><select id="item-set" name="setId">${lib.sets.map(s=>`<option value="${esc(s.id)}" ${s.id===(c.setId||activeSetId||lib.sets[0].id)?'selected':''}>${esc(s.title)}</option>`).join('')}</select><label for="prompt">Recall prompt</label><textarea id="prompt" name="prompt" maxlength="1500" placeholder="What would you want to recall without looking?" required>${esc(c.prompt)}</textarea><label for="answer">Reference answer</label><textarea id="answer" name="answer" maxlength="6000" required>${esc(c.answer)}</textarea><label for="points">Required ideas <span class="small muted">one per line, 1–3</span></label><textarea id="points" name="points" required>${esc((c.required_points||[]).join('\n'))}</textarea><label for="explanation">Why it matters <span class="muted small">optional</span></label><textarea id="explanation" name="explanation" maxlength="6000">${esc(c.explanation)}</textarea><label for="locator">Page, section or passage</label><input id="locator" name="locator" maxlength="500" value="${esc(c.locator)}">${practiceFields(c)}<label for="changeReason">${editing?'What did you correct?':'Review note'}</label><input id="changeReason" name="changeReason" maxlength="1000" value="${esc(c.changeReason || (editing?'':'Personal note, ready for my review'))}" required><p class="small muted section">${editing?'A new immutable revision will be saved. Learning restarts from Review; old attempts keep their original answers and sources.':'New personal notes start with reading and then recall. Guided choices are available for the starter material and reviewed companion courses.'}</p><div class="actions"><button class="btn primary" type="submit" ${connected?'':'disabled'}>${editing?'Save correction & restart learning':'Save recall item'}</button><button class="btn" type="button" data-nav="library">Cancel</button></div>${!connected?'<p class="small error section">Reconnect to add an item. You can still capture a note for later.</p>':''}</form>`;
 }
 function dataScreen() {
   return dataView({lib,profile,pending,connected,preview,fileMode,storagePersistent,backupText,importDraft,authMode});
 }
+let foldState=new Map(),foldOwner='',lastShellView='';
 function render(focus=false) {
   const shelfInput=!focus&&view==='sections'&&document.activeElement?.id==='course-search'?{start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
   let content;
   if(authMode==='google'&&!lib)content=signInScreen();
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
-  else if(!lib) content=`<div class="card hero"><p class="eyebrow">A little, remembered well</p><h1>Welcome to LearnLoop.</h1><p>Review an idea, check your understanding, then recall it in your own words.</p><button class="btn primary" data-do="open">Open local library →</button><p class="small muted section">24 source-linked starting items about how data center projects work. One personal library, saved on this computer.</p></div>`;
-  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  else if(!lib) content='<article class="card"><div class="kicker">Your library</div><h1>LearnLoop</h1><button class="primary" data-do="open">Open local library</button></article>';
+  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  if(foldOwner!==ownerId){foldState=new Map();foldOwner=ownerId;}
+  else for(const el of app.querySelectorAll('details[data-fold]'))foldState.set(lastShellView+'|'+el.dataset.fold,el.open);
+  lastShellView=view;
   app.innerHTML=shell(content);
+  for(const el of app.querySelectorAll('details[data-fold]')){
+    const key=view+'|'+el.dataset.fold;
+    if(foldState.has(key)&&!(view==='sections'&&shelfQuery&&el.dataset.fold.startsWith('course-')))el.open=foldState.get(key);
+  }
   if(busy) app.querySelectorAll('button').forEach(b=>b.disabled=true);
   if(focus){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);}
   else if(shelfInput){const input=app.querySelector('#course-search');if(input){input.focus({preventScroll:true});if(Number.isInteger(shelfInput.start))input.setSelectionRange(shelfInput.start,shelfInput.end);}}
@@ -312,6 +325,24 @@ app.addEventListener('click',async event=>{
   try {
     error='';
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
+    if(b.dataset.passage){
+      const [original,alternate]=document.getElementById(b.dataset.passage).children;
+      const showAlternate=!original.hidden;
+      original.hidden=showAlternate;alternate.hidden=!showAlternate;
+      b.setAttribute('aria-pressed',String(showAlternate));
+      b.textContent=b.dataset.originalLabel||(b.dataset.originalLabel=b.textContent);
+      if(showAlternate)b.textContent=original.lang==='es'?'ES':'Original';
+      return;
+    }
+    if(b.hasAttribute('data-read-next')){
+      busy=true;ownsBusy=true;await lessonCommand('check');await lessonCommand('continue');return;
+    }
+    if(b.hasAttribute('data-direct-choice')){
+      busy=true;ownsBusy=true;await lessonCommand('check',{optionId:b.dataset.directChoice});return;
+    }
+    if(b.hasAttribute('data-spoken')){
+      lessonDraft.method='aloud';lessonDraft.revealed=true;lessonDraft.points||=[];await keepLessonDraft();render(true);return;
+    }
     if(b.dataset.nav){event.preventDefault();await navigate(b.dataset.nav);return;}
     if(b.dataset.courseFilter){favoritesOnly=b.dataset.courseFilter==='favorites';render();app.querySelector('[data-course-filter="'+b.dataset.courseFilter+'"]')?.focus();return;}
     if(b.dataset.favoriteSet){const set=lib.sets.find(s=>s.id===b.dataset.favoriteSet);if(!set)throw new Error('This course is no longer available. Refresh Sections.');busy=true;ownsBusy=true;await act('favoriteSet',{setId:set.id,favorite:set.favorite!==true});shelfFocusAfterRender=set.id;return;}
@@ -320,7 +351,7 @@ app.addEventListener('click',async event=>{
     if(b.dataset.lessonResume){await chooseLesson(b.dataset.lessonResume);return;}
     if(b.dataset.lessonTile!==undefined){const value=Number(b.dataset.lessonTile);if((lessonDraft.order||[]).includes(value))return;lessonDraft.order=[...(lessonDraft.order||[]),value];render();(app.querySelector('[data-lesson-tile]')||app.querySelector('[data-lesson-command=check]'))?.focus();await keepLessonDraft();return;}
     if(b.dataset.lessonRemove!==undefined){const removed=lessonDraft.order.splice(Number(b.dataset.lessonRemove),1)[0];render();(app.querySelector('[data-lesson-tile="'+removed+'"]')||app.querySelector('[data-lesson-remove]')||app.querySelector('[data-lesson-command=check]'))?.focus();await keepLessonDraft();return;}
-    if(b.dataset.lessonRating){busy=true;ownsBusy=true;const step=activeLesson().plan[activeLesson().cursor],c=current(lib.items.find(i=>i.id===step.itemId));await lessonCommand('check',{rating:b.dataset.lessonRating,method:lessonDraft.method||'typed',missed:c.required_points.map((_,n)=>n).filter(n=>!(lessonDraft.points||[]).includes(n))});return;}
+    if(b.dataset.lessonRating){busy=true;ownsBusy=true;const step=activeLesson().plan[activeLesson().cursor],c=current(lib.items.find(i=>i.id===step.itemId));await lessonCommand('check',{rating:b.dataset.lessonRating,method:lessonDraft.method||'typed',missed:selfCheckPoints(step,c,extraFor(lib.items.find(i=>i.id===step.itemId))).map((_,n)=>n).filter(n=>!(lessonDraft.points||[]).includes(n))});return;}
     if(b.dataset.lessonCommand){
       const command=b.dataset.lessonCommand;
       if(command==='reveal'||command==='unknown'){
@@ -386,7 +417,7 @@ app.addEventListener('click',async event=>{
 app.addEventListener('input',async e=>{
   try{
     if(e.target.id==='course-search'){shelfQuery=e.target.value;render();}
-    else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;await keepLessonDraft();}
+    else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;const compare=app.querySelector('[data-lesson-command=reveal]');if(compare)compare.disabled=!lessonDraft.response.trim();await keepLessonDraft();}
     else if(e.target.closest('#set-form')){setDraft=Object.fromEntries(new FormData(e.target.form));await save({setDraft});}
     else if(e.target.id==='gap-response'){drill.response=e.target.value;const b=app.querySelector('[data-do=check-extra]');if(b)b.disabled=!drill.response.trim();}
     else if(e.target.id==='pasted-json'){importDraft=e.target.value;preview=null;app.querySelector('[data-do=apply-file]')?.setAttribute('disabled','');}
