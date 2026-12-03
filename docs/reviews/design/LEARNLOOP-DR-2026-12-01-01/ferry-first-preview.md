@@ -14,3 +14,9 @@ The three local sets contain 52 items in 15 sections. Browser checks in a separa
 
 The preview is separate from both the ferry demo and the public deployment. The reference design and earlier acceptance records are intact. The local server uses its own library and the QA walkthrough uses disposable data.
 
+## Guided practice before written recall
+
+Sam found that the imported lessons asked for a written explanation immediately after the first reading. The earlier walkthrough had accepted this behavior. The local revision gives each of the 28 imported ideas an authored multiple-choice check and keeps the 24 existing starter choices. All 15 sections now include either editable ordering or matching. Spanish fill-in exercises follow the guided activities, then the section ends with recall from memory. The optional quick-review action is labelled “Quick review · recall only.”
+
+The independent check inspected every full section plan and all 52 one-idea relearning plans. Browser walkthroughs verified the Spanish and cybersecurity introductions through their first written task, plus the data-center choice and ordering screens. In Spanish lodging, three readings, three choices and a sentence arrangement precede the first fill-in. Previously saved rounds with the early written prompts remain in history. A fresh guided round offers the revised order. This correction is available in the local design preview.
+
