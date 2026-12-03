@@ -2,7 +2,7 @@
 
 ## Complete clean/B1 pilot candidate
 
-Source **df4759762c8044dd978a0545106fc603003e23c7** passed independent Design Review at 6070fb57722334056c8b98d50a00da050b332595, including CF-01 and the expanded Colombian conversational B1 course.75 tests/23 syntax checks passed locally; the complete catalog preview has76items in23sections across data centers, cybersecurity and B1 Spanish. [Release preparation and actual live status](docs/operations/clean-b1-release-2026-12-03.md). Sam authorized this complete release; it is **not yet deployed**. Existing hosted learner libraries/progress remain untouched. Root terminal preflight and attended release/recovery/live acceptance are pending.
+Source **df4759762c8044dd978a0545106fc603003e23c7** passed independent Design Review at 6070fb57722334056c8b98d50a00da050b332595, including CF-01 and the expanded Colombian conversational B1 course.75 tests/23 syntax checks passed locally; the complete catalog preview has76items in23sections across data centers, cybersecurity and B1 Spanish. [Release preparation and actual live status](docs/operations/clean-b1-release-2026-12-03.md). Sam authorized this complete release; it is **privately installed, awaiting final start**. Both learner libraries/progress are preserved; the actual combined cloud snapshot has passed independent D recovery. Final attested start/public acceptance remain pending.
 
 ## Earlier clean-format build
 

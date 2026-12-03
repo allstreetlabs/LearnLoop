@@ -1,5 +1,14 @@
 # Complete clean/B1 pilot — release preparation
 
+## Actual private upgrade and independent D recovery passed — December 3
+
+Sam ran the reviewed v3apply successfully. Source df475976 is now privately installed with unitacc85cc9, adapter85cab9f0 and shared helper86453a93; Caddy703d67e4/dropinc8af35d0/runtime are unchanged. Both owner libraries and all pre-existing rows were preserved;104new public-course items were added across2owners, giving152items/162sources/152revisions/17events/152progress rows/11accepted actions. Root preservation fingerprintcc1ed876... represents the original retained row set. LearnLoop is currently inactive and boot-disabled; this is not yet public availability. Backup service Result=success/inactive and timeractive/enabled are independently confirmed.
+
+Actual new combined snapshot **f44e964b16b5b5d8fe69fb3dc68fa33049e62efc123c3743970290b9095e84f9**, invocation950e7d96be814ca5921d6d41ddba5a3b, was independently retrieved/verified on HQ and its LearnLoop-only subtree encrypted for D. Downloaded ciphertextSHAaf3697813257d6a9259315f5d6de740c715321f1166445a1490a1bfb6bebe489 and checkpointSHA173082a89fca4dd5e2b356a2b8b84a83496f953733a9a46df7fa7e44d7476cc3 match Sam's root receipt. Actual Windows decryption/recovery passed against the immutable138-file app; all counts and retained learning/identity/dedupe were validated, fingerprintb342b855... for the full upgraded state.2hosted sessions were revoked only in the recovered candidate; live sessions/data were not replaced or revoked. No HQ/Connector databases or cloud credentials were exported to D.
+
+Current public baselines HQ401/Intel200/apex200 remain unchanged. Private root result/actual D acceptance are stored under restricted D:/Codex/LearnLoop/private/upgrade-20261203T103000Z, outside Git. Next is the separate hash-pinned publish command with the verified actual snapshot/checkpoint. It starts only LearnLoop, checks health/isolation/full helper admission and restores original own-service boot enablement only on success. Publication, public asset checks and authenticated live acceptance remain; Intel conflict hold continues. App tests75 and ops17+2 remain tied to their pins; no repeat needed for this receipt.
+
+
 ## Corrected attended step cleared for Sam’s terminal — December 3
 
 HQ turn01a23bb8 rechecked final operatorSHAea41eabd8bd0f39040bb9d7b0d81ccc2427b520ec373f446558d5f0e14597bdd and found no new concern; scoped source-review clearance stands, not deployment completion. Intel turn01a23bae explicitly acknowledged helperFEC→86453a93 admission-only repin, with no conflicting active/queued edits and hold through recovery. Final source1382572 passed17rehearsals; renderer2checks and synthetic Windows recovery/tamper tests passed. Actual UID/GID-drop launch and packaged catalog preview also passed on fictional D data in WSL UID1000; target UID993/service namespace/cloud remain live acceptance. The old v1/v2entrypoints are withdrawn. Final v3entrypoint plus four pinned supplements are staged and hash-verified, not run. Next is the attended private upgrade, followed by actual cloud retrieval/D recovery and separate attested publication. No live app/data/helper switch has occurred yet.
@@ -139,3 +148,15 @@ sudo /usr/bin/python3 -I -B -c 'import os,stat,hashlib,sys; p=sys.argv[1]; f=os.
 ~~~
 
 Return all safe JSON output; passwords only in the terminal. Do not rerun after any failed checkpoint without inspection. After private-ready result, the build lane retrieves only encrypted LearnLoop export + safe result and performs actual Windows/D recovery. It then supplies the separate hash-pinned publish command with matching actual snapshot/checkpoint attestations. Keep LearnLoop stopped/disabled until that step; do not enable or start it manually.
+
+## Actual off-host recovery accepted; final publication command
+
+Actual D acceptance status independent-windows-recovery-passed for snapshotf44e964b... and checkpoint173082a8.... Source/recovered counts2/152/162/152/17/152/11 match the actual root receipt. Restored-access clearing was sessions0, hosted_sessions2, oauth_transactions0. This validation used the actual retrieved encrypted export, not the earlier fictional rehearsal. Live DB and identities remain in place on HQ; no recovered candidate is copied back to the server.
+
+Use the protected root copy of the same reviewed operator. It repeats current helper/unit/adapter/Caddy/drop-in/runtime/config/boot/private-phase checks, then starts only LearnLoop. Original boot enablement is restored only after health/service-isolation/full-admission checks. On failure it stops/disables its exact owned service and preserves all latest data; do not retry blindly.
+
+~~~bash
+sudo /usr/bin/python3 -I -B -c 'import os,stat,hashlib,sys; p=sys.argv[1]; f=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK); s=os.fstat(f); assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=65536, "Unexpected operator file"; b=os.read(f,65537); os.close(f); assert len(b)==s.st_size and hashlib.sha256(b).hexdigest()=="ea41eabd8bd0f39040bb9d7b0d81ccc2427b520ec373f446558d5f0e14597bdd", "Operator hash differs; stop"; os.chdir("/"); sys.argv=sys.argv[1:]; exec(compile(b,p,"exec"),{"__file__":p,"__name__":"__main__","PINNED_OPERATOR_BYTES":b})' '/var/backups/learnloop/upgrade-20261203T103000Z/continue-upgrade.py' publish --verified-snapshot 'f44e964b16b5b5d8fe69fb3dc68fa33049e62efc123c3743970290b9095e84f9' --verified-source-sha '173082a89fca4dd5e2b356a2b8b84a83496f953733a9a46df7fa7e44d7476cc3'
+~~~
+
+Return safe JSON output; passwords stay in the terminal. After success, verify actual public assets against df475976, HTTPS/private access controls, existing Google profile shelf/source/progress without creating synthetic real grades, and unchanged other-site baselines. Then record actual live state and release Intel's conflict hold with final helper86453a93 and all installed pins. Physical Android/PC usage remains Sam's device acceptance; do not claim it from a desktop emulation.
