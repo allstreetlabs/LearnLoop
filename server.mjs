@@ -8,6 +8,7 @@ import { openStore } from './lib/storage.mjs';
 import { readConfig, requestContext } from './lib/config.mjs';
 import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
+import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 export async function createApp({ dataDir = join(root, 'data'), now = () => new Date().toISOString(), config = readConfig(), googleProvider, time = Date.now } = {}) {
@@ -22,14 +23,14 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
   catch(e){store.close();throw e;}
   const limit=createLimiter();
   const digest = s => createHash('sha256').update(s).digest('hex');
-  const views = lib => ({ library: lib, profile:store.profiles().find(p=>p.id===lib.ownerId), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
+  const views = lib => ({ library: lib, subjects:store.subjects(),profile:store.profiles().find(p=>p.id===lib.ownerId), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
   async function body(req) {
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) throw new Problem('Use JSON for this request.', 415);
     const chunks = []; let size = 0;
     for await (const chunk of req) { size += chunk.length; if (size > 12 * 1024 * 1024) throw new Problem('File exceeds the 12 MB prototype limit.', 413); chunks.push(chunk); }
     try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw new Problem('Invalid JSON. No changes were made.'); }
   }
-  const assets = { '/pilot-guidance.js':['pilot-guidance.js','text/javascript'], '/guided-content.js':['guided-content.js','text/javascript'], '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
+  const assets = { '/course-schema.js':['course-schema.js','text/javascript'], '/course-builder.js':['course-builder.js','text/javascript'], '/library-navigation.js':['library-navigation.js','text/javascript'], '/pilot-guidance.js':['pilot-guidance.js','text/javascript'], '/guided-content.js':['guided-content.js','text/javascript'], '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
   const server = http.createServer(async (req, res) => {
     const json = (code, value, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(value)); };
     res.setHeader('Cache-Control', 'no-store');
@@ -77,6 +78,35 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       const userId=session.user_id;
       if(auth)limit('user:'+userId,180,time());
       if (req.method === 'GET' && path === '/api/state') return json(200, views(get(userId)));
+      if(req.method==='GET'&&path==='/api/subjects')return json(200,{subjects:store.subjects()});
+      if(req.method==='POST'&&path==='/api/subjects/suggest'){
+        const input=await body(req);if(typeof input.label!=='string'||!input.label.trim()||input.label.length>80)throw new Problem('Suggest a subject in 1–80 characters.');
+        transaction(()=>{const lib=get(userId);const suggestions=lib.subjectSuggestions||[];if(suggestions.length>=20)throw new Problem('Keep at most 20 subject suggestions.');if(!suggestions.some(s=>s.label===input.label.trim())){lib.subjectSuggestions=[...suggestions,{label:input.label.trim(),at:now()}];lib.revision++;put(lib);}});
+        return json(200,{...views(get(userId)),message:'Suggestion saved for administrator review. The subject list is unchanged.'});
+      }
+      if(req.method==='GET'&&path==='/api/courses/export'){
+        const set=get(userId).sets.find(s=>s.id===url.searchParams.get('id'));
+        if(!set?.courseDefinition)throw new Problem('Choose a course created with the course builder.',404);
+        return json(200,set.courseDefinition,{'Content-Disposition':'attachment; filename="learnloop-course.json"'});
+      }
+      if(req.method==='POST'&&path==='/api/courses/draft'){
+        const input=await body(req);const saved=transaction(()=>{const lib=get(userId);if(input.libraryEpoch!==lib.epoch)throw new Problem('Library replaced. Export your editor copy before reloading.',409);const result=saveCourseDraft(lib,input.definition,input.expectedVersion,now(),store.subjects());put(result.library);return result.draft;});
+        return json(200,{...views(get(userId)),draft:saved,message:'Private course draft saved.'});
+      }
+      if(req.method==='POST'&&['/api/courses/preview','/api/courses/publish'].includes(path)){
+        const input=await body(req);
+        const run=()=>{
+          const lib=get(userId),result=publishCourse(lib,input.definition,now(),store.subjects());
+          const previewHash=hash({definition:input.definition,ownerId:userId,subjects:store.subjects()});
+          if(path.endsWith('/publish')){
+            if(input.previewHash!==previewHash||input.libraryEpoch!==lib.epoch||(!result.summary.duplicate&&input.libraryRevision!==lib.revision))throw new Problem('Course, subjects or library changed after preview. Preview again.',409);
+            if(input.confirmation!=='PUBLISH')throw new Problem('Confirm Publish course after preview.');
+            if(!result.summary.duplicate)put(result.library);
+          }
+          return {...(path.endsWith('/publish')?views(get(userId)):{previewLibrary:result.library}),summary:result.summary,setId:result.setId,previewHash,libraryRevision:lib.revision,libraryEpoch:lib.epoch};
+        };
+        return json(200,path.endsWith('/publish')?transaction(run):run());
+      }
       if (req.method === 'GET' && path === '/api/backup') {
         const params=url.searchParams;
         if(params.has('ownerId')&&params.get('ownerId')!==userId)throw new Problem('The local profile changed. Reopen the correct library before exporting.',401);

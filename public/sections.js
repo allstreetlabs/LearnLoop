@@ -3,11 +3,17 @@ import {guidedCard} from './guided-content.js';
 export const lessonVersion=1;
 const content=i=>i.revisions.at(-1);
 export function lessonContent(c){
-  const card=guidedCard(c);
+ const card=c.courseSchema?null:guidedCard(c);
   return card ? {...c,choice:c.choice||card.choice,readingTitle:card.title} : c;
 }
 export function sections(lib){
-  return lib.sets.map(set=>({...set,sections:[...new Set(lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order).map(i=>content(i).section||'My notes'))].map(title=>({id:JSON.stringify([set.id,title]),setId:set.id,title,items:lib.items.filter(i=>i.setId===set.id&&(content(i).section||'My notes')===title).sort((a,b)=>a.order-b.order)}))}));
+ return lib.sets.map(set=>{
+  const items=lib.items.filter(i=>i.setId===set.id).sort((a,b)=>a.order-b.order), groups=new Map();
+  for(const s of set.courseDefinition?.sections||[])groups.set(s.id,{id:JSON.stringify([set.id,s.id]),setId:set.id,title:s.title,items:[]});
+  for(const i of items){const c=content(i),key=c.sectionId||c.section||'My notes';if(!groups.has(key))groups.set(key,{id:JSON.stringify([set.id,key]),setId:set.id,title:c.section||'My notes',items:[]});groups.get(key).items.push(i);}
+  for(const s of set.courseDefinition?.sections||[]){const order=s.ideas.map(i=>i.id);groups.get(s.id).items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
+  return {...set,sections:[...groups.values()].filter(s=>s.items.length)};
+ });
 }
 const courseTitle=value=>String(value??'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('en').trim().replace(/\s+/g,' ');
 export function courseShelf(lib,{query='',favoritesOnly=false}={}){
@@ -18,6 +24,7 @@ export function findSection(lib,id){return sections(lib).flatMap(m=>m.sections).
 export function extraFor(item){
   const c=content(item);
   if(c.practice)return c.practice;
+  if(c.courseSchema)return null;
   const guided=guidedCard(c);
   if(guided?.extra)return guided.extra;
   if(c.revision!==1||c.changeReason!=='Sam authorized personal prototype using these 24 items on November 24, 2026. Not expert reviewed.')return null;

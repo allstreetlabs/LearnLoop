@@ -1,5 +1,8 @@
 # LearnLoop
 
+## Local 0.5 structural candidate
+
+Authorized local build on build/structure-course-builder: Library → admin-controlled Subjects → Courses → Sections, preserved lesson cards/progress, and a reusable private course builder with JSON/operator imports. [Review handoff](docs/reviews/structure-course-builder-2026-12-03.md) · [Course format](docs/product/course-format.md). This candidate is local and awaiting independent Design Review; no deployment, new courses or Google-access changes. The deployed0.4pilot below is separate.
 ## Complete clean/B1 pilot candidate
 
 Source **df4759762c8044dd978a0545106fc603003e23c7** passed independent Design Review at 6070fb57722334056c8b98d50a00da050b332595, including CF-01 and the expanded Colombian conversational B1 course.75 tests/23 syntax checks passed locally; the complete catalog preview has76items in23sections across data centers, cybersecurity and B1 Spanish. [Release preparation and actual live status](docs/operations/clean-b1-release-2026-12-03.md). The complete release is **live and accepted** at https://learn.allstreetlabs.com. Both learner libraries/progress are preserved; the actual combined cloud snapshot passed independent D recovery before publication. Fresh public assets match the reviewed source; Google-authenticated three-course navigation passed. Use the same approved Google account on phone and PC. Actual Android cross-device acceptance remains to be tried by Sam. Older candidate/pending-release descriptions below are dated history, superseded by this current state.

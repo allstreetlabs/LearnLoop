@@ -45,7 +45,13 @@ export function validateExercise(input) {
     if(!question)throw new Error('Add a question explaining the process or dependency being ordered.');
     return {kind:'sequence',question,steps:steps.map(s=>s.trim()),hint};
   }
-  throw new Error('Choose fill-the-gap or process ordering.');
+  if(input.kind==='match'){
+    if(!question)throw new Error('Add a matching question.');
+    if(!Array.isArray(input.pairs)||input.pairs.length<2||input.pairs.length>8||input.pairs.some(p=>!Array.isArray(p)||p.length!==2||p.some(t=>typeof t!=='string'||!t.trim()||t.length>250)))throw new Error('Use 2–8 matching pairs.');
+    for(const n of [0,1])if(new Set(input.pairs.map(p=>normalizeAnswer(p[n]))).size!==input.pairs.length)throw new Error('Matching terms and answers must be distinct.');
+    return {kind:'match',question,pairs:input.pairs.map(p=>p.map(t=>t.trim())),hint};
+  }
+  throw new Error('Choose fill-the-gap, process ordering or matching.');
 }
 export function exerciseFromForm(input) {
   if(!input.exerciseKind||input.exerciseKind==='none')return null;

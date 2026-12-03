@@ -37,8 +37,8 @@ test('the shelf exposes searchable courses, pressed favorite/filter states, empt
  assert.match(html,/Search courses/);assert.match(html,/1 of 3 courses/);assert.match(html,/data-course-filter="all" aria-pressed="true"/);
  assert.match(html,/Unstar Español B2/);assert(!html.includes('<h2>Cybersecurity basics</h2>'));
  html=sectionsView(l,()=>'',{query:'missing'});assert.match(html,/No matching courses/);assert.match(html,/Show all courses/);
- html=sectionsView(l,()=>'',{connected:false});assert.match(html,/data-favorite-set="spanish"[^>]*disabled/);
- html=sectionsView(l,()=>'',{pending:[{type:'favoriteSet',setId:'cyber'}]});assert.match(html,/data-favorite-set="cyber"[^>]*disabled/);
+ html=sectionsView(l,()=>'',{connected:false,subjectId:'language'});assert.match(html,/data-favorite-set="spanish"[^>]*disabled/);
+ html=sectionsView(l,()=>'',{pending:[{type:'favoriteSet',setId:'cyber'}],subjectId:'technology'});assert.match(html,/data-favorite-set="cyber"[^>]*disabled/);
  l.sets[1].title='<script>synthetic</script>';html=sectionsView(l,()=>'',{query:'<script>'});assert(!html.includes('<script>'));assert.match(html,/&lt;script&gt;/);
 });
 test('two API sessions share favorites, retries cannot undo later intent, owners stay isolated and restore/restart preserve them',async()=>{

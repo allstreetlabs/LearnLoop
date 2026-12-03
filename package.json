@@ -1,6 +1,6 @@
 {
   "name": "learnloop",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs",
-    "check": "node --check server.mjs && node --check lib/lessons.mjs && node --check public/guided-content.js && node --check public/sections.js && node --check public/section-screens.js && node --check lib/domain.mjs && node --check lib/storage.mjs && node --check lib/config.mjs && node --check lib/google.mjs && node --check lib/auth.mjs && node --check scripts/assert-hosted-ready.mjs && node --check scripts/backup-local.mjs && node --check scripts/prepare-recovery.mjs && node --check scripts/capture-data.mjs && node --check scripts/package-release.mjs && node --check public/app.js && node --check public/learning.js && node --check public/screens.js && node --check public/account.js && node --check public/sw.js && node --check public/pilot-guidance.js && node --check lib/pilot-catalog.mjs && node --check scripts/provision-pilot-catalog.mjs"
+    "check": "node --check server.mjs && node --check lib/lessons.mjs && node --check public/guided-content.js && node --check public/sections.js && node --check public/section-screens.js && node --check lib/domain.mjs && node --check lib/storage.mjs && node --check lib/config.mjs && node --check lib/google.mjs && node --check lib/auth.mjs && node --check scripts/assert-hosted-ready.mjs && node --check scripts/backup-local.mjs && node --check scripts/prepare-recovery.mjs && node --check scripts/capture-data.mjs && node --check scripts/package-release.mjs && node --check public/app.js && node --check public/learning.js && node --check public/screens.js && node --check public/account.js && node --check public/sw.js && node --check public/pilot-guidance.js && node --check lib/pilot-catalog.mjs && node --check scripts/provision-pilot-catalog.mjs && node --check public/course-schema.js && node --check public/course-builder.js && node --check public/library-navigation.js && node --check lib/courses.mjs && node --check scripts/course-tool.mjs && node --check scripts/subjects.mjs"
   },
   "dependencies": {
     "jose": "6.2.18",

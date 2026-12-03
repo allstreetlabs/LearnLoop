@@ -59,7 +59,7 @@ test('rounds are optimistic-versioned, backup-safe and do not persist attempted 
  assert.throws(()=>perform(l,{command:'continue',sessionId:s.id,sessionVersion:version}),/another tab/);
  const restored=validateBackup(makeBackup(l));assert.deepEqual(restored.lessonSessions,l.lessonSessions);
  restored.lessonSessions[0].results[0].typedAnswer='private';assert.throws(()=>validateLibrary(restored),/Unexpected section answer/);
- assert(!JSON.stringify(l.lessonSessions).includes('typedAnswer'));assert.match(sectionsView(l,()=>''),/1 of 13 activities/);
+ assert(!JSON.stringify(l.lessonSessions).includes('typedAnswer'));assert.match(sectionsView(l,()=>'',{courseId:l.sets[0].id}),/1 of 13 activities/);
 });
 test('real API shares section cursor between sessions, deduplicates checks, isolates owners, survives restart and exports backup',async()=>{
  const dataDir=mkdtempSync(join(tmpdir(),'learnloop-sections-'));let app=await createApp({dataDir,now:()=>time});let origin;
@@ -130,7 +130,7 @@ test('section quick review is recall-only, independently resumable, returns roun
 });
 test('the section shelf shows rounded coverage, its denominator and an observable goal; correct ordering has one list',()=>{
  const l=seedLibrary(time),section=sections(l)[0].sections[0],s=begin(l);correct(l,s);next(l,s);correct(l,s);next(l,s);correct(l,s);
- const html=sectionsView(l,()=>''),feedback=studyView(l,s,{},()=>''),e=sectionEvidence(l,section);assert.equal(e.percent,23);
+ const html=sectionsView(l,()=>'',{courseId:l.sets[0].id}),feedback=studyView(l,s,{},()=>''),e=sectionEvidence(l,section);assert.equal(e.percent,23);
  assert.match(html,/23% covered/);assert.match(html,/3 of 13 activities covered/);assert.match(html,/Order the project stages and explain a dependency/);
  assert(!feedback.includes('Correct order'));assert.match(feedback,/Your order/);assert.match(feedback,/<svg class="answer-mark correct"/);
 });

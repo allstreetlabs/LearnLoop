@@ -1,6 +1,7 @@
 import {pilotPassages} from './pilot-guidance.js';
 import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints } from './sections.js';
 import { clozeParts } from './learning.js';
+import {libraryNavigation,courseCard,breadcrumbs} from './library-navigation.js';
 
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const current = item => item.revisions.at(-1);
@@ -40,29 +41,14 @@ function sectionRow(lib,s,showResults) {
  return '<div class="section-entry">'+start+disclosure('practice-'+s.id,showResults?'Recall &amp; history':'Review options','<p>'+esc(sectionGoal(s))+'</p><p>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints · '+e.weak.length+' to revisit</p>'+tools+(showResults?history(rounds):''))+'</div>';
 }
 
-export function sectionsView(lib,_sources,{query='',favoritesOnly=false,connected=true,pending=[]}={}) {
- const courses=courseShelf(lib,{query,favoritesOnly});
- const search='<div class="browse"><label class="sr" for="course-search">Search courses</label><input type="text" role="searchbox" id="course-search" placeholder="Search courses" maxlength="200" value="'+esc(query)+'">'+button('★ Favorites','data-course-filter="'+(favoritesOnly?'all':'favorites')+'" aria-pressed="'+favoritesOnly+'"','favorite-filter')+'</div>';
- const groups=courses.map(c=>{
-  const coverage=c.sections.map(s=>sectionEvidence(lib,s));
-  const done=coverage.reduce((n,e)=>n+e.covered,0);
-  const total=coverage.reduce((n,e)=>n+e.total,0);
-  const label=c.sections.length+' sections'+(done?' · '+Math.round(done*100/total)+'% covered':'');
-  const saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===c.id);
-  const star=button(c.favorite?'★':'☆','data-favorite-set="'+esc(c.id)+'" aria-pressed="'+!!c.favorite+'" aria-label="'+esc((c.favorite?'Unstar ':'Star ')+c.title)+'" '+(!connected||saving?'disabled':''),'star');
-  return '<div class="course">'+disclosure('course-'+c.id,compactTitle(c)+'<small>'+label+'</small>',c.sections.map(s=>sectionRow(lib,s,false)).join('')||'<p>No sections yet.</p>',Boolean(query))+star+'</div>';
- }).join('');
- const empty='<p>'+ (favoritesOnly?'No favorites match. Star a course to keep it here.':'No matching courses.')+'</p>'+button('Show all courses','data-do="reset-course-shelf"','text-link');
- const tools=disclosure('library-tools','Library tools',nav('Find an item or edit its source','library','text-link')+nav('Add material','add','text-link')+nav('Import, backup &amp; account','data','text-link'));
- return '<div class="shelf">'+heading('Your library','Sections')+search+'<div role="status" class="sr">'+courses.length+' of '+lib.sets.length+' courses</div>'+ (groups||empty)+tools+'</div>';
-}
-
-export function progressView(lib,dueCount=0){
+export function sectionsView(lib,_sources,options={}){return libraryNavigation(lib,options,sectionRow);}
+export function progressView(lib,dueCount=0,options={}){
  const practiced=sections(lib).flatMap(c=>c.sections.map(s=>({c,s}))).filter(({s})=>roundsFor(lib,s).length);
  const delayed=lib.events.filter(e=>e.kind==='recall'&&e.learningContext!=='section_same_session'&&e.before?.last_review&&(+new Date(e.at)-+new Date(e.before.last_review))>=86400000);
  const total=practiced.reduce((n,{s})=>n+sectionEvidence(lib,s).recalled,0);
  const reviewDue=dueCount?button('Review '+dueCount+' due','data-do="start-due"','primary'):'';
- return '<div class="shelf">'+heading('Your library','Progress')+reviewDue+(practiced.length?'<p>'+total+' '+(total===1?'idea':'ideas')+' recalled without hints across '+practiced.length+' '+(practiced.length===1?'section.':'sections.')+'</p>'+practiced.map(({c,s})=>'<div class="progress-group"><small>'+compactTitle(c)+'</small>'+sectionRow(lib,s,true)+'</div>').join(''):'<p>Your first section will appear here as soon as you start it.</p>'+nav('Choose a section','sections','primary'))+disclosure('delayed','Recall after a day',delayed.length?'<p>'+delayed.filter(e=>e.rating!=='Again').length+' of '+delayed.length+' scheduled attempts recalled after at least 24 hours.</p>':'<p>No delayed checks yet. Return to Study when a scheduled review is due.</p>')+'</div>';
+ const courses=sections(lib).filter(c=>practiced.some(p=>p.c.id===c.id));
+ return '<div class="shelf">'+heading('Your learning','Progress')+reviewDue+(practiced.length?'<p>'+total+' '+(total===1?'idea':'ideas')+' recalled without hints across '+practiced.length+' '+(practiced.length===1?'section.':'sections.')+'</p>'+courses.map(c=>courseCard(lib,c,{...options,progress:true})+disclosure('progress-'+c.id,'Section recall &amp; history',practiced.filter(p=>p.c.id===c.id).map(({s})=>sectionRow(lib,s,true)).join(''))).join(''):'<p>Your first section will appear here as soon as you start it.</p>'+nav('Choose a section','sections','primary'))+disclosure('delayed','Recall after a day',delayed.length?'<p>'+delayed.filter(e=>e.rating!=='Again').length+' of '+delayed.length+' scheduled attempts recalled after at least 24 hours.</p>':'<p>No delayed checks yet. Return to Study when a scheduled review is due.</p>')+'</div>';
 }
 
 function answerReference(c,gap,sources){
@@ -92,9 +78,11 @@ export function writtenSteps(lib,round){
  const gaps=questions.filter(step=>step.kind==='exercise'&&extraFor(items.get(step.itemId))?.kind==='cloze');
  const recall=questions.filter(step=>step.kind==='recall').reverse();
  const budget=Math.round(questions.length*0.15);
- return new Set([...gaps,...recall].slice(0,budget).map(step=>step.id));
+ const selected=new Set([...gaps,...recall].slice(0,budget).map(step=>step.id));
+ for(const step of recall){const mode=items.get(step.itemId)?.revisions.at(-1).recallMode;if(mode==='typed')selected.add(step.id);if(mode==='aloud')selected.delete(step.id);}
+ return selected;
 }
-export function studyView(lib,r,draft,sources,dueCount=0){
+export function studyView(lib,r,draft,sources,dueCount=0,subjects){
  const all=lib.lessonSessions||[];
  if(!r){
   const prev=all.findLast(r=>!r.completedAt&&sessionCurrent(lib,r));
@@ -103,41 +91,43 @@ export function studyView(lib,r,draft,sources,dueCount=0){
  if(!sessionCurrent(lib,r))return card(heading('Source updated','This section has a correction.')+'<p>Open the current section to study the revised material. Your earlier round stays in history.</p>'+nav('Choose a section','sections','primary'));
  const section=findSection(lib,r.sectionId),course=lib.sets.find(s=>s.id===section.setId);
  const context=compactTitle(course)+' / '+esc(section.title);
+ const wrap=body=>card(body)+breadcrumbs(course,subjects);
+ const allSections=button('All sections','data-library-course="'+esc(course.id)+'"','text-link all-sections');
  if(r.completedAt){
   const e=sectionEvidence(lib,section),rounds=roundsFor(lib,section);
-  return card('<p class="sub">'+context+'</p>'+heading(r.mode==='quick'?'Quick review':'Your section','Section results')+'<p><strong>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints</strong> at their latest check.</p>'+meter(e.covered,e.total)+'<p class="sub">'+fraction(e)+' · '+rounds.filter(r=>r.completedAt).length+' completed rounds</p>'+(e.weak.length?launch(section,'Relearn '+e.weak.length+' to revisit','weak','primary'):'')+launch(section,'Quick review · recall only','quick',e.weak.length?'':'primary')+launch(section,'Repeat section','learn','',true)+nav('Choose another section','sections')+disclosure('result-history','Review history',history(rounds)));
+  return wrap('<div class="lesson-header"><p class="sub">'+context+'</p>'+allSections+'</div>'+heading(r.mode==='quick'?'Quick review':'Your section','Section results')+'<p><strong>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints</strong> at their latest check.</p>'+meter(e.covered,e.total)+'<p class="sub">'+fraction(e)+' · '+rounds.filter(r=>r.completedAt).length+' completed rounds</p>'+(e.weak.length?launch(section,'Relearn '+e.weak.length+' to revisit','weak','primary'):'')+launch(section,'Quick review · recall only','quick',e.weak.length?'':'primary')+launch(section,'Repeat section','learn','',true)+nav('Choose another section','sections')+disclosure('result-history','Review history',history(rounds)));
  }
  const step=r.plan[r.cursor],item=lib.items.find(i=>i.id===step.itemId),c=lessonContent(current(item)),ex=extraFor(item),result=r.results[r.cursor];
- const top='<p class="sub">'+context+(r.mode==='quick'?' · Quick review':'')+' · '+(r.cursor+1)+' of '+r.plan.length+'</p>'+(r.plan.some(step=>step.kind==='explain')?'<details><summary>Saved earlier round</summary><p>Your existing draft and checks are kept. New rounds use guided practice before recall.</p>'+launch(section,'Start a new guided round','learn','text-link',true)+'</details>':'');
+ const top='<div class="lesson-header"><p class="sub">'+context+(r.mode==='quick'?' · Quick review':'')+' · '+(r.cursor+1)+' of '+r.plan.length+'</p>'+allSections+'</div>'+(r.plan.some(step=>step.kind==='explain')?'<details><summary>Saved earlier round</summary><p>Your existing draft and checks are kept. New rounds use guided practice before recall.</p>'+launch(section,'Start a new guided round','learn','text-link',true)+'</details>':'');
  const skip=cmd('Skip for now','skip','minor');
  if(result){
   const why=c.explanation&&c.explanation!==c.answer?'<p>'+esc(c.explanation)+'</p>':'';
   const gap=step.kind==='exercise'&&ex?.kind==='cloze'?clozeParts(ex.template):null;
-  return card(top+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':answerReference(c,gap,sources).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
+  return wrap(top+meter(r.cursor,r.plan.length)+'<div class="feedback-focus feedback" tabindex="-1" role="status">'+feedback(step,c,ex,result,draft)+'</div>'+(result.outcome==='skipped'?'':answerReference(c,gap,sources).replace('<summary>Read the source</summary>','<summary>Read the source</summary>'+why))+cmd('Continue','continue'));
  }
  let body='';
  if(step.kind==='read'){
   const topic=c.readingTitle||(/^DCF-\d+$/.test(item.id)&&c.revision===1?starterTopics[Number(item.id.slice(4))-1]:null)||section.title;
-  body=heading('Read the idea',esc(topic))+passage(c.answer,'example')+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub'):'')+sources(c)+button('Continue','data-read-next','primary');
+  body=heading('Read the idea',esc(topic))+passage(c.answer,'example','p','',(c.presentation?.answerAlternative||(c.courseSchema?null:undefined)))+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub',(c.presentation?.explanationAlternative||(c.courseSchema?null:undefined))):'')+sources(c)+button('Continue','data-read-next','primary');
  }
- else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question)+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
+ else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question,(c.presentation?.questionAlternative||(c.courseSchema?null:undefined)))+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
  else if(step.kind==='exercise'&&ex.kind==='sequence'){
   const order=draft.order||[], tiles=ex.steps.map((_,n)=>n).reverse().filter(n=>!order.includes(n));
-  body=promptHeading('Sequence practice',ex.question)+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
- }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question)+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
+  body=promptHeading('Sequence practice',ex.question,c.presentation?.practiceAlternative||(c.courseSchema?null:undefined))+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
+ }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question,c.presentation?.practiceAlternative||(c.courseSchema?null:undefined))+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
  else {
   const gap=step.kind==='exercise'?clozeParts(ex.template):null,points=selfCheckPoints(step,c,ex);
   if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+answerReference(c,gap,sources)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
   else {
    const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
    const written=!!draft.response||writtenSteps(lib,r).has(step.id);
-   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt);
+   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt,(step.kind==='exercise'?c.presentation?.practiceAlternative:null)||(c.courseSchema?null:undefined));
    if(written)body+='<label for="lesson-response">Your answer</label><textarea id="lesson-response">'+esc(draft.response||'')+'</textarea>'+cmd('Compare my answer','reveal','primary',!draft.response?.trim())+button('I answered aloud','data-spoken','minor');
    else body+='<p>Say your answer to yourself, then check it.</p>'+button('I answered · Compare','data-spoken','primary');
    body+=cmd('I don’t know yet','unknown','minor')+skip;
   }
  }
- return card(top+meter(r.cursor,r.plan.length)+body);
+ return wrap(top+meter(r.cursor,r.plan.length)+body);
 }
 
 function orderedOptions(options,seed){
@@ -217,14 +207,16 @@ const plainPassages = new Map([
  ['Protecting the recovery channel limits how far a single breach can spread.','Keeping your inbox safe helps stop one stolen account from putting others at risk.'],
  ['A shopping account password leaks. What helps keep the same leak from opening your email?','Someone learns your shopping password. What helps keep them out of your inbox?']
 ]);
-function passage(text,part,tag='p',cls=''){
- const translated=englishPassages.has(text),alt=translated?englishPassages.get(text):plainPassages.get(text);
+function passage(text,part,tag='p',cls='',alternative){
+ const translated=alternative!==null&&englishPassages.has(text),alt=alternative===null?null:alternative||(translated?englishPassages.get(text):plainPassages.get(text));
  const attrs=cls?' class="'+cls+'"':'';
  if(!alt)return '<'+tag+attrs+'>'+esc(text)+'</'+tag+'>';
  const id='passage-'+part, label=translated?'EN':'Simpler';
  return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span lang="'+(translated?'es':'en')+'">'+esc(text)+'</span><span lang="en" hidden>'+esc(alt)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+(translated?'English translation':'Plain English')+' for '+part+'"', 'passage-toggle')+'</div>';
 }
-function promptHeading(kicker,text){
+function promptHeading(kicker,text,alternative){
+ if(alternative===null)return heading(kicker,esc(text));
+ if(alternative)return '<div class="kicker">'+esc(kicker)+'</div>'+passage(text,'question','h1','',alternative);
  const split=text.indexOf(' ¿');
  const context=split>=0?text.slice(0,split):'';
  const question=split>=0?text.slice(split+1):text;

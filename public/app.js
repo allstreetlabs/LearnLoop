@@ -3,6 +3,10 @@ import {practiceFields,practiceLibrary,drillScreen,preferencesScreen,dataView} f
 import {canOpenOffline,signInScreen,signOutScreen} from './account.js';
 import {sessionCurrent,selfCheckPoints,extraFor} from './sections.js';
 import {sectionsView,studyView,progressView} from './section-screens.js';
+import {DEFAULT_SUBJECTS,validateCourse} from './course-schema.js';
+import {builderView,createEditor,collectEditor,newIdea} from './course-builder.js';
+import {currentCourseRound} from './library-navigation.js';
+import {sections} from './sections.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uuid = () => crypto.randomUUID();
@@ -56,10 +60,18 @@ let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
 let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={},lessonFocusAfterRender='';
 let shelfQuery='',favoritesOnly=false,shelfFocusAfterRender='';
+let subjectCatalog=DEFAULT_SUBJECTS,librarySubjectId='',libraryCourseId='',coursePositions={};
+let courseEditors={},courseEditor=null,builderList=true,builderPreview=null,builderPreviewIndex=0;
+const editorKey=editor=>editor.cacheKey||editor.definition.id+'@'+editor.definition.version;
+const localEditorFor=(id,version)=>courseEditors[id+'@'+version]||Object.values(courseEditors).find(e=>e.definition.id===id&&e.definition.version===version);
+function sameCourseDraft(a,b){try{return JSON.stringify(validateCourse(a,{draft:true,subjects:subjectCatalog}))===JSON.stringify(validateCourse(b,{draft:true,subjects:subjectCatalog}));}catch{return false;}}
+async function loadCourseEditors(){courseEditors=await read('courseEditors')||{};courseEditor=structuredClone(courseEditors[await read('activeCourseEditor')]||null);coursePositions=await read('coursePositions')||{};subjectCatalog=await read('subjectCatalog')||DEFAULT_SUBJECTS;}
+async function persistCourseEditor(){if(!courseEditor)return;courseEditors[editorKey(courseEditor)]=structuredClone(courseEditor);await save({courseEditors,activeCourseEditor:editorKey(courseEditor)});}
+async function keepCourseEditor(){if(!courseEditor)return;if(view==='course-builder'&&!builderList)collectEditor(courseEditor,app.querySelector('#course-builder-form'));await persistCourseEditor();}
 function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
 async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
 async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
-async function chooseLesson(id){lessonSessionId=id;await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);if(busy)lessonFocusAfterRender='main';}
+async function chooseLesson(id){await keepLessonDraft();lessonSessionId=id;const round=lib.lessonSessions.find(s=>s.id===id),course=sections(lib).find(c=>c.sections.some(s=>s.id===round?.sectionId));if(course){coursePositions[course.id]=id;await save({coursePositions});}await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);if(busy)lessonFocusAfterRender='main';}
 async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw new Error('Section start is pending sync. Reconnect to continue.');const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
 async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw new Error('This check is saved on this device, pending sync. Reconnect before continuing.');await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
@@ -68,6 +80,7 @@ function lockHosted(){
   accountGeneration++;
   shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';
   lessonSessionId='';lessonDraft={};lessonDraftKey='';setDraft={};
+  courseEditors={};courseEditor=null;builderPreview=null;libraryCourseId='';librarySubjectId='';coursePositions={};subjectCatalog=DEFAULT_SUBJECTS;
   hostedUnlocked=false;
   connected=false;authNeeded=true;lib=null;pending=[];practice=null;drill=null;formValue=null;paceDraft=null;backupText='';importDraft='';preview=null;view='today';
 }
@@ -114,7 +127,7 @@ async function activateProfile(input){
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
   practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='sections';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
-  await accept(result);await sync();await loadLessonDraft();render(true);
+  await accept(result);await sync();await loadLessonDraft();await loadCourseEditors();render(true);
 }
 function status(i) {
   if (pending.some(a => a.itemId === i.id)) return 'Pending sync';
@@ -139,6 +152,7 @@ async function accept(result) {
   if(result.library.ownerId!==ownerId){authNeeded=true;connected=false;if(authMode==='google')lockHosted();throw new Error('Another tab changed the account. Sign in again; the previous account’s pending work is kept separately.');}
   lib = result.library; connected = true; authNeeded = false;
   profile=result.profile||profile;ensureSets();
+  if(result.subjects){subjectCatalog=result.subjects;await save({subjectCatalog});}
   await save({ library: lib, profile });
 }
 async function refresh(renderAfter = true) {
@@ -149,7 +163,7 @@ async function refresh(renderAfter = true) {
   try { await accept(await request('/api/state')); await sync(); }
   catch(e) { connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
   await loadLessonDraft();
-  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`)) render();
+  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`)) render();
 }
 async function sync() {
   if (syncing || !connected) return;
@@ -194,13 +208,13 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
   return action;
 }
 function shell(content){
- const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences'];
+  const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences','course-builder'];
  const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
- const tabs=[['today','Study'],['sections','Sections'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
+ const tabs=[['today','Study'],['sections','Library'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
  const message=error?'<div role="alert" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
  const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
  const secondary=sectionViews.includes(view)&&view!=='sections';
- const back=secondary?'<button class="text-link back" data-nav="sections">‹ Sections</button>':'';
+ const back=secondary?'<button class="text-link back" data-library-home>‹ Library</button>':'';
  return '<header><span class="brand">LearnLoop</span><span class="study">Your learning</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main><nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>';
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
@@ -243,7 +257,7 @@ function library() {
 function detail() {
   const i=lib.items.find(i=>i.id===selected); if(!i){view='library';return library();}
   const c=current(i); const history=lib.events.filter(e=>e.itemId===i.id).slice(-12).reverse();
-  return `<button class="plain" data-nav="library">← Library</button><div class="row between"><p class="eyebrow">${esc(c.section)}</p><span class="pill">${esc(status(i))}</span></div><h1>${esc(c.prompt)}</h1>${flow(i.stage)}${conflicts(i).map(co=>`<div class="error-box"><h3>Two sessions changed this item</h3><p class="small">Preserved ${esc(co.attempted.type)}${co.attempted.rating?' · '+esc(co.attempted.rating):''} attempt at ${esc(date(co.at))}. It has not changed the schedule. The shared library is at version ${i.version}; this attempt started at ${esc(co.expectedVersion)}.</p><div class="actions"><button class="btn" data-resolve="${esc(co.id)}" data-resolution="keep">Keep shared schedule</button><button class="btn" data-resolve="${esc(co.id)}" data-resolution="relearn">Reset for relearning</button></div></div>`).join('')}<div class="card"><p class="eyebrow">Reference answer · reading only</p><p class="answer preserve">${esc(c.answer)}</p><p class="muted preserve">${esc(c.explanation)}</p><h3>Required ideas</h3><ul>${c.required_points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${sources(c)}</div><div class="actions"><button class="btn primary" data-practice="${esc(i.id)}" ${available(i)?'':'disabled'}>Continue ${esc(stageName[i.stage].toLowerCase())}</button><button class="btn" data-edit="${esc(i.id)}">Correct this item</button>${c.practice?`<button class="btn" data-drill="${esc(i.id)}">Try extra practice</button>`:''}${i.suspended?'<button class="btn" data-do="resume">Relearn after reviewing</button>':''}</div><p class="small muted section">Corrections preserve older revisions and attempts. This prototype treats every saved correction as a meaning change and restarts learning.</p><details><summary>History &amp; revisions</summary>${history.length?history.map(e=>`<div class="history">${esc(date(e.at))} · ${esc(historyDescription(e))}${e.rating?' · '+esc(e.rating):''}${typeof e.correct==='boolean'?' · '+(e.correct?'correct choice':'incorrect choice'):''} · revision ${esc(e.contentRevision)}</div>`).join(''):'<p class="small muted">No practice attempts yet.</p>'}${i.revisions.slice().reverse().map(r=>`<details><summary>Content revision ${r.revision}</summary><p class="small">${esc(r.changeReason)}</p><p class="small preserve">${esc(r.answer)}</p>${sources(r)}</details>`).join('')}</details>`;
+  return `<button class="plain" data-nav="library">← Library</button><div class="row between"><p class="eyebrow">${esc(c.section)}</p><span class="pill">${esc(status(i))}</span></div><h1>${esc(c.prompt)}</h1>${flow(i.stage)}${conflicts(i).map(co=>`<div class="error-box"><h3>Two sessions changed this item</h3><p class="small">Preserved ${esc(co.attempted.type)}${co.attempted.rating?' · '+esc(co.attempted.rating):''} attempt at ${esc(date(co.at))}. It has not changed the schedule. The shared library is at version ${i.version}; this attempt started at ${esc(co.expectedVersion)}.</p><div class="actions"><button class="btn" data-resolve="${esc(co.id)}" data-resolution="keep">Keep shared schedule</button><button class="btn" data-resolve="${esc(co.id)}" data-resolution="relearn">Reset for relearning</button></div></div>`).join('')}<div class="card"><p class="eyebrow">Reference answer · reading only</p><p class="answer preserve">${esc(c.answer)}</p><p class="muted preserve">${esc(c.explanation)}</p><h3>Required ideas</h3><ul>${c.required_points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${sources(c)}</div><div class="actions"><button class="btn primary" data-practice="${esc(i.id)}" ${available(i)?'':'disabled'}>Continue ${esc(stageName[i.stage].toLowerCase())}</button>${lib.sets.find(s=>s.id===i.setId)?.courseDefinition?`<button class="btn" data-builder-edit="${esc(i.setId)}">Edit this course</button>`:`<button class="btn" data-edit="${esc(i.id)}">Correct this item</button>`}${c.practice&&c.practice.kind!=='match'?`<button class="btn" data-drill="${esc(i.id)}">Try extra practice</button>`:''}${i.suspended?'<button class="btn" data-do="resume">Relearn after reviewing</button>':''}</div><p class="small muted section">Corrections preserve older revisions and attempts. This prototype treats every saved correction as a meaning change and restarts learning.</p><details><summary>History &amp; revisions</summary>${history.length?history.map(e=>`<div class="history">${esc(date(e.at))} · ${esc(historyDescription(e))}${e.rating?' · '+esc(e.rating):''}${typeof e.correct==='boolean'?' · '+(e.correct?'correct choice':'incorrect choice'):''} · revision ${esc(e.contentRevision)}</div>`).join(''):'<p class="small muted">No practice attempts yet.</p>'}${i.revisions.slice().reverse().map(r=>`<details><summary>Content revision ${r.revision}</summary><p class="small">${esc(r.changeReason)}</p><p class="small preserve">${esc(r.answer)}</p>${sources(r)}</details>`).join('')}</details>`;
 }
 function practiceScreen() {
   const p=practice, i=p.item, c=current(i);
@@ -273,7 +287,8 @@ function render(focus=false) {
   if(authMode==='google'&&!lib)content=signInScreen();
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
   else if(!lib) content='<article class="card"><div class="kicker">Your library</div><h1>LearnLoop</h1><button class="primary" data-do="open">Open local library</button></article>';
-  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  else if(view==='course-builder')content=builderView(lib,builderList?null:courseEditor,subjectCatalog,builderPreview,builderPreviewIndex,courseEditors);
+  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending,subjectId:librarySubjectId,courseId:libraryCourseId,subjects:subjectCatalog}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,{subjects:subjectCatalog,connected,pending}):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,subjectCatalog):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice&&current(i).practice.kind!=='match'),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
   if(foldOwner!==ownerId){foldState=new Map();foldOwner=ownerId;}
   else for(const el of app.querySelectorAll('details[data-fold]'))foldState.set(lastShellView+'|'+el.dataset.fold,el.open);
   lastShellView=view;
@@ -298,7 +313,7 @@ async function keepAttempt() { if(practice?.stage==='recall')await save({[`attem
 function finish() { summary={count:sessionCount,dueOnly};dueOnly=false;practice=null;view='summary';render(true); }
 async function next(exclude) { const p=pace(lib.settings);if(sessionCount>=p.sessionAttempts||sessionStarted&&now()-sessionStarted>p.sessionMinutes*60000)return finish();const i=queue(exclude).filter(i=>!dueOnly||i.stage==='recall')[0];if(i)await startItem(i);else finish(); }
 function download(name,obj) { const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
-async function navigate(nextView) { await keepAttempt();await keepLessonDraft();practice=null;drill=null;dueOnly=false;view=nextView;error='';preview=null;if(nextView==='add')formValue=await read('editor')||null;await loadLessonDraft();render(true); }
+async function navigate(nextView) { await keepAttempt();await keepLessonDraft();await keepCourseEditor();practice=null;drill=null;dueOnly=false;view=nextView;error='';preview=null;if(nextView==='add')formValue=await read('editor')||null;if(nextView==='sections'){libraryCourseId='';librarySubjectId='';}await loadLessonDraft();render(true); }
 function startDrill(item){
   if(pending.some(a=>a.itemId===item.id))throw new Error('Sync this item’s pending work before practising again.');
   drill={item:structuredClone(item),version:item.version,epoch:lib.epoch,response:'',order:current(item).practice.kind==='sequence'?shuffledOrder(current(item).practice.steps.length):[],hintUsed:false,outcome:null,message:''};
@@ -319,11 +334,60 @@ async function previewJson(file){
   const mode=fileMode,setId=document.querySelector('#import-set')?.value||undefined;
   const result=await request('/api/preview',{mode,file,setId});preview={mode,file,setId,...result};render();
 }
+async function openCourseEditor(editor){await keepCourseEditor();courseEditor=structuredClone(editor);if(!subjectCatalog.some(s=>s.id===courseEditor.definition.subjectId&&s.active!==false)){courseEditor.definition.subjectId='other';notify('The original subject is unavailable. This draft uses Other; choose a subject before publishing.');}builderList=false;builderPreview=null;builderPreviewIndex=0;view='course-builder';await persistCourseEditor();render(true);}
+async function importCourseDraft(raw){const definition=validateCourse(raw,{draft:true,subjects:subjectCatalog}),local=localEditorFor(definition.id,definition.version);if(local&&!sameCourseDraft(local.definition,definition))throw new Error('A different device draft exists for this course version. Use the saved draft or import a new version; your device draft is kept.');await openCourseEditor(local||{definition,draftVersion:lib.courseDrafts?.find(d=>d.id===definition.id)?.version||0,section:0,idea:0});}
+async function builderAction(action){
+ await keepCourseEditor();
+ if(action==='new'){await openCourseEditor(createEditor(librarySubjectId||'other'));return;}
+ if(action==='drafts'||action==='close'){builderList=true;builderPreview=null;view='course-builder';render(true);return;}
+ if(action==='import'){await importCourseDraft(JSON.parse(app.querySelector('#course-json').value));return;}
+ if(!courseEditor)throw new Error('Open a course draft first.');
+ const def=courseEditor.definition;
+ if(action==='save'){const result=await request('/api/courses/draft',{definition:def,expectedVersion:courseEditor.draftVersion,libraryEpoch:lib.epoch});courseEditor.draftVersion=result.draft.version;await accept(result);builderPreview=null;notify(result.message);}
+ else if(action==='section'){def.sections.push({id:uuid(),title:'',ideas:[newIdea()]});courseEditor.section=def.sections.length-1;courseEditor.idea=0;builderPreview=null;}
+ else if(action==='idea'){def.sections[courseEditor.section].ideas.push(newIdea());courseEditor.idea=def.sections[courseEditor.section].ideas.length-1;builderPreview=null;}
+ else if(action==='remove-idea'){
+  const group=def.sections[courseEditor.section],idea=group.ideas[courseEditor.idea],published=lib.sets.find(s=>s.id===def.id)?.courseDefinition;
+  if(group.ideas.length<2||published?.sections.some(s=>s.ideas.some(i=>i.id===idea.id)))throw new Error('Keep published ideas and at least one idea in each section.');
+  (courseEditor.undo||=[]).push({kind:'idea',sectionId:group.id,index:courseEditor.idea,value:structuredClone(idea)});group.ideas.splice(courseEditor.idea,1);courseEditor.idea=Math.min(courseEditor.idea,group.ideas.length-1);builderPreview=null;
+ }
+ else if(action==='remove-section'){
+  const group=def.sections[courseEditor.section],published=lib.sets.find(s=>s.id===def.id)?.courseDefinition,ids=new Set(published?.sections.flatMap(s=>s.ideas.map(i=>i.id))||[]);
+  if(def.sections.length<2||group.ideas.some(i=>ids.has(i.id)))throw new Error('Keep published sections and at least one section.');
+  (courseEditor.undo||=[]).push({kind:'section',index:courseEditor.section,value:structuredClone(group)});def.sections.splice(courseEditor.section,1);courseEditor.section=Math.min(courseEditor.section,def.sections.length-1);courseEditor.idea=0;builderPreview=null;
+ }
+ else if(action==='undo'){
+  const undo=courseEditor.undo?.pop();if(!undo)return;
+  if(undo.kind==='section'){def.sections.splice(undo.index,0,undo.value);courseEditor.section=undo.index;courseEditor.idea=0;}else{const index=def.sections.findIndex(s=>s.id===undo.sectionId);if(index<0)throw new Error('Restore the section before restoring this idea.');def.sections[index].ideas.splice(undo.index,0,undo.value);courseEditor.section=index;courseEditor.idea=undo.index;}builderPreview=null;
+ }
+ else if(action==='export'){download('learnloop-course-'+def.id+'.json',def);return;}
+ else if(action==='preview'){builderPreview=await request('/api/courses/preview',{definition:def});builderPreviewIndex=0;}
+ else if(action==='previous'||action==='next'){builderPreviewIndex=Math.max(0,builderPreviewIndex+(action==='next'?1:-1));}
+ else if(action==='publish'){
+  if(!builderPreview)throw new Error('Preview the current course before publishing.');
+  const result=await request('/api/courses/publish',{definition:def,previewHash:builderPreview.previewHash,libraryRevision:builderPreview.libraryRevision,libraryEpoch:builderPreview.libraryEpoch,confirmation:'PUBLISH'});
+  await accept(result);libraryCourseId=result.setId;librarySubjectId=def.subjectId;def.version++;builderPreview=null;await persistCourseEditor();view='sections';render(true);notify('Personal course published to your Library.');return;
+ }
+ await persistCourseEditor();render(true);
+}
 app.addEventListener('click',async event=>{
   const b=event.target.closest('button,a[data-nav],a[data-native-backup]');if(!b||b.disabled||busy)return;
   let ownsBusy=false;
   try {
     error='';
+    if(b.closest('[data-builder-preview]'))return;
+    if(b.dataset.builder){busy=true;ownsBusy=true;lessonFocusAfterRender='main';app.querySelectorAll('button').forEach(button=>button.disabled=true);await builderAction(b.dataset.builder);return;}
+    if(b.dataset.builderLocal||b.dataset.builderDraft){
+      await keepCourseEditor();const id=b.dataset.builderDraft,saved=lib.courseDrafts?.find(d=>d.id===id);let editor;
+      if(b.dataset.builderLocal)editor=courseEditors[b.dataset.builderLocal];
+      else if(saved){const local=localEditorFor(saved.id,saved.definition.version);if(local&&!sameCourseDraft(local.definition,saved.definition)){const key=saved.id+'@'+saved.definition.version+'@device-'+uuid();courseEditors[key]={...structuredClone(local),cacheKey:key,copyLabel:'Preserved device copy'};await save({courseEditors});}editor={definition:structuredClone(saved.definition),draftVersion:saved.version,section:0,idea:0};}
+      if(!editor)throw new Error('This draft is no longer available.');await openCourseEditor(editor);return;
+    }
+    if(b.dataset.builderEdit){const set=lib.sets.find(s=>s.id===b.dataset.builderEdit);if(!set?.courseDefinition)throw new Error('This course has no builder definition.');const definition=structuredClone(set.courseDefinition);definition.version++;await openCourseEditor(localEditorFor(set.id,definition.version)||{definition,draftVersion:lib.courseDrafts?.find(d=>d.id===set.id)?.version||0,section:0,idea:0});return;}
+    if(b.dataset.builderSection!==undefined||b.dataset.builderIdea!==undefined){await keepCourseEditor();if(b.dataset.builderSection!==undefined){courseEditor.section=Number(b.dataset.builderSection);courseEditor.idea=0;}else courseEditor.idea=Number(b.dataset.builderIdea);builderPreview=null;await persistCourseEditor();render(true);return;}
+    if(b.hasAttribute('data-library-home')||b.dataset.librarySubject||b.dataset.libraryCourse){await keepAttempt();await keepLessonDraft();await keepCourseEditor();libraryCourseId=b.dataset.libraryCourse||'';librarySubjectId=b.dataset.librarySubject||'';shelfQuery='';favoritesOnly=false;view='sections';render(true);if(b.classList.contains('all-sections'))app.querySelector('[data-lesson-resume="'+CSS.escape(lessonSessionId)+'"]')?.focus();return;}
+    if(b.dataset.courseResume){await keepLessonDraft();const course=sections(lib).find(c=>c.id===b.dataset.courseResume);if(!course?.sections.length)throw new Error('Add material before starting this course.');busy=true;ownsBusy=true;const round=currentCourseRound(lib,course.id,coursePositions[course.id]);if(round)await chooseLesson(round.id);else await beginLesson(course.sections[0].id,'learn',false);return;}
+    if(b.hasAttribute('data-suggest-subject')){const result=await request('/api/subjects/suggest',{label:app.querySelector('#subject-suggestion').value});await accept(result);notify(result.message);return;}
     if(b.hasAttribute('data-native-backup')){event.preventDefault();pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work or save device recovery first.');window.location.assign(b.href);await save({exportInitiatedAt:new Date().toISOString()});return;}
     if(b.dataset.passage){
       const [original,alternate]=document.getElementById(b.dataset.passage).children;
@@ -374,7 +438,7 @@ app.addEventListener('click',async event=>{
     if(b.dataset.resolve){busy=true;ownsBusy=true;await act('resolve',{conflictId:b.dataset.resolve,resolution:b.dataset.resolution},lib.items.find(i=>i.id===selected));render();return;}
     switch(b.dataset.do){
       case 'clear-course-search':shelfQuery='';render();app.querySelector('#course-search')?.focus();break;
-      case 'reset-course-shelf':shelfQuery='';favoritesOnly=false;render();app.querySelector('#course-search')?.focus();break;
+      case 'reset-course-shelf':shelfQuery='';favoritesOnly=false;libraryCourseId='';librarySubjectId='';render();app.querySelector('#course-search')?.focus();break;
       case 'google-login':await rawSave({nextOfflineConsent:!!document.querySelector('#offline-consent')?.checked});window.location.assign('/auth/google/start');break;
       case 'signout':await keepAttempt();pending=await read('pending')||[];view='signout';render(true);break;
       case 'confirm-signout':pending=await read('pending')||[];if(pending.length)throw new Error('Sync pending work before clearing this device.');busy=true;ownsBusy=true;await request('/api/logout',{});accountChannel?.postMessage('signed-out');lockHosted();await new Promise((resolve,reject)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=resolve;t.onerror=()=>reject(t.error);}).catch(()=>{});window.location.replace('/');break;
@@ -416,6 +480,7 @@ app.addEventListener('click',async event=>{
 });
 app.addEventListener('input',async e=>{
   try{
+    if(e.target.closest('#course-builder-form')){if(['practiceKind','choiceEnabled'].includes(e.target.name))return;collectEditor(courseEditor,app.querySelector('#course-builder-form'));builderPreview=null;app.querySelector('[data-builder="publish"]')?.setAttribute('disabled','');await persistCourseEditor();return;}
     if(e.target.id==='course-search'){shelfQuery=e.target.value;render();}
     else if(e.target.id==='lesson-response'){lessonDraft.response=e.target.value;const compare=app.querySelector('[data-lesson-command=reveal]');if(compare)compare.disabled=!lessonDraft.response.trim();await keepLessonDraft();}
     else if(e.target.closest('#set-form')){setDraft=Object.fromEntries(new FormData(e.target.form));await save({setDraft});}
@@ -428,6 +493,8 @@ app.addEventListener('input',async e=>{
 });
 app.addEventListener('change',async e=>{
   try{
+    if(e.target.id==='course-file'){const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw new Error('Choose a course JSON file smaller than 1 MB.');await importCourseDraft(JSON.parse(await file.text()));return;}
+    if(e.target.closest('#course-builder-form')){collectEditor(courseEditor,app.querySelector('#course-builder-form'));builderPreview=null;await persistCourseEditor();if(['choiceEnabled','practiceKind'].includes(e.target.name)){const name=e.target.name;render();app.querySelector('[name="'+name+'"]')?.focus();}return;}
     if(e.target.name==='lesson-choice'){lessonDraft.optionId=e.target.value;await keepLessonDraft();app.querySelector('[data-lesson-command=check]').disabled=false;}
     if(e.target.dataset.lessonMatch!==undefined){lessonDraft.matches||=[];lessonDraft.matches[Number(e.target.dataset.lessonMatch)]=e.target.value===''?null:Number(e.target.value);await keepLessonDraft();const fields=[...app.querySelectorAll('[data-lesson-match]')];app.querySelector('[data-lesson-command=check]').disabled=fields.some(f=>f.value==='');}
     if(e.target.id==='lesson-aloud'){lessonDraft.method=e.target.checked?'aloud':'typed';await keepLessonDraft();}
@@ -498,6 +565,6 @@ try{
   profile=await read('profile')||{id:ownerId,name:ownerId==='local-owner'?'My personal library':'Saved local profile'};
   activeSetId=await read('selectedSet')||'';ensureSets();
   storagePersistent=await navigator.storage?.persisted?.()||false;
-  render();await refresh(true);
+  await loadCourseEditors();render();await refresh(true);
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>notify('Offline shell unavailable. Online learning still works.'));
 }catch(e){if(!e.accountLocked)error='Device storage could not open. Allow browser site storage to save learning safely.';render();}
