@@ -1,5 +1,8 @@
 # MVP backlog and release boundaries
 
+## Lesson progress restored; Design Review fine-tuning requested — December 3
+
+Sam requested preserving the progress bar and handing the closest-to-live mockup to Design Review. Fresh public renderer/CSS match deployed df475976. The [current preview and handoff](design/library-organization-2026-12-03/README.md) restore the native slim green session meter under the card header, advance it only on Continue, and retain it through checked feedback. Cursor position, course coverage and unaided recall remain distinct. Synthetic checks pass; actual phone/pixel/focus review is still needed. The live feedback branch currently omits its meter, so retaining it there is a deliberate requested mockup difference. This handoff authorizes design fine-tuning only, with a pinned revision returned to Sam; no app/data/schema/deployment changes.
 ## Course navigation mockup refined — December 3
 
 Sam endorsed the overall Library → Subjects → Courses → Sections direction and requested preserving the existing full lesson card. The [revised navigation packet](design/library-organization-2026-12-03/README.md) keeps course action buttons side by side, All sections at the lesson card's top right, breadcrumb links below the card, and Study / Library / Progress unchanged. Synthetic interaction/structure checks pass; phone pixels and final design disposition remain review work. This remains a mockup; no app, learner-data or deployment changes are authorized or made by this refinement. Live application is still df475976.

@@ -55,6 +55,10 @@
     #ll-course-preview .ll-lesson-card { background:var(--ll-white); border:1px solid var(--ll-line); border-radius:24px; padding:32px 36px; max-width:680px; margin:0 auto; }
     #ll-course-preview .ll-lesson-top { display:flex; align-items:start; justify-content:space-between; gap:12px; margin-bottom:16px; }
     #ll-course-preview .ll-lesson-top .ll-meta { margin:10px 0 0; }
+    #ll-course-preview .ll-lesson-progress { display:block; appearance:none; width:100%; height:5px; border:0; background:#dfe6d8; color:#36704c; border-radius:5px; margin:10px 0 18px; }
+    #ll-course-preview .ll-lesson-progress::-webkit-progress-bar { background:#dfe6d8; border-radius:5px; }
+    #ll-course-preview .ll-lesson-progress::-webkit-progress-value { background:#36704c; border-radius:5px; }
+    #ll-course-preview .ll-lesson-progress::-moz-progress-bar { background:#36704c; border-radius:5px; }
     #ll-course-preview .ll-all-sections { flex:none; font-size:13px; white-space:nowrap; min-height:44px; padding:8px 0 8px 10px; border:0; background:none; text-decoration:underline; text-underline-offset:4px; }
     #ll-course-preview .ll-lesson-card h1 { margin:10px 0 24px; font-size:42px; }
     #ll-course-preview .ll-match { margin:0 0 20px; }
@@ -123,7 +127,7 @@
         }else{
           content=`<p class="ll-eyebrow"><strong>Read & understand</strong></p><h1>${esc(s)}</h1><p class="ll-reading">The existing reading and practice cards stay here.</p><p class="ll-meta">${state.lessonEntry} · Section ${state.section+1}</p><button class="ll-button ll-primary ll-continue" data-course="${c.id}">Continue</button>`;
         }
-        html=`<article class="ll-lesson-card"><div class="ll-lesson-top"><p class="ll-meta">${esc(c.title)} / ${esc(s)} · ${state.step+1} of 12</p><button class="ll-all-sections" data-course="${c.id}">All sections</button></div>${content}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
+        html=`<article class="ll-lesson-card"><div class="ll-lesson-top"><p class="ll-meta">${esc(c.title)} / ${esc(s)} · ${state.step+1} of 12</p><button class="ll-all-sections" data-course="${c.id}">All sections</button></div><progress class="ll-lesson-progress" aria-label="Section activity progress" aria-valuetext="${state.step} of 12 activities advanced" value="${state.step}" max="12">${state.step} of 12</progress>${content}</article><div class="ll-lesson-footer">${crumbs(c)}</div>`;
       }else if(state.page==='tool'){
         html=`<div class="ll-breadcrumb"><button data-nav="library">‹ Library</button></div><p class="ll-eyebrow">Library tools</p><h1>${esc(state.tool||'Library tools')}</h1><p>The existing ${esc((state.tool||'library').toLowerCase())} workflow remains accessible here.</p><p class="ll-meta ll-muted">Navigation preview only.</p>`;
       }
