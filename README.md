@@ -1,6 +1,10 @@
 # LearnLoop
 
-## Development build: clean guided learning
+## Complete clean/B1 pilot candidate
+
+Source **df4759762c8044dd978a0545106fc603003e23c7** passed independent Design Review at 6070fb57722334056c8b98d50a00da050b332595, including CF-01 and the expanded Colombian conversational B1 course.75 tests/23 syntax checks passed locally; the complete catalog preview has76items in23sections across data centers, cybersecurity and B1 Spanish. [Release preparation and actual live status](docs/operations/clean-b1-release-2026-12-03.md). Sam authorized this complete release; it is **not yet deployed**. Existing hosted learner libraries/progress remain untouched. Root terminal preflight and attended release/recovery/live acceptance are pending.
+
+## Earlier clean-format build
 
 Approved clean-format source: 97c7cc6a2973ebc0acc0dfeb97ee3c0387020345. The light phone-first app keeps Study / Sections / Progress at the bottom, introduces ideas through reading and guided checks, and uses occasional late writing with spoken recall. [Runnable three-course review and compatibility handoff](docs/reviews/clean-format-implementation-2026-12-02.md). 69 tests and 20 syntax checks passed; [independent core-journey recheck passed](https://github.com/allstreetlabs/LearnLoop/blob/848c1b5fcc0139eafe44635e9b12f69382f3a63e/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/clean-format-recheck.md) with one P3 fill-in feedback proposal open for Sam. The runtime remains the reviewed source. Local implementation only; deployment remains Sam's separate decision.
 
