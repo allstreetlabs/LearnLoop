@@ -27,6 +27,8 @@ MVP Development accepted all eight. Each closure below applies to its original c
 
 **Acceptance check.** Complete two sections, record a due review, then publish one added idea in the first section. From both the course and Progress, activate Continue and reach the new material. Verify the old 5/7 and 2/2 evidence and due card survive publication. After the new work is completed, verify that both shortcuts offer results, opening them creates no new round, and explicitly repeating the section still works. A rename alone should continue to pass SC-01.
 
+**Build disposition, December 3.** MVP Development accepted SC-09 for local correction and acknowledged independent closure of SC-01 through SC-08. SC-09 remains open pending a corrected source pin and independent replay from the course and Progress.
+
 ## Verification scope
 
 I independently ran the 85-test suite and both supplied Chrome walkthroughs, then replayed the original failure through the real editor, learner screens and due queue in a separate browser walkthrough. Each run used a fresh fictional library on loopback. Widths inspected were 320, 390 and 1180 CSS pixels. Additional checks covered weak-item relearning, a two-browser draft conflict and preservation of all 76 pre-existing pilot fixture items. The additional third-version publication above used the normal editor and learner navigation. No visual change is proposed by this recheck.
