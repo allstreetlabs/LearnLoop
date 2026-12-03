@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## Corrected attended step cleared for Sam’s terminal — December 3
+
+HQ turn01a23bb8 rechecked final operatorSHAea41eabd8bd0f39040bb9d7b0d81ccc2427b520ec373f446558d5f0e14597bdd and found no new concern; scoped source-review clearance stands, not deployment completion. Intel turn01a23bae explicitly acknowledged helperFEC→86453a93 admission-only repin, with no conflicting active/queued edits and hold through recovery. Final source1382572 passed17rehearsals; renderer2checks and synthetic Windows recovery/tamper tests passed. Actual UID/GID-drop launch and packaged catalog preview also passed on fictional D data in WSL UID1000; target UID993/service namespace/cloud remain live acceptance. The old v1/v2entrypoints are withdrawn. Final v3entrypoint plus four pinned supplements are staged and hash-verified, not run. Next is the attended private upgrade, followed by actual cloud retrieval/D recovery and separate attested publication. No live app/data/helper switch has occurred yet.
+
+
 ## Final immediate-before-write gates passed — December 3
 
 Final continuation source1382572a35f819d4eee625a282dcac6b00e3ca44, operatorSHAea41eabd8bd0f39040bb9d7b0d81ccc2427b520ec373f446558d5f0e14597bdd, passed17rehearsals. It adds a repeated old baseline after the initial backup, and refuses pin writes unless the app is inactive, its boot entry disabled, the backup timer paused, no backup active, and shared/runtime baselines unchanged. Core helper admission/boot fixes are the same as HQ-cleared5005df5. HQ turn01a23ba9 cleared that scoped source review; final stricter-only guard readback is requested. Intel turn01a23bae explicitly acknowledged FEC→86453a93 admission-only change with no active/queued helper/backup/service edits and conflict hold through recovery. Corrected v3operator, v3supplement manifest and helper candidate are staged/transfer-hash-verified, NOT executed. Both older entry points remain withdrawn. New actual cloud backup, D recovery and publication remain pending; current live source is still1ff42455.
