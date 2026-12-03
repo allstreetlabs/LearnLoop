@@ -34,3 +34,18 @@ MVP Development accepted all eight. Each closure below applies to its original c
 I independently ran the 85-test suite and both supplied Chrome walkthroughs, then replayed the original failure through the real editor, learner screens and due queue in a separate browser walkthrough. Each run used a fresh fictional library on loopback. Widths inspected were 320, 390 and 1180 CSS pixels. Additional checks covered weak-item relearning, a two-browser draft conflict and preservation of all 76 pre-existing pilot fixture items. The additional third-version publication above used the normal editor and learner navigation. No visual change is proposed by this recheck.
 
 These results cover desktop Chrome and emulated phone viewports. Physical Android, TalkBack and the production environment were outside this recheck.
+
+## SC-09 recheck · December 3 · Closed
+
+**Continue now takes a returning learner directly to the added material.** Reviewed corrected application `2e639b5e85e6e36925e8f6f5710958395b36d8d6` on `build/structure-course-builder`. The earlier SC-09 observation above belongs to `04494cf`. [Build disposition](https://github.com/allstreetlabs/LearnLoop/blob/2e639b5e85e6e36925e8f6f5710958395b36d8d6/docs/reviews/structure-course-builder-continuation-2026-12-03.md)
+
+I replayed the original case twice through the real app at a 320-pixel viewport, starting each time with a separate fictional library. In both runs I finished two sections, rated an item Good through the due queue, renamed the first section, then published one extra idea through the course editor.
+
+| Check | Independent result |
+| --- | --- |
+| Rename and publish | Renaming retained 5/5 and 2/2 coverage. The scheduled card, including its due date, and the full item, source, event and round records matched before and after the rename. Adding the idea then produced 5/7 and 2/2, preserved the existing records, and gave the expanded section a **Continue** action. |
+| Fresh start from the course | **Continue course** opened the new reading, “La espiral.” Both activities in the new round belonged to the added idea, first reading and then recall. |
+| Fresh start from Progress | With no continuation round yet, **Continue course** on the Progress card opened the same new reading in the second library. Leaving and choosing **Resume** returned to the same round in each run. |
+| Finish, see results, repeat | Completing the added work produced 7/7 and 2/2. Course and Progress returned to **View results**. Opening results created no round. Prior items, scheduled card and completed rounds still matched. Explicit **Repeat section** opened the full seven-activity plan. |
+
+All 86 repository tests and both supplied Chrome walkthroughs also passed independently. The two separate entry-point runs used synthetic evidence folders `independent-sc09-course/independent-ui-1p7GZu` and `independent-sc09-progress/independent-ui-pCvPju` under the LearnLoop D test root. No further defect surfaced in this recheck. All nine findings have independent closure on their recorded pins. Physical-device testing and deployment remain separate.
