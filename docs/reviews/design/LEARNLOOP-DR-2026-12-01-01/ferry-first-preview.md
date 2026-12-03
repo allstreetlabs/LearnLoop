@@ -20,3 +20,9 @@ Sam found that the imported lessons asked for a written explanation immediately 
 
 The independent check inspected every full section plan and all 52 one-idea relearning plans. Browser walkthroughs verified the Spanish and cybersecurity introductions through their first written task, plus the data-center choice and ordering screens. In Spanish lodging, three readings, three choices and a sentence arrangement precede the first fill-in. Previously saved rounds with the early written prompts remain in history. A fresh guided round offers the revised order. This correction is available in the local design preview.
 
+## Occasional typing and passage-level help
+
+Sam requested roughly 10–20% typing and a reversible English switch for the Spanish text above the answer options. All 15 current full sections now offer one written question each, for 15 of 123 questions (12.2%). The denominator excludes readings and feedback. Spanish uses a short fill-in after guided practice. Other final recall prompts can be answered aloud before comparing with the reference. Existing typed drafts can still be resumed.
+
+Each Spanish reading example and explanation has its own EN control. When a choice presents a situation followed by a question, each can be flipped independently. Single prompts have a single switch. Options and tiles stay in Spanish. Selected technical passages use the same interaction for a plain-English explanation. Checks inspected the rendered activities for all 15 sections and exercised the toggles, keyboard operation, unchanged options and spoken self-check in an isolated local browser profile.
+
