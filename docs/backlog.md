@@ -1,5 +1,8 @@
 # MVP backlog and release boundaries
 
+## Initial public catalog audiences — December 3
+
+Sam clarified Language for personal/friend use and Industry for a LinkedIn audience, refined over time. Recommend a small free catalog and versioned course-authoring foundation first, preserving progress across course updates. Stable course links/content portability prepare a later Talent Portal add-on; useful advanced paid courses or modest subscription remain later, with no payments/publication/access change made by this direction. See [the authoring/access proposal](product/course-authoring-and-public-access.md). Navigation is still awaiting next-version selection.
 ## Course-authoring and public-access direction assessed — December 3
 
 Sam proposed Language, reusable course creation, agent-friendly content updates and wider Google access. [Current capabilities and proposed foundation](product/course-authoring-and-public-access.md) distinguish existing DB-backed personal imports from code-bundled guided choices/helpers. Recommend a shared versioned course schema plus editor/import/API before arbitrary rich content-only updates; no new database is needed. Running df475976 source hashes and invitation enforcement were checked read-only. Public Google signup needs isolated first-login provisioning and catalog enrollment; provider settings alone do not open this app. Language is the recommended next mockup label. This remains planning: next-version design adoption, public access and deployment have not occurred; no app/schema/learner/provider changes. AI drafting/Markdown/sharing/ratings/marketplace are phased later proposals.

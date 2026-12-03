@@ -1,5 +1,10 @@
 # Reusable course authoring and public Google access — proposal
 
+## Sam's audience and catalog direction
+
+Sam clarified that he wants language courses to use personally and share with friends, plus practical industry courses to publish for a LinkedIn audience. Courses should be refined over time. He sees a possible Talent Portal add-on, followed later by advanced technical courses with a modest fee/subscription if they provide real value. Record this as product direction, not authority to open registration, publish courses externally, integrate another application's private data or charge users now.
+
+Recommended first increment is a small free catalog spanning Language and Industry, using the existing B1 Spanish and data-center-flow material as foundations after content review. Use the common course format/builder so later course additions and ordinary revisions are content operations, with stable links and explicit course versions; preserve learner histories and make substantive content-update adoption clear. Course source/review quality and client usability need separate acceptance. Public course links/enrollment and personal progress remain separate from private authoring drafts. Stable course IDs, portable content and clear access boundaries prepare a later Talent Portal link/integration without assuming its infrastructure, sharing accounts or coupling releases. Monetization, gated advanced courses, community marketplace/ratings and external AI connectors remain later backlog items, guided by actual repeat use and learning value.
 December 3, 2026. Sam proposed singular Language, broader Google access, a modular custom course builder, agent-friendly content updates and later community sharing. This records planning direction and current implementation findings; it does not select or implement the next application release or open registration. Sam's request to review the refined navigation before implementation still applies.
 
 ## Current implementation, verified
