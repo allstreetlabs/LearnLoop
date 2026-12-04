@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Spanish draft review disposition — December 4
+
+Independent reportc4746167 recommends revision of812cbbb. [Build disposition and acceptance checks](../content/spanish-foundations/review-disposition.md) agree SF-01–05 as corrections before publication; SF-06–07 propose one small early-recall/conversational trial before scaling. All remain open/unimplemented, with Sam's individual selection unrecorded. No corrected-preview, proficiency or publication claim. Preserve current IDs, saved rounds and due history through any future content reorganization; keep 10–20% writing and spoken option.
+
 ## Spanish foundations — local first batch, December 4
 
 Authored/tested: [A1/A2 development drafts](../content/spanish-foundations/README.md), six sections/90 entries each, native source-linked course documents and readable entry review. Proposed four-part80-section outlines remain incomplete. Next: independent language/progression review, Sam's short local trial, adjust section length/distractors, then extend Part1 in stable-ID batches. Live publication is separate; no deployment/public access change. A2 assumes A1 knowledge beyond the A1 draft. Audio/listening, free conversation and broad proficiency assessment are gaps, not checked features.

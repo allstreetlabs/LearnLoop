@@ -1,5 +1,7 @@
 # Spanish foundations — local content review
 
+**Independent review returned — December 4:** revise before scaling/publication. [Seven findings and build-lane disposition](review-disposition.md): SF-01–05 are recommended corrections; SF-06–07 are bounded instructional trials for Sam's selection. No fixes or independent closures are claimed. The local preview still contains the reviewed 812cbbb drafts and their known issues.
+
 Sam authorized A1/A2 course creation on December 4 after the structural release, and suggested parts and grouped words/forms. This packet contains original local drafts, not a completed CEFR course or live catalog update. No app, schema, scheduling, provider or hosting change is included.
 
 ## Authored versus proposed

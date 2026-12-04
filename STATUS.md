@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Spanish independent review received; corrections recommended — December 4
+
+Independent reportc4746167 on content812cbbb recommends revision before scaling/publication. [Per-ID build disposition](content/spanish-foundations/review-disposition.md): agree SF-01–05 (ambiguous tan/como cues, generic gap EN, repeated reading/visible English, source mappings, English agreement/casing); support SF-06–07 as bounded early-recall/conversational trials, not globally adopted policies. No individual selection by Sam, fixes or independent closure claimed. Exact reviewed content and local preview are preserved; this is documentation-only triage. No tests rerun or live/app/data changes. Prior “review pending” statements are superseded by this receipt; existing test passes do not clear content defects.
+
 ## A1/A2 first content batch ready for local review — December 4
 
 Sam requested A1/A2 creation and suggested parts/grouped forms. [Original content packet](content/spanish-foundations/README.md): 90 entries/6 sections per level, only the first batch of Part1. Four parts/80 sections/~1,600 entries per level is an adjustable outline, not authored content or a CEFR requirement. English support, model contexts, choices, ordering, matching, gaps and late recall use the deployed course format. No app/schema/scheduler changes or live content import.

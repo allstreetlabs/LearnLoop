@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Spanish first-batch independent findings — December 4
+
+Reviewed content812cbbbc8fd0173945084baefe7e4304c13faa5a remains frozen. Independent reportc47461674d31f371f153f0bd545abdb46c7d6c83 received; [owning-lane per-ID disposition](../content/spanish-foundations/review-disposition.md) agrees with SF-01–05 corrections and supports SF-06–07 as bounded trials before scaling. No individual selection, implementation or independent closure is claimed. Return pinned docs response to Design Review; Sam owns selection/publication. Existing18525 preview is the known-defective reviewed draft. No app/content payload/test/live/provider/learner changes in this receipt. Source readback and official Grammar/Functions checks confirm the cue/helper/source issues; no test rerun is warranted for docs alone.
+
 ## A1/A2 course drafts — December 4 local review
 
 New user authority is local course creation after structure. [Packet/readable entries/research/replay](../content/spanish-foundations/README.md), branch build/structure-course-builder, active worktree D:/Codex/LearnLoop/work/structure-20261203. Actual content: first6of20Part1 sections/90 entries per level. Remaining Part1 and Parts2–4 are roadmap only. No app/server/schema/scheduler edits; common learnloop.course/1 JSON imports through the existing editor without a code release. Keep course/section/idea IDs and versions stable across updates; append fixed authoring slots instead of repurposing IDs. Human grammar/dialect/distractor/progression review remains necessary. No current efficacy or full-level claim.
