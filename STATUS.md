@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Structural deployment authorized; preparation in progress — December 3
+
+Sam explicitly approved release of the independently reviewed structural changes/course builder, preserving existing courses/progress and using backup/rollback. Preparing exact application2e639b5 package and new compatible unit/adapter/helper admission pins; no live mutation yet. Fresh pinned-key SSH confirms current DF, unitacc85cc9, adapter85cab9f0, dropinc8af35d0/Caddy703d67e4, appactive/enabled, successful inactive backup and active timer. Sudo requires Sam's terminal password. Intel and HQ report no active/queued conflicting writes; Intel holds conflicts pending exact-hash coordination. HQ search returned no approved LearnLoop records; preserve known ThinkTank lineage rather than creating duplicates. Exact shared-helper root hash remains an attended preflight gate. No course reimport or public-access change is planned.
+
 ## Independent structural/course-builder recheck complete — December 3
 
 All SC-01–09 findings have independent closure on their recorded pins. Final reviewed application: **2e639b5e85e6e36925e8f6f5710958395b36d8d6**; [independent SC-09 closure, report1075eb44](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed). Design Review independently passed86tests and both supplied Chrome walkthroughs, plus two separate normal-entry phone-width runs using course and Progress as the first Continue after an addition. Prior due Good/card, items, sources, events, rounds and5/7+2/2 evidence survived; new-only learning completed to7/7+2/2, results created no round and full Repeat remained explicit. SC-01–08 closures remain on04494cf.
