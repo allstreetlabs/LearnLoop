@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## Smaller A1 First conversations built locally — December 4
+
+Sam selected **Spanish A1 — Part 1: First conversations**. [Content/review/replay packet](content/spanish-first-conversations/README.md): six sections, 30 phrase targets plus six short exchanges; 19 activities each, first unaided recall14/19, default writing12/78 (15.4%) with spoken option. Contextual choices, scoped hidden English, meaningful masked gap helpers, explicit checked source mappings and natural-alternative rubrics address the relevant prior review principles. New course identity preserves the earlier90-entry A1/A2 drafts; their original findings are not silently closed. Native course content only; no app/schema/scheduler change.
+
+Three targeted tests pass across114 planner/domain screens, real SQLite/HTTP import, idempotence and preservation of the earlier drafts including genuine scheduled Good/card/events/saved round. Actual Chrome editor/learner verification passes117activities (six sections plus skipped-item relearning), EN gaps, wrong choice, editable order, saved typed draft/feedback after reload,320/390/1180 shelf widths and zero page errors. Generator/five syntax checks pass. Fresh fictional D preview http://127.0.0.1:18526 is open on this course's section list;112items/four fixture courses. Exact tested source is sent for independent Design Review; no independent pass yet. Beginner pace/delayed recall remain unmeasured. Live source2e639b5/catalog/access/learner data remain unchanged; no terminal input needed.
+
 ## Spanish independent review received; corrections recommended — December 4
 
 Independent reportc4746167 on content812cbbb recommends revision before scaling/publication. [Per-ID build disposition](content/spanish-foundations/review-disposition.md): agree SF-01–05 (ambiguous tan/como cues, generic gap EN, repeated reading/visible English, source mappings, English agreement/casing); support SF-06–07 as bounded early-recall/conversational trials, not globally adopted policies. No individual selection by Sam, fixes or independent closure claimed. Exact reviewed content and local preview are preserved; this is documentation-only triage. No tests rerun or live/app/data changes. Prior “review pending” statements are superseded by this receipt; existing test passes do not clear content defects.

@@ -1,5 +1,7 @@
 # LearnLoop build lane
 
+December4 smaller-course selection: Sam explicitly approved building Spanish A1 Part1: First conversations, six short sections with roughly5–8targets each, early unaided answers, short mixed exchanges and10–20%typing. Implement as a separate native content course, retaining the reviewed90-entry drafts and their findings. Local testing and established independent Design Review handoff apply; this does not authorize live course publication or broader provider/deployment changes. Canonical packet: content/spanish-first-conversations/README.md.
+
 December4 content authority: Sam requested original A1/A2 Spanish courses after structure, with Memrise organization and official progression as research inputs, and suggested parts/grouped forms. Local authoring/testing/review is in scope. Current packet content/spanish-foundations contains only the first six sections/90 entries of Part1 per level; full four-part roadmaps are proposed, not completed courses. Preserve stable IDs and learner state, use supported course preview/import rather than direct SQL, and keep live content publication separate. No public Google/signup/marketing/provider/hosting change or autonomous content pipeline is authorized by this content request.
 
 Product authority: Sam. Personal learning comes first. Repo: https://github.com/allstreetlabs/LearnLoop.
