@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## A1 First conversations independently cleared for learner trial — December 4
+
+[Independent reportc3a60e50](https://github.com/allstreetlabs/LearnLoop/blob/c3a60e50af9856df54a7c8fa31a2fffe33cecdfe/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/first-conversations-review.md#correction-recheck--december-4-2026) closes FC-01–03 on exact content02caf6ebf29cdf463450720cbf59860ad976e6b9. Design Review independently passed117+76+38activities, the last after real editor v1→v2 update, plus generator/five focused tests. Preview0new/4changed/32unchanged, preserved checked greeting/round/events and unaffected schedules; water/coffee, bien/mal and repeat-owned wrong-order cases passed with no page errors. [Packet/current readiness](content/spanish-first-conversations/README.md). This docs-only receipt supersedes pending recheck statements below; source payload is unchanged. No owning tests repeated.
+
+Ready for an actual learner trial of six-section Part1, not a complete-A1 or effectiveness claim. Try a section and next-day uncued exchange; beginner pace/listening/delayed retention remain unmeasured. Corrected loopback preview18527 remains the attended PC path (restart helper if stopped), earlier libraries preserved. Sam's live publication decision remains separate; no live import/provider/deploy or learner action.
+
 ## A1 FC-01–03 corrected locally; independent recheck requested — December 4
 
 Independent report62ab72f on1cb4ec2 supports the six-section learner trial but found three P2 content mismatches. All accepted/corrected: water cue/reference/rubric align; default Spanish gap states feeling/exact-model context and belongs to well; repetition ordering belongs to repeat with its exact earlier model/feedback. [Per-ID disposition and safe update](content/spanish-first-conversations/review-corrections.md). Same six sections/36targets/19activities, first recall14 and15.4%writing. No runtime/schema/scheduler changes.

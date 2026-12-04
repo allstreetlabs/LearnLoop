@@ -1,5 +1,13 @@
 # FC-01–03: owning-lane corrections — December 4, 2026
 
+## Independent closure receipt
+
+[Independent recheckc3a60e50af9856df54a7c8fa31a2fffe33cecdfe](https://github.com/allstreetlabs/LearnLoop/blob/c3a60e50af9856df54a7c8fa31a2fffe33cecdfe/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/first-conversations-review.md#correction-recheck--december-4-2026) closes **FC-01, FC-02 and FC-03** on exact corrected course02caf6ebf29cdf463450720cbf59860ad976e6b9. The earlier pending language below is preserved history and superseded by this receipt. The recommendation is ready for learner trial, not live publication approval.
+
+Design Review independently passed the fresh117activity run,76activity positive/different-answer cases at320px and38activity replay after an actual editor v1→v2 update, all without page errors; generator and five focused tests passed. The original-course fixture matched the original review file byte for byte. Editor preview reported zero new/four changed/32unchanged; checked greeting, saved round/events and unaffected schedules survived. In the upgraded library a wrong order belonged to help-repeat revision2 with the correct reference. Water/coffee and bien/mal Compare/retained references passed. This receipt changes documentation only; no tests rerun by the owning lane or content changes after the reviewed pin.
+
+Next is a real learner pacing/next-day recall trial using the existing corrected local preview. Listening, spontaneous interaction, human beginner completion time and delayed retention remain unmeasured. Previous SF findings remain on their original held payloads. Sam retains live publication authority; no hosting, production or learner-data action occurred.
+
 Independent report [62ab72f932913ae4aa2a96562e88df2a89a7850c](https://github.com/allstreetlabs/LearnLoop/blob/62ab72f932913ae4aa2a96562e88df2a89a7850c/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/first-conversations-review.md) reviewed frozen content **1cb4ec2978343df6cbcabf8f3e23da0e65175ae8**. All three P2 findings are accepted and corrected locally within Sam's selected course build/refinement scope. Independent closure is pending a recheck of the new exact pin. No publication or deployment is implied.
 
 | ID | Correction | Owning-lane verification |

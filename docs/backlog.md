@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## A1 independent review complete — learner trial next
+
+FC-01–03 independently closed onc3a60e50 for exact content02caf6e. Independent117/76/38activity browser runs (including real editor update), five tests and generator passed. [Closure/replay](../content/spanish-first-conversations/review-corrections.md). No more local content fix is required by this review. Next: actual beginner section timing and next-day unaided greeting/name/help exchange before scaling. Sam retains live publication authority. No full-A1/learning-effectiveness claim, public enrollment, live addition or deployment follows from review closure; older SF payloads remain held.
+
 ## A1 first-part content corrections — December 4
 
 FC-01–03 from independent62ab72f are accepted/corrected locally; [disposition/replay](../content/spanish-first-conversations/review-corrections.md). Five tests,117activity full-course and76activity deliberate-answer Chrome cases pass. Four affected ideas receive revisions via supported v2 update, preserving all unrelated schedules and historical records; fresh import staysversion1. Independent recheck pending on the exact new pin. Six-section format remains the selected human trial; no scaling, listening/proficiency claim, live publication or deployment. Earlier SF issues remain on their held payloads.

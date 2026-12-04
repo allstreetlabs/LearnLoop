@@ -1,6 +1,6 @@
 # Spanish A1 — Part 1: First conversations
 
-**Current local correction candidate:** independent review62ab72f supports the six-section format and found three P2 content issues. [FC-01–03 disposition, fixes, update preservation and exact replay](review-corrections.md) records local corrections and five passing tests plus the117/76activity browser runs. Independent recheck is pending. The corrected fresh preview is **http://127.0.0.1:18527**; the earlier18526 preview is preserved and held.
+**Independent recheck passed — ready for a learner trial:** [reportc3a60e50](https://github.com/allstreetlabs/LearnLoop/blob/c3a60e50af9856df54a7c8fa31a2fffe33cecdfe/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/first-conversations-review.md#correction-recheck--december-4-2026) closes FC-01–03 on exact content02caf6ebf29cdf463450720cbf59860ad976e6b9. Fresh117activity, deliberate-answer76activity and real editor v1→v2 update38activity runs passed independently, as did five focused tests and generator checks. [Corrections and safe replay](review-corrections.md). Beginner pace/retention and Sam's live publication decision remain separate. The corrected fresh preview is **http://127.0.0.1:18527**; earlier previews are preserved and held. No live action.
 
 Sam selected this smaller local course on December 4 after the independent first-batch review. It is a complete **introductory part for review**, not a full A1 course or a proficiency qualification. Live publication remains separate. The earlier A1/A2 90-entry drafts and their review target are preserved unchanged.
 
