@@ -1,5 +1,7 @@
 # LearnLoop build lane
 
+December4 content authority: Sam requested original A1/A2 Spanish courses after structure, with Memrise organization and official progression as research inputs, and suggested parts/grouped forms. Local authoring/testing/review is in scope. Current packet content/spanish-foundations contains only the first six sections/90 entries of Part1 per level; full four-part roadmaps are proposed, not completed courses. Preserve stable IDs and learner state, use supported course preview/import rather than direct SQL, and keep live content publication separate. No public Google/signup/marketing/provider/hosting change or autonomous content pipeline is authorized by this content request.
+
 Product authority: Sam. Personal learning comes first. Repo: https://github.com/allstreetlabs/LearnLoop.
 
 LearnLoop is a provisional code/project name; see docs/product/naming.md before public branding decisions. On November 26 Sam explicitly authorized the dedicated Google Cloud project creation; that project exists with no linked billing account. On November 27 Sam explicitly approved the policy and dedicated Web-client action; that registration is now saved in External/Testing with two selected accounts and openid/email only. Credentials are protected privately on D:. Host deployment/publication remains a separate approval; do not treat historical provider holds as the current registration state. Read current STATUS.md before relying on older no-project statements.

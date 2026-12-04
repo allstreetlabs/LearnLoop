@@ -1,5 +1,11 @@
 # MVP backlog and release boundaries
 
+## Spanish foundations — local first batch, December 4
+
+Authored/tested: [A1/A2 development drafts](../content/spanish-foundations/README.md), six sections/90 entries each, native source-linked course documents and readable entry review. Proposed four-part80-section outlines remain incomplete. Next: independent language/progression review, Sam's short local trial, adjust section length/distractors, then extend Part1 in stable-ID batches. Live publication is separate; no deployment/public access change. A2 assumes A1 knowledge beyond the A1 draft. Audio/listening, free conversation and broad proficiency assessment are gaps, not checked features.
+
+Later proposal: distinguish introduced/covered targets from successful delayed unaided recall. Define retained-count thresholds, revision handling/lapses and honest wording before implementation; recognition, skips and covered counts must not imply long-term memory. Also assess 5–8-new-target study bouts within longer sections, preserving saved drafts/evidence. Neither feature is implemented in this content packet.
+
 ## Structural/course-builder release accepted live — December 3
 
 Completed: approved hierarchy and private course builder deployed as2e639b5, all9design findings closed, exact-row preservation/actual cloud retrieval/D recovery and live acceptance passed. [Release receipt/rollback](operations/structural-release-2026-12-03.md). No terminal work remains. Next acceptance: Sam's Android/Chrome phone-PC workflow, software keyboard/TalkBack and actual learning usability. Existing2-account Google access and current courses remain. New A1/A2/general-public packs, public Google onboarding/optional email consent and catalog sharing remain later work under the prior sequence; none was silently deployed with structure. Preserve user progress while iterating.

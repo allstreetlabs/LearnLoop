@@ -1,0 +1,2907 @@
+{
+  "schema": "learnloop.spanish-authoring/1",
+  "status": "local-drafts-not-published",
+  "completeCourse": false,
+  "checkedOn": "2026-12-04",
+  "dialect": "Broad Latin American Spanish; Colombian context where useful",
+  "courses": [
+    {
+      "level": "A1",
+      "courseId": "ll-spanish-a1-part-1",
+      "version": 1,
+      "authoredPart": 1,
+      "authoredSections": 6,
+      "authoredEntries": 90,
+      "uniqueTargetStrings": 90,
+      "typeCounts": {
+        "word": 43,
+        "form": 21,
+        "chunk": 11,
+        "sentence": 15
+      },
+      "plannedSections": 80,
+      "planningEntries": 1600,
+      "parts": [
+        {
+          "part": 1,
+          "courseId": "ll-spanish-a1-part-1",
+          "firstSection": 1,
+          "lastSection": 20,
+          "planningEntries": 400,
+          "authored": 90
+        },
+        {
+          "part": 2,
+          "courseId": "ll-spanish-a1-part-2",
+          "firstSection": 21,
+          "lastSection": 40,
+          "planningEntries": 400,
+          "authored": 0
+        },
+        {
+          "part": 3,
+          "courseId": "ll-spanish-a1-part-3",
+          "firstSection": 41,
+          "lastSection": 60,
+          "planningEntries": 400,
+          "authored": 0
+        },
+        {
+          "part": 4,
+          "courseId": "ll-spanish-a1-part-4",
+          "firstSection": 61,
+          "lastSection": 80,
+          "planningEntries": 400,
+          "authored": 0
+        }
+      ],
+      "planningWarning": "Planning size, not a CEFR vocabulary requirement or completed content. Only the first six sections of Part 1 are authored. Each planned 20-section/400-entry part fits the current count limits; payload size and performance still require validation as it grows.",
+      "prerequisite": "No Spanish assumed; English support provided.",
+      "goals": [
+        {
+          "section": "01 · Greetings, courtesy and asking for help",
+          "goal": "Open a short exchange politely and ask for repetition.",
+          "reference": "Functions 6.1–6.3; 4.3; learning strategies"
+        },
+        {
+          "section": "02 · Names, origins and languages",
+          "goal": "Give a name and origin, say where you live and identify a language.",
+          "reference": "Functions 1.1–1.3; Grammar 7.1, 9.1"
+        },
+        {
+          "section": "03 · People, family and simple descriptions",
+          "goal": "Name close relatives and build a short description with articles and agreement.",
+          "reference": "Functions 1.1, 1.6; Grammar 1, 2, 3, 5"
+        },
+        {
+          "section": "04 · Numbers, age and simple prices",
+          "goal": "Use small quantities, give an age and understand a fictional price.",
+          "reference": "Functions 1.2–1.3; General notions: quantity"
+        },
+        {
+          "section": "05 · Places, existence and location",
+          "goal": "Name common places and distinguish saying something exists from locating it.",
+          "reference": "Functions 1.2–1.3; Grammar 9.1, 9.3: haber and estar"
+        },
+        {
+          "section": "06 · Daily actions and time",
+          "goal": "Use frequent first-person actions and place a simple activity in time.",
+          "reference": "Functions 1.2–1.3; Grammar 9.1.1, 8: present and time"
+        }
+      ],
+      "roadmap": [
+        {
+          "number": 1,
+          "module": "First exchanges",
+          "title": "Greetings, courtesy and asking for help",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-courtesy"
+        },
+        {
+          "number": 2,
+          "module": "First exchanges",
+          "title": "Names, origins and languages",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-identity"
+        },
+        {
+          "number": 3,
+          "module": "First exchanges",
+          "title": "People, family and simple descriptions",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-family"
+        },
+        {
+          "number": 4,
+          "module": "First exchanges",
+          "title": "Numbers, age and simple prices",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-numbers"
+        },
+        {
+          "number": 5,
+          "module": "First exchanges",
+          "title": "Places, existence and location",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-places"
+        },
+        {
+          "number": 6,
+          "module": "First exchanges",
+          "title": "Daily actions and time",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a1-day"
+        },
+        {
+          "number": 7,
+          "module": "First exchanges",
+          "title": "Sounds and spelling with a partner",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 8,
+          "module": "First exchanges",
+          "title": "Yes, no and simple negatives",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 9,
+          "module": "First exchanges",
+          "title": "Question words in useful questions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 10,
+          "module": "First exchanges",
+          "title": "First conversation: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 11,
+          "module": "People and personal details",
+          "title": "Names and forms of address",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 12,
+          "module": "People and personal details",
+          "title": "Countries and nationalities",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 13,
+          "module": "People and personal details",
+          "title": "Languages and learning needs",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 14,
+          "module": "People and personal details",
+          "title": "Spelling a name and email address",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 15,
+          "module": "People and personal details",
+          "title": "Telephone numbers and contact details",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 16,
+          "module": "People and personal details",
+          "title": "Immediate and wider family",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 17,
+          "module": "People and personal details",
+          "title": "Jobs and study",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 18,
+          "module": "People and personal details",
+          "title": "Describing people with agreement",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 19,
+          "module": "People and personal details",
+          "title": "Possession: my, your and our",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 20,
+          "module": "People and personal details",
+          "title": "Personal-details role play",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 21,
+          "module": "A normal day",
+          "title": "Common -ar actions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 22,
+          "module": "A normal day",
+          "title": "Common -er actions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 23,
+          "module": "A normal day",
+          "title": "Common -ir actions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 24,
+          "module": "A normal day",
+          "title": "I, you and another person",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 25,
+          "module": "A normal day",
+          "title": "We and you all: Latin American forms",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 26,
+          "module": "A normal day",
+          "title": "Getting up and getting ready",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 27,
+          "module": "A normal day",
+          "title": "Hours and half-hours",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 28,
+          "module": "A normal day",
+          "title": "Weekdays and frequency",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 29,
+          "module": "A normal day",
+          "title": "Simple questions about a routine",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 30,
+          "module": "A normal day",
+          "title": "A daily schedule: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 31,
+          "module": "Eating and drinking",
+          "title": "Basic drinks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 32,
+          "module": "Eating and drinking",
+          "title": "Common foods and meals",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 33,
+          "module": "Eating and drinking",
+          "title": "Fruit and vegetables",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 34,
+          "module": "Eating and drinking",
+          "title": "Counts, portions and quantities",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 35,
+          "module": "Eating and drinking",
+          "title": "Likes with one thing",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 36,
+          "module": "Eating and drinking",
+          "title": "Likes with plural things",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 37,
+          "module": "Eating and drinking",
+          "title": "Ordering politely at a counter",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 38,
+          "module": "Eating and drinking",
+          "title": "Simple dietary requests",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 39,
+          "module": "Eating and drinking",
+          "title": "Asking for the bill and paying",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 40,
+          "module": "Eating and drinking",
+          "title": "A café visit: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 41,
+          "module": "Finding your way",
+          "title": "Town places and services",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 42,
+          "module": "Finding your way",
+          "title": "Here, there, near and far",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 43,
+          "module": "Finding your way",
+          "title": "Position: next to, opposite and between",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 44,
+          "module": "Finding your way",
+          "title": "Existence and location together",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 45,
+          "module": "Finding your way",
+          "title": "Asking where a place is",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 46,
+          "module": "Finding your way",
+          "title": "Following a short direction",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 47,
+          "module": "Finding your way",
+          "title": "Common transport words",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 48,
+          "module": "Finding your way",
+          "title": "Buying a basic bus ticket",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 49,
+          "module": "Finding your way",
+          "title": "Checking a departure time",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 50,
+          "module": "Finding your way",
+          "title": "An unfamiliar neighbourhood: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 51,
+          "module": "Home and everyday shopping",
+          "title": "Rooms and furniture",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 52,
+          "module": "Home and everyday shopping",
+          "title": "What a home has",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 53,
+          "module": "Home and everyday shopping",
+          "title": "Household objects and their articles",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 54,
+          "module": "Home and everyday shopping",
+          "title": "Colors and simple descriptions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 55,
+          "module": "Home and everyday shopping",
+          "title": "Clothing and common sizes",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 56,
+          "module": "Home and everyday shopping",
+          "title": "This one and that one",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 57,
+          "module": "Home and everyday shopping",
+          "title": "Numbers beyond one hundred",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 58,
+          "module": "Home and everyday shopping",
+          "title": "Price, quantity and simple payment",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 59,
+          "module": "Home and everyday shopping",
+          "title": "Saying what you need in a shop",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 60,
+          "module": "Home and everyday shopping",
+          "title": "A small shopping trip: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 61,
+          "module": "Free time and simple plans",
+          "title": "Leisure activities",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 62,
+          "module": "Free time and simple plans",
+          "title": "Sport and outdoor activities",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 63,
+          "module": "Free time and simple plans",
+          "title": "Days, months and dates",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 64,
+          "module": "Free time and simple plans",
+          "title": "Weather expressions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 65,
+          "module": "Free time and simple plans",
+          "title": "Time of day and seasons",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 66,
+          "module": "Free time and simple plans",
+          "title": "Wanting to do something",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 67,
+          "module": "Free time and simple plans",
+          "title": "Being able to do something",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 68,
+          "module": "Free time and simple plans",
+          "title": "Suggesting a familiar activity",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 69,
+          "module": "Free time and simple plans",
+          "title": "Agreeing a day and time",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 70,
+          "module": "Free time and simple plans",
+          "title": "A weekend plan using familiar phrases",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 71,
+          "module": "Practical survival and integration",
+          "title": "How you feel and what you need",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 72,
+          "module": "Practical survival and integration",
+          "title": "Asking for help clearly",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 73,
+          "module": "Practical survival and integration",
+          "title": "Simple health and appointment phrases",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 74,
+          "module": "Practical survival and integration",
+          "title": "Reporting a lost object",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 75,
+          "module": "Practical survival and integration",
+          "title": "Polite and familiar forms of address",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 76,
+          "module": "Practical survival and integration",
+          "title": "Reading a simple notice or timetable",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 77,
+          "module": "Practical survival and integration",
+          "title": "Completing basic personal details",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 78,
+          "module": "Practical survival and integration",
+          "title": "A short message to a new friend",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 79,
+          "module": "Practical survival and integration",
+          "title": "A day out: integrated communication",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 80,
+          "module": "Practical survival and integration",
+          "title": "A1 foundation review and transfer checks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "ll-es-a1-courtesy-01",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 1,
+          "target": "hola",
+          "meaning": "hello",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-courtesy-02",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 2,
+          "target": "buenos días",
+          "meaning": "good morning",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-03",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 3,
+          "target": "buenas tardes",
+          "meaning": "good afternoon",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-04",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 4,
+          "target": "buenas noches",
+          "meaning": "good evening or good night",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-05",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 5,
+          "target": "gracias",
+          "meaning": "thank you",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-courtesy-06",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 6,
+          "target": "por favor",
+          "meaning": "please",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-07",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 7,
+          "target": "perdón",
+          "meaning": "excuse me or sorry",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-courtesy-08",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 8,
+          "target": "de nada",
+          "meaning": "you are welcome",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-09",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 9,
+          "target": "sí",
+          "meaning": "yes",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-courtesy-10",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 10,
+          "target": "no",
+          "meaning": "no",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-courtesy-11",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 11,
+          "target": "hasta luego",
+          "meaning": "see you later",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-12",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 12,
+          "target": "no entiendo",
+          "meaning": "I do not understand",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-13",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 13,
+          "target": "¿puedes repetir?",
+          "meaning": "can you repeat?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-courtesy-14",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 14,
+          "target": "más despacio",
+          "meaning": "more slowly",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-courtesy-15",
+          "sectionId": "ll-es-a1-courtesy",
+          "slot": 15,
+          "target": "¿Cómo se dice esto en español?",
+          "meaning": "How do you say this in Spanish?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-identity-01",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 1,
+          "target": "el nombre",
+          "meaning": "the name",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-identity-02",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 2,
+          "target": "me llamo",
+          "meaning": "my name is",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-03",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 3,
+          "target": "te llamas",
+          "meaning": "your name is, informal singular",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-04",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 4,
+          "target": "¿Cómo te llamas?",
+          "meaning": "What is your name, informal singular?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-identity-05",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 5,
+          "target": "soy",
+          "meaning": "I am, for identity or origin",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-06",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 6,
+          "target": "eres",
+          "meaning": "you are, for identity or origin, informal singular",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-07",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 7,
+          "target": "de",
+          "meaning": "from or of",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-identity-08",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 8,
+          "target": "el país",
+          "meaning": "the country",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-identity-09",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 9,
+          "target": "la ciudad",
+          "meaning": "the city",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-identity-10",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 10,
+          "target": "vivo",
+          "meaning": "I live",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-11",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 11,
+          "target": "vives",
+          "meaning": "you live, informal singular",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-identity-12",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 12,
+          "target": "el idioma",
+          "meaning": "the language",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-identity-13",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 13,
+          "target": "un poco",
+          "meaning": "a little",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-identity-14",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 14,
+          "target": "Soy de México.",
+          "meaning": "I am from Mexico.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-identity-15",
+          "sectionId": "ll-es-a1-identity",
+          "slot": 15,
+          "target": "Vivo en Bogotá.",
+          "meaning": "I live in Bogotá.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-family-01",
+          "sectionId": "ll-es-a1-family",
+          "slot": 1,
+          "target": "el hermano",
+          "meaning": "the brother",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-02",
+          "sectionId": "ll-es-a1-family",
+          "slot": 2,
+          "target": "la hermana",
+          "meaning": "the sister",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-03",
+          "sectionId": "ll-es-a1-family",
+          "slot": 3,
+          "target": "la madre",
+          "meaning": "the mother",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-04",
+          "sectionId": "ll-es-a1-family",
+          "slot": 4,
+          "target": "el padre",
+          "meaning": "the father",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-05",
+          "sectionId": "ll-es-a1-family",
+          "slot": 5,
+          "target": "la familia",
+          "meaning": "the family",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-06",
+          "sectionId": "ll-es-a1-family",
+          "slot": 6,
+          "target": "mi",
+          "meaning": "my, before a singular noun",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-07",
+          "sectionId": "ll-es-a1-family",
+          "slot": 7,
+          "target": "tu",
+          "meaning": "your, informal singular, before a singular noun",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-08",
+          "sectionId": "ll-es-a1-family",
+          "slot": 8,
+          "target": "tiene",
+          "meaning": "he, she or formal you has",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-09",
+          "sectionId": "ll-es-a1-family",
+          "slot": 9,
+          "target": "un",
+          "meaning": "a or an, with a masculine singular noun",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-10",
+          "sectionId": "ll-es-a1-family",
+          "slot": 10,
+          "target": "una",
+          "meaning": "a or an, with a feminine singular noun",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-11",
+          "sectionId": "ll-es-a1-family",
+          "slot": 11,
+          "target": "pequeño",
+          "meaning": "small, masculine singular",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-12",
+          "sectionId": "ll-es-a1-family",
+          "slot": 12,
+          "target": "pequeña",
+          "meaning": "small, feminine singular",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-family-13",
+          "sectionId": "ll-es-a1-family",
+          "slot": 13,
+          "target": "simpático",
+          "meaning": "friendly or likeable, masculine singular",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-family-14",
+          "sectionId": "ll-es-a1-family",
+          "slot": 14,
+          "target": "Esta es mi hermana.",
+          "meaning": "This is my sister.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-family-15",
+          "sectionId": "ll-es-a1-family",
+          "slot": 15,
+          "target": "Mi hermano tiene una hija.",
+          "meaning": "My brother has a daughter.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-numbers-01",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 1,
+          "target": "uno",
+          "meaning": "one, counting form",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-02",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 2,
+          "target": "dos",
+          "meaning": "two",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-03",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 3,
+          "target": "tres",
+          "meaning": "three",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-04",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 4,
+          "target": "cuatro",
+          "meaning": "four",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-05",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 5,
+          "target": "cinco",
+          "meaning": "five",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-06",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 6,
+          "target": "diez",
+          "meaning": "ten",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-07",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 7,
+          "target": "quince",
+          "meaning": "fifteen",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-08",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 8,
+          "target": "veinte",
+          "meaning": "twenty",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-09",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 9,
+          "target": "treinta",
+          "meaning": "thirty",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-10",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 10,
+          "target": "cien",
+          "meaning": "one hundred",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-11",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 11,
+          "target": "mil",
+          "meaning": "one thousand",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-12",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 12,
+          "target": "cuesta",
+          "meaning": "it costs, for one item",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-numbers-13",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 13,
+          "target": "cuánto",
+          "meaning": "how much, in a question",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-numbers-14",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 14,
+          "target": "Tengo veinte años.",
+          "meaning": "I am twenty years old.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-numbers-15",
+          "sectionId": "ll-es-a1-numbers",
+          "slot": 15,
+          "target": "Son diez mil pesos.",
+          "meaning": "It is ten thousand pesos.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-places-01",
+          "sectionId": "ll-es-a1-places",
+          "slot": 1,
+          "target": "aquí",
+          "meaning": "here",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-02",
+          "sectionId": "ll-es-a1-places",
+          "slot": 2,
+          "target": "allí",
+          "meaning": "there",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-03",
+          "sectionId": "ll-es-a1-places",
+          "slot": 3,
+          "target": "cerca",
+          "meaning": "near or nearby",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-04",
+          "sectionId": "ll-es-a1-places",
+          "slot": 4,
+          "target": "lejos",
+          "meaning": "far or far away",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-05",
+          "sectionId": "ll-es-a1-places",
+          "slot": 5,
+          "target": "hay",
+          "meaning": "there is or there are",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-places-06",
+          "sectionId": "ll-es-a1-places",
+          "slot": 6,
+          "target": "está",
+          "meaning": "he, she or it is, locating something or describing a condition",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-places-07",
+          "sectionId": "ll-es-a1-places",
+          "slot": 7,
+          "target": "el hotel",
+          "meaning": "the hotel",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-08",
+          "sectionId": "ll-es-a1-places",
+          "slot": 8,
+          "target": "el banco",
+          "meaning": "the bank",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-09",
+          "sectionId": "ll-es-a1-places",
+          "slot": 9,
+          "target": "la calle",
+          "meaning": "the street",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-10",
+          "sectionId": "ll-es-a1-places",
+          "slot": 10,
+          "target": "la casa",
+          "meaning": "the house",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-11",
+          "sectionId": "ll-es-a1-places",
+          "slot": 11,
+          "target": "la estación",
+          "meaning": "the station",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-places-12",
+          "sectionId": "ll-es-a1-places",
+          "slot": 12,
+          "target": "al lado de",
+          "meaning": "next to",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-places-13",
+          "sectionId": "ll-es-a1-places",
+          "slot": 13,
+          "target": "¿Dónde está el banco?",
+          "meaning": "Where is the bank?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-places-14",
+          "sectionId": "ll-es-a1-places",
+          "slot": 14,
+          "target": "Hay una tienda cerca.",
+          "meaning": "There is a shop nearby.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-places-15",
+          "sectionId": "ll-es-a1-places",
+          "slot": 15,
+          "target": "El hotel está en esta calle.",
+          "meaning": "The hotel is on this street.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-day-01",
+          "sectionId": "ll-es-a1-day",
+          "slot": 1,
+          "target": "hoy",
+          "meaning": "today",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-02",
+          "sectionId": "ll-es-a1-day",
+          "slot": 2,
+          "target": "mañana",
+          "meaning": "tomorrow",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-03",
+          "sectionId": "ll-es-a1-day",
+          "slot": 3,
+          "target": "lunes",
+          "meaning": "Monday",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-04",
+          "sectionId": "ll-es-a1-day",
+          "slot": 4,
+          "target": "martes",
+          "meaning": "Tuesday",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-05",
+          "sectionId": "ll-es-a1-day",
+          "slot": 5,
+          "target": "ahora",
+          "meaning": "now",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-06",
+          "sectionId": "ll-es-a1-day",
+          "slot": 6,
+          "target": "la hora",
+          "meaning": "the time, or an hour",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a1-day-07",
+          "sectionId": "ll-es-a1-day",
+          "slot": 7,
+          "target": "trabajo",
+          "meaning": "I work",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-day-08",
+          "sectionId": "ll-es-a1-day",
+          "slot": 8,
+          "target": "estudio",
+          "meaning": "I study",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-day-09",
+          "sectionId": "ll-es-a1-day",
+          "slot": 9,
+          "target": "como",
+          "meaning": "I eat",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-day-10",
+          "sectionId": "ll-es-a1-day",
+          "slot": 10,
+          "target": "bebo",
+          "meaning": "I drink",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-day-11",
+          "sectionId": "ll-es-a1-day",
+          "slot": 11,
+          "target": "voy",
+          "meaning": "I go or I am going",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a1-day-12",
+          "sectionId": "ll-es-a1-day",
+          "slot": 12,
+          "target": "a las ocho",
+          "meaning": "at eight o'clock",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a1-day-13",
+          "sectionId": "ll-es-a1-day",
+          "slot": 13,
+          "target": "Todos los días estudio español.",
+          "meaning": "I study Spanish every day.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-day-14",
+          "sectionId": "ll-es-a1-day",
+          "slot": 14,
+          "target": "Voy al mercado.",
+          "meaning": "I am going to the market.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a1-day-15",
+          "sectionId": "ll-es-a1-day",
+          "slot": 15,
+          "target": "Son las tres.",
+          "meaning": "It is three o'clock.",
+          "kind": "sentence"
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "courseId": "ll-spanish-a2-part-1",
+      "version": 1,
+      "authoredPart": 1,
+      "authoredSections": 6,
+      "authoredEntries": 90,
+      "uniqueTargetStrings": 90,
+      "typeCounts": {
+        "word": 37,
+        "form": 22,
+        "chunk": 16,
+        "sentence": 15
+      },
+      "plannedSections": 80,
+      "planningEntries": 1600,
+      "parts": [
+        {
+          "part": 1,
+          "courseId": "ll-spanish-a2-part-1",
+          "firstSection": 1,
+          "lastSection": 20,
+          "planningEntries": 400,
+          "authored": 90
+        },
+        {
+          "part": 2,
+          "courseId": "ll-spanish-a2-part-2",
+          "firstSection": 21,
+          "lastSection": 40,
+          "planningEntries": 400,
+          "authored": 0
+        },
+        {
+          "part": 3,
+          "courseId": "ll-spanish-a2-part-3",
+          "firstSection": 41,
+          "lastSection": 60,
+          "planningEntries": 400,
+          "authored": 0
+        },
+        {
+          "part": 4,
+          "courseId": "ll-spanish-a2-part-4",
+          "firstSection": 61,
+          "lastSection": 80,
+          "planningEntries": 400,
+          "authored": 0
+        }
+      ],
+      "planningWarning": "Planning size, not a CEFR vocabulary requirement or completed content. Only the first six sections of Part 1 are authored. Each planned 20-section/400-entry part fits the current count limits; payload size and performance still require validation as it grows.",
+      "prerequisite": "Basic A1 functions and vocabulary; the A1 draft alone does not establish A1 proficiency.",
+      "goals": [
+        {
+          "section": "01 · Connect ideas and explain a reason",
+          "goal": "Link familiar statements, give a purpose and organise a short message.",
+          "reference": "Functions 1.3; Grammar 14–15: coordination, purpose and time"
+        },
+        {
+          "section": "02 · Routines and what is happening now",
+          "goal": "Contrast habitual activities with actions in progress.",
+          "reference": "Grammar 9.1.1, 9.4 and 12: present, gerund and periphrases"
+        },
+        {
+          "section": "03 · Make plans and respond to invitations",
+          "goal": "Propose a meeting, express a plan and accept or decline clearly.",
+          "reference": "Functions 4: proposals and invitations; Grammar 12: ir a + infinitive"
+        },
+        {
+          "section": "04 · Compare options and shop",
+          "goal": "Compare familiar options and request a different size.",
+          "reference": "Functions 3–4; Grammar 2.5: comparative forms"
+        },
+        {
+          "section": "05 · Talk about finished actions",
+          "goal": "Describe a completed event using a clear past-time expression.",
+          "reference": "Grammar 9.1.3: pretérito indefinido; Functions 1.7"
+        },
+        {
+          "section": "06 · Experiences, travel and simple service problems",
+          "goal": "Mention an experience and explain a small problem to a service provider.",
+          "reference": "Functions 4: requests and claims; Grammar 9.1: past forms and 7.1: pronouns"
+        }
+      ],
+      "roadmap": [
+        {
+          "number": 1,
+          "module": "Build on familiar Spanish",
+          "title": "Connect ideas and explain a reason",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-connections"
+        },
+        {
+          "number": 2,
+          "module": "Build on familiar Spanish",
+          "title": "Routines and what is happening now",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-routine-now"
+        },
+        {
+          "number": 3,
+          "module": "Build on familiar Spanish",
+          "title": "Make plans and respond to invitations",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-plans"
+        },
+        {
+          "number": 4,
+          "module": "Build on familiar Spanish",
+          "title": "Compare options and shop",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-compare"
+        },
+        {
+          "number": 5,
+          "module": "Build on familiar Spanish",
+          "title": "Talk about finished actions",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-past"
+        },
+        {
+          "number": 6,
+          "module": "Build on familiar Spanish",
+          "title": "Experiences, travel and simple service problems",
+          "planningEntries": 20,
+          "authored": true,
+          "authoredSectionId": "ll-es-a2-services"
+        },
+        {
+          "number": 7,
+          "module": "Build on familiar Spanish",
+          "title": "Ask a useful follow-up question",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 8,
+          "module": "Build on familiar Spanish",
+          "title": "Clarify a message and check understanding",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 9,
+          "module": "Build on familiar Spanish",
+          "title": "Give a simple opinion with a reason",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 10,
+          "module": "Build on familiar Spanish",
+          "title": "Bridge review: mixed everyday tasks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 11,
+          "module": "Routines and changing situations",
+          "title": "Reflexive verbs in daily life",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 12,
+          "module": "Routines and changing situations",
+          "title": "Frequency and exceptions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 13,
+          "module": "Routines and changing situations",
+          "title": "Present versus action in progress",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 14,
+          "module": "Routines and changing situations",
+          "title": "Common gerunds in context",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 15,
+          "module": "Routines and changing situations",
+          "title": "Describing a busy day",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 16,
+          "module": "Routines and changing situations",
+          "title": "Work and study arrangements",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 17,
+          "module": "Routines and changing situations",
+          "title": "Household tasks and responsibilities",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 18,
+          "module": "Routines and changing situations",
+          "title": "Journey times and routine transport",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 19,
+          "module": "Routines and changing situations",
+          "title": "A short update to a friend",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 20,
+          "module": "Routines and changing situations",
+          "title": "Routine and now: transfer checks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 21,
+          "module": "Finished events",
+          "title": "Regular -ar past forms",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 22,
+          "module": "Finished events",
+          "title": "Regular -er and -ir past forms",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 23,
+          "module": "Finished events",
+          "title": "Went, did and had in context",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 24,
+          "module": "Finished events",
+          "title": "Was, saw and gave in short accounts",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 25,
+          "module": "Finished events",
+          "title": "Past-time expressions",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 26,
+          "module": "Finished events",
+          "title": "Negative statements about an event",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 27,
+          "module": "Finished events",
+          "title": "Questions about yesterday",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 28,
+          "module": "Finished events",
+          "title": "First, then and after that",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 29,
+          "module": "Finished events",
+          "title": "A short account of a weekend",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 30,
+          "module": "Finished events",
+          "title": "Past events: mixed review",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 31,
+          "module": "Past habits and descriptions",
+          "title": "Used-to descriptions with regular verbs",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 32,
+          "module": "Past habits and descriptions",
+          "title": "Was, had and went as background",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 33,
+          "module": "Past habits and descriptions",
+          "title": "Childhood routines",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 34,
+          "module": "Past habits and descriptions",
+          "title": "A former home and neighbourhood",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 35,
+          "module": "Past habits and descriptions",
+          "title": "Then compared with now",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 36,
+          "module": "Past habits and descriptions",
+          "title": "Describing a person in the past",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 37,
+          "module": "Past habits and descriptions",
+          "title": "A past place and the weather",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 38,
+          "module": "Past habits and descriptions",
+          "title": "A basic contrast: background and an event",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 39,
+          "module": "Past habits and descriptions",
+          "title": "A short personal anecdote",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 40,
+          "module": "Past habits and descriptions",
+          "title": "Past description: transfer checks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 41,
+          "module": "Experiences and recent actions",
+          "title": "Haber plus a past participle",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 42,
+          "module": "Experiences and recent actions",
+          "title": "Regular participles in useful phrases",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 43,
+          "module": "Experiences and recent actions",
+          "title": "Frequent irregular participles",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 44,
+          "module": "Experiences and recent actions",
+          "title": "Ever and never: asking about experience",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 45,
+          "module": "Experiences and recent actions",
+          "title": "Already and not yet",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 46,
+          "module": "Experiences and recent actions",
+          "title": "Experience versus a dated event",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 47,
+          "module": "Experiences and recent actions",
+          "title": "Continuing situations with desde and hace",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 48,
+          "module": "Experiences and recent actions",
+          "title": "Comparing two experiences",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 49,
+          "module": "Experiences and recent actions",
+          "title": "A short message about completed work",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 50,
+          "module": "Experiences and recent actions",
+          "title": "Experiences: mixed review",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 51,
+          "module": "Travel, shops and services",
+          "title": "Choosing a route and ticket",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 52,
+          "module": "Travel, shops and services",
+          "title": "Booking a room",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 53,
+          "module": "Travel, shops and services",
+          "title": "Checking and changing a reservation",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 54,
+          "module": "Travel, shops and services",
+          "title": "Explaining a luggage problem",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 55,
+          "module": "Travel, shops and services",
+          "title": "Ordering and correcting a restaurant request",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 56,
+          "module": "Travel, shops and services",
+          "title": "Trying on and exchanging clothes",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 57,
+          "module": "Travel, shops and services",
+          "title": "Describing a fault and asking for help",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 58,
+          "module": "Travel, shops and services",
+          "title": "Explaining symptoms to reception staff",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 59,
+          "module": "Travel, shops and services",
+          "title": "Reading simple service information",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 60,
+          "module": "Travel, shops and services",
+          "title": "A travel problem: integrated task",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 61,
+          "module": "People, decisions and plans",
+          "title": "Accept, decline and offer an alternative",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 62,
+          "module": "People, decisions and plans",
+          "title": "Ask for permission and offer help",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 63,
+          "module": "People, decisions and plans",
+          "title": "Express obligation with tener que",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 64,
+          "module": "People, decisions and plans",
+          "title": "Give a simple suggestion with deber",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 65,
+          "module": "People, decisions and plans",
+          "title": "Objects with lo, la, los and las",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 66,
+          "module": "People, decisions and plans",
+          "title": "To someone: useful indirect-object phrases",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 67,
+          "module": "People, decisions and plans",
+          "title": "Compare quality, size and preference",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 68,
+          "module": "People, decisions and plans",
+          "title": "Plans with ir a plus infinitive",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 69,
+          "module": "People, decisions and plans",
+          "title": "Polite requests and clear limits",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 70,
+          "module": "People, decisions and plans",
+          "title": "A shared plan: mixed practice",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 71,
+          "module": "Messages, stories and transfer",
+          "title": "Write a short invitation",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 72,
+          "module": "Messages, stories and transfer",
+          "title": "Reply with a reason and another time",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 73,
+          "module": "Messages, stories and transfer",
+          "title": "Describe a routine and an exception",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 74,
+          "module": "Messages, stories and transfer",
+          "title": "Retell a simple trip in order",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 75,
+          "module": "Messages, stories and transfer",
+          "title": "Describe an earlier situation and now",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 76,
+          "module": "Messages, stories and transfer",
+          "title": "Explain a problem and request a solution",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 77,
+          "module": "Messages, stories and transfer",
+          "title": "Read a short personal message",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 78,
+          "module": "Messages, stories and transfer",
+          "title": "Combine a past event and a next plan",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 79,
+          "module": "Messages, stories and transfer",
+          "title": "New-context conversation tasks",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        },
+        {
+          "number": 80,
+          "module": "Messages, stories and transfer",
+          "title": "A2 foundation review and next steps toward B1",
+          "planningEntries": 20,
+          "authored": false,
+          "authoredSectionId": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "ll-es-a2-connections-01",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 1,
+          "target": "porque",
+          "meaning": "because",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-02",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 2,
+          "target": "pero",
+          "meaning": "but",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-03",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 3,
+          "target": "también",
+          "meaning": "also or too",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-04",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 4,
+          "target": "tampoco",
+          "meaning": "neither or not either",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-05",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 5,
+          "target": "entonces",
+          "meaning": "then or in that case",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-06",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 6,
+          "target": "antes",
+          "meaning": "before or earlier",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-07",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 7,
+          "target": "después",
+          "meaning": "afterwards or later",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-08",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 8,
+          "target": "primero",
+          "meaning": "first, in a sequence",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-09",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 9,
+          "target": "al final",
+          "meaning": "at the end or in the end",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-connections-10",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 10,
+          "target": "para",
+          "meaning": "in order to, before an infinitive",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-11",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 11,
+          "target": "desde hace",
+          "meaning": "for a length of time continuing to now",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-connections-12",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 12,
+          "target": "cuando",
+          "meaning": "when, linking a routine",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-connections-13",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 13,
+          "target": "a menudo",
+          "meaning": "often",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-connections-14",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 14,
+          "target": "Trabajo por la mañana y estudio por la noche.",
+          "meaning": "I work in the morning and study in the evening.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-connections-15",
+          "sectionId": "ll-es-a2-connections",
+          "slot": 15,
+          "target": "Estudio español para hablar con mis vecinos.",
+          "meaning": "I study Spanish to talk with my neighbours.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-routine-now-01",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 1,
+          "target": "normalmente",
+          "meaning": "normally or usually",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-routine-now-02",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 2,
+          "target": "casi siempre",
+          "meaning": "almost always",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-routine-now-03",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 3,
+          "target": "nunca",
+          "meaning": "never",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-routine-now-04",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 4,
+          "target": "a veces",
+          "meaning": "sometimes",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-routine-now-05",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 5,
+          "target": "me despierto",
+          "meaning": "I wake up",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-routine-now-06",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 6,
+          "target": "me acuesto",
+          "meaning": "I go to bed",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-routine-now-07",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 7,
+          "target": "temprano",
+          "meaning": "early",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-routine-now-08",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 8,
+          "target": "tarde",
+          "meaning": "late",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-routine-now-09",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 9,
+          "target": "estoy leyendo",
+          "meaning": "I am reading right now",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-routine-now-10",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 10,
+          "target": "está trabajando",
+          "meaning": "he, she or formal you is working right now",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-routine-now-11",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 11,
+          "target": "estamos esperando",
+          "meaning": "we are waiting right now",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-routine-now-12",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 12,
+          "target": "esta semana",
+          "meaning": "this week",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-routine-now-13",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 13,
+          "target": "todos los días",
+          "meaning": "every day",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-routine-now-14",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 14,
+          "target": "Hoy estoy trabajando desde casa.",
+          "meaning": "Today I am working from home.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-routine-now-15",
+          "sectionId": "ll-es-a2-routine-now",
+          "slot": 15,
+          "target": "Normalmente me acuesto a las diez.",
+          "meaning": "I normally go to bed at ten.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-plans-01",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 1,
+          "target": "voy a",
+          "meaning": "I am going to, before an infinitive",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-plans-02",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 2,
+          "target": "vamos a",
+          "meaning": "we are going to, before an infinitive",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-plans-03",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 3,
+          "target": "este fin de semana",
+          "meaning": "this weekend",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-plans-04",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 4,
+          "target": "quedar",
+          "meaning": "to arrange to meet",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-plans-05",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 5,
+          "target": "¿te parece?",
+          "meaning": "does that sound good to you?",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-plans-06",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 6,
+          "target": "conmigo",
+          "meaning": "with me",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-plans-07",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 7,
+          "target": "contigo",
+          "meaning": "with you, informal singular",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-plans-08",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 8,
+          "target": "puedo",
+          "meaning": "I can or I am able to",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-plans-09",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 9,
+          "target": "no puedo",
+          "meaning": "I cannot or I am not able to",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-plans-10",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 10,
+          "target": "prefiero",
+          "meaning": "I prefer",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-plans-11",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 11,
+          "target": "mañana por la tarde",
+          "meaning": "tomorrow afternoon",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-plans-12",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 12,
+          "target": "la invitación",
+          "meaning": "the invitation",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-plans-13",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 13,
+          "target": "¿Quieres tomar un café conmigo?",
+          "meaning": "Would you like to have a coffee with me?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-plans-14",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 14,
+          "target": "El sábado voy a visitar a mi tía.",
+          "meaning": "On Saturday I am going to visit my aunt.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-plans-15",
+          "sectionId": "ll-es-a2-plans",
+          "slot": 15,
+          "target": "No puedo hoy, pero mañana sí.",
+          "meaning": "I cannot today, but tomorrow I can.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-compare-01",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 1,
+          "target": "más",
+          "meaning": "more",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-02",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 2,
+          "target": "menos",
+          "meaning": "less or fewer",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-03",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 3,
+          "target": "tan",
+          "meaning": "as, in an equality comparison",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-04",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 4,
+          "target": "como",
+          "meaning": "as, in an equality comparison",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-05",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 5,
+          "target": "mejor",
+          "meaning": "better",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-06",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 6,
+          "target": "peor",
+          "meaning": "worse",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-07",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 7,
+          "target": "el precio",
+          "meaning": "the price",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-08",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 8,
+          "target": "la talla",
+          "meaning": "the size, for clothing",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-09",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 9,
+          "target": "el descuento",
+          "meaning": "the discount",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-10",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 10,
+          "target": "cambiar",
+          "meaning": "to change or exchange",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-11",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 11,
+          "target": "probar",
+          "meaning": "to try or taste",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-12",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 12,
+          "target": "demasiado",
+          "meaning": "too much, or too before an adjective",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-compare-13",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 13,
+          "target": "más barato",
+          "meaning": "cheaper",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-compare-14",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 14,
+          "target": "Este abrigo es más barato que aquel.",
+          "meaning": "This coat is cheaper than that one.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-compare-15",
+          "sectionId": "ll-es-a2-compare",
+          "slot": 15,
+          "target": "¿Tiene una talla más grande?",
+          "meaning": "Do you have a larger size, formal singular?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-past-01",
+          "sectionId": "ll-es-a2-past",
+          "slot": 1,
+          "target": "ayer",
+          "meaning": "yesterday",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-past-02",
+          "sectionId": "ll-es-a2-past",
+          "slot": 2,
+          "target": "anoche",
+          "meaning": "last night",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-past-03",
+          "sectionId": "ll-es-a2-past",
+          "slot": 3,
+          "target": "el sábado pasado",
+          "meaning": "last Saturday",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-past-04",
+          "sectionId": "ll-es-a2-past",
+          "slot": 4,
+          "target": "trabajé",
+          "meaning": "I worked, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-05",
+          "sectionId": "ll-es-a2-past",
+          "slot": 5,
+          "target": "comí",
+          "meaning": "I ate, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-06",
+          "sectionId": "ll-es-a2-past",
+          "slot": 6,
+          "target": "viví",
+          "meaning": "I lived, completed past period",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-07",
+          "sectionId": "ll-es-a2-past",
+          "slot": 7,
+          "target": "compré",
+          "meaning": "I bought, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-08",
+          "sectionId": "ll-es-a2-past",
+          "slot": 8,
+          "target": "fui",
+          "meaning": "I went, in this context",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-09",
+          "sectionId": "ll-es-a2-past",
+          "slot": 9,
+          "target": "hice",
+          "meaning": "I did or made, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-10",
+          "sectionId": "ll-es-a2-past",
+          "slot": 10,
+          "target": "tuve",
+          "meaning": "I had, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-11",
+          "sectionId": "ll-es-a2-past",
+          "slot": 11,
+          "target": "llegué",
+          "meaning": "I arrived, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-12",
+          "sectionId": "ll-es-a2-past",
+          "slot": 12,
+          "target": "volví",
+          "meaning": "I returned, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-past-13",
+          "sectionId": "ll-es-a2-past",
+          "slot": 13,
+          "target": "después de",
+          "meaning": "after, before a noun or infinitive",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-past-14",
+          "sectionId": "ll-es-a2-past",
+          "slot": 14,
+          "target": "Ayer fui al centro y compré pan.",
+          "meaning": "Yesterday I went to the centre and bought bread.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-past-15",
+          "sectionId": "ll-es-a2-past",
+          "slot": 15,
+          "target": "El sábado pasado cenamos con unos amigos.",
+          "meaning": "Last Saturday we had dinner with some friends.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-services-01",
+          "sectionId": "ll-es-a2-services",
+          "slot": 1,
+          "target": "he visitado",
+          "meaning": "I have visited",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-services-02",
+          "sectionId": "ll-es-a2-services",
+          "slot": 2,
+          "target": "he probado",
+          "meaning": "I have tried or tasted",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-services-03",
+          "sectionId": "ll-es-a2-services",
+          "slot": 3,
+          "target": "todavía no he terminado",
+          "meaning": "I have not finished yet",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-services-04",
+          "sectionId": "ll-es-a2-services",
+          "slot": 4,
+          "target": "el viaje",
+          "meaning": "the trip or journey",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-services-05",
+          "sectionId": "ll-es-a2-services",
+          "slot": 5,
+          "target": "la reserva",
+          "meaning": "the reservation",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-services-06",
+          "sectionId": "ll-es-a2-services",
+          "slot": 6,
+          "target": "el pasaje",
+          "meaning": "the travel ticket, common in Latin America",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-services-07",
+          "sectionId": "ll-es-a2-services",
+          "slot": 7,
+          "target": "el equipaje",
+          "meaning": "the luggage",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-services-08",
+          "sectionId": "ll-es-a2-services",
+          "slot": 8,
+          "target": "la recepción",
+          "meaning": "the reception desk or area",
+          "kind": "word"
+        },
+        {
+          "id": "ll-es-a2-services-09",
+          "sectionId": "ll-es-a2-services",
+          "slot": 9,
+          "target": "no funciona",
+          "meaning": "it does not work",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-services-10",
+          "sectionId": "ll-es-a2-services",
+          "slot": 10,
+          "target": "necesito ayuda",
+          "meaning": "I need help",
+          "kind": "chunk"
+        },
+        {
+          "id": "ll-es-a2-services-11",
+          "sectionId": "ll-es-a2-services",
+          "slot": 11,
+          "target": "¿Puede ayudarme?",
+          "meaning": "Can you help me, formal singular?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-services-12",
+          "sectionId": "ll-es-a2-services",
+          "slot": 12,
+          "target": "perdí",
+          "meaning": "I lost, completed past",
+          "kind": "form"
+        },
+        {
+          "id": "ll-es-a2-services-13",
+          "sectionId": "ll-es-a2-services",
+          "slot": 13,
+          "target": "Pedí una sopa, pero recibí una ensalada.",
+          "meaning": "I ordered soup, but I received a salad.",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-services-14",
+          "sectionId": "ll-es-a2-services",
+          "slot": 14,
+          "target": "¿Puede cambiarla, por favor?",
+          "meaning": "Can you exchange it, feminine object, please?",
+          "kind": "sentence"
+        },
+        {
+          "id": "ll-es-a2-services-15",
+          "sectionId": "ll-es-a2-services",
+          "slot": 15,
+          "target": "He visitado Medellín dos veces.",
+          "meaning": "I have visited Medellín twice.",
+          "kind": "sentence"
+        }
+      ]
+    }
+  ]
+}

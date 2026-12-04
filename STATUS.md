@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## A1/A2 first content batch ready for local review — December 4
+
+Sam requested A1/A2 creation and suggested parts/grouped forms. [Original content packet](content/spanish-foundations/README.md): 90 entries/6 sections per level, only the first batch of Part1. Four parts/80 sections/~1,600 entries per level is an adjustable outline, not authored content or a CEFR requirement. English support, model contexts, choices, ordering, matching, gaps and late recall use the deployed course format. No app/schema/scheduler changes or live content import.
+
+Three targeted tests pass, including all576 activity renders/grades, idempotence, original76 synthetic item preservation, backup roundtrip and actual HTTP/SQLite publication. Real Chrome file imports and two complete48-activity rounds pass;320/390/1180 widths and no page errors. Generator/syntax checks pass. Human linguistic/progression review and learning benefit remain unproven. A fresh attended preview runs at http://127.0.0.1:18525 on D (temporary process, restart instructions in packet); Chrome is left on Language with both draft cards. Tests/data are isolated from learners. Independent review is requested on the pinned source, not yet passed. Live source remains2e639b5 and catalog/access unchanged. Retention-count idea is backlog only.
+
 ## Structural/course-builder release live and accepted — December 3
 
 Application **2e639b5e85e6e36925e8f6f5710958395b36d8d6** is live at https://learn.allstreetlabs.com. Sam completed protected staging/private apply and recovery-attested publish. Root proof preserved every old keyed row, zero new learning items, four subjects added. Actual new combined cloud snapshotffa0f218.../checkpoint8a880330... passed independent Windows/D recovery before publication;2profiles/152items/162sources/152revisions/17review events/152progress rows/31accepted actions at capture. Only the test candidate's3hosted sessions were revoked. Live learner material, history/progress, identities and sessions were preserved.
