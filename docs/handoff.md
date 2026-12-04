@@ -1,5 +1,11 @@
 # LearnLoop build handoff
 
+## Structural release live; next work is user testing
+
+Live source **2e639b5e85e6e36925e8f6f5710958395b36d8d6**, https://learn.allstreetlabs.com. [Canonical release/backup/rollback receipt](operations/structural-release-2026-12-03.md). All old learner rows retained; four admin subjects added, zero new learning items. Actual combined cloud snapshotffa0f218d20d49169a276dd236b405a37c59105915f215c8ea7a475cad4c01cd/checkpoint8a880330ec16ff5afb99a6b97f714610e3b224a9d274607d37c1a0a83cd017e0 passed Windows/D recovery before Sam's final publish. Fresh public16asset hashes/auth, SSH service/backup/enablement and existing Google-authenticated Library/Progress/saved-position/builder-list/Data navigation passed. No more attended steps needed. Physical Android/phone-PC acceptance remains to try; no new courses/public signup/marketing changes.
+
+Installed unit46e59a0c, adapterfef34640, helper ef286ca7; Caddy703d67e4/dropinc8af35d0 unchanged. Preserve latest DB/WAL/captures and exact compatible backup chain; never use an old continuation or roll data backward to revert code. Private encrypted/recovered files stay under D:/Codex/LearnLoop/private/upgrade-20261204T045100Z, outside Git. Application remains exactly design-reviewed2e639b5; later commits are deployment/operator/receipt source. Existing HQ lineage remains; do not create duplicate records. Intel's hold can now be released with final pins and future shared edits require fresh coordination.
+
 ## Independent review complete; release decision belongs to Sam
 
 Final reviewed application **2e639b5e85e6e36925e8f6f5710958395b36d8d6**, branch build/structure-course-builder, isolated worktree D:/Codex/LearnLoop/work/structure-20261203. [Independent report1075eb44](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed) closes SC-09 after separate fresh course-first and Progress-first Continue runs. All86tests/both supplied Chrome helpers passed independently. SC-01–08 remain closed on04494cf. All nine findings are closed on their recorded pins; this receipt changes documentation only, not application source.

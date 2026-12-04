@@ -1,5 +1,9 @@
 # LearnLoop
 
+## Live structural app and course builder
+
+Application **2e639b5e85e6e36925e8f6f5710958395b36d8d6** is live at https://learn.allstreetlabs.com. Library now opens admin-controlled Subjects → Courses → Sections; the private course builder/import path is under Library tools. Existing courses and progress are preserved. All nine design findings closed; actual combined cloud backup, Windows recovery and live assets/auth/navigation passed. [Release and rollback receipt](docs/operations/structural-release-2026-12-03.md). Google access remains the existing two-account pilot; physical phone testing remains to try. Earlier candidate/pending notes below are preserved history and superseded by this receipt.
+
 ## Local 0.5 structural candidate
 
 **Independent design review complete:** final application2e639b5e85e6e36925e8f6f5710958395b36d8d6; all nine findings closed on their recorded pins. [Final independent recheck](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed).86tests and both Chrome helpers passed independently. Deployment remains Sam's separate decision and has not occurred for this structural build. Earlier pending notes below are preserved history.

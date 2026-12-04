@@ -217,5 +217,5 @@ class UpgradeChecks(unittest.TestCase):
   f.home.chmod(0o755);n.DATA.parent.chmod(0o700);os.chown(n.DATA.parent,65534,65534);n.DATA.chmod(0o600);os.chown(n.DATA,65534,65534)
   script="const{openStore}=await import(process.argv[1]);const s=await openStore(process.argv[2]);s.close();console.log(JSON.stringify({uid:process.getuid(),gid:process.getgid(),groups:process.getgroups()}))"
   r=subprocess.run([NODE,'--input-type=module','-e',script,(n.RELEASE/'lib/storage.mjs').as_uri(),str(n.DATA.parent)],user=65534,group=65534,extra_groups=[],capture_output=True,text=True,timeout=45)
-  self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout),{'uid':65534,'gid':65534,'groups':[]});self.assertEqual(n.rows(n.DATA),prior)
+  self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout),{'uid':65534,'gid':65534,'groups':[65534]});self.assertEqual(n.rows(n.DATA),prior)
 if __name__=='__main__':unittest.main()

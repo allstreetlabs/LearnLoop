@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Structural/course-builder release accepted live — December 3
+
+Completed: approved hierarchy and private course builder deployed as2e639b5, all9design findings closed, exact-row preservation/actual cloud retrieval/D recovery and live acceptance passed. [Release receipt/rollback](operations/structural-release-2026-12-03.md). No terminal work remains. Next acceptance: Sam's Android/Chrome phone-PC workflow, software keyboard/TalkBack and actual learning usability. Existing2-account Google access and current courses remain. New A1/A2/general-public packs, public Google onboarding/optional email consent and catalog sharing remain later work under the prior sequence; none was silently deployed with structure. Preserve user progress while iterating.
+
 ## Structural/course-builder independent verification complete
 
 SC-01–08 closed on04494cf; SC-09 closed on final application2e639b5e85e6e36925e8f6f5710958395b36d8d6 at [independent report1075eb44](https://github.com/allstreetlabs/LearnLoop/blob/1075eb442c25ebf66f04b90b821c6817fbc1bad6/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/structure-course-builder-fixes-recheck.md#sc-09-recheck--december-3--closed). Independent86tests, both Chrome helpers and separate course-first/Progress-first addition workflows pass. Local implementation/design-review gate is complete. Release remains unapproved and undeployed; physical Android/assistive technology and compatible release/backup/recovery checks remain. New actual course content, public access/consent and catalog expansion are subsequent scoped work.
