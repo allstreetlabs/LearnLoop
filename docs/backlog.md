@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## A1 first-part content corrections — December 4
+
+FC-01–03 from independent62ab72f are accepted/corrected locally; [disposition/replay](../content/spanish-first-conversations/review-corrections.md). Five tests,117activity full-course and76activity deliberate-answer Chrome cases pass. Four affected ideas receive revisions via supported v2 update, preserving all unrelated schedules and historical records; fresh import staysversion1. Independent recheck pending on the exact new pin. Six-section format remains the selected human trial; no scaling, listening/proficiency claim, live publication or deployment. Earlier SF issues remain on their held payloads.
+
 ## Selected smaller A1 course built locally — December 4
 
 Sam approved the six-section First conversations part, now [authored/tested with safe replay](../content/spanish-first-conversations/README.md). 36 recall targets (30 phrases plus six coherent exchange tasks), first recall14/19,15.4% default writing/spoken alternative. Relevant prior findings are addressed in this new scope; the held A2 tan/como and old payload defects remain open on their original target. Local owning-lane checks pass; independent recheck requested on the pinned source. Next: returned design/content findings, Sam/beginner pacing and next-day unaided greeting/name/help transfer. Extend later parts only after that small trial. No full-A1 claim, public publication, signup/email or deployment change.

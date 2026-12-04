@@ -534,21 +534,21 @@ Guided task: No comprendes lo que te dicen. ¿Qué frase expresa el problema?
 - Alternative: No vivo aquí. — This says you do not live here; it does not express lack of understanding.
 - Alternative: No me llamo Ana. — This corrects a name; it does not express lack of understanding.
 
-### ¿Puedes repetir, por favor?
+### ¿Puedes repetir más despacio, por favor?
 
-Spanish example: No entiendo. ¿Puedes repetir, por favor?
+Spanish example: No entiendo. ¿Puedes repetir más despacio, por favor?
 
-EN (hidden until requested): I do not understand. Can you repeat, please?
+EN (hidden until requested): I do not understand. Can you repeat more slowly, please?
 
-Uncued task: Ask a classmate to repeat what they said, politely.
+Uncued task: A classmate spoke too fast and you missed what they said. Politely ask them to repeat more slowly.
 
-Self-check: Ask for repetition politely, for example ¿Puedes repetir, por favor?; formal or other natural polite equivalents are valid.
+Self-check: Ask for both repetition and a slower pace politely; ¿Puedes repetir más despacio, por favor? or a natural equivalent is valid.
 
-Guided task: No oíste bien una frase. Quieres escucharla otra vez. ¿Qué pides?
+Guided task: No oíste bien una frase rápida. Quieres escucharla otra vez y más despacio. ¿Qué pides?
 
-- Correct: ¿Puedes repetir, por favor? — This asks the person to say it again.
-- Alternative: ¿Cómo te llamas, por favor? — This asks for a name instead of repeating the missed phrase.
-- Alternative: ¿De dónde eres, por favor? — This asks for origin instead of repetition.
+- Correct: ¿Puedes repetir más despacio, por favor? — This asks for both repetition and a slower pace.
+- Alternative: ¿Cómo te llamas, por favor? — This asks for a name instead of repeating the missed phrase more slowly.
+- Alternative: ¿De dónde eres, por favor? — This asks for origin instead of repetition at a slower pace.
 
 ### Más despacio, por favor
 
@@ -584,18 +584,18 @@ Guided task: Pides ayuda a una persona desconocida y usas usted. ¿Qué frase en
 
 ### ¿Cómo se dice… en español?
 
-Spanish example: ¿Cómo se dice coffee en español?
+Spanish example: ¿Cómo se dice «water» en español?
 
-EN (hidden until requested): How do you say coffee in Spanish?
+EN (hidden until requested): How do you say “water” in Spanish?
 
 Uncued task: You want to know the Spanish word for water. Ask someone in Spanish. You may use the English word water in your question.
 
-Self-check: Ask how to say water in Spanish, for example ¿Cómo se dice water en español?; a natural equivalent is valid.
+Self-check: Ask how to say water in Spanish, not a different word. For example: ¿Cómo se dice «water» en español? Natural phrasing is valid.
 
 Guided task: Quieres aprender la palabra española para water. ¿Qué pregunta sirve?
 
-- Correct: ¿Cómo se dice water en español? — This asks for the Spanish expression corresponding to water.
-- Alternative: ¿Cómo se dice water en inglés? — This asks for English, not Spanish.
+- Correct: ¿Cómo se dice «water» en español? — This asks for the Spanish expression corresponding to water.
+- Alternative: ¿Cómo se dice «water» en inglés? — This asks for English, not Spanish.
 - Alternative: ¿Dónde vives en España? — This asks where someone lives in Spain; it does not ask for a translation.
 
 ### Mi primera conversación

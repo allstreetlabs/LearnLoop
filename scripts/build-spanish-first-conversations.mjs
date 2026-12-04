@@ -22,5 +22,5 @@ for(const s of topics){
  course.sections.push(section);
 }
 function output(name,text){const url=new URL('../content/spanish-first-conversations/'+name,import.meta.url);if(process.argv.includes('--check')){if(readFileSync(url,'utf8')!==text)throw Error('Generated file differs: '+name);}else writeFileSync(url,text);}
-const valid=validateCourse(course);output('course.json',JSON.stringify(valid,null,2)+'\n');output('entry-review.md',review.join('\n').trimEnd()+'\n');
+const valid=validateCourse(course);output('course.json',JSON.stringify(valid,null,2)+'\n');output('course-update-v2.json',JSON.stringify({...valid,version:2},null,2)+'\n');output('entry-review.md',review.join('\n').trimEnd()+'\n');
 console.log(JSON.stringify({status:process.argv.includes('--check')?'first-conversations-files-match':'first-conversations-built',sections:6,targets:36,liveMutation:false}));

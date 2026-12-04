@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## A1 FC-01–03 corrected locally; independent recheck requested — December 4
+
+Independent report62ab72f on1cb4ec2 supports the six-section learner trial but found three P2 content mismatches. All accepted/corrected: water cue/reference/rubric align; default Spanish gap states feeling/exact-model context and belongs to well; repetition ordering belongs to repeat with its exact earlier model/feedback. [Per-ID disposition and safe update](content/spanish-first-conversations/review-corrections.md). Same six sections/36targets/19activities, first recall14 and15.4%writing. No runtime/schema/scheduler changes.
+
+Five focused tests pass, including a real original-v1→corrected-v2 update: four substantive ideas revised, zero added; all other item/card/due state and every historical event/source/round retained. Native fresh-v1 and update-v2 documents are generated together. Main117activity Chrome walkthrough and separate76activity positive/different-answer review cases at320×650 pass with zero errors. Generator/five syntax checks pass. Corrected fresh preview http://127.0.0.1:18527 is open in Chrome; earlier18526/18525 libraries preserved. Exact source is returned for independent recheck, not closed by this lane. No live content/publication/deployment/provider/learner action; Sam retains publication authority. Beginner pacing/delayed transfer remain unmeasured.
+
 ## Smaller A1 First conversations built locally — December 4
 
 Sam selected **Spanish A1 — Part 1: First conversations**. [Content/review/replay packet](content/spanish-first-conversations/README.md): six sections, 30 phrase targets plus six short exchanges; 19 activities each, first unaided recall14/19, default writing12/78 (15.4%) with spoken option. Contextual choices, scoped hidden English, meaningful masked gap helpers, explicit checked source mappings and natural-alternative rubrics address the relevant prior review principles. New course identity preserves the earlier90-entry A1/A2 drafts; their original findings are not silently closed. Native course content only; no app/schema/scheduler change.

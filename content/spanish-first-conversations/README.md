@@ -1,5 +1,7 @@
 # Spanish A1 — Part 1: First conversations
 
+**Current local correction candidate:** independent review62ab72f supports the six-section format and found three P2 content issues. [FC-01–03 disposition, fixes, update preservation and exact replay](review-corrections.md) records local corrections and five passing tests plus the117/76activity browser runs. Independent recheck is pending. The corrected fresh preview is **http://127.0.0.1:18527**; the earlier18526 preview is preserved and held.
+
 Sam selected this smaller local course on December 4 after the independent first-batch review. It is a complete **introductory part for review**, not a full A1 course or a proficiency qualification. Live publication remains separate. The earlier A1/A2 90-entry drafts and their review target are preserved unchanged.
 
 ## What is built
@@ -22,6 +24,7 @@ The existing lesson planner, scheduler, self-check controls, progress meters and
 ## Content and provenance
 
 - `course.json`: supported `learnloop.course/1` document, subject `language`, new course ID `ll-es-a1-first-conversations`, version1. It can use the current course editor/importer without an app deployment.
+- `course-update-v2.json`: identical corrected content, version2, only for a local library that already published the original reviewed version1. Preview reports four changed ideas, zero added; historical attempts and all unrelated schedules are preserved. See the correction record before updating any library.
 - [Readable entry review](entry-review.md): all examples, EN helpers, uncued prompts, self-check criteria and individual choice feedback.
 - `authoring.mjs` and `scripts/build-spanish-first-conversations.mjs`: original authored inputs and deterministic compiler. Semantic item keys are stable identities; append new keys rather than repurpose existing ones.
 
@@ -64,15 +67,15 @@ For an attended preview:
 
 ```powershell
 $env:LEARNLOOP_TEST_ROOT='D:\Codex\LearnLoop\tests\spanish-first-conversations-20261204'
-$env:LEARNLOOP_PREVIEW_PORT='18526'
+$env:LEARNLOOP_PREVIEW_PORT='18527'
 node test/support/spanish-first-conversations-preview.mjs
 ```
 
-Open `http://127.0.0.1:18526`, Open local library → Library → Language → First conversations. Each launch creates a fresh fictional112-item/four-course library with the existing three course fixtures and this new part. Stop with Ctrl+C. This loopback preview is PC-only, not phone hosting. The old18525 draft preview is a separate library and remains held.
+Open `http://127.0.0.1:18527`, Open local library → Library → Language → First conversations. Each launch creates a fresh fictional112-item/four-course library with the existing three course fixtures and this new part. Stop with Ctrl+C. This loopback preview is PC-only, not phone hosting. The old18525/18526 draft previews are separate libraries and remain held; use the explicit port override above because the helper's historical default remains18526.
 
 ## Next validation
 
-Owning-lane receipt: all three focused tests pass, including all114 real planner/domain activities, import idempotence, actual SQLite/HTTP preview/publication and preservation of both held drafts with a genuine scheduled Good card, events and saved round. Chrome's normal editor/learner flow passes all six sections plus skipped-item relearning (**117 activities**), both masked EN gaps, wrong-choice feedback, editable tiles, multi-point self-check, saved typed draft and checked feedback after reload → Study. Course shelf widths320/390/1180 pass; lessons run at390px; no page errors. Five new JavaScript files pass syntax checks and generated files match. The previously held A1/A2 course payloads, app and schema are unchanged. No full runtime suite was repeated for this content-only change. Synthetic screenshots/results stay outside Git on D.
+Initial1cb4ec2 owning-lane receipt (superseded by the correction checks above): all three focused tests passed, including all114 real planner/domain activities, import idempotence, actual SQLite/HTTP preview/publication and preservation of both held drafts with a genuine scheduled Good card, events and saved round. Chrome's normal editor/learner flow passed all six sections plus skipped-item relearning (**117 activities**), both masked EN gaps, wrong-choice feedback, editable tiles, multi-point self-check, saved typed draft and checked feedback after reload → Study. Course shelf widths320/390/1180 passed; lessons ran at390px; no page errors. Five new JavaScript files passed syntax checks and generated files matched. The previously held A1/A2 course payloads, app and schema were unchanged. No full runtime suite was repeated for this content-only change. Synthetic screenshots/results stay outside Git on D.
 
 Try one section in a real5–10minute sitting: record whether you reached unaided recall, where the English helper was needed, and whether the rubric made sense. The next day, give a fresh greeting/name or help exchange without looking; repeat after several days. Compare meaning-appropriate unaided responses, rather than covered counts. A beginner's experience is essential; Sam's existing B1 knowledge will not estimate beginner burden. Independent recheck, human pacing and delayed recall are still pending; no public learning-effectiveness or full-A1 completion claim.
 

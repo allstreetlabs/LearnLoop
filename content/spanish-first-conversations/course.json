@@ -1018,11 +1018,18 @@
               }
             ]
           },
-          "practice": null,
+          "practice": {
+            "kind": "cloze",
+            "question": "Completa el modelo para decir que te encuentras de maravilla.",
+            "template": "Te encuentras de maravilla. Completa el modelo: Estoy [[bien]], gracias.",
+            "aliases": [],
+            "hint": ""
+          },
           "presentation": {
             "answerAlternative": "I am well, thank you.",
             "explanationAlternative": "Bien answers how you feel. Estoy is the form you use to talk about how you are feeling.",
             "questionAlternative": "You feel well. Which response says so and thanks them?",
+            "practiceAlternative": "You feel great. Complete the taught model: Estoy […], gracias.",
             "helperKind": "translation",
             "sourceLanguage": "es",
             "helperLanguage": "en"
@@ -1163,17 +1170,10 @@
               }
             ]
           },
-          "practice": {
-            "kind": "cloze",
-            "question": "Completa una respuesta si te encuentras bien.",
-            "template": "Estoy [[bien]], gracias.",
-            "aliases": [],
-            "hint": ""
-          },
+          "practice": null,
           "presentation": {
             "answerAlternative": "Well, thank you. And you, how are you?",
             "questionAlternative": "You have said how you are. Which phrase asks the other person the same thing?",
-            "practiceAlternative": "You feel well. Complete your response: Estoy […], gracias.",
             "helperKind": "translation",
             "sourceLanguage": "es",
             "helperLanguage": "en"
@@ -1605,41 +1605,51 @@
         },
         {
           "id": "ll-es-a1-fc-help-repeat",
-          "prompt": "Ask a classmate to repeat what they said, politely.",
-          "answer": "No entiendo. ¿Puedes repetir, por favor?",
+          "prompt": "A classmate spoke too fast and you missed what they said. Politely ask them to repeat more slowly.",
+          "answer": "No entiendo. ¿Puedes repetir más despacio, por favor?",
           "explanation": "",
-          "readingTitle": "¿Puedes repetir, por favor?",
+          "readingTitle": "¿Puedes repetir más despacio, por favor?",
           "required_points": [
-            "Ask for repetition politely, for example ¿Puedes repetir, por favor?; formal or other natural polite equivalents are valid."
+            "Ask for both repetition and a slower pace politely; ¿Puedes repetir más despacio, por favor? or a natural equivalent is valid."
           ],
           "recallMode": "auto",
           "choice": {
-            "question": "No oíste bien una frase. Quieres escucharla otra vez. ¿Qué pides?",
+            "question": "No oíste bien una frase rápida. Quieres escucharla otra vez y más despacio. ¿Qué pides?",
             "options": [
               {
                 "id": "target",
-                "text": "¿Puedes repetir, por favor?",
+                "text": "¿Puedes repetir más despacio, por favor?",
                 "correct": true,
-                "feedback": "This asks the person to say it again."
+                "feedback": "This asks for both repetition and a slower pace."
               },
               {
                 "id": "other-1",
                 "text": "¿Cómo te llamas, por favor?",
                 "correct": false,
-                "feedback": "This asks for a name instead of repeating the missed phrase."
+                "feedback": "This asks for a name instead of repeating the missed phrase more slowly."
               },
               {
                 "id": "other-2",
                 "text": "¿De dónde eres, por favor?",
                 "correct": false,
-                "feedback": "This asks for origin instead of repetition."
+                "feedback": "This asks for origin instead of repetition at a slower pace."
               }
             ]
           },
-          "practice": null,
+          "practice": {
+            "kind": "sequence",
+            "question": "Reconstruye la petición del modelo.",
+            "steps": [
+              "¿Puedes repetir",
+              "más despacio,",
+              "por favor?"
+            ],
+            "hint": ""
+          },
           "presentation": {
-            "answerAlternative": "I do not understand. Can you repeat, please?",
-            "questionAlternative": "You did not hear a phrase clearly and want to hear it again. What do you ask?",
+            "answerAlternative": "I do not understand. Can you repeat more slowly, please?",
+            "questionAlternative": "You missed a fast phrase and want to hear it again more slowly. What do you ask?",
+            "practiceAlternative": "Rebuild the taught request: Can you repeat more slowly, please? This is exact-model practice; other natural requests are valid in conversation.",
             "helperKind": "translation",
             "sourceLanguage": "es",
             "helperLanguage": "en"
@@ -1751,11 +1761,11 @@
         {
           "id": "ll-es-a1-fc-help-ask-word",
           "prompt": "You want to know the Spanish word for water. Ask someone in Spanish. You may use the English word water in your question.",
-          "answer": "¿Cómo se dice coffee en español?",
+          "answer": "¿Cómo se dice «water» en español?",
           "explanation": "",
           "readingTitle": "¿Cómo se dice… en español?",
           "required_points": [
-            "Ask how to say water in Spanish, for example ¿Cómo se dice water en español?; a natural equivalent is valid."
+            "Ask how to say water in Spanish, not a different word. For example: ¿Cómo se dice «water» en español? Natural phrasing is valid."
           ],
           "recallMode": "auto",
           "choice": {
@@ -1763,13 +1773,13 @@
             "options": [
               {
                 "id": "target",
-                "text": "¿Cómo se dice water en español?",
+                "text": "¿Cómo se dice «water» en español?",
                 "correct": true,
                 "feedback": "This asks for the Spanish expression corresponding to water."
               },
               {
                 "id": "other-1",
-                "text": "¿Cómo se dice water en inglés?",
+                "text": "¿Cómo se dice «water» en inglés?",
                 "correct": false,
                 "feedback": "This asks for English, not Spanish."
               },
@@ -1781,20 +1791,10 @@
               }
             ]
           },
-          "practice": {
-            "kind": "sequence",
-            "question": "Reconstruye la petición del modelo.",
-            "steps": [
-              "¿Puedes repetir",
-              "más despacio,",
-              "por favor?"
-            ],
-            "hint": ""
-          },
+          "practice": null,
           "presentation": {
-            "answerAlternative": "How do you say coffee in Spanish?",
+            "answerAlternative": "How do you say “water” in Spanish?",
             "questionAlternative": "You want to learn the Spanish word for water. Which question serves that purpose?",
-            "practiceAlternative": "Rebuild the taught request: Can you repeat more slowly, please? This is exact-model practice; other natural requests are valid in conversation.",
             "helperKind": "translation",
             "sourceLanguage": "es",
             "helperLanguage": "en"
