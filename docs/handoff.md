@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Release-preparation source review passed; awaiting separate release authority
+
+App e3c8781 and prep40eacc92c1d0e47961546340e68a2acf77faa5c8 are frozen. HQ verified all three operator hashes in turn01a24579-9517-7313-87dc-cbc76d41f26c and found no material blocker; this is source concurrence only. [Exact package/backup/rollback plan](operations/public-google-signup-release-2026-12-05.md#scoped-operations-review-complete). No new app/test/operator bytes changed for this receipt. Read-only terminal preflight passed; no further terminal input now. Do not upload or execute prepared operators until Sam separately authorizes deployment. Then renew Intel exact-helper window/live baselines, perform attended private migration/backups/actual off-host recovery, and only then guarded publication and real outside-account Google acceptance. Preserve live old2e639b5 data/access and both owning D worktrees meanwhile.
+
 ## Signup release preparation, not deployment — December 5
 
 Sam requested the package and backup/rollback plan while keeping deployment separate. [Canonical plan/pins/replay](operations/public-google-signup-release-2026-12-05.md). Immutable app remains e3c8781; new ops files do not repack a later source. Root-only preflight matched expected service/adapter/helper/env hashes; Google read-only Testing/openid/email confirmed, no changes. Package/protocol/stage/actual-UID/synthetic-Windows recovery checks passed. No upload, root stage, env/service/provider change or new live learner. Finish scoped exact-operator source review and save its receipt. Later deployment needs explicit Sam authority, renewed Intel/HQ coordination, fresh protected hashes, actual cloud retrieval/D recovery and attended publication. Superseded initial continuation candidate is local-held only, never uploaded/run. Both D worktrees and daily maintenance boundaries remain intact.

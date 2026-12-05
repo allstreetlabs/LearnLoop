@@ -2,6 +2,12 @@
 
 December 5, 2026, Central. **Prepared locally; deployment is not authorized by this preparation request and has not occurred.** Sam requested the package and backup/rollback plan, explicitly keeping deployment separate. No upload, root staging, service/config write, provider change, new infrastructure, spending or scheduled job is part of this preparation. The existing A1 course remains live for the two invited accounts.
 
+## Scoped operations review complete
+
+Preparation source **40eacc92c1d0e47961546340e68a2acf77faa5c8** was committed, pushed and remote-SHA verified. HQ's turn **01a24579-9517-7313-87dc-cbc76d41f26c** verified the three operator hashes and reviewed staging, migration, protected environment handling, containment and recovery source. It found no material blocker, citing transactional preservation, pre-launch migration intent, real helper/adapter/release admission, boot-disabled off-host hold and attested publication. This is **preparation-only concurrence**, not independent test reruns, host/provider action or release approval. App target and prepared artifact bytes remain unchanged; this receipt adds documentation only.
+
+The read-only terminal preflight is complete. No more terminal input is needed for preparation. After separate deployment approval, provide the exact hash-pinned staging, private-apply and recovery-attested publication commands; renew host/Intel gates immediately before writes. No deployment command has been issued now.
+
 ## Reviewed application and immutable package
 
 Application **e3c878127fbeacad3c20adf18f8178df9f2116a5** is frozen. Independent Design Review [dd2fab48](https://github.com/allstreetlabs/LearnLoop/blob/dd2fab48006b751983aed05dc4ef7ed980fcc592/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/public-google-signup-review.md#independent-correction-recheck--december-5) closed PS-01–05; HQ scoped auth/delta source review found no material blocker. Earlier app evidence is 106 tests, 31 syntax checks and independent fictional Chrome journeys. After adding the separate persistence operators, the repository-required standard 106 tests and 30 package syntax checks were rerun and passed. Seven release-tool JavaScript and five Python syntax checks also pass. The app bytes remain unchanged.
@@ -77,4 +83,4 @@ python3 -I -B test/public-signup-uid.test.py -v
 ./test/public-signup-recovery.test.ps1
 ```
 
-The current preparation includes the package, deterministic guarded operators, migration worker and release-specific recovery verifiers. Obtain scoped HQ source review of their exact final pins before presenting a later deployment command. No install/apply/publish command has been sent to Sam or executed; the only requested terminal step was the completed read-only preflight. Fresh approval and host/peer rechecks are still required before deployment.
+The current preparation includes the package, deterministic guarded operators, migration worker and release-specific recovery verifiers. Scoped HQ review of the exact final pins is complete as recorded above. No install/apply/publish command has been sent to Sam or executed; the only requested terminal step was the completed read-only preflight. Fresh release approval and host/peer rechecks are still required before deployment.

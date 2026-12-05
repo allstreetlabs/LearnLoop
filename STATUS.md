@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Public signup package preparation and ops review complete — December 5
+
+Exact prep40eacc92c1d0e47961546340e68a2acf77faa5c8 is backed up; immutable app remains e3c8781. HQ turn01a24579-9517-7313-87dc-cbc76d41f26c verified prepare/continue/migration hashes and found no material blocker in scoped operations source review; no independent test rerun or host/provider action. [Plan and concurrence](docs/operations/public-google-signup-release-2026-12-05.md#scoped-operations-review-complete). Standard106tests/30syntax and package/protocol/stage/actual UID/synthetic Windows recovery checks passed. Read-only root preflight complete; no more terminal input for preparation. No upload/staging/apply/publish/env/provider/learner change. Sam's separate deployment decision, renewed exact peer/host gates, actual cloud retrieval/D recovery and outside-account Google acceptance remain. Earlier review-pending statements are superseded.
+
 ## Public signup release prepared locally; deployment separate — December 5
 
 Sam authorized package/backup/rollback preparation only. Immutable e3c8781 Linux package built on D:169 entries, archive8b53e717…, manifesta85a631a…, locked dependencies/advisory empty. [Exact artifacts, fresh baselines, migration/backup/rollback plan and test evidence](docs/operations/public-google-signup-release-2026-12-05.md). Six package,12 operator,7 stage,1 actual UID and normal/tampered synthetic Windows recovery cases pass. Serving app bytes remain the independently reviewed e3c8781 target; preparation changes only separate ops/tests/docs. Root/private env preflight matched; Google read confirmed Testing/basic scopes only, no settings changed. No upload/staging/apply/publish, new users, provider/env or live learner mutation. Exact operator source review next; separate deployment approval and fresh peer/host gates remain. No more terminal input needed for preparation after the completed read-only preflight.
