@@ -1,0 +1,9 @@
+{
+  "schema": "learnloop.public-signup-recovery-tools/1",
+  "sourceCommit": "e3c878127fbeacad3c20adf18f8178df9f2116a5",
+  "appManifestSha256": "a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799",
+  "files": {
+    "verify-public-signup-recovery-export.mjs": "190e57a36489235125a48ac92828d61686ba31387449f65440b595f6ad0ddb73",
+    "verify-public-signup-recovery.ps1": "c15d7960542704059731925386e9ea54989ef844320e1f4f352317cc2b84fd9f"
+  }
+}

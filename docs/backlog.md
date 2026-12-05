@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Public signup package and backup/rollback preparation — December 5
+
+Immutable reviewed app package, guarded migration/publication/public-off operators and Windows recovery checks prepared locally; package/protocol/staging/UID/crypto rehearsals passed. [Plan and actual prepared-versus-applied state](operations/public-google-signup-release-2026-12-05.md). Obtain exact operations source review, then Sam's separate deployment decision. Before writes renew peer coordination/protected baselines; require actual combined cloud retrieval and D recovery before publication and a real outside-account Google check afterward. Public-off containment denies all public sessions while preserving data and old invitations; no blind DB/code rollback. No new commercial/content/email scope.
+
 ## Public signup PS-01–05 independently closed — December 5
 
 Independent dd2fab48006b751983aed05dc4ef7ed980fcc592 closes all five on e3c878127fbeacad3c20adf18f8178df9f2116a5, including mobile/keyboard entry, private-account identity, initial course routing and preserved Resume/pilot evidence. [Receipt](reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). Local build and source-review gates passed. Remaining release work: actual Google console read, immutable package and compatible backup admission, attended migration/off-host recovery, Sam's separate release decision. No public-access claim; A1 content remains live for the existing two accounts. No more courses, marketing or social scope added.

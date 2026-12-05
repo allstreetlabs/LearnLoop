@@ -1,0 +1,23 @@
+{
+  "schema": "learnloop.public-signup-materials/1",
+  "status": "prepared-not-approved-to-deploy",
+  "sourceCommit": "e3c878127fbeacad3c20adf18f8178df9f2116a5",
+  "oldSourceCommit": "2e639b5e85e6e36925e8f6f5710958395b36d8d6",
+  "runId": "upgrade-20261205T084500Z",
+  "archiveSha256": "8b53e7176cf9826b2ec0c7f6957e5dede16e8efc6120e8a0eb5ae4fa6e58e390",
+  "sumsSha256": "a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799",
+  "fileCount": 169,
+  "unitSha256": "a1e0fb3ce5beeb31fab8b471f81460403075abfee47d340f7b749aa2ef905214",
+  "adapterSha256": "86dda71e7bc630ac0e2cb655cd0bc3d4e4d5f3c3fc67c29b07dd012f90710ddc",
+  "helperSha256": "39f9d3bee069b3d762057147665e32508e5a211822b65bd77f8a92f87ef75616",
+  "migrationSha256": "a373280c6426d50e9a8d3024d865507a58a974c53f934d19e35ca44932e013a8",
+  "oldEnvSha256": "72429e67b9c453117872daffb5a8fd8dfb057ed8dfa3da8e8e57a4643e7e6c6c",
+  "oldUnitSha256": "46e59a0ca202ed0742d411a2687f98b1d6aeee1d65d8e2a098e30fd71d9dab27",
+  "oldAdapterSha256": "fef346407856adffb7ea8ac56a3daa4f1f37835e6a9c81648357ba7279ce03be",
+  "oldHelperSha256": "ef286ca741042338668d460133b713f870e3de2248ae841e6e012909fdf54738",
+  "publicCatalogSha256": "c8e166e662d376276bb41fcba6b8d9a1e55f47ebd6fb637df57903de4d4bbc60",
+  "prepareSha256": "6dce8ed3108a1ac2cb5b4d9736747e2171a6ad75f59d20752d4ac70a6f9381c4",
+  "continueSha256": "31ab768031b837d0715ea120cec88e41a901b4778950374f8b97b61fae9c10b2",
+  "stageManifestSha256": "6cda28cbaae3d45ce6d1c3f9461db93bb85dd75916e41d3660797507b7c60b1b",
+  "supplementSha256": "e777951bd477a49b86064df53feb3e28e473b50a2db8275bb331385c5cf1fbff"
+}

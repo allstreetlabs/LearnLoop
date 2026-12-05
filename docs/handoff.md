@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Signup release preparation, not deployment — December 5
+
+Sam requested the package and backup/rollback plan while keeping deployment separate. [Canonical plan/pins/replay](operations/public-google-signup-release-2026-12-05.md). Immutable app remains e3c8781; new ops files do not repack a later source. Root-only preflight matched expected service/adapter/helper/env hashes; Google read-only Testing/openid/email confirmed, no changes. Package/protocol/stage/actual-UID/synthetic-Windows recovery checks passed. No upload, root stage, env/service/provider change or new live learner. Finish scoped exact-operator source review and save its receipt. Later deployment needs explicit Sam authority, renewed Intel/HQ coordination, fresh protected hashes, actual cloud retrieval/D recovery and attended publication. Superseded initial continuation candidate is local-held only, never uploaded/run. Both D worktrees and daily maintenance boundaries remain intact.
+
 ## Signup independent closure received — December 5
 
 Preserve application target e3c878127fbeacad3c20adf18f8178df9f2116a5 on build/public-google-20261205. Independent report dd2fab48006b751983aed05dc4ef7ed980fcc592 was remote-fetched/inspected and closes PS-01–05; [canonical receipt](reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). HQ original/delta source review found no material blocker. Build 106 tests/31 syntax, independent Chrome walkthrough/probes and invited-pilot preservation are distinct evidence. Later closure commits are documentation only. No serving package, provider/env/backup pin or learner change; existing live source2e639b5/two invitations remain. Next release preparation requires fresh actual Google/host state, compatible backup admission and no-blind-downgrade handling, attended migration/off-host recovery and Sam's release decision. Both D worktrees/owning branches remain separate and maintained.
