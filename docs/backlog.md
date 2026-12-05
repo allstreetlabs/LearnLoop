@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## Worker repair prepared and exact-path tests passed; VPS inspection pending
+
+Sam authorized fixing/testing the permissions issue before retry. Separate d64c3652repair operator is locally frozen and source-reviewed by HQ; twelve real installed-worker/UID/umask and guarded-resume cases plus an in-memory future-renderer check passed. [Repair packet and exact next gate](operations/public-google-worker-repair-2026-12-05.md). Original157/app389/recovery tools and actual learner data remain unchanged. HQ still needs the pending read-only VPS inspection output before live repair clearance; no upload/retry/start from build. HQ owns the only terminal stream. App must stay stopped until actual off-host recovery passes.
+
+
 ## Two-course release prepared locally; current coordination pending — December5
 
 App389491f28ad5dffe7373df4277602b50cc4c37cc independently passed Design Review (PS-01–06 closed, reportd9eb4198), and exact new operators passed scoped HQ source review. New177-file Linux package and all local migration/stage/UID/packaged-Chrome/recovery/tamper checks passed on D. [Canonical two-course release packet](operations/public-google-a1-b1-release-2026-12-05.md). New run upgrade-20261205T191000Z is separate from preserved/held e3/31ab staging. Live old2e pilot remains healthy/unchanged; no new-run upload/root-stage/apply/publish yet. Intel exact current conflict readback is pending; no hold release assumed. No terminal command sent yet. Actual combined cloud retrieval/D recovery and live outside-account acceptance remain future gates. Sam's rollout approval persists.

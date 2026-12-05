@@ -47,14 +47,13 @@ continuation=between(continuation,'def preserved(before,after):','\ndef counts(p
  fingerprint=hashlib.sha256(json.dumps({n:sorted(v.values(),key=lambda r:json.dumps(r,sort_keys=True)) for n,v in a.items()},sort_keys=True).encode()).hexdigest()
  return {'preservedBeforeFingerprint':fingerprint,'newItems':0,'owners':len(a['users']),'invitedIdentities':len(a['auth_identities']),'publicCatalogRows':1,'publicCatalogSha256':CATALOG_SHA}
 `);
+const workerSource=read(join(repo,'deploy/asl-hq/continue-public-signup-worker-v2.py'));
+if(sha(workerSource)!=='d64c36525343eb2b32e3a58d051aff73827ff2b7fb2fa56ad40515724a3cb0f3')throw Error('Reviewed worker helper source differs.');
+const workerStart=workerSource.indexOf('def verify_worker_launch():'),workerEnd=workerSource.indexOf('def configured_environment():',workerStart);
+if(workerStart<0||workerEnd<0)throw Error('Reviewed worker helper boundaries differ.');
+const workerFunctions=workerSource.slice(workerStart,workerEnd);
 const configFunctions=`
-def install_worker():
- protected(WORKER.parent.parent.parent)
- WORKER.parent.parent.mkdir(mode=0o755,exist_ok=True);protected(WORKER.parent.parent)
- WORKER.parent.mkdir(mode=0o755)
- with WORKER.open('xb') as f:f.write((ROOT/'public-signup-migration.mjs').read_bytes())
- WORKER.chmod(0o644);verified(WORKER,EXTRAS['public-signup-migration.mjs'])
-
+${workerFunctions}
 def configured_environment():
  protected(ENV);values={}
  for line in ENV.read_text().splitlines():

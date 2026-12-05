@@ -1,0 +1,40 @@
+# Worker permissions correction and guarded continuation — December5
+
+Sam explicitly instructed this build lane to coordinate with HQ, fix the permission issue and test the exact path before retry, keeping the app stopped until recovery is verified. HQ remains the sole attended terminal stream. This packet is local preparation; actual VPS inspection output is still pending. No repair has been uploaded or invoked and no successful migration/recovery/publication is claimed.
+
+## Corrected operator and preservation
+
+Frozen original157 remains unchanged. Separate deploy/asl-hq/continue-public-signup-worker-v2.py is29942bytes, SHA256 d64c36525343eb2b32e3a58d051aff73827ff2b7fb2fa56ad40515724a3cb0f3. Its only CLI mode is resume-worker; it has no publication/start/enable path for LearnLoop. Local frozen material: D:/Codex/LearnLoop/releases/public-google-a1-b1-20261205-389491f/worker-repair-v2/continue-public-signup-worker-v2.py . Root claim filename is continue-worker-repair-v2.py, leaving original continue-upgrade.py and diagnostics intact.
+
+New installations explicitly set newly created public-code directories to0755 under umask0077 and leave worker0644. Existing private parents require inspection. The actual failed-path repair accepts only two verified root-owned directories, pins both directory descriptors/inodes before changing either, checks the known a373worker and exact run contents, and performs a real unprivileged Node launch with primary-group-only access and zero effective/ambient capabilities before preview. Private ROOT/DATA remain0700.
+
+The new claim requires the original177-file protected stage, prepare42, original157, original supplement/extras and a separately hash-checked same-byte bootstrap. It records a single-attempt repair artifact/state and preserves original diagnostics. Unknown or already attempted states are refused.
+
+## Exact partial-state gate
+
+Before any claim/permission write, validation requires old current/unit/adapter/helper/env pins; stopped+boot-disabled LearnLoop, clear backup and restored timer; original preview-public-signup-migration checkpoint with no migrationStarted/proof/later outputs; two old owners, five-column old auth schema and exact logical equality of every current row to the final before-upgrade capture; no nonempty live WAL; complete177-file inactive release; exact original preimages/prepared private env files; known worker mode/hash/contents; and protected diagnostic phase/module-not-found/worker path. Both Node MODULE_NOT_FOUND and ERR_MODULE_NOT_FOUND contain the guarded marker; the real original CLI-entry reproduction produced MODULE_NOT_FOUND.
+
+HQ must compare these gates with ACTUAL read-only VPS metadata and the protected diagnostic classifier before any live repair. The local source review does not establish those facts. If the actual state differs, stop and review it instead of broadening permissions or replaying apply.
+
+After the gate, the operator takes a fresh old-context combined backup, pauses the existing timer, corrects/probes the verified worker path and resumes preview/apply with the original transactional preservation checks. It then performs the original compatible pin switch, new-context combined cloud backup/retrieval and encrypted recovery export. Any possible committed migration retains compatible new context and data; failure leaves the app stopped/disabled, and unknown shared bytes cannot restore timer admission. Original publication157 remains separately gated on actual D off-host snapshot/checkpoint acceptance.
+
+## Local evidence
+
+Twelve Linux root regression cases passed: a10-case suite plus two additional targeted cases on unchanged d64candidate bytes. Fixtures use actual UID/GID65534/no-extra-groups Node imports and installed-worker CLI preview/apply under umask0077. Host/service/cloud operations are simulated only in protocol cases; no VPS action is performed.
+
+- New parent and existing0755parent installation: explicit755/755/644 and actual UID preview/apply, with exact old-row preservation and correct SQLite/WAL ownership.
+- Original157 installed-worker preview failure reproduced under actual0077, then repaired through the new full guarded private continuation. App remains inactive/disabled, timer admitted/restored, original157 and original diagnostic preserved.
+- Unknown directory contents, symlink/hardlink, replaced inode, existing unrelated private parent, changed rows, migration flag, boot drift and unknown shared pin refuse before the corresponding permission changes.
+- Actual migration commit followed by a deliberately lost child receipt keeps all data, new compatible backup context, stopped/disabled app and no false success result.
+
+Repeat locally only: wsl.exe -d Ubuntu --user root --cd /mnt/d/Codex/LearnLoop/work/public-google-20261205 --exec python3 -I -B test/public-signup-worker-repair.test.py -v . The fixture's trusted-ancestor boundary is substituted; kernel permissions, UID drop, worker CLI and SQLite migration are real. The original diagnostic reproducer still pins and demonstrates the old157 failure.
+
+One additional future-renderer check passed: test/support/public-signup-worker-render-recheck.mjs intercepts all generated writes in memory, runs the actual generator, compiles its Python output and compares the helper ASTs with the tested d64functions. All frozen files remain unchanged. Future generation now consumes those hash-pinned functions. Do not rerender the existing frozen157 package with the changed recipe; historical fa40913 reproduces that recipe, while the current repair is the separate d64artifact.
+
+Application389491f, its177-file archive/sums, runtime/dependencies, original recovery895982c7/8ef32253, source content and learner data are unchanged. No UI/full application test rerun was needed for these operator-only changes; the new permission/resume tests cover the affected behavior.
+
+## Independent review and next input
+
+HQ scoped source review of exact d64passed: inspected claim, partial-state/data guards, inode-pinned modes, UID launch and resume/containment; no material blocker found. HQ did not independently rerun tests or inspect actual VPS metadata. Review turn01a2484c-5840-7121-9640-e7c5f65e2dfc. It explicitly withholds live repair clearance until the pending user read-only inspection matches the guard.
+
+Next user terminal input is the existing read-only inspection command in HQ chat. Do not create a competing prompt. After actual state/classifier matches and HQ confirms the intended repair, assign one public-file transfer owner and verify d64 on the server before a single new bootstrap invocation. Keep the app stopped through actual new cloud retrieval and independent D recovery. No blind retry or publication from local test evidence.

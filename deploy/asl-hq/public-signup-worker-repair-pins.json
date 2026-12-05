@@ -1,0 +1,14 @@
+{
+  "schema": "learnloop.worker-repair-material/1",
+  "status": "local-reviewed-awaiting-actual-host-inspection",
+  "sourceCommit": "389491f28ad5dffe7373df4277602b50cc4c37cc",
+  "runId": "upgrade-20261205T191000Z",
+  "originalOperatorSha256": "157a9707537fda15dd514e6442af9a774210f16b7258f7310ce0e171f943de08",
+  "file": "continue-public-signup-worker-v2.py",
+  "sha256": "d64c36525343eb2b32e3a58d051aff73827ff2b7fb2fa56ad40515724a3cb0f3",
+  "bytes": 29942,
+  "rootClaim": "continue-worker-repair-v2.py",
+  "mode": "resume-worker",
+  "appStartAllowed": false,
+  "requiresOffHostAcceptance": true
+}

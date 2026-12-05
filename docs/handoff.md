@@ -1,5 +1,10 @@
 # LearnLoop build handoff
 
+## Worker repair prepared and exact-path tests passed; VPS inspection pending
+
+Sam authorized fixing/testing the permissions issue before retry. Separate d64c3652repair operator is locally frozen and source-reviewed by HQ; twelve real installed-worker/UID/umask and guarded-resume cases plus an in-memory future-renderer check passed. [Repair packet and exact next gate](operations/public-google-worker-repair-2026-12-05.md). Original157/app389/recovery tools and actual learner data remain unchanged. HQ still needs the pending read-only VPS inspection output before live repair clearance; no upload/retry/start from build. HQ owns the only terminal stream. App must stay stopped until actual off-host recovery passes.
+
+
 ## Private apply stopped at worker preview; inspection required
 
 HQ reports apply157a9707 stopped with RuntimeError at preview-public-signup-migration after boot-disable/app-stop events. No rerun/start command was issued. [Local permission investigation and test gap](operations/public-google-worker-permissions-2026-12-05.md): exact frozen install_worker under main's umask0077 produces an inaccessible0700 run directory; actual unprivileged Node import fails. Existing tests missed this combined path. HQ owns fresh server metadata/state inspection before a guarded repair; build has made no VPS writes, frozen product/operators unchanged. No successful private migration/retrieval/recovery/publication is claimed. Keep the single HQ stream and Intel hold; do not use old e3/31ab or rerun apply157 blindly.
