@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Content publication guard correction before live write
+
+HQ source hold on original root5746759d is accepted/corrected locally: service-UID SQLite capture with explicit closes/WAL-owner checks and post-start HTTPS health. Eight synthetic guard plus one actual Linux UID/WAL test pass; four unchanged-worker SQLite tests remain. Exact new scoped readback and attended sudo still pending. Original staged operator held; no live content/access change. Open-signup worktree exists separately with no implementation yet. [Actual state](operations/a1-content-publication-2026-12-05.md).
+
 ## December5 course publication and public-signup direction
 
 Sam requested live A1 content and answered any Google account for testers. Course-content publication is prepared but not applied: [backup/preservation/access plan](operations/a1-content-publication-2026-12-05.md), four actual SQLite/two-owner and seven synthetic root guard tests pass; scoped source readback/attended root step pending. Existing app requires explicit invited existing owners. Prepare transactional issuer+subject first-login identity isolation and a public starter-course enrollment path locally, preserving the two pilot identities/private libraries. Keep the reviewed public-signup app/provider release distinct from course-only publication. No signup, marketing or live import has happened in this preparation.

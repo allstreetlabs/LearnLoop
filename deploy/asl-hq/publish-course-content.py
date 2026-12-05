@@ -1,5 +1,5 @@
 """Attended data-only import: no app/config/provider deployment or data rollback."""
-import hashlib,json,os,pathlib,pwd,sqlite3,stat,subprocess,sys
+import hashlib,json,os,pathlib,pwd,sqlite3,stat,subprocess,sys,tempfile,time,urllib.request
 
 SOURCE='2e639b5e85e6e36925e8f6f5710958395b36d8d6'
 RUN='course-a1-20261205-v1'
@@ -39,8 +39,50 @@ def cloud_backup():
  require(len(complete)==1 and complete[0].get('snapshot'),'Missing completed cloud snapshot')
  return {'invocation':invocation,'snapshot':complete[0]['snapshot']}
 def capture(path):
- with sqlite3.connect('file:'+str(DB)+'?mode=ro',uri=True) as source,sqlite3.connect(path) as target:source.backup(target);require(target.execute('PRAGMA quick_check').fetchone()[0]=='ok','Capture integrity failed')
- os.chmod(path,0o600)
+ # Never open the live WAL-mode database as root. Both SQLite handles are closed
+ # in a dedicated data-owner child before root takes custody of its snapshot.
+ u=pwd.getpwnam('learnloop')
+ def sidecars():
+  for p in [DB,pathlib.Path(str(DB)+'-wal'),pathlib.Path(str(DB)+'-shm')]:
+   if p.exists():
+    s=p.lstat();require(stat.S_ISREG(s.st_mode) and s.st_uid==u.pw_uid and s.st_gid==u.pw_gid,'Unexpected live database/sidecar owner')
+ sidecars();scratch=pathlib.Path(tempfile.mkdtemp(prefix='content-capture-',dir=DB.parent));os.chown(scratch,u.pw_uid,u.pw_gid);os.chmod(scratch,0o700);snapshot=scratch/'snapshot.sqlite'
+ code='''import sqlite3,sys,os
+os.umask(0o077)
+source=target=None
+try:
+ source=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro',uri=True)
+ target=sqlite3.connect(sys.argv[2])
+ source.backup(target)
+ assert target.execute('PRAGMA quick_check').fetchone()[0]=='ok'
+ target.execute('PRAGMA journal_mode=DELETE')
+finally:
+ if target is not None: target.close()
+ if source is not None: source.close()
+'''
+ command(['/usr/bin/python3','-I','-B','-c',code,str(DB),str(snapshot)],user=u.pw_uid,group=u.pw_gid,extra_groups=[])
+ sidecars();fd=os.open(snapshot,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ try:
+  s=os.fstat(fd);require(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==u.pw_uid and s.st_size<=512*1024*1024,'Unexpected owner snapshot')
+  with open(path,'xb') as out:
+   os.chmod(path,0o600)
+   while True:
+    b=os.read(fd,1024*1024)
+    if not b:break
+    out.write(b)
+   out.flush();os.fsync(out.fileno())
+ finally:os.close(fd)
+ check=sqlite3.connect('file:'+str(path)+'?mode=ro',uri=True)
+ try:require(check.execute('PRAGMA quick_check').fetchone()[0]=='ok','Capture integrity failed')
+ finally:check.close()
+def health():
+ for _ in range(10):
+  try:
+   with urllib.request.urlopen('https://learn.allstreetlabs.com/healthz',timeout=5) as response:
+    if response.status==200 and json.loads(response.read(4096)).get('ready') is True:return
+  except (OSError,ValueError):pass
+  time.sleep(0.5)
+ raise RuntimeError('App restarted but healthy HTTPS response not verified')
 def main():
  require(os.geteuid()==0,'Use attended sudo')
  require(len(sys.argv)==2,'Provide the exact Sam-home staging directory')
@@ -65,7 +107,7 @@ def main():
   after_backup=cloud_backup();emit('post-content-cloud-backup-passed',**after_backup)
  finally:
   if stopped:
-   baseline();command(['systemctl','start','learnloop.service']);require(unit_value('learnloop.service','ActiveState')=='active','App failed to restart')
+   baseline();command(['systemctl','start','learnloop.service']);require(unit_value('learnloop.service','ActiveState')=='active','App failed to restart');health()
  result={'status':'course-content-published','appSource':SOURCE,'courseId':'ll-es-a1-first-conversations','owners':2,'newItems':72,'preserved':True,'appCodeChanged':False,'beforeBackup':before_backup,'afterBackup':after_backup,'root':str(root)}
  (root/'result.json').write_text(json.dumps(result));emit('course-content-published',**result)
 if __name__=='__main__':

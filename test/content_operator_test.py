@@ -39,7 +39,13 @@ class Guards(unittest.TestCase):
     if apply:state['applied']=True
     return json.dumps({'owners':2,'addedPerOwner':36,'changedExisting':0,'libraryFingerprint':'a'*64,'preserved':True})
    raise AssertionError('Unexpected operation '+repr(args))
-  m.command=command;return m,state,p
+  # Wrapper control tests stub the separately integration-tested owner capture.
+  def capture(path):
+   source=sqlite3.connect(m.DB);target=sqlite3.connect(path)
+   try:source.backup(target)
+   finally:target.close();source.close()
+   path.chmod(0o600)
+  m.capture=capture;m.health=lambda:state.setdefault('healthVerified',True);m.command=command;return m,state,p
  def run_case(self,m):
   with contextlib.redirect_stdout(io.StringIO()):m.main()
  def test_normal_content_only(self):
@@ -68,4 +74,10 @@ class Guards(unittest.TestCase):
   m,s,p=self.setup_case();self.run_case(m)
   with self.assertRaises(FileExistsError):self.run_case(m)
   self.assertEqual(s['backup'],2);self.assertEqual(s['app'],'active')
+ def test_health_failure_cannot_report_publication_success(self):
+  m,s,p=self.setup_case()
+  def unhealthy():raise RuntimeError('Synthetic unhealthy HTTPS response')
+  m.health=unhealthy
+  with self.assertRaises(RuntimeError):self.run_case(m)
+  self.assertTrue(s['applied']);self.assertEqual(s['app'],'active');self.assertFalse((m.ROOT/'result.json').exists())
 if __name__=='__main__':unittest.main()

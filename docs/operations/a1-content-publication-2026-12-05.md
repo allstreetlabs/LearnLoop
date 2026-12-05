@@ -2,6 +2,14 @@
 
 **Authorized; prepared locally, not yet applied.** Sam requested publishing the reviewed A1 introductory part so testers can use it, then answered **any** when asked which Google accounts to allow. The course addition is a data operation. Anyone-with-Google onboarding is a separate app capability absent from the current server; local preparation is in scope, but a reviewed app/provider release remains distinct from this content-only operation. No new course, provider/access setting or live library has changed yet.
 
+## Source-review correction before attended execution
+
+HQ held the first root wrapper5746759d because it opened the live WAL-mode DB as root and did not explicitly close those SQLite handles. That version was staged but never run or given to Sam for execution. The corrected wrapper captures through a child Python process as the LearnLoop UID/GID with no extra groups, explicitly closes both SQLite handles, normalizes only the new snapshot to DELETE mode, verifies live DB/WAL/SHM ownership before/after, then copies the closed bounded/nofollow snapshot into root custody. Root never opens the live database through SQLite. A successful verified HTTPS /healthz ready response is required after restart, in addition to systemd ActiveState.
+
+The corrected source passes eight wrapper-control tests, including unhealthy-response rejection, plus an actual Linux root→data-UID integration test that keeps a WAL writer open while alternating captures and additional data-owner writes; WAL/SHM ownership, snapshot integrity, counts and DELETE mode pass. The four actual Node transaction tests remain tied to unchanged workerfe5ae4c3. Updated scoped HQ readback remains pending before issuing the attended command. The staged original operator is held and must not be run.
+
+Three public files were staged and transfer-hash verified under /home/sam/learnloop-course-a1-20261205-v1, with no root/app/DB mutation. The corrected operator will be a separately named v2 file; preserve the held v1 as evidence. No course publication has occurred. An isolated new worktree D:/Codex/LearnLoop/work/public-google-20261205 on build/public-google-20261205 was created for later signup preparation; it is not serving and has no implementation changes yet. Active content-operation work remains the structural worktree until this attended step is resolved.
+
 ## Verified starting state
 
 Fresh DNS returned162.35.191.47 and public health returned ready:true. Pinned-key SSH confirms immutable app2e639b5e85e6e36925e8f6f5710958395b36d8d6 active/enabled, successful inactive encrypted-backup service and active/enabled timer. Installed config/auth/course-tool hashes match the existing invite-only implementation. Google mode requires1–50 explicit account-to-existing-library mappings, and rejects an uninvited identity; no first-login library or public course enrollment exists. Do not pretend a provider audience toggle alone enables signup.

@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Content operator source hold corrected; attended import still pending — December 5
+
+HQ caught a WAL-owner/handle risk in staged root wrapper5746759d before execution. No sudo command was issued or app/DB mutation performed. Corrected capture uses a data-owner child, explicit SQLite closes, private snapshot→root custody and before/after DB/WAL/SHM owner checks; restart requires verified HTTPS ready response. Eight guard cases plus actual Linux root→data-UID alternating WAL writes/captures pass. Existing four Node import tests remain on unchanged workerfe5ae4c3. [Current operator review/staging record](docs/operations/a1-content-publication-2026-12-05.md). Updated HQ source readback pending before attended command; original staged wrapper held. Public-signup worktree created separately, no code changes there yet. Live app/access/catalog unchanged.
+
 ## A1 live content requested; guarded operation prepared — December 5
 
 Sam authorized publishing A1 First conversations and selected any Google account for testers. Fresh DNS/health and pinned SSH confirm current2e639b5 active/enabled with healthy backup/timer. Installed auth remains explicit-invite/existing-library only; open Google signup needs a separate local app change and reviewed release, not a course import. [Content operation/access boundary](docs/operations/a1-content-publication-2026-12-05.md). Native browser backup download was blocked by Chrome; no course import/access/provider/deployment change occurred. HQ connector repeatedly failed to return actual records after its auth-retry response; known lineage preserved, no duplicate record.

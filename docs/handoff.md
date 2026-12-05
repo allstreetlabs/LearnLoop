@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Content wrapper capture corrected before root execution
+
+Original source85849cc/rootSHA5746759d is held after HQ review: root SQLite open could create wrong-owner WAL/SHM, and context managers did not close handles. No original apply command was given or run. Corrected wrapper delegates live snapshot to service UID/GID child, verifies sidecar owners, explicitly closes handles and copies only a closed snapshot to protected root custody; healthready HTTPS required after restart. Eight guard tests plus genuine Linux root→nobody UID alternating writes/WAL captures pass; Node workerfe5ae4c3 unchanged/four tests remain valid. Obtain exact new HQ readback, stage separately named v2 operator and verify hash before attended step. Sam-home course/mjs/originalpy are staged, no app/DB/root mutation. Preserve original held file and never issue its command. Signup preparation has an isolated worktree build/public-google-20261205, created at85849cc only, no code/deploy changes. See current content-publication operations note.
+
 ## December5 A1 publication authorized; open signup requires separate app work
 
 Sam requested course live and any Google account. [Actual content operation/preparation evidence](operations/a1-content-publication-2026-12-05.md) is canonical. Fresh live read confirms source2e639b5 active/enabled, successful backup/inactive, timeractive/enabled, DNS162.35.191.47/healthready. Auth/config hashes prove explicit invite mappings to pre-existing owners; there is no automatic new-user creation/public enrollment. No current public-access claim. HQ MCP read/search repeatedly returned auth/retry only; preserve ThinkTankcmwl65dld00014v92tk0dd7rr and use existing HQ build coordination rather than invent records.
