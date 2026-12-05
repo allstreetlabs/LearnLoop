@@ -1,5 +1,7 @@
 # LearnLoop build lane
 
+December5 revised-window handoff: Sam explicitly approved revised A1+B1 window in HQ chat (HQturn01a24817); HQ owns the single attended operator stream. Build supplied read-only preflight and verified12public hashes, has made no new-run host writes, and must not issue competing terminal prompts or transfer without coordinated ownership. Intel revised exact hold/fresh root preimages still required; app stays stopped after private mutation until actual off-host D recovery. Canonical operation note is docs/operations/public-google-a1-b1-release-2026-12-05.md.
+
 December5 two-course package: reviewed app389491f (Design Reviewd9eb4198) and newly reviewed prepare42defa7f/continue157a9707 are prepared/tested on D for unique run upgrade-20261205T191000Z,177files. Current Intel/HQ conflict readback still pending. Live old2e unchanged; preserved old e3/31ab stage must not be reused. See docs/operations/public-google-a1-b1-release-2026-12-05.md for exact pins, evidence and remaining attended gates. No new terminal command issued yet.
 
 December5 A1+B1 candidate: local first-login enrollment now includes both reviewed Spanish courses, preserving legacy B1 interactions;107tests/30syntax and synthetic Chrome passed. Independent recheck/new package and compatible operators are pending. Original protected e3 stage/A1-only continuation31ab remains held; do not apply it. No deployment or learner-data change. Canonical packet: docs/reviews/public-google-a1-b1-2026-12-05.md.

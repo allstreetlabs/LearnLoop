@@ -1,5 +1,14 @@
 # LearnLoop build handoff
 
+## Revised window approved in HQ; one operator stream there — December5
+
+HQ reports Sam directly approved the revised A1+B1 rollout window in HQ turn01a24817-cda1-78c1-982c-2c35ae0ee1ef: coordinate the hold with Intel, walk through one command at a time, and keep the app stopped after private mutation until off-host recovery is verified. This resolves the prior Sam hold-control clarification; HQ requested Intel's revised exact hold acknowledgment. Do not assume that acknowledgment or fresh root preimages from historical status replies.
+
+HQ now owns the sole attended terminal prompt stream in its chat. Build supplied one fresh root read-only preflight command and the complete12-file public artifact digests, paths,177-file manifest and prepare/continue identity. No competing new-run terminal command is pending in this build chat. Build has not uploaded, staged, installed, stopped services or executed host writes for this run, and will not act on HQ's behalf without an explicit coordinated transfer assignment. Old e3/31ab stays preserved and unexecuted.
+
+Local12-file hashes were reread and still match reviewed opsfa40913/app389491f. Next operator step in HQ is the fresh root read-only preflight, then exact hold/readback and assignment of a single transfer owner before any public-file staging. Build retains actual off-host D recovery support and local source/continuity ownership. Do not run the app before actual new-snapshot Windows recovery attests the exact checkpoint; no production backup/recovery result is claimed yet.
+
+
 ## Peer status received; hold-control clarification remains pending
 
 HQ relayed Intel's current status: no active/queued shared-helper, backup, service, Caddy or other HQ host writes; no Talent installer or attended command. Intel read the intended new helper/adapter/unit pins, but its reply was status-only. It did not establish a revised deployment window or change/release the existing hold. Those intended pins are not fresh installed root preimages.
