@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Final copy-bound/scratch correction awaits scoped readback
+
+Second HQ readback accepted UID/WAL/close/HTTPS health fixes, requested continuous512MiB bounds, source identity/size recheck and cleanup of invocation-owned transient scratch. Corrected; eight control plus actual Linux integration pass, including growth injection, bounded output and safe retained-scratch reporting. Normal captures leave no transient scratch; protected before/after snapshots remain. v1/v2staged roots are held/unexecuted; finalv3exact hash/readback required before any attended step. No live course/app/access changes.
+
 ## Content wrapper capture corrected before root execution
 
 Original source85849cc/rootSHA5746759d is held after HQ review: root SQLite open could create wrong-owner WAL/SHM, and context managers did not close handles. No original apply command was given or run. Corrected wrapper delegates live snapshot to service UID/GID child, verifies sidecar owners, explicitly closes handles and copies only a closed snapshot to protected root custody; healthready HTTPS required after restart. Eight guard tests plus genuine Linux root→nobody UID alternating writes/WAL captures pass; Node workerfe5ae4c3 unchanged/four tests remain valid. Obtain exact new HQ readback, stage separately named v2 operator and verify hash before attended step. Sam-home course/mjs/originalpy are staged, no app/DB/root mutation. Preserve original held file and never issue its command. Signup preparation has an isolated worktree build/public-google-20261205, created at85849cc only, no code/deploy changes. See current content-publication operations note.

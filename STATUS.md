@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Final content capture hardening prepared — December 5
+
+HQ's second scoped readback accepted owner/close/health changes and requested per-chunk copy bounds/source recheck plus safe transient-scratch cleanup. Implemented and actual Linux-tested (including injected snapshot growth, bounded output and retained-unknown-scratch reporting); eight control tests plus one actual UID/WAL integration pass. Only verified unchanged scratch is removed; protected recovery snapshots remain. Final exact source readback pending, stagedv1/v2held and unexecuted. No live content or access change. See current A1 content-publication operation note.
+
 ## Content operator source hold corrected; attended import still pending — December 5
 
 HQ caught a WAL-owner/handle risk in staged root wrapper5746759d before execution. No sudo command was issued or app/DB mutation performed. Corrected capture uses a data-owner child, explicit SQLite closes, private snapshot→root custody and before/after DB/WAL/SHM owner checks; restart requires verified HTTPS ready response. Eight guard cases plus actual Linux root→data-UID alternating WAL writes/captures pass. Existing four Node import tests remain on unchanged workerfe5ae4c3. [Current operator review/staging record](docs/operations/a1-content-publication-2026-12-05.md). Updated HQ source readback pending before attended command; original staged wrapper held. Public-signup worktree created separately, no code changes there yet. Live app/access/catalog unchanged.

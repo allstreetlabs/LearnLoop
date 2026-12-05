@@ -12,6 +12,7 @@ ROOT=pathlib.Path('/var/backups/learnloop')/RUN
 PUBLIC=pathlib.Path('/var/tmp')/('learnloop-'+RUN)
 PINS={'/etc/systemd/system/learnloop.service':'46e59a0ca202ed0742d411a2687f98b1d6aeee1d65d8e2a098e30fd71d9dab27','/usr/local/libexec/learnloop-backup.py':'fef346407856adffb7ea8ac56a3daa4f1f37835e6a9c81648357ba7279ce03be','/usr/local/libexec/asl-hq-scheduled-backup.py':'ef286ca741042338668d460133b713f870e3de2248ae841e6e012909fdf54738','/etc/caddy/Caddyfile':'703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b'}
 FILES={'course.json':'b2ec0125e4ab7ce0bb8eb75c3be5d4c2f860be52bc86cad5946ee5e416aaa79f','publish-course-content.mjs':'fe5ae4c3bb86d7c99c1e078542bf36dc2364457ecab0446d32ca71e8217d62ac'}
+MAX_CAPTURE_BYTES=512*1024*1024
 def require(ok,message):
  if not ok: raise RuntimeError(message)
 def command(args,timeout=60,**kwargs):
@@ -46,7 +47,7 @@ def capture(path):
   for p in [DB,pathlib.Path(str(DB)+'-wal'),pathlib.Path(str(DB)+'-shm')]:
    if p.exists():
     s=p.lstat();require(stat.S_ISREG(s.st_mode) and s.st_uid==u.pw_uid and s.st_gid==u.pw_gid,'Unexpected live database/sidecar owner')
- sidecars();scratch=pathlib.Path(tempfile.mkdtemp(prefix='content-capture-',dir=DB.parent));os.chown(scratch,u.pw_uid,u.pw_gid);os.chmod(scratch,0o700);snapshot=scratch/'snapshot.sqlite'
+ sidecars();scratch=pathlib.Path(tempfile.mkdtemp(prefix='content-capture-',dir=DB.parent));os.chown(scratch,u.pw_uid,u.pw_gid);os.chmod(scratch,0o700);directory_identity=scratch.lstat();snapshot=scratch/'snapshot.sqlite';snapshot_identity=None
  code='''import sqlite3,sys,os
 os.umask(0o077)
 source=target=None
@@ -60,18 +61,30 @@ finally:
  if target is not None: target.close()
  if source is not None: source.close()
 '''
- command(['/usr/bin/python3','-I','-B','-c',code,str(DB),str(snapshot)],user=u.pw_uid,group=u.pw_gid,extra_groups=[])
- sidecars();fd=os.open(snapshot,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
  try:
-  s=os.fstat(fd);require(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==u.pw_uid and s.st_size<=512*1024*1024,'Unexpected owner snapshot')
-  with open(path,'xb') as out:
-   os.chmod(path,0o600)
-   while True:
-    b=os.read(fd,1024*1024)
-    if not b:break
-    out.write(b)
-   out.flush();os.fsync(out.fileno())
- finally:os.close(fd)
+  command(['/usr/bin/python3','-I','-B','-c',code,str(DB),str(snapshot)],user=u.pw_uid,group=u.pw_gid,extra_groups=[])
+  sidecars();fd=os.open(snapshot,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+  def unchanged(a,b):return (a.st_dev,a.st_ino,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns,a.st_ctime_ns,a.st_nlink)==(b.st_dev,b.st_ino,b.st_uid,b.st_gid,b.st_size,b.st_mtime_ns,b.st_ctime_ns,b.st_nlink)
+  try:
+   s=os.fstat(fd);require(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==u.pw_uid and s.st_gid==u.pw_gid and s.st_size<=MAX_CAPTURE_BYTES,'Unexpected owner snapshot');snapshot_identity=s;total=0
+   with open(path,'xb') as out:
+    os.chmod(path,0o600)
+    while True:
+     b=os.read(fd,min(1024*1024,MAX_CAPTURE_BYTES-total+1))
+     if not b:break
+     total+=len(b);require(total<=MAX_CAPTURE_BYTES,'Snapshot grew beyond capture limit');out.write(b)
+    require(total==s.st_size and unchanged(s,os.fstat(fd)) and unchanged(s,snapshot.lstat()),'Snapshot identity or size changed while copying');out.flush();os.fsync(out.fileno())
+  finally:os.close(fd)
+ finally:
+  # No recursive deletion: remove only this invocation's unchanged closed file
+  # and original directory. Retain/report unknown contents or changed identity.
+  try:
+   d=scratch.lstat();require(stat.S_ISDIR(d.st_mode) and (d.st_dev,d.st_ino,d.st_uid,d.st_gid)==(directory_identity.st_dev,directory_identity.st_ino,u.pw_uid,u.pw_gid),'Scratch directory identity changed')
+   entries=list(scratch.iterdir())
+   if entries:
+    require(entries==[snapshot] and snapshot_identity is not None and unchanged(snapshot_identity,snapshot.lstat()),'Scratch snapshot changed or unexpected entries exist');snapshot.unlink()
+   scratch.rmdir()
+  except Exception:emit('capture-scratch-retained',path=str(scratch),reason='Cleanup could not prove this invocation owns unchanged contents')
  check=sqlite3.connect('file:'+str(path)+'?mode=ro',uri=True)
  try:require(check.execute('PRAGMA quick_check').fetchone()[0]=='ok','Capture integrity failed')
  finally:check.close()
