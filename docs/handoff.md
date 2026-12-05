@@ -1,5 +1,11 @@
 # LearnLoop build handoff
 
+## December5 A1 publication authorized; open signup requires separate app work
+
+Sam requested course live and any Google account. [Actual content operation/preparation evidence](operations/a1-content-publication-2026-12-05.md) is canonical. Fresh live read confirms source2e639b5 active/enabled, successful backup/inactive, timeractive/enabled, DNS162.35.191.47/healthready. Auth/config hashes prove explicit invite mappings to pre-existing owners; there is no automatic new-user creation/public enrollment. No current public-access claim. HQ MCP read/search repeatedly returned auth/retry only; preserve ThinkTankcmwl65dld00014v92tk0dd7rr and use existing HQ build coordination rather than invent records.
+
+Native backup download via authenticated app was blocked by Chrome; no import or access change. New root/data operators call installed validators, add36reviewedideas per each existing twoowners in one SQLite transaction, preserve old records and require exact course/source/installed pins, fresh aggregate CAS and before/after backup captures. Four actual Node tests and seven Linux synthetic guard tests pass. Scope is content only, no app/unit/helper/Caddy/provider mutation. Commit/push exact public files, obtain HQ scoped source review, stage them and issue one hash-pinned attended sudo command; stop on mismatches, never blind rerun. No root apply yet. Prepare open-signup/new-private-library/public-starter code locally as a separate reviewed release after content staging; Sam's content-only assumption does not silently deploy new authentication code.
+
 ## A1 independent recheck complete — human trial, then Sam's publication decision
 
 Final reviewed content **02caf6ebf29cdf463450720cbf59860ad976e6b9** on build/structure-course-builder. Independent **c3a60e50af9856df54a7c8fa31a2fffe33cecdfe** closes all three FC findings: [closure and unchanged corrected replay](../content/spanish-first-conversations/review-corrections.md#independent-closure-receipt). Design Review passed fresh117activities, deliberate-answer76 and actual-editor-v1→v2 update38, no page errors; five tests/generator passed. Preview0new/4changed/32unchanged and preservation of old greeting/card/round/events/unaffected schedules confirmed. The original fixture is byte-for-byte1cb; old SF held payloads remain separate.

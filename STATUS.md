@@ -1,5 +1,11 @@
 # LearnLoop active state
 
+## A1 live content requested; guarded operation prepared — December 5
+
+Sam authorized publishing A1 First conversations and selected any Google account for testers. Fresh DNS/health and pinned SSH confirm current2e639b5 active/enabled with healthy backup/timer. Installed auth remains explicit-invite/existing-library only; open Google signup needs a separate local app change and reviewed release, not a course import. [Content operation/access boundary](docs/operations/a1-content-publication-2026-12-05.md). Native browser backup download was blocked by Chrome; no course import/access/provider/deployment change occurred. HQ connector repeatedly failed to return actual records after its auth-retry response; known lineage preserved, no duplicate record.
+
+Content-only worker/root wrapper prepared: exact reviewed course, atomic36items per two existing owners/72total with all old records preserved, before/after backups, no app/shared pin changes. Four real Node/SQLite and seven synthetic Linux guard tests pass. Scoped HQ source readback, public staging and one attended sudo command remain; actual publication is not claimed. Public-signup local preparation is next independent work while awaiting attended input. No user-visible claim of anyone access until that separate implementation/provider verification and release are complete.
+
 ## A1 First conversations independently cleared for learner trial — December 4
 
 [Independent reportc3a60e50](https://github.com/allstreetlabs/LearnLoop/blob/c3a60e50af9856df54a7c8fa31a2fffe33cecdfe/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/first-conversations-review.md#correction-recheck--december-4-2026) closes FC-01–03 on exact content02caf6ebf29cdf463450720cbf59860ad976e6b9. Design Review independently passed117+76+38activities, the last after real editor v1→v2 update, plus generator/five focused tests. Preview0new/4changed/32unchanged, preserved checked greeting/round/events and unaffected schedules; water/coffee, bien/mal and repeat-owned wrong-order cases passed with no page errors. [Packet/current readiness](content/spanish-first-conversations/README.md). This docs-only receipt supersedes pending recheck statements below; source payload is unchanged. No owning tests repeated.

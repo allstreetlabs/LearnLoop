@@ -1,0 +1,18 @@
+// Attended content operation, not serving application code. Uses installed validators.
+import {parseArgs} from 'node:util';import {readFileSync,realpathSync,existsSync} from 'node:fs';import {join} from 'node:path';import {pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';
+const {values:v}=parseArgs({options:{root:{type:'string'},data:{type:'string'},file:{type:'string'},apply:{type:'boolean',default:false},expected:{type:'string'}}});
+for(const k of ['root','data','file'])assert(v[k]&&realpathSync(v[k])===v[k],'Require explicit existing canonical paths.');
+assert(existsSync(join(v.data,'learnloop.sqlite')),'Never seed a publication destination.');
+const bytes=readFileSync(v.file);assert.equal(createHash('sha256').update(bytes).digest('hex'),'b2ec0125e4ab7ce0bb8eb75c3be5d4c2f860be52bc86cad5946ee5e416aaa79f','Reviewed course bytes differ.');
+const definition=JSON.parse(bytes);assert.equal(definition.id,'ll-es-a1-first-conversations');assert.equal(definition.version,1);assert.equal(definition.sections.flatMap(s=>s.ideas).length,36);
+const check=new DatabaseSync(join(v.data,'learnloop.sqlite'),{readOnly:true});try{assert.equal(check.prepare('PRAGMA user_version').get().user_version,2);assert.equal(check.prepare('SELECT count(*) AS n FROM users').get().n,2);assert.equal(check.prepare('SELECT count(*) AS n FROM subject_registry').get().n,4);}finally{check.close();}
+const {openStore}=await import(pathToFileURL(join(v.root,'lib/storage.mjs'))),{publishCourse}=await import(pathToFileURL(join(v.root,'lib/courses.mjs'))),{hash}=await import(pathToFileURL(join(v.root,'lib/domain.mjs')));
+const store=await openStore(v.data);try{const result=store.transaction(()=>{
+ const owners=store.profiles().map(p=>p.id).sort(),before=owners.map(id=>store.get(id)),fingerprint=hash(before),protectedTables=['users','accepted_actions','auth_identities','hosted_sessions','oauth_transactions'];assert.equal(owners.length,2);
+ const protectedState=()=>protectedTables.filter(t=>store.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(t)).map(t=>[t,hash(store.db.prepare('SELECT * FROM '+t+' ORDER BY rowid').all())]);const protectedBefore=protectedState();
+ if(v.apply)assert.equal(v.expected,fingerprint,'Library changed; preview again.');
+ const unchanged=(old,next)=>{for(const name of ['items','sources','sets'])for(const row of old[name])assert.deepEqual(next[name].find(r=>r.id===row.id),row,'Old '+name+' record changed.');assert.deepEqual({...next,revision:old.revision,items:old.items,sources:old.sources,sets:old.sets},old,'Prior learning metadata changed.');};
+ const proposed=before.map(old=>{assert(!old.sets.some(s=>s.id===definition.id),'Course already exists; use the supported next-version process.');const r=publishCourse(old,definition,new Date().toISOString(),store.subjects());assert.equal(r.summary.added,36);assert.equal(r.summary.changed,0);assert.equal(r.summary.unchanged,0);unchanged(old,r.library);return r.library;});
+ if(v.apply){for(const lib of proposed)store.put(lib);for(let n=0;n<owners.length;n++){const saved=store.get(owners[n]);unchanged(before[n],saved);assert.deepEqual(saved.sets.find(s=>s.id===definition.id).courseDefinition,definition);}assert.deepEqual(protectedState(),protectedBefore);}
+ return{schema:'learnloop.content-publication/1',mode:v.apply?'applied':'preview',courseId:definition.id,owners:owners.length,addedPerOwner:36,changedExisting:0,libraryFingerprint:fingerprint,afterFingerprint:v.apply?hash(owners.map(id=>store.get(id))):null,preserved:true};
+ });console.log(JSON.stringify(result));}finally{store.close();}

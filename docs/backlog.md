@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December5 course publication and public-signup direction
+
+Sam requested live A1 content and answered any Google account for testers. Course-content publication is prepared but not applied: [backup/preservation/access plan](operations/a1-content-publication-2026-12-05.md), four actual SQLite/two-owner and seven synthetic root guard tests pass; scoped source readback/attended root step pending. Existing app requires explicit invited existing owners. Prepare transactional issuer+subject first-login identity isolation and a public starter-course enrollment path locally, preserving the two pilot identities/private libraries. Keep the reviewed public-signup app/provider release distinct from course-only publication. No signup, marketing or live import has happened in this preparation.
+
 ## A1 independent review complete — learner trial next
 
 FC-01–03 independently closed onc3a60e50 for exact content02caf6e. Independent117/76/38activity browser runs (including real editor update), five tests and generator passed. [Closure/replay](../content/spanish-first-conversations/review-corrections.md). No more local content fix is required by this review. Next: actual beginner section timing and next-day unaided greeting/name/help exchange before scaling. Sam retains live publication authority. No full-A1/learning-effectiveness claim, public enrollment, live addition or deployment follows from review closure; older SF payloads remain held.
