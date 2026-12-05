@@ -16,6 +16,8 @@ One daily heartbeat repeats this maintenance for the current chat. It may update
 
 Confirmed automation: `back-up-learnloop-continuity`, ACTIVE, daily at 11 p.m. local Central time. The app reported creation and its view card was read back. This is the only recurring job authorized here.
 
+December5 update: the same maintenance-only heartbeat now also covers the isolated D:/Codex/LearnLoop/work/public-google-20261205 checkout on build/public-google-20261205. The structure-20261203/build/structure-course-builder worktree retains the actual live A1 content receipt; the new branch owns the local public-signup candidate/reviews. Maintain and push each owning branch independently. Preserve both worktrees; never merge/reset divergence as a backup action. Schedule/status/target thread remain unchanged; no new job or recurring implementation/provider/release authority was created.
+
 ## Private local recovery on D:
 
 Use only the dedicated D:\Codex\LearnLoop tree. `node scripts/backup-local.mjs --destination D:\Codex\LearnLoop\backups` writes a uniquely named checkpoint containing a source Git bundle, a transactionally consistent SQLite backup (when runtime data exists), and a manifest/checksums. It verifies the bundle plus SQLite integrity/foreign keys. It refuses to label a dirty source worktree a committed checkpoint. No destructive cleanup or retention job is configured.

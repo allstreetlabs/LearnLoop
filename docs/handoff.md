@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Return signup corrections for independent closure
+
+Original6a2d4e3 independently reviewed at01099fb: core account/Resume/pilot preservation passed, PS-01–05 onboarding findings accepted and corrected locally. [Per-ID behavior and safe repeat](reviews/public-google-signup-fixes-2026-12-05.md).106tests/31syntax/corrected fictional Chrome pass. Obtain exact new-pin design closure and HQ delta readback before release preparation; no production/provider/env/backup pin action. Original reviewed36targets and live2e639b5/two invite libraries remain intact; public starter gets only a metadata version2 description on fresh catalog creation.
+
 ## Public signup local candidate ready for independent review
 
 Active branch build/public-google-20261205 in its isolated D worktree. [Review packet/replay](reviews/public-google-signup-2026-12-05.md):106tests,31syntax checks, fictional signed-identity Chrome signup/private A1/second-context Resume/other-account/sign-out passed. New mappings/catalog survive private recovery; sessions revoke; old invite bindings/history retained. No deployment/provider/env/pin changes and no public-access claim. Obtain Design Review and scoped auth/migration review, then prepare a separate reviewed release under Sam's authority. Structural worktree stays intact at907239e with actual A1 content-publication receipt. Both worktrees need continuity maintenance; never overwrite either to reconcile branch differences.

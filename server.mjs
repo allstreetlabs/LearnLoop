@@ -23,7 +23,8 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
   catch(e){store.close();throw e;}
   const limit=createLimiter();
   const digest = s => createHash('sha256').update(s).digest('hex');
-  const views = lib => ({ library: lib, subjects:store.subjects(),profile:store.profiles().find(p=>p.id===lib.ownerId), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
+  const accountProfile=id=>{const profile=store.profiles().find(p=>p.id===id),email=auth?db.prepare('SELECT email FROM auth_identities WHERE user_id=?').get(id)?.email:null;return {...profile,...(email?{email}:{})};};
+  const views = lib => ({ library: lib, subjects:store.subjects(),profile:accountProfile(lib.ownerId), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
   async function body(req) {
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) throw new Problem('Use JSON for this request.', 415);
     const chunks = []; let size = 0;
@@ -48,7 +49,9 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if (req.method === 'POST' && req.headers.origin !== context.origin) throw new Problem('Request must come from this app.', 403);
       if(req.method==='GET'&&path==='/api/auth'){
         const s=auth?.session(req);
-        return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:store.profiles().find(p=>p.id===s.user_id),sessionExpiresAt:s.expires}:{})});
+        const lib=s?.access_kind==='public'?get(s.user_id):null;
+        const firstCourseId=lib?.sets.length===1&&!lib.events.length&&!lib.lessonSessions?.length?lib.sets[0].id:undefined;
+        return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:accountProfile(s.user_id),sessionExpiresAt:s.expires,...(firstCourseId?{firstCourseId}:{})}:{})});
       }
       if(req.method==='GET'&&path==='/healthz'){db.prepare('SELECT 1').get();return json(200,{ready:true});}
       if(auth&&req.method==='GET'&&path==='/auth/google/start'){limit('login:'+context.client,10,time());return auth.start(req,res);}

@@ -12,7 +12,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const uuid = () => crypto.randomUUID();
 const current = i => i.revisions.at(-1);
 const stageName = { review: 'Review', choice: 'First check', repeat: 'Repeat check', recall: 'Recall' };
-let ownerId='local-owner', profile={id:'local-owner',name:'My personal library'}, profiles=[], activeSetId='',publicSignup=false;
+let ownerId='local-owner', profile={id:'local-owner',name:'My personal library'}, profiles=[], activeSetId='',publicSignup=false,initialCourseId='';
 let db, database;
 function openDatabase() {
   if(database)return database;
@@ -151,6 +151,7 @@ async function accept(result) {
   if (!result.library) return;
   if(result.library.ownerId!==ownerId){authNeeded=true;connected=false;if(authMode==='google')lockHosted();throw new Error('Another tab changed the account. Sign in again; the previous account’s pending work is kept separately.');}
   lib = result.library; connected = true; authNeeded = false;
+  if(initialCourseId){if(lib.sets.some(s=>s.id===initialCourseId)){libraryCourseId=initialCourseId;librarySubjectId='';view='sections';}initialCourseId='';}
   profile=result.profile||profile;ensureSets();
   if(result.subjects){subjectCatalog=result.subjects;await save({subjectCatalog});}
   await save({ library: lib, profile });
@@ -208,6 +209,7 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
   return action;
 }
 function shell(content){
+ const locked=authMode==='google'&&!lib;
   const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences','course-builder'];
  const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
  const tabs=[['today','Study'],['sections','Library'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
@@ -215,7 +217,7 @@ function shell(content){
  const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
  const secondary=sectionViews.includes(view)&&view!=='sections';
  const back=secondary?'<button class="text-link back" data-library-home>‹ Library</button>':'';
- return '<header><span class="brand">LearnLoop</span><span class="study">Your learning</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main><nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>';
+ return '<header><span class="brand">LearnLoop</span><span class="study">Your learning</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main>'+(locked?'':'<nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>');
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
 function sources(c) {
@@ -546,6 +548,7 @@ try{
   await migrateDeviceCache();let info=null;
   try{info=await request('/api/auth');}catch{}
   publicSignup=info?.publicSignup===true;
+  initialCourseId=info?.firstCourseId||'';
   authMode=info?.mode||await rawRead('authMode')||(['127.0.0.1','localhost'].includes(location.hostname)?'local':'google');
   await rawSave({authMode});
   const savedOwner=await rawRead('activeOwner');ownerId=info?.authenticated?info.profile.id:savedOwner||'local-owner';
@@ -563,6 +566,7 @@ try{
     hostedUnlocked=true;
   }
   [lib,pending,device]=await Promise.all([read('library'),read('pending'),read('device')]);pending=pending||[];device=device||uuid();await save({device});
+  if(lib)initialCourseId='';
   lessonSessionId=await read('selectedLesson')||'';setDraft=await read('setDraft')||{};await loadLessonDraft();
   profile=await read('profile')||{id:ownerId,name:ownerId==='local-owner'?'My personal library':'Saved local profile'};
   activeSetId=await read('selectedSet')||'';ensureSets();

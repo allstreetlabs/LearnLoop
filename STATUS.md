@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Signup onboarding corrections ready for recheck — December5
+
+Independent01099fb passed private A1 accounts, same checked answer across Library/Progress Resume, same-device sign-out/switch and unchanged invited pilot evidence. Build accepted PS-01–05: CTA-first phone welcome with no inert menu, direct unworked starter overview, own signed-in email, metadata-only public starter description. [Disposition/replay](docs/reviews/public-google-signup-fixes-2026-12-05.md).106tests/31syntax and corrected fictional Chrome checks pass; independent recheck pending. No app/provider/live learner change. Original6a2d4e3 HQ scoped source review passed; delta readback requested. Existing maintenance heartbeat covers both owning worktrees/branches independently.
+
 ## Public signup candidate LOCAL; independent review pending — December5
 
 Sam selected any Google account. Implemented default-off public signup with verified subject→new private owner, reviewed A1-only starter enrollment, transaction/capacity/revocation/isolation, preserved invitations and welcome wording. [Exact behavior, safe replay and release boundaries](docs/reviews/public-google-signup-2026-12-05.md). All106tests/31syntax checks and signed-fictional Chrome320/390/1180 walkthrough passed, no errors; old synthetic pilot unchanged. No real provider, app/environment/hosting or public-access change. Live app remains2e639b5/two invitations; A1 content is already live for them. Independent Design/HQ review next; no marketing opt-in/sends or new courses.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readdirSync,readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
@@ -16,6 +16,7 @@ import { dataView } from '../public/screens.js';
 import {DatabaseSync} from 'node:sqlite';
 import {captureData} from '../scripts/capture-data.mjs';
 import {prepareRecovery} from '../scripts/prepare-recovery.mjs';
+import {checkedCourse} from '../lib/courses.mjs';
 
 const env={NODE_ENV:'production',LEARNLOOP_AUTH_MODE:'google',LEARNLOOP_PUBLIC_ORIGIN:'https://learn.allstreetlabs.com',GOOGLE_CLIENT_ID:'test-client.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'FAKE_TEST_SECRET',LEARNLOOP_GOOGLE_ACCOUNTS:JSON.stringify([{email:'owner@gmail.com',ownerId:'local-owner'},{sub:'friend-sub',ownerId:'friend'}])};
 const key=await generateKeyPair('RS256'),jwk={...await exportJWK(key.publicKey),kid:'fixture',alg:'RS256',use:'sig'};
@@ -184,13 +185,17 @@ test('new Google learners get only reviewed public content and reconnect by stab
   const claims={sub:'new-learner',email:'learner@external.invalid'};
   const a=await f.callback(await f.start(claims));assert.equal(a.status,303);
   const initial=(await f.call('/api/state',{cookie:a.cookie})).body.library;
+  const identity=(await f.call('/api/auth',{cookie:a.cookie})).body;assert.equal(identity.profile.email,claims.email);assert.equal(identity.firstCourseId,'ll-es-a1-first-conversations');assert.equal(initial.sets[0].courseDefinition.version,2);assert(!initial.sets[0].description.includes('Local review candidate'));
+  const reviewed=checkedCourse(JSON.parse(readFileSync(new URL('../content/spanish-first-conversations/course.json',import.meta.url))),{subjects:(await f.call('/api/subjects',{cookie:a.cookie})).body.subjects});assert.deepEqual(initial.sets[0].courseDefinition.sections,reviewed.sections);
   assert.notEqual(initial.ownerId,'local-owner');assert.notEqual(initial.ownerId,'friend');assert.equal(initial.sets.length,1);assert.equal(initial.sets[0].id,'ll-es-a1-first-conversations');assert.equal(initial.items.length,36);assert.equal(initial.events.length,0);assert(initial.items.every(i=>i.id.startsWith('ll-es-a1-fc-')));
   const action={id:randomUUID(),ownerId:initial.ownerId,epoch:initial.epoch,type:'review',itemId:initial.items[0].id,version:1,contentRevision:1};
   assert.equal((await f.call('/api/action',{cookie:a.cookie,data:action})).status,200);
   const accepted=(await f.call('/api/state',{cookie:a.cookie})).body.library;assert.equal(accepted.events.length,1);
+  assert.equal((await f.call('/api/auth',{cookie:a.cookie})).body.firstCourseId,undefined);
   // Distinct verified Google subjects sharing a non-authoritative email never share a library.
   const b=await f.callback(await f.start({...claims,sub:'other-learner'}));assert.equal(b.status,303);
   const other=(await f.call('/api/state?ownerId='+initial.ownerId,{cookie:b.cookie})).body.library;
+  assert.equal((await f.call('/api/state',{cookie:b.cookie})).body.profile.email,claims.email);assert(!JSON.stringify((await f.call('/api/auth')).body).includes(claims.email));
   assert.notEqual(other.ownerId,initial.ownerId);assert.equal(other.events.length,0);
   assert.equal((await f.call('/api/action',{cookie:b.cookie,data:action})).status,401);
   assert.equal((await f.call('/api/backup?ownerId='+initial.ownerId,{cookie:b.cookie})).status,401);
@@ -258,11 +263,11 @@ test('private checkpoint recovery preserves public mappings/catalog and revokes 
 test('curated later versions enroll fresh learners without updating existing libraries or granting catalog writes',async()=>{
  const first=await fixture({env:publicEnv}),login=await first.callback(await first.start({sub:'old-starter',email:'old@gmail.com'}));assert.equal(login.status,303);
  const original=(await first.call('/api/state',{cookie:login.cookie})).body.library,dataDir=first.dataDir;await first.close();
- let definition;const f=await fixture({env:publicEnv,dataDir,prepare(s){const row=s.db.prepare('SELECT * FROM public_course_catalog').get();definition=JSON.parse(row.definition_json);definition.version=2;definition.title+=' (updated)';s.db.prepare('UPDATE public_course_catalog SET version=2,definition_json=?').run(JSON.stringify(definition));}});
+ let definition;const f=await fixture({env:publicEnv,dataDir,prepare(s){const row=s.db.prepare('SELECT * FROM public_course_catalog').get();definition=JSON.parse(row.definition_json);definition.version++;definition.title+=' (updated)';s.db.prepare('UPDATE public_course_catalog SET version=?,definition_json=?').run(definition.version,JSON.stringify(definition));}});
  try{
   const returning=await f.callback(await f.start({sub:'old-starter',email:'old@gmail.com'}));assert.equal(returning.status,303);assert.deepEqual((await f.call('/api/state',{cookie:returning.cookie})).body.library,original);
-  const fresh=await f.callback(await f.start({sub:'fresh-starter',email:'fresh@gmail.com'}));assert.equal(fresh.status,303);const state=(await f.call('/api/state',{cookie:fresh.cookie})).body.library;assert.equal(state.sets[0].courseDefinition.version,2);assert.equal(state.items.length,36);
-  const privateDef={...definition,version:3,title:'My private fork'};const preview=await f.call('/api/courses/preview',{cookie:fresh.cookie,data:{definition:privateDef}});assert.equal(preview.status,200);
+  const fresh=await f.callback(await f.start({sub:'fresh-starter',email:'fresh@gmail.com'}));assert.equal(fresh.status,303);const state=(await f.call('/api/state',{cookie:fresh.cookie})).body.library;assert.equal(state.sets[0].courseDefinition.version,definition.version);assert.equal(state.items.length,36);
+  const privateDef={...definition,version:definition.version+1,title:'My private fork'};const preview=await f.call('/api/courses/preview',{cookie:fresh.cookie,data:{definition:privateDef}});assert.equal(preview.status,200);
   assert.equal((await f.call('/api/courses/publish',{cookie:fresh.cookie,data:{...preview.body,definition:privateDef,confirmation:'PUBLISH'}})).status,200);
   const db=new DatabaseSync(join(dataDir,'learnloop.sqlite'),{readOnly:true});try{assert.equal(JSON.parse(db.prepare('SELECT definition_json FROM public_course_catalog').get().definition_json).title,definition.title);}finally{db.close();}
  }finally{await f.close();}

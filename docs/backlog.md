@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Signup review PS-01–05 locally corrected
+
+All five findings accepted within local signup scope: Google CTA/menu/consent on phone, direct initial course, own account identity and truthful starter description. [Disposition and acceptance](reviews/public-google-signup-fixes-2026-12-05.md). Core independent account isolation/Resume/pilot checks already passed on6a2d4e3. Corrected106tests/31syntax/Chrome passed; new-pin independent closure pending. Release/provider and further curated courses/marketing remain separate.
+
 ## Public Google access — local implementation complete, review/release pending
 
 Default-off public signup/private owner/A1 starter/capacity/migration/recovery and truthful welcome implemented with106tests and synthetic Chrome pass. [Acceptance and limits](reviews/public-google-signup-2026-12-05.md). Next: independent Design/HQ review, real Google console read, separately prepared release and Sam's attended production decision. Current two invite libraries remain live/intact; course content import already complete. Public catalog admin UI/browsing/update opt-in, email announcements consent and more courses remain future work. No current public signup claim.
