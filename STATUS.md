@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## New protected staging confirmed by HQ; recovery readiness rechecked
+
+HQ's single attended operator stream reports fresh old protected hashes/service state, all four new paths previously unused, a new Sam-owned0700 staging directory, all12public uploads/hash matches, and successful same-byte prepare42defa7f execution. Actual reported result: protected-staging-verified-not-deployed, source389491f28ad5dffe7373df4277602b50cc4c37cc, root /var/backups/learnloop/upgrade-20261205T191000Z,177files, manifest5d462990e3456d4d95b18e7f401e3c0828e648de5eb4e2d6c49b93184a92e819, old active2e639b5 unchanged. Intel revised hold is confirmed per HQ. Build did not perform these host actions or issue a competing terminal command.
+
+HQ plans guarded continue157a9707 apply next; no private apply/app stop/migration/publication result has been reported yet. Build freshly rechecked the frozen Windows verifier hashes895982c7/8ef32253 and app manifest9eacacad, protected D folder ACL/current SID+SYSTEM, and existing DPAPI key match to the frozen public key in memory. Only recovery-key.dpapi is currently in D:/Codex/LearnLoop/private/upgrade-20261205T191000Z; no actual new export or acceptance exists. Plaintext key was neither persisted nor printed.
+
+The exact frozen PowerShell recovery command and two-file download material were supplied to HQ, not prompted to Sam here. After apply, share_file makes Sam-owned0600 recovery-export.enc and deployment-result.json under the new Sam-home staging path. Download only those files to the private D root; compare actual root apply receipt source/snapshot/checkpoint/ciphertext pins before invoking the frozen verifier. Assign one retrieval/verifier owner first. Build is available for that local off-host step but has not downloaded or run it. Keep app stopped/boot-disabled after private mutation until actual offhost-acceptance.json attests the same snapshot/checkpoint. Do not substitute synthetic evidence, roll back data or blindly rerun recovery after failure.
+
+
 ## Revised window approved in HQ; one operator stream there — December5
 
 HQ reports Sam directly approved the revised A1+B1 rollout window in HQ turn01a24817-cda1-78c1-982c-2c35ae0ee1ef: coordinate the hold with Intel, walk through one command at a time, and keep the app stopped after private mutation until off-host recovery is verified. This resolves the prior Sam hold-control clarification; HQ requested Intel's revised exact hold acknowledgment. Do not assume that acknowledgment or fresh root preimages from historical status replies.
