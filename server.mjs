@@ -9,6 +9,7 @@ import { readConfig, requestContext } from './lib/config.mjs';
 import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
 import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
+import {subjectFor} from './public/course-schema.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 export async function createApp({ dataDir = join(root, 'data'), now = () => new Date().toISOString(), config = readConfig(), googleProvider, time = Date.now } = {}) {
@@ -50,8 +51,8 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if(req.method==='GET'&&path==='/api/auth'){
         const s=auth?.session(req);
         const lib=s?.access_kind==='public'?get(s.user_id):null;
-        const firstCourseId=lib?.sets.length===1&&!lib.events.length&&!lib.lessonSessions?.length?lib.sets[0].id:undefined;
-        return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:accountProfile(s.user_id),sessionExpiresAt:s.expires,...(firstCourseId?{firstCourseId}:{})}:{})});
+        const firstSubjectId=lib?.sets.length&&!lib.events.length&&!lib.lessonSessions?.length&&lib.sets.every(set=>subjectFor(set)==='language')?'language':undefined;
+        return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:accountProfile(s.user_id),sessionExpiresAt:s.expires,...(firstSubjectId?{firstSubjectId}:{})}:{})});
       }
       if(req.method==='GET'&&path==='/healthz'){db.prepare('SELECT 1').get();return json(200,{ready:true});}
       if(auth&&req.method==='GET'&&path==='/auth/google/start'){limit('login:'+context.client,10,time());return auth.start(req,res);}

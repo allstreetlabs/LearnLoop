@@ -1,5 +1,7 @@
 # LearnLoop
 
+December5 A1+B1 candidate: local first-login enrollment now includes both reviewed Spanish courses, preserving legacy B1 interactions;107tests/30syntax and synthetic Chrome passed. Independent recheck/new package and compatible operators are pending. Original protected e3 stage/A1-only continuation31ab remains held; do not apply it. No deployment or learner-data change. Canonical packet: docs/reviews/public-google-a1-b1-2026-12-05.md.
+
 Protected staging passed, but public signup is not deployed. Sam clarified that A1 Part1 and reviewed B1 should both be available to new learners; the A1-only continuation is held while the B1 enrollment format is checked. [Current execution state](docs/operations/public-google-signup-release-2026-12-05.md). Existing live courses/progress are unchanged.
 
 Public-signup release package and backup/rollback plan are prepared on D and have passed scoped HQ operations source review. [Exact package, test evidence and release gates](docs/operations/public-google-signup-release-2026-12-05.md). Preparation only: nothing uploaded or deployed; current two-account pilot remains unchanged. The completed terminal preflight was read-only.

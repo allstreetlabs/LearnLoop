@@ -1,5 +1,10 @@
 # Public Google signup — release package and recovery plan
 
+## A1 and B1 public starter candidate — local, not deployed
+
+The local app now enrolls both reviewed Spanish courses for a new public Google identity, preserving existing B1 helpers and all invited learner libraries.107tests/30syntax checks and synthetic phone/PC signup/resume passed. [Exact review packet and safe replay](../reviews/public-google-a1-b1-2026-12-05.md). Independent recheck and a new immutable package/operator/recovery target are required. The already staged e3/A1-only continuation31ab remains HELD and must not run; its protected stage is preserved as evidence. Public signup is not live. No terminal input is currently requested. Earlier source/ops pins and preparation receipts below remain historical.
+
+
 ## Protected staging passed; A1 plus B1 enrollment clarification — December 5
 
 Sam returned the successful protected-stage receipt for e3c878127fbeacad3c20adf18f8178df9f2116a5: 169 files, manifest 6cda28cbaae3d45ce6d1c3f9461db93bb85dd75916e41d3660797507b7c60b1b, root /var/backups/learnloop/upgrade-20261205T084500Z. Active release remained 2e639b5e85e6e36925e8f6f5710958395b36d8d6. No private apply command has been issued, and no app stop, auth/schema/env/helper mutation or public signup publication has been confirmed.
