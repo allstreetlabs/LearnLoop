@@ -7,7 +7,7 @@ import {DatabaseSync} from 'node:sqlite';
 const [privateRoot,appRoot]=process.argv.slice(2);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const record=JSON.parse(readFileSync(join(privateRoot,'deployment-result.json'),'utf8'));
-const sourceCommit='e3c878127fbeacad3c20adf18f8178df9f2116a5',sumHash='a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799';
+const sourceCommit='389491f28ad5dffe7373df4277602b50cc4c37cc',sumHash='9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455';
 if(record.sourceCommit!==sourceCommit||JSON.parse(readFileSync(join(appRoot,'release.json'),'utf8')).sourceCommit!==sourceCommit||digest(readFileSync(join(appRoot,'SHA256SUMS')))!==sumHash)throw new Error('Public signup recovery provenance differs.');
 if(typeof record.publicSignup!=='boolean'||record.publicUserLimit!==250||record.preservation?.publicCatalogRows!==1||record.preservation?.publicCatalogSha256!=='c8e166e662d376276bb41fcba6b8d9a1e55f47ebd6fb637df57903de4d4bbc60')throw new Error('Public signup recovery contract differs.');
 const encrypted=readFileSync(join(privateRoot,'recovery-export.enc'));
@@ -57,7 +57,11 @@ if(columns.join()!=='issuer,subject,user_id,invitation_hash,created_at,access_ki
 if(db.prepare("SELECT count(*) n FROM auth_identities WHERE access_kind!='invited' OR email IS NOT NULL").get().n!==0||db.prepare('SELECT count(*) n FROM auth_identities').get().n!==record.preservation.invitedIdentities)throw new Error('Unexpected prepublication identities.');
 const catalog=db.prepare('SELECT * FROM public_course_catalog').all();
 if(catalog.length!==1||catalog[0].id!=='ll-es-a1-first-conversations'||catalog[0].version!==2||catalog[0].active!==1||catalog[0].auto_enroll!==1||digest(Buffer.from(catalog[0].definition_json))!=='c8e166e662d376276bb41fcba6b8d9a1e55f47ebd6fb637df57903de4d4bbc60')throw new Error('Recovered public starter differs.');
+// Build fictional starter content in memory only. Never persist a user, round or event.
+const {starterLibrary}=await import(pathToFileURL(join(appRoot,'lib/public-catalog.mjs')));
+const probe=starterLibrary({db,subjects:()=>subjects.map(s=>({...s,active:!!s.active}))},'offhost-public-starter-probe','2026-12-05T19:10:00.000Z');
+if(probe.sets.length!==2||probe.items.length!==72||probe.events.length||probe.lessonSessions?.length||!probe.sets.some(s=>s.id==='ll-es-a1-first-conversations')||!probe.sets.some(s=>s.title==='Spanish B1 · Conversaciones en Colombia'))throw new Error('Recovered public starters differ.');
 db.close();
-const acceptance={status:'independent-windows-recovery-passed',snapshot:record.snapshot,sourceCommit,subjectRows:subjects.length,publicCatalogRows:catalog.length,publicSignup:record.publicSignup,publicUserLimit:250,allPriorIdentitiesInvited:true,sourceSha256:record.checkpointSha256,counts,preservedFingerprint:recovery.preservedFingerprint,cleared:recovery.cleared,requiresFreshSignIn:true,rootOperatorDirectory:record.root};
+const acceptance={status:'independent-windows-recovery-passed',snapshot:record.snapshot,sourceCommit,subjectRows:subjects.length,publicCatalogRows:catalog.length,publicSignup:record.publicSignup,publicUserLimit:250,allPriorIdentitiesInvited:true,publicStarterCourses:probe.sets.length,publicStarterIdeas:probe.items.length,sourceSha256:record.checkpointSha256,counts,preservedFingerprint:recovery.preservedFingerprint,cleared:recovery.cleared,requiresFreshSignIn:true,rootOperatorDirectory:record.root};
 writeFileSync(join(privateRoot,'offhost-acceptance.json'),JSON.stringify(acceptance,null,2),{flag:'wx',mode:0o600});
 console.log(JSON.stringify(acceptance));

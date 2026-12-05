@@ -1,12 +1,12 @@
 // Local rendering only. Resulting attended operators must be reviewed, never auto-run.
 import {readFileSync,writeFileSync,copyFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';import {join} from 'node:path';
-const repo=fileURLToPath(new URL('../..',import.meta.url)),base='D:/Codex/LearnLoop/releases/',out=base+'public-google-20261205-e3c8781/upgrade-materials',prior=base+'structure-20261203-2e639b5/upgrade-materials';
+const repo=fileURLToPath(new URL('../..',import.meta.url)),base='D:/Codex/LearnLoop/releases/',out=base+'public-google-a1-b1-20261205-389491f/upgrade-materials',prior=base+'structure-20261203-2e639b5/upgrade-materials';
 const read=p=>readFileSync(p,'utf8').replaceAll('\r\n','\n'),sha=b=>createHash('sha256').update(b).digest('hex'),put=(p,b)=>{if(process.argv.includes('--check-existing')){if(!readFileSync(p).equals(Buffer.from(b)))throw Error('Generated material differs: '+p);}else writeFileSync(p,b,{flag:'wx'});},m=JSON.parse(read(out+'/materials-receipt.json'));
 const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Template scope differs: '+a.slice(0,80));return s.replace(a,b);};
 const between=(s,a,b,value)=>{const start=s.indexOf(a),end=s.indexOf(b,start);if(start<0||end<0)throw Error('Template section missing.');return s.slice(0,start)+value+s.slice(end);};
-const {checkedCourse}=await import('file:///'+base+'public-google-20261205-e3c8781/app/lib/courses.mjs');
-const {DEFAULT_SUBJECTS}=await import('file:///'+base+'public-google-20261205-e3c8781/app/public/course-schema.js');
-const definition=JSON.parse(read(base+'public-google-20261205-e3c8781/app/content/spanish-first-conversations/course.json'));definition.version=2;definition.description=definition.description.replace('Local review candidate, not a complete A1 qualification.','An introductory course, not a complete A1 qualification.');
+const {checkedCourse}=await import('file:///'+base+'public-google-a1-b1-20261205-389491f/app/lib/courses.mjs');
+const {DEFAULT_SUBJECTS}=await import('file:///'+base+'public-google-a1-b1-20261205-389491f/app/public/course-schema.js');
+const definition=JSON.parse(read(base+'public-google-a1-b1-20261205-389491f/app/content/spanish-first-conversations/course.json'));definition.version=2;definition.description=definition.description.replace('Local review candidate, not a complete A1 qualification.','An introductory course, not a complete A1 qualification.');
 const catalogSha=sha(JSON.stringify(checkedCourse(definition,{subjects:DEFAULT_SUBJECTS})));
 const replacements=new Map([
  ['2e639b5e85e6e36925e8f6f5710958395b36d8d6',m.sourceCommit],['df4759762c8044dd978a0545106fc603003e23c7',m.oldSourceCommit],
@@ -16,13 +16,13 @@ const replacements=new Map([
  ['589ba462c51c041e96942aed5bdeadf56cc8f3eb6e32ab6734eb404c56bb529d',m.archiveSha256],['fccc9e419606630785564e67731d0e1af716017b3cc2375d090890c9281be35d',m.sumsSha256],['65996bf20cefd866be15bd68b4a1c6d1db3e73ca41313d2b891f0d13eb9f08d8','fccc9e419606630785564e67731d0e1af716017b3cc2375d090890c9281be35d']
 ]);
 const mapped=s=>s.replace(new RegExp([...replacements.keys()].join('|'),'g'),x=>replacements.get(x));
-let prep=mapped(read(prior+'/prepare-structure.py')).replaceAll('prepare-structure.py','prepare-public-signup.py').replaceAll('len(entries)!=147','len(entries)!=169');
+let prep=mapped(read(prior+'/prepare-structure.py')).replaceAll('prepare-structure.py','prepare-public-signup.py').replaceAll('len(entries)!=147','len(entries)!=177');
 prep=once(prep,"EXPECTED={","EXPECTED={\n '/etc/learnloop/learnloop.env':'"+m.oldEnvSha256+"',");
-prep=once(prep,".replace('len(entries) != 147','len(entries) != 138')",".replace('len(entries) != 169','len(entries) != 147')");
+prep=once(prep,".replace('len(entries) != 147','len(entries) != 138')",".replace('len(entries) != 177','len(entries) != 147')");
 put(out+'/prepare-public-signup.py',prep);put(join(repo,'deploy/asl-hq/prepare-public-signup.py'),prep);
 const extras=Object.fromEntries(['base-operator.py','encrypt-recovery.mjs','recovery-public.pem','hq-scheduled-backup.py','public-signup-migration.mjs'].map(name=>[name,sha(readFileSync(out+'/'+name))]));
 const supplement=JSON.stringify({schema:'learnloop.upgrade-continuation/1',runId:m.runId,sourceCommit:m.sourceCommit,files:extras},null,2)+'\n';put(out+'/continuation-manifest-public.json',supplement);
-let continuation=mapped(read(prior+'/continue-structure.py')).replaceAll('upgrade-20261204T045100Z',m.runId).replaceAll('prepare-structure.py','prepare-public-signup.py').replaceAll('continuation-manifest-structure.json','continuation-manifest-public.json').replaceAll('!=147','!=169');
+let continuation=mapped(read(prior+'/continue-structure.py')).replaceAll('upgrade-20261204T045100Z',m.runId).replaceAll('prepare-structure.py','prepare-public-signup.py').replaceAll('continuation-manifest-structure.json','continuation-manifest-public.json').replaceAll('!=147','!=177');
 continuation=once(continuation,'import argparse,hashlib,json,os,pathlib,pwd,re,shutil,socket,sqlite3,stat,subprocess,sys,time','import argparse,hashlib,json,os,pathlib,pwd,re,shutil,socket,sqlite3,stat,subprocess,sys,time,urllib.request');
 continuation=once(continuation,"'fa2f9c4aae8c0db11c794e2df6f58a21ce4b1d162d46c65c8955527abc5c6e16'",JSON.stringify(sha(prep)));
 continuation=once(continuation,"'df13703e889958a2ec4657711913e426887f446f89af402b68953e700562ad2b'",JSON.stringify(sha(supplement)));

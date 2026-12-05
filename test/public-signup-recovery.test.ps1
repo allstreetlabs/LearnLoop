@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$app='D:\Codex\LearnLoop\releases\public-google-20261205-e3c8781\app'
+$app='D:\Codex\LearnLoop\releases\public-google-a1-b1-20261205-389491f\app'
 $parent=Join-Path 'D:\Codex\LearnLoop\private' ('public-signup-rehearsal-'+[Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $parent | Out-Null
 $acl=[Security.AccessControl.DirectorySecurity]::new()

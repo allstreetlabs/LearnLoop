@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Attended protected staging only: never starts/stops services or edits learner state."""
 import ast,hashlib,io,json,os,pathlib,re,stat,subprocess,sys,tarfile
-SOURCE='e3c878127fbeacad3c20adf18f8178df9f2116a5'
+SOURCE='389491f28ad5dffe7373df4277602b50cc4c37cc'
 OLD='2e639b5e85e6e36925e8f6f5710958395b36d8d6'
 EXPECTED={
  '/etc/learnloop/learnloop.env':'72429e67b9c453117872daffb5a8fd8dfb057ed8dfa3da8e8e57a4643e7e6c6c',
@@ -11,10 +11,10 @@ EXPECTED={
  '/etc/systemd/system/asl-hq-encrypted-backup.service.d/learnloop.conf':'c8af35d098193d0dfd62aa110b40790d495903ab3b1beb7f2e459f7ff0fc899e',
  '/etc/caddy/Caddyfile':'703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b',
  '/opt/learnloop/runtime/node24/bin/node':'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01'}
-FILES={'learnloop-app.tar.gz':'8b53e7176cf9826b2ec0c7f6957e5dede16e8efc6120e8a0eb5ae4fa6e58e390',
- 'learnloop.service':'a1e0fb3ce5beeb31fab8b471f81460403075abfee47d340f7b749aa2ef905214',
- 'learnloop-backup.py':'86dda71e7bc630ac0e2cb655cd0bc3d4e4d5f3c3fc67c29b07dd012f90710ddc'}
-SUMS='a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799'
+FILES={'learnloop-app.tar.gz':'10e00312c464e8d5f6ff3f99d360ab78ac63e888b91b297b5fad502c656bca48',
+ 'learnloop.service':'3e56208ba90f9410e9741a5fdc5f0d24fc0ebe381318d4bd8323aec8910f352a',
+ 'learnloop-backup.py':'426dbe76b5860d3a8825135489e7cfb430cfb050fd97d8c6d49e666673926b2d'}
+SUMS='9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455'
 
 def sha(data):return hashlib.sha256(data).hexdigest()
 def protected(path):
@@ -53,7 +53,7 @@ def unpack(archive,dest):
   digest,name=line.split('  ',1);p=pathlib.PurePosixPath(name)
   if not re.fullmatch('[a-f0-9]{64}',digest) or p.is_absolute() or '..' in p.parts or name in entries:raise ValueError('Unsafe release manifest')
   entries[name]=digest
- if len(entries)!=169 or actual!=set(entries)|{'SHA256SUMS'}:raise ValueError('Unexpected release file set')
+ if len(entries)!=177 or actual!=set(entries)|{'SHA256SUMS'}:raise ValueError('Unexpected release file set')
  for name,digest in entries.items():
   p=dest/name
   if p.is_symlink() or sha(p.read_bytes())!=digest:raise ValueError('Release bytes differ')
@@ -83,7 +83,7 @@ def main():
  oldunit=pathlib.Path('/etc/systemd/system/learnloop.service').read_bytes()
  if oldunit.count(OLD.encode())!=3 or oldunit.replace(OLD.encode(),SOURCE.encode())!=payload['learnloop.service']:raise ValueError('Unit would change existing isolation')
  adapter=payload['learnloop-backup.py'].decode()
- normalized=adapter.replace(SOURCE,OLD).replace(SUMS,"fccc9e419606630785564e67731d0e1af716017b3cc2375d090890c9281be35d").replace('len(entries) != 169','len(entries) != 147')
+ normalized=adapter.replace(SOURCE,OLD).replace(SUMS,"fccc9e419606630785564e67731d0e1af716017b3cc2375d090890c9281be35d").replace('len(entries) != 177','len(entries) != 147')
  actual_adapter=pathlib.Path('/usr/local/libexec/learnloop-backup.py').read_text()
  if ast.dump(ast.parse(normalized))!=ast.dump(ast.parse(actual_adapter)):raise ValueError('Backup logic differs beyond reviewed pins')
  parent=protected('/var/backups/learnloop');root=parent/manifest['runId'];os.umask(0o077);root.mkdir(mode=0o700)

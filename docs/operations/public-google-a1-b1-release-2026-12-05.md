@@ -1,0 +1,57 @@
+# Two-course public signup release preparation — December 5
+
+Application389491f28ad5dffe7373df4277602b50cc4c37cc is independently design-reviewed and packaged locally. Sam has already authorized the public-signup rollout and clarified both A1 Part1 and B1 should be included. This preparation has not changed the live service, identity provider, learner data or shared helper. Original e3 protected staging and the held31ab continuation remain preserved and must not be reused for this release.
+
+## Pinned reviews
+
+- Design Review passes389491f with PS-01–06 closed: https://github.com/allstreetlabs/LearnLoop/blob/d9eb41984b691b7a0378c7fa51cc2d35433f0e1c/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/public-google-a1-b1-recheck.md . It independently verified both entrances, late B1 helpers, one learner working both levels, exact checked-answer PC resume, switching accounts and invited-library preservation.
+- HQ source review01a24796-ae56-7e20-b9c8-91cab35a31d8 passed the fe8 enrollment delta. HQ operation review01a2479f-5791-70e1-853f-703c4d83b4ce verified the new prepare/continue hashes and reviewed the recovery probe with no material blocker. It did not independently rerun tests or inspect the root host. The description-only app refinement is documented separately.
+- HQ requested Intel's current conflict status for the exact new helper/adapter/unit pins. Its acknowledgment is pending as of this preparation receipt. No hold release or change is assumed; the earlier control question stays in HQ. Do not duplicate terminal streams or route around that rejection.
+
+## Immutable package and operator identity
+
+Local root D:/Codex/LearnLoop/releases/public-google-a1-b1-20261205-389491f . New staging run upgrade-20261205T191000Z, separate from the old e3 run.177 manifest files rather than169: eight deployment-source files entered Git after the earlier e3 app pin; runtime dependencies remain jose6.2.18 and ts-fsrs5.2.3. Both archives match locked SHA512; current advisory result is empty. Dedicated Node24.22.3 executable/runtime pin is unchanged.
+
+| Artifact | SHA256 |
+| --- | --- |
+| App archive | 10e00312c464e8d5f6ff3f99d360ab78ac63e888b91b297b5fad502c656bca48 |
+| App SHA256SUMS | 9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455 |
+| Unit | 3e56208ba90f9410e9741a5fdc5f0d24fc0ebe381318d4bd8323aec8910f352a |
+| Dedicated adapter | 426dbe76b5860d3a8825135489e7cfb430cfb050fd97d8c6d49e666673926b2d |
+| Shared helper admission-only repin | edff28908aa71d1417a598a4af34bd28ae1795116b80d2d074ad02ef6b55248e |
+| Prepare operator | 42defa7f4b312ad0a0f791c9fb672a350cc88783f9ee876ac1aff05b4e03af0d |
+| Continue operator | 157a9707537fda15dd514e6442af9a774210f16b7258f7310ce0e171f943de08 |
+| Stage manifest | 5d462990e3456d4d95b18e7f401e3c0828e648de5eb4e2d6c49b93184a92e819 |
+| Supplement manifest | 1464c401c185cdda4527a090d53a5d6bf35ca3d68051b659c5237d3d3c914c06 |
+| Migration worker (unchanged) | a373280c6426d50e9a8d3024d865507a58a974c53f934d19e35ca44932e013a8 |
+| Windows recovery JS | 895982c77963c311a302877bcb351a1880e6c5def3c6c8b6276b8770d245577a |
+| Windows recovery wrapper | 8ef32253200b743ca1a6b0c5700b9a7c2e946f674760a94d98a288fb82c2f86b |
+
+Use the reviewed outer upgrade-materials operators for the attended steps. The immutable app's deploy-source files are archival source at389491f, not an instruction to run older embedded deployment scripts. Local previous-source backup files are not in the upload whitelist. Rendered artifacts were byte-compared using --check-existing; former generated files were preserved after verifying them against their old reviewed artifacts.
+
+## Preservation, backup and containment
+
+Migration still adds only invited-default auth columns and a single native A1 public-catalog row. It neither creates public learners nor adds courses to the two old owners. B1 first-login enrollment comes from the explicitly pinned reviewed pack in the app, not from that native catalog row; native per-course active/auto-enroll flags do not govern B1. Public signup is explicit and bounded to250new public users; old invitations remain separate.
+
+Same guarded process: fresh old-context encrypted cloud backup; install inactive immutable app; disable only LearnLoop's boot entry; pause the existing timer only with backup inactive; stop LearnLoop for final capture; verify all old rows/fingerprint before and after transactional migration; preserve unit/helper/adapter/env preimages; switch compatible new pins; set only the two public-signup controls in the protected env; actual new-context combined encrypted backup and cloud retrieval. No Caddy/DNS/dropin/capability/runtime change is introduced. Keep app stopped and boot-disabled until actual off-host recovery attests the exact snapshot/checkpoint; only then guarded publication and live acceptance.
+
+Do not restore a stale database or run old2e code after a possibly committed auth migration. The reviewed same-new-code disable-public path takes fresh captures/backups and denies all public sessions/logins while retaining libraries and invitations. Lost receipts/unknown concurrent bytes preserve evidence and keep the app off; mixed admission cannot restore the backup timer. A LearnLoop capture failure can still block the combined nightly backup, as Sam previously accepted.
+
+Actual private recovery root D:/Codex/LearnLoop/private/upgrade-20261205T191000Z has protected current-user+SYSTEM ACL and only a copied encrypted DPAPI recovery key. Its match to the unchanged public key was verified in memory; no plaintext key persisted/printed. No new actual cloud snapshot/export or actual off-host acceptance exists yet. The new verifier checks the recovered DB read-only, clears only candidate access through the normal recovery tool, then builds a fictional A1+B1 starter in memory (2courses/72ideas/zeroactivity) without persisting an owner.
+
+## Local checks completed
+
+- Full107app tests/30syntax on fe8 plus the description refinement's targeted144-screen test and normal browser replay; independent Design Review repeated its own core journeys on389491f.
+- Six exact Linux old/new packaged migration/recovery cases, preserving224fictional old items and genuine schedules/history/identity/dedupe. New hosted app starts public mode true/false without reseeding the existing owners.
+- Twelve operator cases: actual new worker and helper admission, mocked systemd/cloud metadata. Includes active-backup rejection, old/new/mixed/unknown admission, config drift, failed start/cloud work, lost post-commit receipt, compatible stopped/disabled containment and no-data rollback.
+- Seven bounded staging/archive probes on the actual177-file archive; links/path escapes/FIFO/hardlinks and unsafe reads refused.
+- Actual local Linux root→unprivileged UID/GID65534 preview/apply with no extra groups and correct DB/WAL ownership. This does not establish actual live UID993 acceptance.
+- Actual packaged app's synthetic Chrome signup at320×650,390×840,1180×840: both levels, two private identities, A1/B1 checked feedback PC resume, unchanged invited library and sign-out/account privacy. No page errors. Fixture D:/Codex/LearnLoop/tests/public-signup-browser-bGS9Au.
+- Fictional Windows DPAPI recovery passed including both-starter probe; modified ciphertext rejected even after the outer hash was recomputed. Fixture D:/Codex/LearnLoop/private/public-signup-rehearsal-db494afac41c4ebea2787dcf307039fc. Not a production backup/recovery claim.
+- Eight release JS, five Python and two PowerShell parse checks; deterministic operator rendering matched all pins.
+
+## Current host evidence and next attended step
+
+Fresh pinned SSH read showed current2e639b5, unit46e59a0c..., adapterfef34640..., Caddy703d67e4..., app/timer active+enabled and shared backupsuccessful/inactive. Protected helper/env remain subject to fresh root checks inside the stage and again immediately before apply; earlier hashes are not a fresh root attestation. No new-run files have been uploaded or protected-staged yet.
+
+Next: obtain exact current Intel/HQ conflict readback, upload only the12whitelisted public artifacts into a new Sam-owned mode0700 directory, compare every remote hash, and provide one new prepare command directly in chat. That protected-stage step must return177files/source389491f/active old2e unchanged. Then await its actual receipt before any separate private apply. No terminal command has been sent for this new run yet. Existing deployment authority persists; actual recovery/publication/provider acceptance gates are still required, without widening scopes, publishing Google branding, marketing or jobs.

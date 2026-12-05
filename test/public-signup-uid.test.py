@@ -2,7 +2,7 @@
 import contextlib,importlib.util,json,os,pathlib,pwd,shutil,sqlite3,subprocess,tempfile,unittest
 REPO=pathlib.Path(__file__).resolve().parents[1]
 NODE='/mnt/d/Codex/LearnLoop/tests/runtime-v24.22.3/node-v24.22.3-linux-x64/bin/node'
-APP='/mnt/d/Codex/LearnLoop/releases/public-google-20261205-e3c8781/app'
+APP='/mnt/d/Codex/LearnLoop/releases/public-google-a1-b1-20261205-389491f/app'
 class OwnerChecks(unittest.TestCase):
  def test_real_unprivileged_owner_preview_and_apply_preserve_wal_ownership(self):
   self.assertEqual(os.geteuid(),0,'Run only this isolated UID test as Linux root')

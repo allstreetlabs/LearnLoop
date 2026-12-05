@@ -6,9 +6,10 @@ import {join,isAbsolute} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {generateKeyPair,exportJWK,createLocalJWKSet,SignJWT} from 'jose';
-import {createApp} from '../../server.mjs';
-import {readConfig} from '../../lib/config.mjs';
-import {createGoogleProvider} from '../../lib/google.mjs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const appRoot=process.env.LEARNLOOP_BROWSER_APP_ROOT||fileURLToPath(new URL('../..',import.meta.url));
+if(!isAbsolute(appRoot))throw new Error('Use an absolute reviewed application path.');
+const {createApp}=await import(pathToFileURL(join(appRoot,'server.mjs'))),{readConfig}=await import(pathToFileURL(join(appRoot,'lib/config.mjs'))),{createGoogleProvider}=await import(pathToFileURL(join(appRoot,'lib/google.mjs')));
 const root=process.env.LEARNLOOP_TEST_ROOT;if(!root||!isAbsolute(root))throw new Error('Choose an isolated absolute LEARNLOOP_TEST_ROOT.');
 mkdirSync(root,{recursive:true});const dataDir=mkdtempSync(join(root,'public-signup-browser-'));
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/studi/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
@@ -51,5 +52,5 @@ try{
 
 
  await b.page.getByRole('button',{name:'Library',exact:true}).last().click();await b.page.getByText('Library tools',{exact:true}).click();await b.page.getByRole('button',{name:'Import, backup & account',exact:true}).click();assert.match(await b.page.locator('.profile-bar').innerText(),/beta-fixture@gmail.com/);assert(!/alpha-fixture@gmail.com/.test(await b.page.locator('.profile-bar').innerText()));checks.push('PS-04 Account displays only the current verified identity');await b.page.getByRole('button',{name:'Sign out of this device →',exact:true}).click();await b.page.getByRole('button',{name:'Sign out & clear device',exact:true}).click();await b.page.getByRole('heading',{name:'Welcome to LearnLoop.',exact:true}).waitFor();assert.equal(await b.page.getByRole('navigation',{name:'Main',exact:true}).count(),0);assert.equal((await b.context.request.get(origin+'/api/state')).status(),401);checks.push('sign out clears browser access and returns to public welcome');
- assert.deepEqual(app.getLibrary(),pilotBefore);assert.deepEqual(errors,[]);writeFileSync(join(dataDir,'browser-result.json'),JSON.stringify({status:'passed',checks,errors},null,2));console.log(JSON.stringify({status:'public-signup-browser-passed',dataDir,checks,errors}));
+ assert.deepEqual(app.getLibrary(),pilotBefore);assert.deepEqual(errors,[]);writeFileSync(join(dataDir,'browser-result.json'),JSON.stringify({status:'passed',checks,errors},null,2));console.log(JSON.stringify({status:'public-signup-browser-passed',appRoot,dataDir,checks,errors}));
 }finally{if(browser)await browser.close();await new Promise(r=>proxy.close(r));await new Promise(r=>app.server.close(r));}

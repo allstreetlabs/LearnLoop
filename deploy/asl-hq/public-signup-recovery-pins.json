@@ -1,9 +1,9 @@
 {
   "schema": "learnloop.public-signup-recovery-tools/1",
-  "sourceCommit": "e3c878127fbeacad3c20adf18f8178df9f2116a5",
-  "appManifestSha256": "a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799",
+  "sourceCommit": "389491f28ad5dffe7373df4277602b50cc4c37cc",
+  "appManifestSha256": "9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455",
   "files": {
-    "verify-public-signup-recovery-export.mjs": "190e57a36489235125a48ac92828d61686ba31387449f65440b595f6ad0ddb73",
-    "verify-public-signup-recovery.ps1": "c15d7960542704059731925386e9ea54989ef844320e1f4f352317cc2b84fd9f"
+    "verify-public-signup-recovery-export.mjs": "895982c77963c311a302877bcb351a1880e6c5def3c6c8b6276b8770d245577a",
+    "verify-public-signup-recovery.ps1": "8ef32253200b743ca1a6b0c5700b9a7c2e946f674760a94d98a288fb82c2f86b"
   }
 }

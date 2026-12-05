@@ -1,5 +1,7 @@
 # LearnLoop
 
+December5 two-course package: reviewed app389491f (Design Reviewd9eb4198) and newly reviewed prepare42defa7f/continue157a9707 are prepared/tested on D for unique run upgrade-20261205T191000Z,177files. Current Intel/HQ conflict readback still pending. Live old2e unchanged; preserved old e3/31ab stage must not be reused. See docs/operations/public-google-a1-b1-release-2026-12-05.md for exact pins, evidence and remaining attended gates. No new terminal command issued yet.
+
 December5 A1+B1 candidate: local first-login enrollment now includes both reviewed Spanish courses, preserving legacy B1 interactions;107tests/30syntax and synthetic Chrome passed. Independent recheck/new package and compatible operators are pending. Original protected e3 stage/A1-only continuation31ab remains held; do not apply it. No deployment or learner-data change. Canonical packet: docs/reviews/public-google-a1-b1-2026-12-05.md.
 
 Protected staging passed, but public signup is not deployed. Sam clarified that A1 Part1 and reviewed B1 should both be available to new learners; the A1-only continuation is held while the B1 enrollment format is checked. [Current execution state](docs/operations/public-google-signup-release-2026-12-05.md). Existing live courses/progress are unchanged.

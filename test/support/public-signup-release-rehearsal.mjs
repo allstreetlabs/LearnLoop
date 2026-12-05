@@ -5,7 +5,7 @@ import {DatabaseSync,backup} from 'node:sqlite';import {randomUUID,createHash} f
 import {get as httpGet} from 'node:http';
 import {migrate,rows,fingerprint,preservation} from '../../deploy/asl-hq/public-signup-migration.mjs';
 const base=process.platform==='win32'?'D:/Codex/LearnLoop':'/mnt/d/Codex/LearnLoop';
-const oldRoot=join(base,'releases/structure-20261203-2e639b5/app'),releaseDir=join(base,'releases/public-google-20261205-e3c8781/app');
+const oldRoot=join(base,'releases/structure-20261203-2e639b5/app'),releaseDir=join(base,'releases/public-google-a1-b1-20261205-389491f/app');
 const root=join(base,'tests/public-signup-release');mkdirSync(root,{recursive:true});
 const load=(dir,name)=>import(pathToFileURL(join(dir,name)));
 const oldStore=await load(oldRoot,'lib/storage.mjs'),oldDomain=await load(oldRoot,'lib/domain.mjs'),oldAuth=await load(oldRoot,'lib/auth.mjs'),oldConfig=await load(oldRoot,'lib/config.mjs'),oldCourses=await load(oldRoot,'lib/courses.mjs');
@@ -49,7 +49,7 @@ test('preservation rejects any old progress/identity edit, unknown table or nonr
 });
 test('packaged capture/recovery keeps new catalog, identities and schedules while revoking only candidate sessions',async()=>{
  const f=await fixture();await migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env});const before=observed(f.dataDir),{captureData}=await load(releaseDir,'scripts/capture-data.mjs');
- const checkpoint=await captureData({source:join(f.dataDir,'learnloop.sqlite'),destination:root,releaseSha:'e3c878127fbeacad3c20adf18f8178df9f2116a5'}),{prepareRecovery}=await load(releaseDir,'scripts/prepare-recovery.mjs');const destination=join(f.dataDir,'recovery-candidate');
+ const checkpoint=await captureData({source:join(f.dataDir,'learnloop.sqlite'),destination:root,releaseSha:'389491f28ad5dffe7373df4277602b50cc4c37cc'}),{prepareRecovery}=await load(releaseDir,'scripts/prepare-recovery.mjs');const destination=join(f.dataDir,'recovery-candidate');
  await prepareRecovery({source:join(checkpoint.directory,'learnloop.sqlite'),destination,sha256:checkpoint.files[0].sha256});const after=observed(destination);
  for(const [name,values]of Object.entries(before))assert.deepEqual(after[name],['sessions','hosted_sessions','oauth_transactions'].includes(name)?[]:values);
 });

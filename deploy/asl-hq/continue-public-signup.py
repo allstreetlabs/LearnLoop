@@ -2,9 +2,9 @@
 """Attended upgrade of the exact reviewed pilot; publish requires off-host attestation."""
 import argparse,hashlib,json,os,pathlib,pwd,re,shutil,socket,sqlite3,stat,subprocess,sys,time,urllib.request
 from contextlib import closing
-ROOT=pathlib.Path('/var/backups/learnloop/upgrade-20261205T084500Z')
-STAGE=pathlib.Path('/home/sam/learnloop-upgrade-20261205T084500Z')
-SOURCE='e3c878127fbeacad3c20adf18f8178df9f2116a5'
+ROOT=pathlib.Path('/var/backups/learnloop/upgrade-20261205T191000Z')
+STAGE=pathlib.Path('/home/sam/learnloop-upgrade-20261205T191000Z')
+SOURCE='389491f28ad5dffe7373df4277602b50cc4c37cc'
 OLD='2e639b5e85e6e36925e8f6f5710958395b36d8d6'
 RELEASE=pathlib.Path('/opt/learnloop/releases')/SOURCE
 CURRENT=pathlib.Path('/opt/learnloop/current')
@@ -18,13 +18,13 @@ CADDY=pathlib.Path('/etc/caddy/Caddyfile')
 ENV=pathlib.Path('/etc/learnloop/learnloop.env')
 BOOT_LINK=pathlib.Path('/etc/systemd/system/multi-user.target.wants/learnloop.service')
 OLD_HELPER='ef286ca741042338668d460133b713f870e3de2248ae841e6e012909fdf54738'
-NEW_HELPER='39f9d3bee069b3d762057147665e32508e5a211822b65bd77f8a92f87ef75616'
+NEW_HELPER='edff28908aa71d1417a598a4af34bd28ae1795116b80d2d074ad02ef6b55248e'
 OLD_UNIT='46e59a0ca202ed0742d411a2687f98b1d6aeee1d65d8e2a098e30fd71d9dab27'
 OLD_ADAPTER='fef346407856adffb7ea8ac56a3daa4f1f37835e6a9c81648357ba7279ce03be'
-NEW_UNIT='a1e0fb3ce5beeb31fab8b471f81460403075abfee47d340f7b749aa2ef905214'
-NEW_ADAPTER='86dda71e7bc630ac0e2cb655cd0bc3d4e4d5f3c3fc67c29b07dd012f90710ddc'
-SUMS='a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799'
-SUPPLEMENT_SHA="e777951bd477a49b86064df53feb3e28e473b50a2db8275bb331385c5cf1fbff"
+NEW_UNIT='3e56208ba90f9410e9741a5fdc5f0d24fc0ebe381318d4bd8323aec8910f352a'
+NEW_ADAPTER='426dbe76b5860d3a8825135489e7cfb430cfb050fd97d8c6d49e666673926b2d'
+SUMS='9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455'
+SUPPLEMENT_SHA="1464c401c185cdda4527a090d53a5d6bf35ca3d68051b659c5237d3d3c914c06"
 EXTRAS={'base-operator.py':'46f59aa0988683c933651126857a6bf72788821a784f62c617b780c35b335bcb','encrypt-recovery.mjs':'99efcdc7e4e1aabc475832dffb7d6e74a949ba213a64cb4628920d6aff53f451','recovery-public.pem':'24292a5c776c33e48ff6eddafb9a6dd0a2553e3174fa9e845cfe3bc5e5b485fe','hq-scheduled-backup.py':NEW_HELPER,'public-signup-migration.mjs':'a373280c6426d50e9a8d3024d865507a58a974c53f934d19e35ca44932e013a8'}
 UNCHANGED={DROPIN:'c8af35d098193d0dfd62aa110b40790d495903ab3b1beb7f2e459f7ff0fc899e',CADDY:'703d67e409fc071b1973ad36dd3d79da94b560376660dd4b05036b008e39560b',NODE:'a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01'}
 ENV_BASE='72429e67b9c453117872daffb5a8fd8dfb057ed8dfa3da8e8e57a4643e7e6c6c'
@@ -72,10 +72,10 @@ def prop(unit,key):return run(['systemctl','show',unit,'-p',key,'--value']).deco
 def claim():
  if os.geteuid()!=0 or socket.gethostname().split('.')[0]!='asl-hq':raise ValueError('Expected attended root on HQ')
  protected(ROOT)
- verified(ROOT/'prepare-public-signup.py',"6dce8ed3108a1ac2cb5b4d9736747e2171a6ad75f59d20752d4ac70a6f9381c4")
+ verified(ROOT/'prepare-public-signup.py',"42defa7f4b312ad0a0f791c9fb672a350cc88783f9ee876ac1aff05b4e03af0d")
  prep=load(ROOT/'prepare-public-signup.py','reviewed_prepare')
  staged=json.loads((ROOT/'staging-result.json').read_text())
- if staged.get('sourceCommit')!=SOURCE or staged.get('status')!='protected-staging-verified-not-deployed' or staged.get('verifiedFiles')!=169:raise ValueError('Missing protected staging acceptance')
+ if staged.get('sourceCommit')!=SOURCE or staged.get('status')!='protected-staging-verified-not-deployed' or staged.get('verifiedFiles')!=177:raise ValueError('Missing protected staging acceptance')
  if not (ROOT/'continuation-manifest.json').exists():
   if not isinstance(globals().get('PINNED_OPERATOR_BYTES'),bytes):raise ValueError('Use the hash-pinned attended bootstrap')
   fd=os.open(STAGE,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
@@ -276,7 +276,7 @@ def apply_upgrade():
    p.chmod(0o755 if p.is_dir() else 0o644)
   verified(RELEASE/'SHA256SUMS',SUMS)
   entries=(RELEASE/'SHA256SUMS').read_text().splitlines()
-  if len(entries)!=169:raise ValueError('Incomplete installed release')
+  if len(entries)!=177:raise ValueError('Incomplete installed release')
   for line in entries:
    digest,name=line.split('  ',1);verified(RELEASE/name,digest)
   for path,name in [(UNIT,'service.before'),(ADAPTER,'adapter.before'),(HELPER,'shared-helper.before'),(ENV,'environment.before')]:

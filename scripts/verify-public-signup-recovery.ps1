@@ -5,7 +5,7 @@ $appPath=(Resolve-Path -LiteralPath $AppRoot).Path
 $allowed='D:\Codex\LearnLoop\private\'
 if (!$privatePath.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)) {throw 'Keep independent recovery inside the dedicated private D workspace'}
 $sum=(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $appPath 'SHA256SUMS')).Hash.ToLowerInvariant()
-if ($sum -ne 'a85a631a8530a584cb00c55908ea6f05209a3bee14731ebc94e725cd3d975799') {throw 'Trusted public signup release manifest differs'}
+if ($sum -ne '9eacacad0e4c248c633458eee782af2ca616f305c0437a1d5f23ed3ef7933455') {throw 'Trusted public signup release manifest differs'}
 $keyPath=Join-Path $privatePath 'recovery-key.dpapi'
 $keyFile=Get-Item -LiteralPath $keyPath
 if ($keyFile.Length -gt 65536 -or ($keyFile.Attributes -band [IO.FileAttributes]::ReparsePoint)) {throw 'Unexpected protected recovery key file'}

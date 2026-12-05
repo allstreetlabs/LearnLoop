@@ -1,5 +1,10 @@
 # LearnLoop build handoff
 
+## Two-course release prepared locally; current coordination pending — December5
+
+App389491f28ad5dffe7373df4277602b50cc4c37cc independently passed Design Review (PS-01–06 closed, reportd9eb4198), and exact new operators passed scoped HQ source review. New177-file Linux package and all local migration/stage/UID/packaged-Chrome/recovery/tamper checks passed on D. [Canonical two-course release packet](operations/public-google-a1-b1-release-2026-12-05.md). New run upgrade-20261205T191000Z is separate from preserved/held e3/31ab staging. Live old2e pilot remains healthy/unchanged; no new-run upload/root-stage/apply/publish yet. Intel exact current conflict readback is pending; no hold release assumed. No terminal command sent yet. Actual combined cloud retrieval/D recovery and live outside-account acceptance remain future gates. Sam's rollout approval persists.
+
+
 ## A1 and B1 public starter candidate — local, not deployed
 
 The local app now enrolls both reviewed Spanish courses for a new public Google identity, preserving existing B1 helpers and all invited learner libraries.107tests/30syntax checks and synthetic phone/PC signup/resume passed. [Exact review packet and safe replay](reviews/public-google-a1-b1-2026-12-05.md). Independent recheck and a new immutable package/operator/recovery target are required. The already staged e3/A1-only continuation31ab remains HELD and must not run; its protected stage is preserved as evidence. Public signup is not live. No terminal input is currently requested. Earlier source/ops pins and preparation receipts below remain historical.

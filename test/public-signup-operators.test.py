@@ -1,7 +1,7 @@
 """Local rehearsal: real packaged migration/helper admission; host/cloud metadata mocked."""
 import contextlib,hashlib,importlib.util,io,json,os,pathlib,shutil,sqlite3,subprocess,unittest
 REPO=pathlib.Path(__file__).resolve().parents[1]
-PACKAGE=pathlib.Path('/mnt/d/Codex/LearnLoop/releases/public-google-20261205-e3c8781')
+PACKAGE=pathlib.Path('/mnt/d/Codex/LearnLoop/releases/public-google-a1-b1-20261205-389491f')
 OLD_PACKAGE=pathlib.Path('/mnt/d/Codex/LearnLoop/releases/structure-20261203-2e639b5')
 def load_file(name,path):
  spec=importlib.util.spec_from_file_location(name,path);result=importlib.util.module_from_spec(spec);spec.loader.exec_module(result);return result
@@ -25,7 +25,7 @@ def fixture():
   if n.sha(n.UNIT)!=(n.NEW_UNIT if new else n.OLD_UNIT) or n.sha(n.ADAPTER)!=(n.NEW_ADAPTER if new else n.OLD_ADAPTER):raise ValueError('Mixed unit/adapter/release')
   if extension is not None:
    release=n.CURRENT.resolve();entries=(release/'SHA256SUMS').read_text().splitlines()
-   if release.name!=extension['SOURCE_COMMIT'] or n.sha(release/'SHA256SUMS')!=extension['SUMS_SHA256'] or len(entries)!=(169 if new else 147):raise ValueError('Actual admitted package differs')
+   if release.name!=extension['SOURCE_COMMIT'] or n.sha(release/'SHA256SUMS')!=extension['SUMS_SHA256'] or len(entries)!=(177 if new else 147):raise ValueError('Actual admitted package differs')
    for line in entries:
     digest,name=line.split('  ',1)
     if n.sha(release/name)!=digest:raise ValueError('Actual immutable bytes differ')
