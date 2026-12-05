@@ -1,5 +1,13 @@
 # Public signup with A1 and B1 · Independent recheck, December 5, 2026
 
+**Final disposition on corrected application `389491f28ad5dffe7373df4277602b50cc4c37cc`. PS-06 closed.** At both 320 and 390 pixels the B1 card identifies Colombian Spanish conversation practice and explains the starting level. The existing “Spanish B1” heading and the revised description together convey the level, region and purpose. Both actions fit on the narrow card. A new fictional learner browsed both section lists, started B1 and A1 on a phone-sized screen and resumed each exact checked answer in another desktop context. A second public learner began with empty progress. The existing invited learner retained its entire saved library and checked feedback. PS-01–05 remain closed for the combined candidate. [Corrected application and build disposition](https://github.com/allstreetlabs/LearnLoop/blob/389491f28ad5dffe7373df4277602b50cc4c37cc/docs/reviews/public-google-a1-b1-2026-12-05.md)
+
+![Corrected Colombian Spanish B1 description and paired actions at 320 pixels](public-b1-course-card-corrected-320.png)
+
+I repeated the 144-screen B1 content and helper test and the independent Chrome walkthrough on this exact pin (fictional run `PHGQ1N`). The only application delta assigns a description during new public B1 enrollment. Both earlier approved courses retain their content. Design Review passes this candidate for package preparation. Actual Google authentication, physical-device acceptance and deployment remain separate.
+
+## Original combined candidate
+
 **Decision.** The two-course onboarding and learning journeys pass on local application `fe8a0f35e67f9a765b733306cf2749add3fe51ce`. A new learner can choose either level, try both, and resume the checked answer for each on another browser. The earlier signup findings remain closed. One new editorial finding is open for disposition. Design Review found no blocker to preparing the package. Sam and the release lane own the production decision. [Implementation handoff](https://github.com/allstreetlabs/LearnLoop/blob/fe8a0f35e67f9a765b733306cf2749add3fe51ce/docs/reviews/public-google-a1-b1-2026-12-05.md) · [Earlier signup review and format assessment](https://github.com/allstreetlabs/LearnLoop/blob/189a7f9060828627668e1a8ad8a1b73fa4fed029/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/public-google-signup-review.md)
 
 ## New learner and returning learner
