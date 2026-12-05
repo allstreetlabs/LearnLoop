@@ -1,5 +1,10 @@
 # LearnLoop build handoff
 
+## Private apply stopped at worker preview; inspection required
+
+HQ reports apply157a9707 stopped with RuntimeError at preview-public-signup-migration after boot-disable/app-stop events. No rerun/start command was issued. [Local permission investigation and test gap](operations/public-google-worker-permissions-2026-12-05.md): exact frozen install_worker under main's umask0077 produces an inaccessible0700 run directory; actual unprivileged Node import fails. Existing tests missed this combined path. HQ owns fresh server metadata/state inspection before a guarded repair; build has made no VPS writes, frozen product/operators unchanged. No successful private migration/retrieval/recovery/publication is claimed. Keep the single HQ stream and Intel hold; do not use old e3/31ab or rerun apply157 blindly.
+
+
 ## New protected staging confirmed by HQ; recovery readiness rechecked
 
 HQ's single attended operator stream reports fresh old protected hashes/service state, all four new paths previously unused, a new Sam-owned0700 staging directory, all12public uploads/hash matches, and successful same-byte prepare42defa7f execution. Actual reported result: protected-staging-verified-not-deployed, source389491f28ad5dffe7373df4277602b50cc4c37cc, root /var/backups/learnloop/upgrade-20261205T191000Z,177files, manifest5d462990e3456d4d95b18e7f401e3c0828e648de5eb4e2d6c49b93184a92e819, old active2e639b5 unchanged. Intel revised hold is confirmed per HQ. Build did not perform these host actions or issue a competing terminal command.
