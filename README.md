@@ -1,5 +1,7 @@
 # LearnLoop
 
+December5 content update: **Spanish A1 — Part1: First conversations** is live for the existing two pilot accounts under Library → Language.36targets/six short sections each, with all earlier courses/progress preserved and before/after backups passed. [Publication receipt](docs/operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). App source stays2e639b5. Public Google signup is separate local work and is not live yet.
+
 ## Live structural app and course builder
 
 Application **2e639b5e85e6e36925e8f6f5710958395b36d8d6** is live at https://learn.allstreetlabs.com. Library now opens admin-controlled Subjects → Courses → Sections; the private course builder/import path is under Library tools. Existing courses and progress are preserved. All nine design findings closed; actual combined cloud backup, Windows recovery and live assets/auth/navigation passed. [Release and rollback receipt](docs/operations/structural-release-2026-12-03.md). Google access remains the existing two-account pilot; physical phone testing remains to try. Earlier candidate/pending notes below are preserved history and superseded by this receipt.

@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## A1 content publication completed — December5
+
+Sam ran the cleared finalv3 operator;72new items across existing two owners/0changed existing/preserved:true/appCodeChanged:false. Both cloud backups passed. Same2e639b5 app/healthy services/HTTPS and authenticated A1six-section shelf acceptance confirmed; B1progress8/144 retained. [Exact receipt/snapshots/limitations](operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). No more terminal input or rerun. Current access is still two invitations. Separate worktree D:/Codex/LearnLoop/work/public-google-20261205 branch build/public-google-20261205 has local untested public-signup work; preserve it, test/review before any app/provider release. No public-access claim or marketing sends.
+
 ## Final copy-bound/scratch correction awaits scoped readback
 
 Second HQ readback accepted UID/WAL/close/HTTPS health fixes, requested continuous512MiB bounds, source identity/size recheck and cleanup of invocation-owned transient scratch. Corrected; eight control plus actual Linux integration pass, including growth injection, bounded output and safe retained-scratch reporting. Normal captures leave no transient scratch; protected before/after snapshots remain. v1/v2staged roots are held/unexecuted; finalv3exact hash/readback required before any attended step. No live course/app/access changes.

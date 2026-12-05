@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## A1 content LIVE; open Google signup remains local — December5
+
+Sam executed cleared operatorv3 once:36targets per existing two libraries/72new items,0changed existing,preserved:true,appCodeChanged:false. Before/after combined cloud backups passed. Fresh pinnedSSH/service/HTTPS and Google-authenticated Library→Language→A1six sections passed; old B1progress displayed8/144. [Actual receipt and snapshot IDs](docs/operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). Serving app remains2e639b5, two invited accounts only. No further terminal input for content. Open signup is separate unverified local work at D:/Codex/LearnLoop/work/public-google-20261205, branch build/public-google-20261205; no provider/release/access change. Earlier pending statements below are historical.
+
 ## Final content capture hardening prepared — December 5
 
 HQ's second scoped readback accepted owner/close/health changes and requested per-chunk copy bounds/source recheck plus safe transient-scratch cleanup. Implemented and actual Linux-tested (including injected snapshot growth, bounded output and retained-unknown-scratch reporting); eight control tests plus one actual UID/WAL integration pass. Only verified unchanged scratch is removed; protected recovery snapshots remain. Final exact source readback pending, stagedv1/v2held and unexecuted. No live content or access change. See current A1 content-publication operation note.

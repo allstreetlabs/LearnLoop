@@ -1,6 +1,16 @@
 # A1 content publication — December 5, 2026
 
-**Authorized; prepared locally, not yet applied.** Sam requested publishing the reviewed A1 introductory part so testers can use it, then answered **any** when asked which Google accounts to allow. The course addition is a data operation. Anyone-with-Google onboarding is a separate app capability absent from the current server; local preparation is in scope, but a reviewed app/provider release remains distinct from this content-only operation. No new course, provider/access setting or live library has changed yet.
+**LIVE: content published; app/access unchanged.** Sam ran the cleared, hash-pinned v3 operator on December5. Both existing libraries received Spanish A1 — Part1: First conversations,36targets each/72new items total, with preservation confirmed and zero changed existing ideas. This is a content operation on the unchanged2e639b5 application. Open Google signup remains separate local preparation, not current public access. Earlier pending/held descriptions below are historical and superseded by this receipt.
+
+## Actual publication receipt
+
+Scoped HQ review cleared final source d6afd3e76c4b677ba8f7946f7a3dca500ae6df63 and root operator SHA2569f463861b511afdc028f168bb2cf848aebb5fbfb582a719fa7d29689600ba4c6. Sam executed that exact staged v3 once. Preview reported2owners/36added each/0changed existing; apply reported72new items/preserved:true/appCodeChanged:false. Protected receipts and before/after recovery captures: /var/backups/learnloop/course-a1-20261205-v1. No held v1/v2 execution.
+
+Before cloud backup: snapshot1cbbff30f983cc2bfd147dbda957ac6f4d1c5d03e90eb712f2890a1ab337ce27, invocation b475fde7371743fba804f45cbac13754. After cloud backup: snapshot4c771338b473110777278fa87645181dc5c9312646fe66ce9608aaf38f80b2fc, invocation99d13abf8e60406692aef4bd3ebe240e. Both reported passed. This content operation did not independently restore those new cloud snapshots on D; it retained the already-tested backup/recovery machinery and protected local captures.
+
+Fresh pinned-key SSH read confirmed current release2e639b5e85e6e36925e8f6f5710958395b36d8d6, LearnLoop and backup timer active, encrypted backup successful/inactive, normal HTTPS health ready:true. Normal Google-authenticated Chrome navigation confirmed Library → Language now has A1 plus B1; A1 opens six named sections,0/114activities and0/36uncued ideas. Existing B1 displayed8/144activities. No learning session, answer or grade was submitted for acceptance. Course is presently labelled Private course by the existing native importer; official/public provenance presentation remains future work. Its description retains the reviewed candidate/qualification limitation; this is a small learner trial, not full A1.
+
+Access remains allstreetb@gmail.com and samcary777@gmail.com. No Google-console/env/app/unit/helper/Caddy changes were made. Separate isolated build/public-google-20261205 now contains unverified local first-login/private-library/starter-enrollment work; it is not deployed. No more terminal input is needed for this completed content import. Do not rerun the operator.
 
 ## Source-review correction before attended execution
 

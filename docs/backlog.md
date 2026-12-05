@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December5 completed content import / next access work
+
+A1 First conversations is live in both existing libraries,36targets each with old data/progress preserved; before/after cloud backups and same-app live navigation/health passed. [Receipt](operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). Do not rerun import. Remaining: human beginner pacing/delayed exchange; separate locally tested/reviewed public Google first-login/private enrollment release. Live invitation gate remains; no marketing, billing or public profiles.
+
 ## Content publication guard correction before live write
 
 HQ source hold on original root5746759d is accepted/corrected locally: service-UID SQLite capture with explicit closes/WAL-owner checks and post-start HTTPS health. Eight synthetic guard plus one actual Linux UID/WAL test pass; four unchanged-worker SQLite tests remain. Exact new scoped readback and attended sudo still pending. Original staged operator held; no live content/access change. Open-signup worktree exists separately with no implementation yet. [Actual state](operations/a1-content-publication-2026-12-05.md).
