@@ -1,5 +1,14 @@
 # Two-course public signup release preparation — December 5
 
+## Peer status received; hold-control clarification remains pending
+
+HQ relayed Intel's current status: no active/queued shared-helper, backup, service, Caddy or other HQ host writes; no Talent installer or attended command. Intel read the intended new helper/adapter/unit pins, but its reply was status-only. It did not establish a revised deployment window or change/release the existing hold. Those intended pins are not fresh installed root preimages.
+
+HQ explicitly keeps staging/apply gated on Sam's answer to its existing hold-control question. HQ reports automatic approval review rejected its earlier attempt to release the shared-write hold without explicit clarification. Do not treat the no-conflict status as approval or route around that rejection. Sam's LearnLoop deployment approval remains recorded; this is the separate pending shared-server coordination control in the HQ chat. Do not create a duplicate permission question or terminal stream here.
+
+All local preparation/review/test evidence remains valid at fa40913, app389491f. No new-run upload, protected stage, private apply or publication has occurred. No terminal input is currently requested. Continue from the reviewed exact package only after HQ records the clarified control/window, then freshly verify protected baselines inside the guarded stages. Original e3/31ab stays held and preserved.
+
+
 Application389491f28ad5dffe7373df4277602b50cc4c37cc is independently design-reviewed and packaged locally. Sam has already authorized the public-signup rollout and clarified both A1 Part1 and B1 should be included. This preparation has not changed the live service, identity provider, learner data or shared helper. Original e3 protected staging and the held31ab continuation remain preserved and must not be reused for this release.
 
 ## Pinned reviews

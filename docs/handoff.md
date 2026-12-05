@@ -1,5 +1,14 @@
 # LearnLoop build handoff
 
+## Peer status received; hold-control clarification remains pending
+
+HQ relayed Intel's current status: no active/queued shared-helper, backup, service, Caddy or other HQ host writes; no Talent installer or attended command. Intel read the intended new helper/adapter/unit pins, but its reply was status-only. It did not establish a revised deployment window or change/release the existing hold. Those intended pins are not fresh installed root preimages.
+
+HQ explicitly keeps staging/apply gated on Sam's answer to its existing hold-control question. HQ reports automatic approval review rejected its earlier attempt to release the shared-write hold without explicit clarification. Do not treat the no-conflict status as approval or route around that rejection. Sam's LearnLoop deployment approval remains recorded; this is the separate pending shared-server coordination control in the HQ chat. Do not create a duplicate permission question or terminal stream here.
+
+All local preparation/review/test evidence remains valid at fa40913, app389491f. No new-run upload, protected stage, private apply or publication has occurred. No terminal input is currently requested. Continue from the reviewed exact package only after HQ records the clarified control/window, then freshly verify protected baselines inside the guarded stages. Original e3/31ab stays held and preserved.
+
+
 ## Two-course release prepared locally; current coordination pending — December5
 
 App389491f28ad5dffe7373df4277602b50cc4c37cc independently passed Design Review (PS-01–06 closed, reportd9eb4198), and exact new operators passed scoped HQ source review. New177-file Linux package and all local migration/stage/UID/packaged-Chrome/recovery/tamper checks passed on D. [Canonical two-course release packet](operations/public-google-a1-b1-release-2026-12-05.md). New run upgrade-20261205T191000Z is separate from preserved/held e3/31ab staging. Live old2e pilot remains healthy/unchanged; no new-run upload/root-stage/apply/publish yet. Intel exact current conflict readback is pending; no hold release assumed. No terminal command sent yet. Actual combined cloud retrieval/D recovery and live outside-account acceptance remain future gates. Sam's rollout approval persists.
