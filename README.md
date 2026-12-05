@@ -1,5 +1,7 @@
 # LearnLoop
 
+Protected staging passed, but public signup is not deployed. Sam clarified that A1 Part1 and reviewed B1 should both be available to new learners; the A1-only continuation is held while the B1 enrollment format is checked. [Current execution state](docs/operations/public-google-signup-release-2026-12-05.md). Existing live courses/progress are unchanged.
+
 Public-signup release package and backup/rollback plan are prepared on D and have passed scoped HQ operations source review. [Exact package, test evidence and release gates](docs/operations/public-google-signup-release-2026-12-05.md). Preparation only: nothing uploaded or deployed; current two-account pilot remains unchanged. The completed terminal preflight was read-only.
 
 Public signup candidate **e3c878127fbeacad3c20adf18f8178df9f2116a5** has passed independent Design Review (all five findings closed at dd2fab48) and scoped HQ source review. [Closure and release limits](docs/reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). This is local verification, not deployment; current live access remains the existing pilot. Earlier pending-review descriptions below are historical.

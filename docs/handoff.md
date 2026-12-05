@@ -1,5 +1,16 @@
 # LearnLoop build handoff
 
+## Protected staging passed; A1 plus B1 enrollment clarification — December 5
+
+Sam returned the successful protected-stage receipt for e3c878127fbeacad3c20adf18f8178df9f2116a5: 169 files, manifest 6cda28cbaae3d45ce6d1c3f9461db93bb85dd75916e41d3660797507b7c60b1b, root /var/backups/learnloop/upgrade-20261205T084500Z. Active release remained 2e639b5e85e6e36925e8f6f5710958395b36d8d6. No private apply command has been issued, and no app stop, auth/schema/env/helper mutation or public signup publication has been confirmed.
+
+Sam then clarified that both A1 Part 1 and the existing reviewed B1 course should be available to all new Google learners. The staged continuation 31ab768031b837d0715ea120cec88e41a901b4778950374f8b97b61fae9c10b2 enrolls A1 only and is HELD / NOT TO BE EXECUTED. Do not rerun protected staging or blindly reuse that continuation. Deployment approval persists, subject to testing/review of the revised two-course enrollment and actual backup/off-host/publication gates. Existing invited libraries and all learner progress stay untouched.
+
+The frozen e3 public catalog accepts native courses; the reviewed B1 pilot is legacy content. Before preparing revised operator pins, Design Review has been asked whether an existing supported native shape preserves B1's independent context/question translations and optional recall helper. Native helper behavior differs, so equivalent B1 behavior is not yet claimed. Local preparation may continue; no live content action or new provider scope is authorized by this clarification.
+
+HQ received the stage/hold readback. Its attempted shared-write-hold release was rejected by automatic approval review because explicit authority for that coordination change was not established. HQ has asked Sam in its own chat; no release is confirmed, no duplicate question from this lane. Renew exact owner coordination and protected baselines before any later apply.
+
+
 ## Approved rollout active; one terminal stage prompt pending
 
 Sam has approved public-signup deployment of e3c8781/ops40eacc9. Intel and HQ hold exact helper/adapter conflicts; fresh SSH baseline matches. Sam-home staging `/home/sam/learnloop-upgrade-20261205T084500Z` contains12public active artifacts, all hash-verified. D private recovery root with matching DPAPI key is ready; no plaintext key persisted. [Canonical execution receipt](operations/public-google-signup-release-2026-12-05.md#approved-execution--staged-public-files-only). One protected-stage command requested with prepare SHA6dce8ed3 and manifest6cda28cb; await exact user output, never duplicate/blind replay. No actual root stage/migration/publication yet claimed. Continue authorized private backup/migration/retrieval, real Windows recovery and attested publish after each receipt; no further approval question is needed for this selected release. Keep app stopped/boot-disabled until off-host acceptance. Never restore stale DB/code or overwrite unknown peer changes. Report actual results/pins before releasing peer hold.
