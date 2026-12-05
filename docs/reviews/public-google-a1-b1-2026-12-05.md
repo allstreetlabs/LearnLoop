@@ -25,3 +25,9 @@ From the owning checkout, set LEARNLOOP_TEST_ROOT, TEMP and TMP to D:/Codex/Lear
 ## Remaining gates
 
 Independent Design Review and scoped HQ source review of the exact new pin, fresh Linux package and guarded operators, renewed exact peer window/current protected preimages, attended private upgrade and combined cloud retrieval, actual independent D recovery, attended publish, real outside-account Google acceptance and live asset checks. Sam's deployment approval persists; no terminal command is requested while these gates are pending. No provider publication/scopes, marketing, billing, new course authoring or autonomous jobs are added.
+
+## Scoped source readback and course description refinement
+
+HQ source review turn01a24796-ae56-7e20-b9c8-91cab35a31d8 found no material blocker on fe8a0f35e67f9a765b733306cf2749add3fe51ce. It confirmed pinned public B1 content, first-identity atomicity, no existing-user reseed, record:false scope and unworked-public Language navigation. HQ did not independently rerun tests or inspect the host. B1 enrollment is explicitly controlled by the pinned starter code; native catalog active/auto-enroll flags govern native catalog entries only and do not control B1. The global publicSignup control still denies all public access when disabled.
+
+During independent Design Review, the new B1 card's generic import description was identified as confusing for public learners. The candidate now supplies a public-only description: B1 conversational practice in Colombian Spanish, intended for learners already managing simple everyday conversations, not a complete B1 qualification. This edits only metadata for newly provisioned starters, not the reviewed content pack, invited libraries or existing public records. A new exact source pin and targeted recheck follow.
