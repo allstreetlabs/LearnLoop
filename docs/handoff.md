@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Public signup local candidate ready for independent review
+
+Active branch build/public-google-20261205 in its isolated D worktree. [Review packet/replay](reviews/public-google-signup-2026-12-05.md):106tests,31syntax checks, fictional signed-identity Chrome signup/private A1/second-context Resume/other-account/sign-out passed. New mappings/catalog survive private recovery; sessions revoke; old invite bindings/history retained. No deployment/provider/env/pin changes and no public-access claim. Obtain Design Review and scoped auth/migration review, then prepare a separate reviewed release under Sam's authority. Structural worktree stays intact at907239e with actual A1 content-publication receipt. Both worktrees need continuity maintenance; never overwrite either to reconcile branch differences.
+
 ## A1 content publication completed — December5
 
 Sam ran the cleared finalv3 operator;72new items across existing two owners/0changed existing/preserved:true/appCodeChanged:false. Both cloud backups passed. Same2e639b5 app/healthy services/HTTPS and authenticated A1six-section shelf acceptance confirmed; B1progress8/144 retained. [Exact receipt/snapshots/limitations](operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). No more terminal input or rerun. Current access is still two invitations. Separate worktree D:/Codex/LearnLoop/work/public-google-20261205 branch build/public-google-20261205 has local untested public-signup work; preserve it, test/review before any app/provider release. No public-access claim or marketing sends.

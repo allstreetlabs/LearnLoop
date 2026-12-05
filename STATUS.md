@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Public signup candidate LOCAL; independent review pending — December5
+
+Sam selected any Google account. Implemented default-off public signup with verified subject→new private owner, reviewed A1-only starter enrollment, transaction/capacity/revocation/isolation, preserved invitations and welcome wording. [Exact behavior, safe replay and release boundaries](docs/reviews/public-google-signup-2026-12-05.md). All106tests/31syntax checks and signed-fictional Chrome320/390/1180 walkthrough passed, no errors; old synthetic pilot unchanged. No real provider, app/environment/hosting or public-access change. Live app remains2e639b5/two invitations; A1 content is already live for them. Independent Design/HQ review next; no marketing opt-in/sends or new courses.
+
 ## A1 content LIVE; open Google signup remains local — December5
 
 Sam executed cleared operatorv3 once:36targets per existing two libraries/72new items,0changed existing,preserved:true,appCodeChanged:false. Before/after combined cloud backups passed. Fresh pinnedSSH/service/HTTPS and Google-authenticated Library→Language→A1six sections passed; old B1progress displayed8/144. [Actual receipt and snapshot IDs](docs/operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). Serving app remains2e639b5, two invited accounts only. No further terminal input for content. Open signup is separate unverified local work at D:/Codex/LearnLoop/work/public-google-20261205, branch build/public-google-20261205; no provider/release/access change. Earlier pending statements below are historical.

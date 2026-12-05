@@ -12,7 +12,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const uuid = () => crypto.randomUUID();
 const current = i => i.revisions.at(-1);
 const stageName = { review: 'Review', choice: 'First check', repeat: 'Repeat check', recall: 'Recall' };
-let ownerId='local-owner', profile={id:'local-owner',name:'My personal library'}, profiles=[], activeSetId='';
+let ownerId='local-owner', profile={id:'local-owner',name:'My personal library'}, profiles=[], activeSetId='',publicSignup=false;
 let db, database;
 function openDatabase() {
   if(database)return database;
@@ -284,7 +284,7 @@ let foldState=new Map(),foldOwner='',lastShellView='';
 function render(focus=false) {
   const shelfInput=!focus&&view==='sections'&&document.activeElement?.id==='course-search'?{start:document.activeElement.selectionStart,end:document.activeElement.selectionEnd}:null;
   let content;
-  if(authMode==='google'&&!lib)content=signInScreen();
+  if(authMode==='google'&&!lib)content=signInScreen(publicSignup);
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
   else if(!lib) content='<article class="card"><div class="kicker">Your library</div><h1>LearnLoop</h1><button class="primary" data-do="open">Open local library</button></article>';
   else if(view==='course-builder')content=builderView(lib,builderList?null:courseEditor,subjectCatalog,builderPreview,builderPreviewIndex,courseEditors);
@@ -545,6 +545,7 @@ setInterval(()=>{if(!document.hidden&&!busy)refresh(!practice);},15000);
 try{
   await migrateDeviceCache();let info=null;
   try{info=await request('/api/auth');}catch{}
+  publicSignup=info?.publicSignup===true;
   authMode=info?.mode||await rawRead('authMode')||(['127.0.0.1','localhost'].includes(location.hostname)?'local':'google');
   await rawSave({authMode});
   const savedOwner=await rawRead('activeOwner');ownerId=info?.authenticated?info.profile.id:savedOwner||'local-owner';

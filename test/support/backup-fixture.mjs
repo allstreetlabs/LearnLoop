@@ -15,7 +15,7 @@ store.transaction(()=>{
  store.db.prepare('INSERT INTO sessions VALUES(?,?,?)').run('fictional-local-token',Date.now()+60000,'local-owner');
 });
 await createHostedAuth(store,directory,{accounts:[{ownerId:'local-owner'}]},{});
-store.db.prepare('INSERT INTO auth_identities VALUES(?,?,?,?,?)').run('https://accounts.google.com','fictional-sub','local-owner','fixture-invitation',1);
+store.db.prepare('INSERT INTO auth_identities(issuer,subject,user_id,invitation_hash,created_at) VALUES(?,?,?,?,?)').run('https://accounts.google.com','fictional-sub','local-owner','fixture-invitation',1);
 store.db.prepare('INSERT INTO hosted_sessions VALUES(?,?,?,?,?)').run('fictional-hosted-hash',Date.now()+60000,'local-owner','https://accounts.google.com','fictional-sub');
 store.db.prepare('INSERT INTO oauth_transactions VALUES(?,?,?,?,?)').run('fictional-state','fictional-browser','fictional-verifier','fictional-nonce',Date.now()+60000);
 store.close();

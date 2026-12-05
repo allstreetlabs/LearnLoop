@@ -1,5 +1,7 @@
 # LearnLoop
 
+Local candidate on build/public-google-20261205: public Google signup with a separate private A1 starter library per new person.106tests and synthetic signed-identity Chrome checks pass; independent review/release remain pending. [Review packet and safe replay](docs/reviews/public-google-signup-2026-12-05.md). This is not the deployed app or an open-access announcement.
+
 December5 content update: **Spanish A1 — Part1: First conversations** is live for the existing two pilot accounts under Library → Language.36targets/six short sections each, with all earlier courses/progress preserved and before/after backups passed. [Publication receipt](docs/operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). App source stays2e639b5. Public Google signup is separate local work and is not live yet.
 
 ## Live structural app and course builder

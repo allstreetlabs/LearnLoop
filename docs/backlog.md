@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Public Google access — local implementation complete, review/release pending
+
+Default-off public signup/private owner/A1 starter/capacity/migration/recovery and truthful welcome implemented with106tests and synthetic Chrome pass. [Acceptance and limits](reviews/public-google-signup-2026-12-05.md). Next: independent Design/HQ review, real Google console read, separately prepared release and Sam's attended production decision. Current two invite libraries remain live/intact; course content import already complete. Public catalog admin UI/browsing/update opt-in, email announcements consent and more courses remain future work. No current public signup claim.
+
 ## December5 completed content import / next access work
 
 A1 First conversations is live in both existing libraries,36targets each with old data/progress preserved; before/after cloud backups and same-app live navigation/health passed. [Receipt](operations/a1-content-publication-2026-12-05.md#actual-publication-receipt). Do not rerun import. Remaining: human beginner pacing/delayed exchange; separate locally tested/reviewed public Google first-login/private enrollment release. Live invitation gate remains; no marketing, billing or public profiles.

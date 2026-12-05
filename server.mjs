@@ -48,7 +48,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if (req.method === 'POST' && req.headers.origin !== context.origin) throw new Problem('Request must come from this app.', 403);
       if(req.method==='GET'&&path==='/api/auth'){
         const s=auth?.session(req);
-        return json(200,{mode:config.mode,authenticated:!!s,...(s?{profile:store.profiles().find(p=>p.id===s.user_id),sessionExpiresAt:s.expires}:{})});
+        return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:store.profiles().find(p=>p.id===s.user_id),sessionExpiresAt:s.expires}:{})});
       }
       if(req.method==='GET'&&path==='/healthz'){db.prepare('SELECT 1').get();return json(200,{ready:true});}
       if(auth&&req.method==='GET'&&path==='/auth/google/start'){limit('login:'+context.client,10,time());return auth.start(req,res);}
@@ -155,7 +155,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
     } catch (e) {
       if(auth&&req.url.startsWith('/auth/google/callback')&&req.headers.accept?.includes('text/html')){
         res.writeHead(e instanceof Problem?e.status:500,{'Content-Type':'text/html; charset=utf-8'});
-        res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LearnLoop sign-in</title><link rel="stylesheet" href="/style.css"><main class="page"><h1>Sign-in was not completed.</h1><p>Try again with your invited Google account. If access has not been set up yet, ask the owner to review your invitation.</p><a class="btn primary" href="/">Return to sign in</a></main></html>');return;
+        res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LearnLoop sign-in</title><link rel="stylesheet" href="/style.css"><main class="page"><h1>Sign-in was not completed.</h1><p>'+(config.publicSignup?'Please try Google sign-in again. If new-account signup is temporarily full, existing learners can still return.':'Try again with your invited Google account. If access has not been set up yet, ask the owner to review your invitation.')+'</p><a class="btn primary" href="/">Return to sign in</a></main></html>');return;
       }
       if(e instanceof Problem&&e.status===429)res.setHeader('Retry-After','60');
       json(e instanceof Problem ? e.status : 500, { error: e instanceof Problem ? e.message : 'Could not save. Your pending work is kept; retry or export it.' });
