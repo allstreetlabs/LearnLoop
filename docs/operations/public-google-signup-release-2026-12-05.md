@@ -1,6 +1,16 @@
 # Public Google signup — release package and recovery plan
 
-December 5, 2026, Central. **Prepared locally; deployment is not authorized by this preparation request and has not occurred.** Sam requested the package and backup/rollback plan, explicitly keeping deployment separate. No upload, root staging, service/config write, provider change, new infrastructure, spending or scheduled job is part of this preparation. The existing A1 course remains live for the two invited accounts.
+December 5, 2026, Central. **Sam has now explicitly approved the reviewed deployment. Public artifacts are staged in Sam-home; protected staging is awaiting his terminal receipt.** The prior preparation-only boundary is superseded only for this reviewed signup release. App source, service/env and learner data have not been changed. The existing A1 course remains live for the two invited accounts. Earlier preparation descriptions below are preserved history; this execution section controls current status.
+
+## Approved execution — staged public files only
+
+Sam's direct instruction authorizes deployment of app e3c878127fbeacad3c20adf18f8178df9f2116a5 with exact reviewed ops40eacc9, preserving existing courses/progress. Fresh pinned-key SSH again confirmed old2e639b5, unit46e59a0c, adapterfef34640, Caddy703d67e4, active/enabled app, successful inactive backup, active/enabled timer,88GB free and normal HTTPS ready. HQ relayed fresh Intel owning-lane acknowledgment for helper ef286ca7→39f9d3be and adapterfef34640→86dda71e. Both lanes hold conflicting shared-service writes until actual completion/containment readback; they performed no host action. One operator stream remains here.
+
+The twelve explicitly whitelisted public artifacts were transferred into a new mode0700 Sam-owned `/home/sam/learnloop-upgrade-20261205T084500Z`. All remote hashes equal the local reviewed bytes. No held candidate, private key, learner DB or credential was uploaded. Protected root staging has not yet been confirmed; no app stop, env edit, schema migration, helper switch or publication has occurred. The hash-pinned protected-stage command was sent to Sam, once, and its output is pending. It rechecks all protected baselines and verifies all169app files while leaving the active app unchanged. Do not issue a private-apply command without the exact successful stage receipt.
+
+An ACL-protected D recovery directory `D:/Codex/LearnLoop/private/upgrade-20261205T084500Z` is ready. It contains only a copy of the existing encrypted DPAPI recovery key at this stage; in-memory derivation verified that key matches the prepared public key. No plaintext key was written or printed. Actual new cloud retrieval/export/off-host acceptance have not occurred yet.
+
+Authorization persists through guarded apply, actual off-host recovery, attended publication and live checks. Publication is an attestation gate, not a new feature-permission request. Preserve the same-code/data-preserving public-disable containment path and all mismatch stops. Google basic-scope outside-account acceptance remains pending; no Google console mutation is planned as an automatic fallback.
 
 ## Scoped operations review complete
 

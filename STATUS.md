@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Public-signup deployment approved; awaiting protected stage receipt — December 5
+
+Sam explicitly approved the exact reviewed rollout, superseding earlier preparation-only holds. Fresh SSH old release/services/health match; HQ/Intel exact helper/adapter hold is acknowledged. Twelve public artifacts uploaded to unique Sam-home directory and all hashes verified; recovery key pair readiness passed in protected D storage. [Actual state](docs/operations/public-google-signup-release-2026-12-05.md#approved-execution--staged-public-files-only). One hash-pinned protected-staging command sent; user output pending. No root claim, app stop/env/schema/helper change or publication confirmed. Existing courses/progress/two-account service remain as last verified. Next: successful root-stage receipt, guarded private apply, actual combined-cloud retrieval/D recovery, then attended publication/live acceptance. No new test run for this docs-only authority/staging receipt.
+
 ## Public signup package preparation and ops review complete — December 5
 
 Exact prep40eacc92c1d0e47961546340e68a2acf77faa5c8 is backed up; immutable app remains e3c8781. HQ turn01a24579-9517-7313-87dc-cbc76d41f26c verified prepare/continue/migration hashes and found no material blocker in scoped operations source review; no independent test rerun or host/provider action. [Plan and concurrence](docs/operations/public-google-signup-release-2026-12-05.md#scoped-operations-review-complete). Standard106tests/30syntax and package/protocol/stage/actual UID/synthetic Windows recovery checks passed. Read-only root preflight complete; no more terminal input for preparation. No upload/staging/apply/publish/env/provider/learner change. Sam's separate deployment decision, renewed exact peer/host gates, actual cloud retrieval/D recovery and outside-account Google acceptance remain. Earlier review-pending statements are superseded.

@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Public signup rollout now authorized — December 5
+
+Sam approved exact reviewed deployment with preservation/backup/rollback. Public Sam-home staging and hash checks complete; one protected-stage terminal response pending. [Execution state and subsequent gates](operations/public-google-signup-release-2026-12-05.md#approved-execution--staged-public-files-only). Root migration/publication are not yet confirmed. Finish actual cloud/D recovery and live/account isolation checks, retain all old progress and renew/release exact shared-owner coordination from observed receipts. No additional app scope, courses, provider publishing, marketing or jobs.
+
 ## Release package and backup/rollback plan ready for decision
 
 Prep40eacc9 passed scoped HQ source review of the exact guarded operators; local app/release/recovery checks and read-only terminal preflight passed. [Ready package and remaining release gates](operations/public-google-signup-release-2026-12-05.md#scoped-operations-review-complete). Preparation is complete; deployment remains separate. No more terminal input now. Actual cloud/offhost recovery, renewed peer/host hashes and real unlisted-account Google acceptance occur only in a later authorized release. No new courses or marketing scope.
