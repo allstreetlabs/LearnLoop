@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## Public signup PS-01–05 independently closed — December 5
+
+Independent dd2fab48006b751983aed05dc4ef7ed980fcc592 closes all five on e3c878127fbeacad3c20adf18f8178df9f2116a5, including mobile/keyboard entry, private-account identity, initial course routing and preserved Resume/pilot evidence. [Receipt](reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). Local build and source-review gates passed. Remaining release work: actual Google console read, immutable package and compatible backup admission, attended migration/off-host recovery, Sam's separate release decision. No public-access claim; A1 content remains live for the existing two accounts. No more courses, marketing or social scope added.
+
 ## Signup review PS-01–05 locally corrected
 
 All five findings accepted within local signup scope: Google CTA/menu/consent on phone, direct initial course, own account identity and truthful starter description. [Disposition and acceptance](reviews/public-google-signup-fixes-2026-12-05.md). Core independent account isolation/Resume/pilot checks already passed on6a2d4e3. Corrected106tests/31syntax/Chrome passed; new-pin independent closure pending. Release/provider and further curated courses/marketing remain separate.

@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## Signup independent closure received — December 5
+
+Preserve application target e3c878127fbeacad3c20adf18f8178df9f2116a5 on build/public-google-20261205. Independent report dd2fab48006b751983aed05dc4ef7ed980fcc592 was remote-fetched/inspected and closes PS-01–05; [canonical receipt](reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). HQ original/delta source review found no material blocker. Build 106 tests/31 syntax, independent Chrome walkthrough/probes and invited-pilot preservation are distinct evidence. Later closure commits are documentation only. No serving package, provider/env/backup pin or learner change; existing live source2e639b5/two invitations remain. Next release preparation requires fresh actual Google/host state, compatible backup admission and no-blind-downgrade handling, attended migration/off-host recovery and Sam's release decision. Both D worktrees/owning branches remain separate and maintained.
+
 ## Return signup corrections for independent closure
 
 Original6a2d4e3 independently reviewed at01099fb: core account/Resume/pilot preservation passed, PS-01–05 onboarding findings accepted and corrected locally. [Per-ID behavior and safe repeat](reviews/public-google-signup-fixes-2026-12-05.md).106tests/31syntax/corrected fictional Chrome pass. Obtain exact new-pin design closure and HQ delta readback before release preparation; no production/provider/env/backup pin action. Original reviewed36targets and live2e639b5/two invite libraries remain intact; public starter gets only a metadata version2 description on fresh catalog creation.

@@ -1,5 +1,7 @@
 # Public Google signup — local review candidate
 
+**Independent recheck complete:** [dd2fab48006b751983aed05dc4ef7ed980fcc592](https://github.com/allstreetlabs/LearnLoop/blob/dd2fab48006b751983aed05dc4ef7ed980fcc592/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/public-google-signup-review.md#independent-correction-recheck--december-5) closes PS-01–05 on application e3c878127fbeacad3c20adf18f8178df9f2116a5. [Closure receipt and scope](public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). HQ scoped source/delta review also found no material blocker. Release preparation and Sam's release decision remain separate; earlier pending notes below are historical.
+
 Independent6a2d4e3 review passed private accounts/Resume/pilot preservation and found five onboarding issues. All are accepted/corrected locally; see [per-ID disposition and recheck](public-google-signup-fixes-2026-12-05.md). Corrected candidate106tests/31syntax/Chrome checks pass; independent closure is pending. Earlier implementation/evidence below describe the original pin where noted.
 
 Sam selected **any Google account** for testers. This implements first-login isolation locally. It is not live and does not change the Google project, environment, current invitations or deployed source2e639b5. The separate content-only A1 publication is already complete: [actual receipt](../operations/a1-content-publication-2026-12-05.md#actual-publication-receipt).

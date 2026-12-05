@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## Public signup independently verified locally — December 5
+
+Design Review dd2fab48006b751983aed05dc4ef7ed980fcc592 closes PS-01–05 on exact source e3c878127fbeacad3c20adf18f8178df9f2116a5: phone/keyboard welcome, consent, direct unworked A1 overview, own account identity, unchanged targets, cross-browser Resume and invited pilot preservation. [Receipt and limits](docs/reviews/public-google-signup-fixes-2026-12-05.md#independent-closure-receipt--december-5). HQ scoped source/delta review found no material blocker. Build evidence remains 106 tests/31 syntax checks; independent evidence is its Chrome walkthrough/separate probes, not a claimed full-suite rerun. This is docs-only closure; no extra tests or live/provider/learner changes. Signup is not deployed: package, actual Google audience, compatible backup admission, attended migration/recovery and Sam's release decision remain separate. Serving source and existing two-account access are unchanged from the prior live receipt. Earlier pending review notes below are superseded.
+
 ## Signup onboarding corrections ready for recheck — December5
 
 Independent01099fb passed private A1 accounts, same checked answer across Library/Progress Resume, same-device sign-out/switch and unchanged invited pilot evidence. Build accepted PS-01–05: CTA-first phone welcome with no inert menu, direct unworked starter overview, own signed-in email, metadata-only public starter description. [Disposition/replay](docs/reviews/public-google-signup-fixes-2026-12-05.md).106tests/31syntax and corrected fictional Chrome checks pass; independent recheck pending. No app/provider/live learner change. Original6a2d4e3 HQ scoped source review passed; delta readback requested. Existing maintenance heartbeat covers both owning worktrees/branches independently.
