@@ -1,5 +1,14 @@
 # LearnLoop build handoff
 
+## Actual VPS metadata confirms traversal defect; final checks still pending
+
+HQ's read-only operator readback now confirms phase preview-public-signup-migration, appStopped:true, bootDisabled:true, timerPaused:false, migrationStarted:null, dataApplied:false and originalUnitFileState:enabled. LearnLoop is inactive/disabled with Result:success; shared backup is inactive/static with success; timer is active/enabled with success. namei reports root:root0700 operators and run directories, root:root0644 worker. The LearnLoop UID readability check returned false/exit1.
+
+These actual modes/state flags match the locally reproduced traversal failure and the corresponding d64 repair preconditions. They are not a full live-repair clearance: HQ is obtaining the sanitized protected diagnostic classifier and original/worker hashes before the single public-file transfer. The d64 operator still validates every remaining pin, private candidate, inactive release and current-data/final-capture equality before any chmod. No live permission repair, rerun, migration result, cloud retrieval, off-host acceptance or publication is reported yet.
+
+Build freshly rehashed its source/frozen d64copies and original157; all unchanged, owning tree clean before this note. HQ remains sole terminal/transfer stream; no competing prompt or VPS write by build. Keep app stopped/disabled until actual recovery acceptance and separate guarded publication.
+
+
 ## Worker repair prepared and exact-path tests passed; VPS inspection pending
 
 Sam authorized fixing/testing the permissions issue before retry. Separate d64c3652repair operator is locally frozen and source-reviewed by HQ; twelve real installed-worker/UID/umask and guarded-resume cases plus an in-memory future-renderer check passed. [Repair packet and exact next gate](operations/public-google-worker-repair-2026-12-05.md). Original157/app389/recovery tools and actual learner data remain unchanged. HQ still needs the pending read-only VPS inspection output before live repair clearance; no upload/retry/start from build. HQ owns the only terminal stream. App must stay stopped until actual off-host recovery passes.

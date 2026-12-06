@@ -1,5 +1,14 @@
 # Worker permissions correction and guarded continuation — December5
 
+## Actual VPS metadata confirms traversal defect; final checks still pending
+
+HQ's read-only operator readback now confirms phase preview-public-signup-migration, appStopped:true, bootDisabled:true, timerPaused:false, migrationStarted:null, dataApplied:false and originalUnitFileState:enabled. LearnLoop is inactive/disabled with Result:success; shared backup is inactive/static with success; timer is active/enabled with success. namei reports root:root0700 operators and run directories, root:root0644 worker. The LearnLoop UID readability check returned false/exit1.
+
+These actual modes/state flags match the locally reproduced traversal failure and the corresponding d64 repair preconditions. They are not a full live-repair clearance: HQ is obtaining the sanitized protected diagnostic classifier and original/worker hashes before the single public-file transfer. The d64 operator still validates every remaining pin, private candidate, inactive release and current-data/final-capture equality before any chmod. No live permission repair, rerun, migration result, cloud retrieval, off-host acceptance or publication is reported yet.
+
+Build freshly rehashed its source/frozen d64copies and original157; all unchanged, owning tree clean before this note. HQ remains sole terminal/transfer stream; no competing prompt or VPS write by build. Keep app stopped/disabled until actual recovery acceptance and separate guarded publication.
+
+
 Sam explicitly instructed this build lane to coordinate with HQ, fix the permission issue and test the exact path before retry, keeping the app stopped until recovery is verified. HQ remains the sole attended terminal stream. This packet is local preparation; actual VPS inspection output is still pending. No repair has been uploaded or invoked and no successful migration/recovery/publication is claimed.
 
 ## Corrected operator and preservation
