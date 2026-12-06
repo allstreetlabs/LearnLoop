@@ -1,5 +1,16 @@
 # LearnLoop build handoff
 
+## Guarded repair refused at startup; exact guard inspection pending
+
+HQ reports the actual same-byte d64 resume-worker invocation returned only worker-repair-failed, phase startup, category ValueError, requiresInspectionBeforeRetry:true and appMustRemainStopped:true. No progress checkpoint was emitted. No original apply rerun, new repair payload or app-start command was issued. The new operator's permission/migration steps occur after its first progress checkpoint; none was reached by this reported attempt.
+
+HQ plans a separately hash-checked read-only diagnostic: compile exact d64 without main, reproduce PINNED_OPERATOR_BYTES from the same verified bytes, call claim, initialize the exact base context, then call validate_partial only. Report sanitized stage/type/traceback basename/function/line, not private exception text or raw logs. Build supplied frozen line mapping; no guard was changed or relaxed and no VPS write/competing command was performed.
+
+Actual cause is not established by the startup event. Possible strict gates include checkpoint/preimage/private-config/diagnostic/release/capture consistency, nonempty WAL, current rows/schema or worker directory contents. Wait for the exact frame. If WAL is implicated, preserve WAL/SHM and committed learner state; do not delete sidecars or bypass live-state consistency using immutable reads. Any necessary WAL-aware data-owner capture/comparison must be separately designed/tested/reviewed from actual evidence.
+
+Source/frozen repair remain d64c3652 and original157 remains unchanged. App stays stopped/disabled until actual verified recovery and later publication; no successful private migration/cloud retrieval/D acceptance is claimed.
+
+
 ## Actual VPS metadata confirms traversal defect; final checks still pending
 
 HQ's read-only operator readback now confirms phase preview-public-signup-migration, appStopped:true, bootDisabled:true, timerPaused:false, migrationStarted:null, dataApplied:false and originalUnitFileState:enabled. LearnLoop is inactive/disabled with Result:success; shared backup is inactive/static with success; timer is active/enabled with success. namei reports root:root0700 operators and run directories, root:root0644 worker. The LearnLoop UID readability check returned false/exit1.
