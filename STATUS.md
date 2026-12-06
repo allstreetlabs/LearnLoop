@@ -1,5 +1,14 @@
 # LearnLoop active state
 
+## Final15e66 source concurrence and clean ten-case run complete
+
+HQ final source concurrence for15e66 was received in turn01a24953-953e-7ce1-9dea-2b2f74667359 after the exact reserved-prefix correction. The complete corrected WAL suite then returned ten tests/153.679seconds/OK on unchanged15e66bytes. This includes the real main entry establishing077 from022, actual owner WAL capture/CLI, all-row/schema comparison, legal sqliteX objects, late-change/active-reader/ownership/custody refusals and committed-migration lost-receipt containment. Earlier fixture-error/targeted evidence below is superseded by this clean final run.
+
+Build delivered the frozen one-file identity and green gate to HQ. No new server transfer, invocation, repair, private success or publication has been performed by build. HQ next owns the single public-file transfer/read-only hash, size, stopped-state and /usr/bin/fuser-path/executability confirmation, then one guarded same-byte resume-worker-wal command. Do not reuse older payloads or args. Actual inspection already confirms old stopped state/owners/retained WAL/no handles and absent prior repair markers; guards recheck them during invocation.
+
+Protected D recovery readiness was refreshed: the existing DPAPI key still matches the frozen public key in memory, no plaintext persisted, and the private root contains only recovery-key.dpapi. Verifiers895982c7/8ef32253 and Windows Node24.22.3 remain unchanged. No actual new encrypted export/result/acceptance exists. The app must remain off/disabled until actual cloud receipt and exact-snapshot D recovery pass.
+
+
 ## WAL-aware repair prepared/tested; final HQ readback pending
 
 Actual d64 refusal was its nonempty-WAL guard; DB/WAL/SHM are intact and data-owned, no live handles, no d64 repair markers. Separate V3 operator15e66ed7 uses pinned OLD data-owner captures and ALL-row/schema closed-copy comparisons before permission repair, repeated after backup, with live-preview fingerprint/raw-state guards before migration. Ten final-byte WAL cases and actual main-entry077 proof passed across suite/targeted correction; root never opens live SQLite. [Exact repair packet](docs/operations/public-google-worker-wal-repair-2026-12-05.md). Final HQ delta/transfer/hash/fuser-path readback pending; no upload/retry/start by build. App stays off/disabled through actual D recovery. Original157/d64/app389/recovery tools remain unchanged.

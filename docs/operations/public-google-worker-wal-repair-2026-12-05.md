@@ -1,5 +1,14 @@
 # WAL-aware worker repair — December5
 
+## Final15e66 source concurrence and clean ten-case run complete
+
+HQ final source concurrence for15e66 was received in turn01a24953-953e-7ce1-9dea-2b2f74667359 after the exact reserved-prefix correction. The complete corrected WAL suite then returned ten tests/153.679seconds/OK on unchanged15e66bytes. This includes the real main entry establishing077 from022, actual owner WAL capture/CLI, all-row/schema comparison, legal sqliteX objects, late-change/active-reader/ownership/custody refusals and committed-migration lost-receipt containment. Earlier fixture-error/targeted evidence below is superseded by this clean final run.
+
+Build delivered the frozen one-file identity and green gate to HQ. No new server transfer, invocation, repair, private success or publication has been performed by build. HQ next owns the single public-file transfer/read-only hash, size, stopped-state and /usr/bin/fuser-path/executability confirmation, then one guarded same-byte resume-worker-wal command. Do not reuse older payloads or args. Actual inspection already confirms old stopped state/owners/retained WAL/no handles and absent prior repair markers; guards recheck them during invocation.
+
+Protected D recovery readiness was refreshed: the existing DPAPI key still matches the frozen public key in memory, no plaintext persisted, and the private root contains only recovery-key.dpapi. Verifiers895982c7/8ef32253 and Windows Node24.22.3 remain unchanged. No actual new encrypted export/result/acceptance exists. The app must remain off/disabled until actual cloud receipt and exact-snapshot D recovery pass.
+
+
 The final local candidate is continue-public-signup-worker-v3.py, SHA256 15e66ed7438117156e6a547522c232087c5aa190662ff93a90a38ed3187a07e3,37713bytes. Local immutable transfer file: D:/Codex/LearnLoop/releases/public-google-a1-b1-20261205-389491f/worker-repair-v3/continue-public-signup-worker-v3.py. Only CLI mode resume-worker-wal. Root claim is continue-worker-repair-v3.py with separate worker-repair-v3-state.json and preserved original diagnostics. No app-start/enable path. Product389491f, original157, earlierd64 and recovery895982c7/8ef32253 remain unchanged.
 
 ## Actual failure and metadata
