@@ -1,5 +1,10 @@
 # Worker permissions correction and guarded continuation — December5
 
+## WAL-aware repair prepared/tested; final HQ readback pending
+
+Actual d64 refusal was its nonempty-WAL guard; DB/WAL/SHM are intact and data-owned, no live handles, no d64 repair markers. Separate V3 operator15e66ed7 uses pinned OLD data-owner captures and ALL-row/schema closed-copy comparisons before permission repair, repeated after backup, with live-preview fingerprint/raw-state guards before migration. Ten final-byte WAL cases and actual main-entry077 proof passed across suite/targeted correction; root never opens live SQLite. [Exact repair packet](public-google-worker-wal-repair-2026-12-05.md). Final HQ delta/transfer/hash/fuser-path readback pending; no upload/retry/start by build. App stays off/disabled through actual D recovery. Original157/d64/app389/recovery tools remain unchanged.
+
+
 ## Guarded repair refused at startup; exact guard inspection pending
 
 HQ reports the actual same-byte d64 resume-worker invocation returned only worker-repair-failed, phase startup, category ValueError, requiresInspectionBeforeRetry:true and appMustRemainStopped:true. No progress checkpoint was emitted. No original apply rerun, new repair payload or app-start command was issued. The new operator's permission/migration steps occur after its first progress checkpoint; none was reached by this reported attempt.

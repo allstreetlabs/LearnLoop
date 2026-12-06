@@ -1,5 +1,10 @@
 # Two-course public signup release preparation — December 5
 
+## WAL-aware repair prepared/tested; final HQ readback pending
+
+Actual d64 refusal was its nonempty-WAL guard; DB/WAL/SHM are intact and data-owned, no live handles, no d64 repair markers. Separate V3 operator15e66ed7 uses pinned OLD data-owner captures and ALL-row/schema closed-copy comparisons before permission repair, repeated after backup, with live-preview fingerprint/raw-state guards before migration. Ten final-byte WAL cases and actual main-entry077 proof passed across suite/targeted correction; root never opens live SQLite. [Exact repair packet](public-google-worker-wal-repair-2026-12-05.md). Final HQ delta/transfer/hash/fuser-path readback pending; no upload/retry/start by build. App stays off/disabled through actual D recovery. Original157/d64/app389/recovery tools remain unchanged.
+
+
 ## Worker repair prepared and exact-path tests passed; VPS inspection pending
 
 Sam authorized fixing/testing the permissions issue before retry. Separate d64c3652repair operator is locally frozen and source-reviewed by HQ; twelve real installed-worker/UID/umask and guarded-resume cases plus an in-memory future-renderer check passed. [Repair packet and exact next gate](public-google-worker-repair-2026-12-05.md). Original157/app389/recovery tools and actual learner data remain unchanged. HQ still needs the pending read-only VPS inspection output before live repair clearance; no upload/retry/start from build. HQ owns the only terminal stream. App must stay stopped until actual off-host recovery passes.

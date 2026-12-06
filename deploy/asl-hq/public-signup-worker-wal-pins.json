@@ -1,0 +1,17 @@
+{
+  "schema": "learnloop.worker-wal-repair-material/1",
+  "status": "tested-local-awaiting-final-HQ-delta-and-transfer-readback",
+  "sourceCommit": "389491f28ad5dffe7373df4277602b50cc4c37cc",
+  "runId": "upgrade-20261205T191000Z",
+  "originalOperatorSha256": "157a9707537fda15dd514e6442af9a774210f16b7258f7310ce0e171f943de08",
+  "previousGuardSha256": "d64c36525343eb2b32e3a58d051aff73827ff2b7fb2fa56ad40515724a3cb0f3",
+  "file": "continue-public-signup-worker-v3.py",
+  "sha256": "15e66ed7438117156e6a547522c232087c5aa190662ff93a90a38ed3187a07e3",
+  "bytes": 37713,
+  "rootClaim": "continue-worker-repair-v3.py",
+  "mode": "resume-worker-wal",
+  "appStartAllowed": false,
+  "requiresOffHostAcceptance": true,
+  "captureAsDataOwner": true,
+  "handleProbe": "/usr/bin/fuser"
+}
