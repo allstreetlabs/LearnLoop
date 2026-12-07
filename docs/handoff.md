@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## December 7 — Private success receipt received; wait for recovery assignment
+
+HQ reports the ROOT V3 private upgrade completed with combined cloud verification and preservation passed, zero new items, app stopped/disabled. The exact source/snapshot/checkpoint/cipher pins are recorded in operations/public-google-worker-wal-repair-2026-12-05.md. Build has not independently verified new recovery files or started the app.
+
+HQ assigned Sam the download of only recovery-export.enc and deployment-result.json into the existing protected D run root. Do not duplicate it. Await explicit verification assignment and actual downloaded receipt/hash matching before the frozen verifier; original157 publication remains gated on actual off-host acceptance. HQ retains sole terminal prompts and peer-hold coordination.
+
+
 ## Final15e66 source concurrence and clean ten-case run complete
 
 HQ final source concurrence for15e66 was received in turn01a24953-953e-7ce1-9dea-2b2f74667359 after the exact reserved-prefix correction. The complete corrected WAL suite then returned ten tests/153.679seconds/OK on unchanged15e66bytes. This includes the real main entry establishing077 from022, actual owner WAL capture/CLI, all-row/schema comparison, legal sqliteX objects, late-change/active-reader/ownership/custody refusals and committed-migration lost-receipt containment. Earlier fixture-error/targeted evidence below is superseded by this clean final run.

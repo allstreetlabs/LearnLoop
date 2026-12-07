@@ -1,5 +1,12 @@
 # LearnLoop active state
 
+## December 7 — HQ reports private upgrade success; off-host recovery pending
+
+HQ relayed Sam's successful ROOT V3 receipt for app389491f: combined cloud verification passed, existing rows and sidecar ownership were preserved, and zero new learner items were added. The app remains stopped and boot-disabled. This is a reported private-upgrade result, not independent D recovery or public availability. Exact receipt pins and remaining gates are in docs/operations/public-google-worker-wal-repair-2026-12-05.md.
+
+HQ owns the only terminal stream and has assigned Sam the two-file encrypted recovery download. Build must not duplicate retrieval or run the verifier until assigned after the download readback. Actual exact-snapshot D acceptance must precede separate guarded publication; live acceptance follows. Earlier preparation/pending statements below are historical.
+
+
 ## Final15e66 source concurrence and clean ten-case run complete
 
 HQ final source concurrence for15e66 was received in turn01a24953-953e-7ce1-9dea-2b2f74667359 after the exact reserved-prefix correction. The complete corrected WAL suite then returned ten tests/153.679seconds/OK on unchanged15e66bytes. This includes the real main entry establishing077 from022, actual owner WAL capture/CLI, all-row/schema comparison, legal sqliteX objects, late-change/active-reader/ownership/custody refusals and committed-migration lost-receipt containment. Earlier fixture-error/targeted evidence below is superseded by this clean final run.

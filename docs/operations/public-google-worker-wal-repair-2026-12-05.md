@@ -1,5 +1,20 @@
 # WAL-aware worker repair — December5
 
+## December 7 — Actual private-success receipt relayed by HQ
+
+HQ relayed Sam's ROOT V3 success for upgrade-20261205T191000Z. This lane has received the result, not yet independently inspected the downloaded recovery artifacts. Combined cloud verification passed; appStarted:false, unit disabled. Reported counts: 2 users,224 items,234 sources,224 item revisions,17 review events,224 progress rows,31 accepted actions. Existing rows and canonical sidecar ownership were preserved; newItems:0, two invited owners, publicCatalogRows:1.
+
+- Application source: 389491f28ad5dffe7373df4277602b50cc4c37cc
+- Cloud snapshot: a71019ffae8c36fc488749929bc74d07062d114c7e1f050874d3d09f412dcb48
+- Checkpoint SHA256: 043d1b554b3a806f8abb52a74bb5aaf67aff27db2060f1bd0666c16006e2294d
+- Encrypted export SHA256: 9f32768239c36bebcf8bbec42713cce3b00b5c99a0889fb9c600e2f7465b825f
+- Preserved-before fingerprint: f7bbbe48a315c1291e36802730e5715877c245a6cdf89d13941c26f21d9e34b2
+
+Installed unit3e56208b, adapter426dbe76 and helperedff2890 were reported at the exact reviewed new pins; Caddy703d67e4 and dropinc8af35d0 unchanged. WAL-aware owner captures matched the original logical rows. These are HQ-reported installed pins, not a fresh build-lane host read.
+
+HQ owns the single operator stream and assigned Sam the download of ONLY recovery-export.enc and deployment-result.json into the existing protected D run root. Build acknowledged it will not retrieve or run verification concurrently. After the actual download readback, explicitly assign one verification actor, compare the actual files with these ROOT pins, then use frozen verifier895982c7/8ef32253. A successful actual exact-snapshot off-host acceptance is required before original157 publication. Keep the app stopped and boot-disabled until then. No public signup availability or live acceptance is claimed. Earlier pending/preparation statements below are historical.
+
+
 ## Final15e66 source concurrence and clean ten-case run complete
 
 HQ final source concurrence for15e66 was received in turn01a24953-953e-7ce1-9dea-2b2f74667359 after the exact reserved-prefix correction. The complete corrected WAL suite then returned ten tests/153.679seconds/OK on unchanged15e66bytes. This includes the real main entry establishing077 from022, actual owner WAL capture/CLI, all-row/schema comparison, legal sqliteX objects, late-change/active-reader/ownership/custody refusals and committed-migration lost-receipt containment. Earlier fixture-error/targeted evidence below is superseded by this clean final run.

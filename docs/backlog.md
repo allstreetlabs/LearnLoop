@@ -1,5 +1,10 @@
 # MVP backlog and release boundaries
 
+## December 7 — Private upgrade complete per HQ; recovery and live acceptance open
+
+HQ reports successful V3 private completion, preserved existing records and zero new items. App remains stopped/disabled. Open release gates: Sam's HQ-owned two-file encrypted retrieval, exact ROOT receipt/hash comparison, independent D recovery acceptance, separate guarded publication, then live Google/new-owner isolation and cross-device acceptance. No duplicate download, verifier run or host start by build. Receipt: operations/public-google-worker-wal-repair-2026-12-05.md.
+
+
 ## WAL-aware repair prepared/tested; final HQ readback pending
 
 Actual d64 refusal was its nonempty-WAL guard; DB/WAL/SHM are intact and data-owned, no live handles, no d64 repair markers. Separate V3 operator15e66ed7 uses pinned OLD data-owner captures and ALL-row/schema closed-copy comparisons before permission repair, repeated after backup, with live-preview fingerprint/raw-state guards before migration. Ten final-byte WAL cases and actual main-entry077 proof passed across suite/targeted correction; root never opens live SQLite. [Exact repair packet](operations/public-google-worker-wal-repair-2026-12-05.md). Final HQ delta/transfer/hash/fuser-path readback pending; no upload/retry/start by build. App stays off/disabled through actual D recovery. Original157/d64/app389/recovery tools remain unchanged.
