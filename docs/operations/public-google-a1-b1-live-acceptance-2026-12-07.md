@@ -1,5 +1,12 @@
 # Public Google A1+B1 rollout — December 7, 2026
 
+## December 7 — Sam reports another Google account logged in; isolation check pending
+
+Sam reports another account successfully signed in and showed only the language subject with the two starter courses. This is user-reported live login/shelf evidence; confirmation it was not either original invited identity, unchanged Original-account progress and New-account cross-device resume are still pending. No agent sign-in, learner write or provider/host change was performed.
+
+Under Sam's direct request, HQ assigned this build chat the sole manual acceptance checklist and will not issue a duplicate. Use labels Original/New without recording emails or answers: establish both baselines; Sam completes only a small reading/check step on New after understanding it saves progress; verify Original is unchanged; verify New resumes that same point on another browser/device. Return dated observations and limits to HQ for operational/hold disposition; this assignment does not release the shared-write hold. Earlier HQ-prompt ownership statements below are historical for this manual check only; HQ retains terminal/operational ownership.
+
+
 The guarded publication completed according to Sam's ROOT receipt relayed by HQ. Build independently verified the actual private off-host acceptance file and the live public assets/welcome screen. Authenticated existing-account acceptance and an unlisted Google account's first enrollment remain unverified here. HQ owns the single terminal stream, manual acceptance prompts and shared-write-hold disposition.
 
 ## Exact released target and recovery

@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## December 7 — Sam reports another Google account logged in; isolation check pending
+
+Sam reports another account successfully signed in and showed only the language subject with the two starter courses. This is user-reported live login/shelf evidence; confirmation it was not either original invited identity, unchanged Original-account progress and New-account cross-device resume are still pending. No agent sign-in, learner write or provider/host change was performed.
+
+Under Sam's direct request, HQ assigned this build chat the sole manual acceptance checklist and will not issue a duplicate. Use labels Original/New without recording emails or answers: establish both baselines; Sam completes only a small reading/check step on New after understanding it saves progress; verify Original is unchanged; verify New resumes that same point on another browser/device. Return dated observations and limits to HQ for operational/hold disposition; this assignment does not release the shared-write hold. Earlier HQ-prompt ownership statements below are historical for this manual check only; HQ retains terminal/operational ownership.
+
+
 ## December 7 — Published; public assets verified; authenticated acceptance open
 
 Sam's guarded publication succeeded per HQ after actual exact-snapshot D recovery. HQ reports active/enabled service, healthy backup/timer, loopback-only listener and HTTPS readiness. Build independently verified all16 live public assets against frozen389491f and signed-out Chrome at320/390/1180px. No learner/course/grade writes or sign-in by build. Existing-account shelf/progress and unlisted Google first enrollment remain separate live checks; HQ owns prompts and hold closeout. [Canonical receipt, runtime lessons and remaining gates](operations/public-google-a1-b1-live-acceptance-2026-12-07.md). Earlier pending statements below are historical.
