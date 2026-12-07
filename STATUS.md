@@ -1,5 +1,10 @@
 # LearnLoop active state
 
+## December 7 — Published; public assets verified; authenticated acceptance open
+
+Sam's guarded publication succeeded per HQ after actual exact-snapshot D recovery. HQ reports active/enabled service, healthy backup/timer, loopback-only listener and HTTPS readiness. Build independently verified all16 live public assets against frozen389491f and signed-out Chrome at320/390/1180px. No learner/course/grade writes or sign-in by build. Existing-account shelf/progress and unlisted Google first enrollment remain separate live checks; HQ owns prompts and hold closeout. [Canonical receipt, runtime lessons and remaining gates](docs/operations/public-google-a1-b1-live-acceptance-2026-12-07.md). Earlier pending statements below are historical.
+
+
 ## December 7 — Actual off-host recovery passed; publication pending
 
 Sam completed the frozen verifier in PowerShell Core7.6.9 with bundled Node24.22.3 after Windows PowerShell5.1 lacked the required DPAPI/ArgumentList APIs. Scripts remained unchanged. Build independently read the actual private acceptance receipt: independent-windows-recovery-passed, source389491f28ad5dffe7373df4277602b50cc4c37cc, snapshota71019ffae8c36fc488749929bc74d07062d114c7e1f050874d3d09f412dcb48 and sourceSha256043d1b554b3a806f8abb52a74bb5aaf67aff27db2060f1bd0666c16006e2294d match the ROOT result. Two starter courses/72ideas, one public catalog row, four subjects, existing two invited owners and all aggregate learner counts match. Recovered-copy hosted sessions were cleared and fresh sign-in is required; canonical hosted sessions were not modified by this recovery.

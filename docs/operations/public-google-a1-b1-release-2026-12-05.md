@@ -1,5 +1,10 @@
 # Two-course public signup release preparation — December 5
 
+## December 7 — Published; public assets verified; authenticated acceptance open
+
+Sam's guarded publication succeeded per HQ after actual exact-snapshot D recovery. HQ reports active/enabled service, healthy backup/timer, loopback-only listener and HTTPS readiness. Build independently verified all16 live public assets against frozen389491f and signed-out Chrome at320/390/1180px. No learner/course/grade writes or sign-in by build. Existing-account shelf/progress and unlisted Google first enrollment remain separate live checks; HQ owns prompts and hold closeout. [Canonical receipt, runtime lessons and remaining gates](public-google-a1-b1-live-acceptance-2026-12-07.md). Earlier pending statements below are historical.
+
+
 ## WAL-aware repair prepared/tested; final HQ readback pending
 
 Actual d64 refusal was its nonempty-WAL guard; DB/WAL/SHM are intact and data-owned, no live handles, no d64 repair markers. Separate V3 operator15e66ed7 uses pinned OLD data-owner captures and ALL-row/schema closed-copy comparisons before permission repair, repeated after backup, with live-preview fingerprint/raw-state guards before migration. Ten final-byte WAL cases and actual main-entry077 proof passed across suite/targeted correction; root never opens live SQLite. [Exact repair packet](public-google-worker-wal-repair-2026-12-05.md). Final HQ delta/transfer/hash/fuser-path readback pending; no upload/retry/start by build. App stays off/disabled through actual D recovery. Original157/d64/app389/recovery tools remain unchanged.
