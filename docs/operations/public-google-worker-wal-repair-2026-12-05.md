@@ -1,5 +1,12 @@
 # WAL-aware worker repair — December5
 
+## December 7 — Actual off-host recovery passed; publication pending
+
+Sam completed the frozen verifier in PowerShell Core7.6.9 with bundled Node24.22.3 after Windows PowerShell5.1 lacked the required DPAPI/ArgumentList APIs. Scripts remained unchanged. Build independently read the actual private acceptance receipt: independent-windows-recovery-passed, source389491f28ad5dffe7373df4277602b50cc4c37cc, snapshota71019ffae8c36fc488749929bc74d07062d114c7e1f050874d3d09f412dcb48 and sourceSha256043d1b554b3a806f8abb52a74bb5aaf67aff27db2060f1bd0666c16006e2294d match the ROOT result. Two starter courses/72ideas, one public catalog row, four subjects, existing two invited owners and all aggregate learner counts match. Recovered-copy hosted sessions were cleared and fresh sign-in is required; canonical hosted sessions were not modified by this recovery.
+
+Build checked original157 publication CLI and guards, with no argument/pin discrepancy found, and notified HQ. HQ owns the only attended publication command and subsequent live acceptance; no build-side host start or public-availability claim. Hold remains until actual completion/readback. Earlier pending recovery statements below are historical. Full recovery artifacts remain private on D and are not in Git.
+
+
 ## December 7 — Actual private-success receipt relayed by HQ
 
 HQ relayed Sam's ROOT V3 success for upgrade-20261205T191000Z. This lane has received the result, not yet independently inspected the downloaded recovery artifacts. Combined cloud verification passed; appStarted:false, unit disabled. Reported counts: 2 users,224 items,234 sources,224 item revisions,17 review events,224 progress rows,31 accepted actions. Existing rows and canonical sidecar ownership were preserved; newItems:0, two invited owners, publicCatalogRows:1.

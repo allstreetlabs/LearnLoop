@@ -1,5 +1,12 @@
 # LearnLoop build handoff
 
+## December 7 — Actual off-host recovery passed; publication pending
+
+Sam completed the frozen verifier in PowerShell Core7.6.9 with bundled Node24.22.3 after Windows PowerShell5.1 lacked the required DPAPI/ArgumentList APIs. Scripts remained unchanged. Build independently read the actual private acceptance receipt: independent-windows-recovery-passed, source389491f28ad5dffe7373df4277602b50cc4c37cc, snapshota71019ffae8c36fc488749929bc74d07062d114c7e1f050874d3d09f412dcb48 and sourceSha256043d1b554b3a806f8abb52a74bb5aaf67aff27db2060f1bd0666c16006e2294d match the ROOT result. Two starter courses/72ideas, one public catalog row, four subjects, existing two invited owners and all aggregate learner counts match. Recovered-copy hosted sessions were cleared and fresh sign-in is required; canonical hosted sessions were not modified by this recovery.
+
+Build checked original157 publication CLI and guards, with no argument/pin discrepancy found, and notified HQ. HQ owns the only attended publication command and subsequent live acceptance; no build-side host start or public-availability claim. Hold remains until actual completion/readback. Earlier pending recovery statements below are historical. Full recovery artifacts remain private on D and are not in Git.
+
+
 ## December 7 — Private success receipt received; wait for recovery assignment
 
 HQ reports the ROOT V3 private upgrade completed with combined cloud verification and preservation passed, zero new items, app stopped/disabled. The exact source/snapshot/checkpoint/cipher pins are recorded in operations/public-google-worker-wal-repair-2026-12-05.md. Build has not independently verified new recovery files or started the app.
