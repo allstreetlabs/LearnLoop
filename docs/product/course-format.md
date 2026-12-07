@@ -43,3 +43,6 @@ node scripts/subjects.mjs --data-dir D:\Codex\LearnLoop\tests\my-fixture --actio
 ```
 
 Keep Other active. Registry edits do not modify learner evidence. Portable per-profile backups retain course definitions/drafts but cannot replace the global subject registry; unavailable subjects show in Other. Full database backups retain the registry. Do not run these examples against real/hosted data without the relevant operational authority and release procedure. This local structural build is not deployed.
+# December7 catalog extension
+
+The same native course JSON can now be used in the local admin draft/preview/catalog workflow as well as private libraries. Content updates use data endpoints; authority and immutable publication records stay server-side. See [admin course publishing](admin-course-publishing.md) for access, preservation and current limits. This candidate is not deployed; the legacy B1 course is unchanged.

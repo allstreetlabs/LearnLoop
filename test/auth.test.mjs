@@ -23,6 +23,23 @@ const key=await generateKeyPair('RS256'),jwk={...await exportJWK(key.publicKey),
 const wrongKey=await generateKeyPair('RS256');
 const dir=()=>mkdtempSync(join(process.env.LEARNLOOP_TEST_ROOT||tmpdir(),'learnloop-auth-test-'));
 
+test('hosted catalog admin is an explicitly invited owner, never a public identity or client role flag',async()=>{
+ const adminEnv={...env,LEARNLOOP_PUBLIC_SIGNUP:'true',LEARNLOOP_ADMIN_OWNERS:'["local-owner"]'};
+ const f=await fixture({env:adminEnv});
+ try{
+  const owner=await f.callback(await f.start());assert.equal(owner.status,303);
+  assert.equal((await f.call('/api/state',{cookie:owner.cookie})).body.permissions.manageCatalog,true);
+  assert.equal((await f.call('/api/admin/catalog',{cookie:owner.cookie})).status,200);
+  const newcomer=await f.callback(await f.start({sub:'fictional-public-catalog-user',email:'fictional-catalog-user@example.com'}));assert.equal(newcomer.status,303);
+  const state=await f.call('/api/state',{cookie:newcomer.cookie});assert.equal(state.body.permissions.manageCatalog,false);
+  assert.equal((await f.call('/api/admin/catalog',{cookie:newcomer.cookie})).status,403);
+  assert.equal((await f.call('/api/admin/subjects',{cookie:newcomer.cookie,data:{ownerId:'local-owner',admin:true,action:'add',id:'injected',label:'Injected'}})).status,403);
+  await f.restart({...adminEnv,LEARNLOOP_ADMIN_OWNERS:'[]'});
+  assert.equal((await f.call('/api/admin/catalog',{cookie:owner.cookie})).status,403);
+  assert.equal((await f.call('/api/state',{cookie:owner.cookie})).body.permissions.manageCatalog,false);
+ }finally{await f.close();}
+});
+
 async function fixture(options={}){
   const dataDir=options.dataDir||dir();let tick=Date.now(),exchanges=0,client=0;
   const store=await openStore(dataDir);if(!store.get('friend'))store.transaction(()=>store.createProfile('friend','Friend fixture'));
@@ -251,6 +268,11 @@ test('invalid public starter rolls back the entire first-login enrollment',async
  const first=await fixture({env:publicEnv}),dataDir=first.dataDir;await first.close();
  const f=await fixture({env:publicEnv,dataDir,prepare(s){s.db.prepare('UPDATE public_course_catalog SET definition_json=?').run('{"invalid":true}');}});
  try{assert.equal((await f.callback(await f.start({sub:'rollback-user',email:'rollback@gmail.com'}))).status,500);const db=new DatabaseSync(join(dataDir,'learnloop.sqlite'),{readOnly:true});try{assert.equal(db.prepare('SELECT count(*) n FROM users').get().n,2);assert.equal(db.prepare('SELECT count(*) n FROM library_metadata').get().n,2);assert.equal(db.prepare('SELECT count(*) n FROM auth_identities').get().n,0);assert.equal(db.prepare('SELECT count(*) n FROM hosted_sessions').get().n,0);assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);}finally{db.close();}}finally{await f.close();}
+});
+
+test('malformed published catalog is unavailable without locking an invited learner out of saved progress',async()=>{
+ const f=await fixture({env:publicEnv,prepare(s){s.db.exec('CREATE TABLE IF NOT EXISTS public_course_catalog(id TEXT PRIMARY KEY,version INTEGER NOT NULL,definition_json TEXT NOT NULL,active INTEGER NOT NULL CHECK(active IN (0,1)),auto_enroll INTEGER NOT NULL CHECK(auto_enroll IN (0,1)),updated_at TEXT NOT NULL)');s.db.prepare('INSERT INTO public_course_catalog VALUES(?,?,?,?,?,?)').run('broken-catalog',1,'{}',1,1,'2026-12-07T12:00:00Z');}});
+ try{const login=await f.callback(await f.start());assert.equal(login.status,303);const saved=await f.call('/api/state',{cookie:login.cookie});assert.equal(saved.status,200);assert.equal(saved.body.library.items.length,24);assert.equal((await f.call('/api/catalog',{cookie:login.cookie})).status,503);}finally{await f.close();}
 });
 
 test('private checkpoint recovery preserves public mappings/catalog and revokes sessions without reseeding',async()=>{

@@ -1,5 +1,12 @@
 # LearnLoop
 
+## December 7 — Local admin publishing candidate, not deployed
+
+Sam authorized draft/preview/catalog publication with admin-controlled subjects, local tests and independent Design Review before deployment. Work is isolated at C:/Users/studi/.codex/worktrees/admin-course-publishing-20261207/LearnLoop on build/admin-course-publishing-20261207; heavy/synthetic data is on D:/Codex/LearnLoop/tests/admin-catalog-20261207. Local0.6 adds server-authorized admin drafts and immutable catalog versions, learner opt-in add/update, preserved schedules/history for unchanged ideas, selective restart for corrections, course hide/show and subject management. Existing B1 legacy enrollment stays unchanged. Creator sales/platform share is later roadmap scope only.
+
+Full113-test suite and the added isolation case passed; final targeted5catalog+2hosted cases,34syntax checks, nine normal-entry catalog Chrome checks and14existing private-flow checks passed. Independent Design Review is the next gate; no real new courses, permissions, provider/host/backup-helper changes or deployment occurred. See docs/reviews/admin-course-publishing-2026-12-07.md for exact coverage and safe synthetic repeat. Earlier release records below describe the separate live389 rollout.
+
+
 December5 two-course package: reviewed app389491f (Design Reviewd9eb4198) and newly reviewed prepare42defa7f/continue157a9707 are prepared/tested on D for unique run upgrade-20261205T191000Z,177files. Current Intel/HQ conflict readback still pending. Live old2e unchanged; preserved old e3/31ab stage must not be reused. See docs/operations/public-google-a1-b1-release-2026-12-05.md for exact pins, evidence and remaining attended gates. No new terminal command issued yet.
 
 December5 A1+B1 candidate: local first-login enrollment now includes both reviewed Spanish courses, preserving legacy B1 interactions;107tests/30syntax and synthetic Chrome passed. Independent recheck/new package and compatible operators are pending. Original protected e3 stage/A1-only continuation31ab remains held; do not apply it. No deployment or learner-data change. Canonical packet: docs/reviews/public-google-a1-b1-2026-12-05.md.

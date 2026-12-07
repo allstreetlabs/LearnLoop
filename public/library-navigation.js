@@ -19,9 +19,14 @@ export function courseTarget(lib,courseId,preferred){
 export function courseTotals(lib,c){const ev=c.sections.map(s=>sectionEvidence(lib,s));return {covered:ev.reduce((n,x)=>n+x.covered,0),total:ev.reduce((n,x)=>n+x.total,0),recalled:ev.reduce((n,x)=>n+x.recalled,0),recallTotal:ev.reduce((n,x)=>n+x.recallTotal,0)};}
 export function breadcrumbs(course,subjects=DEFAULT_SUBJECTS){const subject=subjects.find(s=>s.id===subjectFor(course));return `<div class="course-breadcrumbs">${b('Library','data-library-home','text-link')}<span>›</span>${b(e(subject?.label||'Other'),`data-library-subject="${e(subject?.id||'other')}"`,'text-link')}<span>›</span>${b(e(course.title.split(' · ')[0]),`data-library-course="${e(course.id)}"`,'text-link')}</div>`;}
 function meter(t){return `<progress aria-label="Course activities covered" value="${t.covered}" max="${Math.max(t.total,1)}"></progress><p class="sub">${t.total?Math.round(t.covered*100/t.total):0}% covered · ${t.covered} of ${t.total} activities</p>`;}
-export function courseCard(lib,c,{connected=true,pending=[],subjects=DEFAULT_SUBJECTS,progress=false}={}){
+function courseCardBody(lib,c,{connected=true,pending=[],subjects=DEFAULT_SUBJECTS,progress=false}={}){
  const t=courseTotals(lib,c),started=t.covered>0||(lib.lessonSessions||[]).some(r=>c.sections.some(s=>s.id===r.sectionId)),saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===c.id),target=courseTarget(lib,c.id);
  return `<article class="card course-card"><div class="course-card-head"><div><p class="sub">${e(subjects.find(s=>s.id===subjectFor(c))?.label||'Other')} · ${c.sections.length} sections · ${c.publisher==='private'?'Private course':'Saved course'}</p>${b(e(c.title.split(' · ')[0]),`data-library-course="${e(c.id)}"`,'course-title')}</div>${b(c.favorite?'★':'☆',`data-favorite-set="${e(c.id)}" aria-pressed="${!!c.favorite}" aria-label="${e((c.favorite?'Unstar ':'Star ')+c.title)}" ${!connected||saving?'disabled':''}`,'course-star')}</div>${c.description?`<p class="sub">${e(c.description)}</p>`:''}${started?meter(t):'<p class="sub">Not started</p>'}${progress?`<p>${t.recalled} of ${t.recallTotal} ideas recalled without hints</p>`:''}<div class="paired-actions">${b((target?.label||'Start course')+' →',`data-course-resume="${e(c.id)}"`,'primary')}${b('View sections',`data-library-course="${e(c.id)}"`)}</div>${c.courseDefinition?b('Edit course',`data-builder-edit="${e(c.id)}"`,'text-link'):''}</article>`;
+}
+export function courseCard(lib,c,opts={}){
+ let html=courseCardBody(lib,c,opts);
+ if((opts.curatedCourseIds||[]).includes(c.id))html=html.replace(c.publisher==='private'?'Private course':'Saved course','LearnLoop published').replace('Edit course','Edit personal copy');
+ return html;
 }
 export function libraryNavigation(lib,opts,row){
  const {query='',favoritesOnly=false,subjectId='',courseId='',subjects=DEFAULT_SUBJECTS}=opts;

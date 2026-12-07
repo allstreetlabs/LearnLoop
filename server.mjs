@@ -10,6 +10,7 @@ import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
 import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
 import {subjectFor} from './public/course-schema.js';
+import {initializeCatalog,catalogList,catalogMembership,adminCatalog,saveCatalogDraft,previewCatalog,publishCatalog,catalogAvailability,subjectAction,previewEnrollment,enrollCatalog} from './lib/catalog.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 export async function createApp({ dataDir = join(root, 'data'), now = () => new Date().toISOString(), config = readConfig(), googleProvider, time = Date.now } = {}) {
@@ -20,12 +21,13 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
   const store=await openStore(dataDir,now);
   const {db,get,put,transaction}=store;
   let auth;
-  try { if(config.mode==='google')auth=await createHostedAuth(store,dataDir,config,googleProvider||createGoogleProvider(config),time); }
+  try { if(config.mode==='google')auth=await createHostedAuth(store,dataDir,config,googleProvider||createGoogleProvider(config),time); initializeCatalog(store,now()); }
   catch(e){store.close();throw e;}
   const limit=createLimiter();
   const digest = s => createHash('sha256').update(s).digest('hex');
   const accountProfile=id=>{const profile=store.profiles().find(p=>p.id===id),email=auth?db.prepare('SELECT email FROM auth_identities WHERE user_id=?').get(id)?.email:null;return {...profile,...(email?{email}:{})};};
-  const views = lib => ({ library: lib, subjects:store.subjects(),profile:accountProfile(lib.ownerId), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
+  const canManage=id=>(config.adminOwners||[]).includes(id)&&(!auth||db.prepare('SELECT access_kind FROM auth_identities WHERE user_id=?').get(id)?.access_kind==='invited');
+  const views = lib => ({ library: lib, subjects:store.subjects(),profile:accountProfile(lib.ownerId),permissions:{manageCatalog:canManage(lib.ownerId)},curatedCourseIds:catalogMembership(store,lib), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
   async function body(req) {
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) throw new Problem('Use JSON for this request.', 415);
     const chunks = []; let size = 0;
@@ -33,6 +35,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
     try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw new Problem('Invalid JSON. No changes were made.'); }
   }
   const assets = { '/course-schema.js':['course-schema.js','text/javascript'], '/course-builder.js':['course-builder.js','text/javascript'], '/library-navigation.js':['library-navigation.js','text/javascript'], '/pilot-guidance.js':['pilot-guidance.js','text/javascript'], '/guided-content.js':['guided-content.js','text/javascript'], '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
+  assets['/catalog-ui.js']=['catalog-ui.js','text/javascript'];
   const server = http.createServer(async (req, res) => {
     const json = (code, value, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(value)); };
     res.setHeader('Cache-Control', 'no-store');
@@ -81,6 +84,27 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if (!session) throw new Problem(auth?'Sign in to reconnect. Pending work stays on this device.':'Open your local library to reconnect. Pending attempts are kept on this device.', 401);
       const userId=session.user_id;
       if(auth)limit('user:'+userId,180,time());
+      if(path.startsWith('/api/admin/')){
+        if(!canManage(userId))throw new Problem('Catalog administration is not available to this account.',403);
+        if(req.method==='GET'&&path==='/api/admin/catalog')return json(200,adminCatalog(store));
+        if(req.method==='POST'){
+          const input=await body(req);let result;
+          if(path==='/api/admin/catalog/draft')result=transaction(()=>saveCatalogDraft(store,input,userId,now()));
+          else if(path==='/api/admin/catalog/preview')return json(200,previewCatalog(store,input,now()));
+          else if(path==='/api/admin/catalog/publish')result=transaction(()=>publishCatalog(store,input,userId,now()));
+          else if(path==='/api/admin/catalog/availability')result=transaction(()=>catalogAvailability(store,input,now()));
+          else if(path==='/api/admin/subjects')result=transaction(()=>subjectAction(store,input));
+          else throw new Problem('Not found.',404);
+          return json(200,{...views(get(userId)),...adminCatalog(store),result});
+        }
+        throw new Problem('Not found.',404);
+      }
+      if(req.method==='GET'&&path==='/api/catalog')return json(200,{courses:catalogList(store,get(userId)),subjects:store.subjects()});
+      if(req.method==='POST'&&['/api/catalog/preview','/api/catalog/enroll'].includes(path)){
+        const input=await body(req);
+        if(path.endsWith('/preview'))return json(200,previewEnrollment(store,get(userId),input,now()));
+        return json(200,transaction(()=>{const result=enrollCatalog(store,get(userId),input,now());if(!result.summary.duplicate)put(result.library);return {...views(get(userId)),summary:result.summary,setId:result.setId};}));
+      }
       if (req.method === 'GET' && path === '/api/state') return json(200, views(get(userId)));
       if(req.method==='GET'&&path==='/api/subjects')return json(200,{subjects:store.subjects()});
       if(req.method==='POST'&&path==='/api/subjects/suggest'){

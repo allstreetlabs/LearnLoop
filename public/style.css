@@ -21,3 +21,5 @@ main{padding-bottom:112px}nav{position:fixed;inset:auto 0 0;background:#fffef8;b
 .passage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:8px}.passage>[id]{min-width:0}.passage-toggle{align-self:start;justify-self:end;width:auto;min-width:44px;min-height:44px;padding:4px;margin:0;background:transparent;border:0;color:#476150;font:600 12px/1.2 "Segoe UI",system-ui,sans-serif;text-align:center;letter-spacing:.03em}.passage-toggle:hover,.passage-toggle[aria-pressed=true]{background:#edf3e7}.prompt-context{font-size:18px;line-height:1.4;margin:12px 0 4px}.passage .sub{margin-top:7px}.passage h1{margin:10px 0 18px}.passage>[id] [hidden]{display:none}
 
 input[type=file]{width:100%;min-width:0;max-width:100%}
+
+.catalog-entry{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.catalog-entry button{flex:1;min-width:140px}.catalog-confirm{margin:24px 0}.catalog-subject-row{margin:20px 0;padding-top:12px;border-top:1px solid #cfd7ca}#catalog-subject{width:100%;margin-bottom:18px}
