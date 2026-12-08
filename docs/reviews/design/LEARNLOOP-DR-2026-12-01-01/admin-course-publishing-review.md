@@ -1,5 +1,30 @@
 # Admin publishing and learner enrollment · December 7, 2026
 
+## First recheck · 6316bdc
+
+**AC-01, AC-02 and AC-04–06 closed. AC-03 stays open.** Sam selected the official collection and private library for this release. Invitation sharing and community publishing follow later. The corrected local candidate passed all 119 tests and the three supplied Chrome walkthroughs (14 targeted, nine catalog, fourteen private). A separate two-browser edit exposed an incorrect recovery assumption. Hold for its recheck. [Corrected application and dispositions](https://github.com/allstreetlabs/LearnLoop/blob/6316bdc344c36a83cb158d93b8e17e7f5a92fed0/docs/reviews/admin-course-publishing-fixes-2026-12-07.md)
+
+| ID | Independent result on `6316bdc344c36a83cb158d93b8e17e7f5a92fed0` |
+| --- | --- |
+| AC-01 | A v1 list now previews and adds the actual renamed v2. In a separate update run, v3 appeared after publication while browsing v2. Publishing v4 after preview caused a 409 refusal and preserved the installed v1. Reopening the v4 list and publishing v5 before preview showed and installed v5. The original build had shown v4 and installed v5 in that last case. |
+| AC-02 | The invited admin's A1 card explains its required status and disables hiding. A new and returning signed-fictional learner received two courses. The suite also verified server denial and two-course signup with a previously hidden A1 row. |
+| AC-03 | Exact published device snapshots disappeared. Original export, stale-save refusal, an existing shared next draft and recovery of an older saved draft passed. Concurrent work on the same proposed version still risks reverting published changes, as detailed below. |
+| AC-04 | At 320 × 650 the keyboard archive refusal focused the alert at the top of the viewport, with the previous success notice cleared. Preview and stale-update refusals were also visible. |
+| AC-05 | Fresh subject labels appeared. Search and subject changes cleared confirmation, including a zero-match query. Returning to the list required another preview. |
+| AC-06 | Official publishing, admins-only saved drafts, on-device copies and private authoring have distinct destinations and wording. Personal publishing stayed out of the official collection. |
+
+### AC-03 · Concurrent draft recovery · P2, high confidence
+
+Publish v1 named “Fictional catalog lesson”. On a second device choose Prepare next version, change only the description and close without saving to the server. On the first device publish v2 with only the title changed to “New official title”. Reload the second browser, open On this device and recover the draft. It says the draft was based on v2. The proposed v3 retains the local description but also restores the old v1 title. When both devices changed the title, recovery again offered an automatic merge and put the local title in v3 without identifying the conflict. The published v2 remained intact and exporting the original returned the local title.
+
+![Device recovery claims a clean merge even though both devices edited the title](ac03-overlap.png)
+
+The draft number was the intended version, while v1 was the source both editors actually started from. Use the actual starting snapshot for comparison. When that snapshot cannot be established, keep the original exportable and open the current content for explicit reconciliation. Verify the independent title and description edits, a same-field disagreement, a newer shared draft and an original that remains recoverable after reload.
+
+Synthetic evidence IDs were `xIRpz3`, `EvUF6i`, `yMD90C` (supplied replays), `794pUC`, `6t3yNh`, `eYlII4` (additional add, update and signup) and `PNOPZw`, `dnhoJN` (independent two-browser edits). Both edit cases used the normal editor from the beginning.
+
+## Original decision · 21a9677
+
 **Hold deployment for AC-01 and AC-02.** A learner can approve a different version from the one installed. An admin can also accidentally close signup by hiding A1. MVP Development accepted AC-01 for correction during review. All findings below refer to the same frozen local application `21a96772f8c8e33f1ba89e9e293c78d6dfdcd21e`. Sam owns the release decision. [Build packet](https://github.com/allstreetlabs/LearnLoop/blob/21a96772f8c8e33f1ba89e9e293c78d6dfdcd21e/docs/reviews/admin-course-publishing-2026-12-07.md)
 
 ## Reproduced defects
