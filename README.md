@@ -1,5 +1,11 @@
 # LearnLoop
 
+## December8 — Official publishing and private libraries are live
+
+The independently reviewed application0af01e374df0724d968f5612e7f21ffb31b81994 is published at https://learn.allstreetlabs.com after actual backup/retrieval and independent D recovery. Existing learner material/progress were preserved; two verified existing accounts are configured for publishing administration and retain normal learner use. Independent signed-out phone/desktop checks and all17 public asset hashes pass. Actual authenticated admin/ordinary-learner checks are still being completed through HQ; do not infer them from anonymous or synthetic tests.
+
+Current release, preservation, exact pins and remaining acceptance limits: [December8 operations receipt](docs/operations/official-private-release-2026-12-08.md). Admin-managed Official courses and private personal authoring are included. Invitation sharing, Community catalog, creator payments and new course content remain later work. Later commits in this branch contain operations/tests/docs, not a different installed application.
+
 ## December7 — Independently cleared for Sam's deployment decision
 
 Accepted application0af01e374df0724d968f5612e7f21ffb31b81994. Final independent ledger e7b5e6bdd79de6b77208813a7615fba12beada25 closes allAC-01–06, including both real two-browser editing-parent/conflict cases, original export after reload, concurrent shared-draft preservation and regressions of the other five fixes. Design Review independently passed12targeted tests and29browser checks; build's full121tests/36syntax passed. No further app code change is part of this clearance receipt.

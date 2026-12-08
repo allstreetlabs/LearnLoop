@@ -1,5 +1,11 @@
 # MVP backlog and release boundaries
 
+## December8 — Published official/private first stage
+
+APP0af is actually published after verified combined cloud backup/retrieval, exact prior-row preservation and independent D recovery. Official admin publishing, admin-controlled subjects, learner opt-in add/update and private personal courses are deployed. Two confirmed existing admins are configured; unbound candidate excluded. Normal learner use is retained; authenticated actual-account acceptance remains with HQ, while independent anonymous17-asset/phone/desktop acceptance passed. See docs/operations/official-private-release-2026-12-08.md.
+
+Next separate scope remains new courses/content refinement, invite sharing, distinct Community catalog and later paid creator marketplace. No such work was started by this release. Physical Android, existing-device cache/offline upgrade and delayed-recall benefit remain user/device validation, not implied by desktop fresh-context checks.
+
 ## December8 — Official/private release approved
 
 Sam approved deploying APP0af. Immutable Linux package and synthetic migration/operator/recovery/rollback checks are complete. Remaining: selected invited admin mapping, fresh root/Intel window, final owner-bound/source-reviewed operators, attended backup/private installation, actual D recovery, guarded publication and live access/preservation checks. HQ is the single terminal stream. New courses, invitation sharing, Community catalog and marketplace/payments remain outside this release. See docs/operations/official-private-release-2026-12-08.md.
