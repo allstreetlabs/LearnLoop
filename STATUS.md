@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Actual independent D recovery passed; publication pending
+
+Sam's independent Windows/D recovery passed exact snapshotd041d87472d7840f83354fd9e8bf06b53bdcb771e1b7d9f4ee2ecc93403c8cd6, sourceAPP0af and checkpoint53042df0e3424e249d219673e72d4b6b22da65c0548d876b520de8c6e0c9ca61. All logical rows/schema and the approved two-admin set verified; counts3/296/306/296/17/296/31 preserved, subjects4/catalog1/revision1/drafts0, A1+B1/72ideas. Two hosted sessions cleared only in the recovered copy; no live learner change. HQ now owns the protected publication command and actual live acceptance. No publication receipt received yet; hold remains, no independent prompt/action from build.
+
 ## December8 — Actual private installation passed; off-host acceptance pending
 
 HQ relayed successful attended ROOT apply for APP0af01e374df0724d968f5612e7f21ffb31b81994/run upgrade-20261208T083851Z. Server combined cloud backup/retrieval passed. All prior learner rows were preserved:3users/296items/306sources/296revisions/17events/296progress/31accepted actions,0new items; official catalog/revision1/1,drafts0. Exact two approved admin owners configured; excluded account untouched. New unit7056b96d/adapter8d87aa43/helper90359696 installed, Caddy/drop-in unchanged. App remains stopped and boot-disabled; **not published**. Actual D recovery has not been accepted. HQ alone owns download/hash/verifier and later publication; no duplicate recovery or prompt from build. Full receipt in docs/operations/official-private-release-2026-12-08.md.

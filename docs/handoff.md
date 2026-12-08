@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Actual off-host gate passed
+
+HQ relayed Sam's successful independent D recovery for exact0af/run083851Z snapshotd041d874.../checkpoint53042df0..., all logical rows and exact admin pair preserved, A1+B1/72available in memory. Two recovered hosted sessions revoked only in the candidate. This clears the off-host gate, not public/live acceptance. HQ owns protected3d34 publication and subsequent live readback; no duplicate prompt or host action from build. Canonical exact receipt in docs/operations/official-private-release-2026-12-08.md; wait for actual publication/readback before claiming live.
+
 ## December8 — Actual private apply complete; do not start the app yet
 
 HQ's attended ROOT apply for exact APP0af/run083851Z passed cloud retrieval and preservation with0new items and all3existing libraries retained. New unit/adapter/helper/admin config installed; app stopped+disabled. This is not D recovery or public acceptance. HQ owns Sam's only download/hash/frozen-verifier stream; build must not independently download, unwrap or run recovery while that stream is active. Keep Intel hold and stopped state until actual independent recovery and guarded publication. Canonical receipt/pins in docs/operations/official-private-release-2026-12-08.md; no public-release claim yet.
