@@ -37,10 +37,12 @@ export function preservation(before,after){
  return {preservedBeforeFingerprint:fingerprint(before),afterFingerprint:fingerprint(after),newItems:0,owners:before.rows.users.length,publicCatalogRows:catalog.length,subjectRows:before.rows.subject_registry.length,officialRevisionRows:versions.length,adminDraftRows:0};
 }
 function checkAdmin(config,db,expected){
- if(config.mode!=='google'||config.publicSignup!==true||config.publicUserLimit!==250||config.adminOwners.length!==1||digest(config.adminOwners[0])!==expected)throw Error('Admin/config contract differs');
- const owner=config.adminOwners[0],identities=db.prepare('SELECT * FROM auth_identities WHERE user_id=?').all(owner);
- const invited=config.accounts.find(a=>a.ownerId===owner),row=identities[0];
- if(!invited||identities.length!==1||row.access_kind!=='invited'||(invited.selector!=='sub:'+row.subject&&digest(invited.selector)!==row.invitation_hash))throw Error('Admin identity is not the selected invitation');
+ let wanted;try{wanted=JSON.parse(expected);}catch{throw Error('Admin/config contract differs');}
+ if(!Array.isArray(wanted)||!wanted.length||wanted.length>20||wanted.some(s=>typeof s!=='string'||!/^[a-f0-9]{64}$/.test(s))||new Set(wanted).size!==wanted.length||config.mode!=='google'||config.publicSignup!==true||config.publicUserLimit!==250||JSON.stringify(config.adminOwners.map(digest).sort())!==JSON.stringify([...wanted].sort()))throw Error('Admin/config contract differs');
+ for(const owner of config.adminOwners){
+  const identities=db.prepare('SELECT * FROM auth_identities WHERE user_id=?').all(owner),invited=config.accounts.find(a=>a.ownerId===owner),row=identities[0];
+  if(!invited||identities.length!==1||row.access_kind!=='invited'||(invited.selector!=='sub:'+row.subject&&digest(invited.selector)!==row.invitation_hash))throw Error('Admin identity is not the selected invitation');
+ }
 }
 export async function migrate({releaseDir,dataDir,mode,expectedFingerprint,env=process.env}){
  if(!['preview','apply'].includes(mode)||!isAbsolute(releaseDir)||!isAbsolute(dataDir))throw Error('Absolute operator paths required');
@@ -53,7 +55,7 @@ export async function migrate({releaseDir,dataDir,mode,expectedFingerprint,env=p
  let input=new DatabaseSync(file,{readOnly:true}),store,target;
  try{
   if(input.prepare('PRAGMA user_version').get().user_version!==2||input.prepare('PRAGMA integrity_check').get().integrity_check!=='ok'||input.prepare('PRAGMA foreign_key_check').all().length)throw Error('Input integrity differs');
-  checkAdmin(config,input,env.LEARNLOOP_RELEASE_ADMIN_SHA256);
+  checkAdmin(config,input,env.LEARNLOOP_RELEASE_ADMIN_SHA256S);
   const before=snapshot(input),prior=fingerprint(before);
   if(!before.rows.users?.length||!before.rows.users.some(u=>u.id==='local-owner')||before.rows.curated_course_drafts||before.rows.curated_course_revisions||!before.rows.public_course_catalog?.length)throw Error('Expected existing signup schema');
   if(mode==='apply'&&expectedFingerprint!==prior)throw Error('Input changed after preview');
@@ -66,7 +68,7 @@ export async function migrate({releaseDir,dataDir,mode,expectedFingerprint,env=p
    db.exec('PRAGMA foreign_keys=ON; BEGIN IMMEDIATE');
    try{
     if(fingerprint(snapshot(db))!==prior)throw Error('Concurrent write before migration');
-    checkAdmin(config,db,env.LEARNLOOP_RELEASE_ADMIN_SHA256);
+    checkAdmin(config,db,env.LEARNLOOP_RELEASE_ADMIN_SHA256S);
     const subjects=db.prepare('SELECT id,label,active FROM subject_registry').all();
     if(DEFAULT_SUBJECTS.some(s=>!subjects.some(r=>r.id===s.id)))throw Error('Default subject registry is incomplete');
     const columns=name=>db.prepare('PRAGMA table_info('+quote(name)+')').all().map(c=>c.name).join();
@@ -80,7 +82,7 @@ export async function migrate({releaseDir,dataDir,mode,expectedFingerprint,env=p
   }};
   initializeCatalog(store,new Date().toISOString());
   const proof=preservation(before,snapshot(store.db));
-  return {schema:'learnloop.official-catalog-migration/1',mode,...proof,adminOwnerSha256:env.LEARNLOOP_RELEASE_ADMIN_SHA256,counts:Object.fromEntries(['users','items','sources','item_revisions','review_events','progress','accepted_actions'].map(n=>[n,before.rows[n].length]))};
+  return {schema:'learnloop.official-catalog-migration/1',mode,...proof,adminOwnerSha256s:config.adminOwners.map(digest).sort(),counts:Object.fromEntries(['users','items','sources','item_revisions','review_events','progress','accepted_actions'].map(n=>[n,before.rows[n].length]))};
  }finally{input?.close();store?.close();if(mode==='preview'&&target)rmSync(target,{recursive:true});}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

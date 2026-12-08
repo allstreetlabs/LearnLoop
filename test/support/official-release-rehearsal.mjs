@@ -5,12 +5,13 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
+import {get as httpGet} from 'node:http';
 import {migrate,snapshot,digest,fingerprint,preservation} from '../../deploy/asl-hq/official-catalog-migration.mjs';
 const base=process.platform==='win32'?'D:/Codex/LearnLoop':'/mnt/d/Codex/LearnLoop',oldRoot=join(base,'releases/public-google-a1-b1-20261205-389491f/app'),releaseDir=join(base,'releases/official-private-20261208-0af01e3/app');
 const root=join(base,'tests/official-release-20261208');mkdirSync(root,{recursive:true});
 const load=(dir,name)=>import(pathToFileURL(join(dir,name)));
 const oldStore=await load(oldRoot,'lib/storage.mjs'),oldAuth=await load(oldRoot,'lib/auth.mjs'),oldConfig=await load(oldRoot,'lib/config.mjs'),oldPublic=await load(oldRoot,'lib/public-catalog.mjs'),oldDomain=await load(oldRoot,'lib/domain.mjs');
-const env={NODE_ENV:'production',LEARNLOOP_AUTH_MODE:'google',LEARNLOOP_PUBLIC_ORIGIN:'https://learn.allstreetlabs.com',GOOGLE_CLIENT_ID:'fictional.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'FICTIONAL_NOT_A_CREDENTIAL',LEARNLOOP_GOOGLE_ACCOUNTS:JSON.stringify([{sub:'original-fictional',ownerId:'local-owner'},{sub:'second-fictional',ownerId:'second-owner'}]),LEARNLOOP_PUBLIC_SIGNUP:'true',LEARNLOOP_PUBLIC_USER_LIMIT:'250',LEARNLOOP_ADMIN_OWNERS:'["local-owner"]',LEARNLOOP_RELEASE_ADMIN_SHA256:digest('local-owner')};
+const env={NODE_ENV:'production',LEARNLOOP_AUTH_MODE:'google',LEARNLOOP_PUBLIC_ORIGIN:'https://learn.allstreetlabs.com',GOOGLE_CLIENT_ID:'fictional.apps.googleusercontent.com',GOOGLE_CLIENT_SECRET:'FICTIONAL_NOT_A_CREDENTIAL',LEARNLOOP_GOOGLE_ACCOUNTS:JSON.stringify([{sub:'original-fictional',ownerId:'local-owner'},{sub:'second-fictional',ownerId:'second-owner'}]),LEARNLOOP_PUBLIC_SIGNUP:'true',LEARNLOOP_PUBLIC_USER_LIMIT:'250',LEARNLOOP_ADMIN_OWNERS:'["local-owner"]',LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify([digest('local-owner')])};
 export async function fixture(){
  const dataDir=mkdtempSync(join(root,'rehearsal-')),store=await oldStore.openStore(dataDir);
  store.transaction(()=>store.createProfile('second-owner','Fictional second'));
@@ -35,9 +36,45 @@ test('apply adds only two global tables and the immutable existing official publ
  await assert.rejects(migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env}),/signup schema/);
 });
 test('stale preview, changed identity, or public account as admin refuses without learner edits',async()=>{
- for(const changes of [{expectedFingerprint:'0'.repeat(64)},{env:{...env,LEARNLOOP_ADMIN_OWNERS:'["public-fictional"]',LEARNLOOP_RELEASE_ADMIN_SHA256:digest('public-fictional')}},{env:{...env,LEARNLOOP_RELEASE_ADMIN_SHA256:'0'.repeat(64)}}]){
+ for(const changes of [{expectedFingerprint:'0'.repeat(64)},{env:{...env,LEARNLOOP_ADMIN_OWNERS:'["public-fictional"]',LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify([digest('public-fictional')])}},{env:{...env,LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify(['0'.repeat(64)])}}]){
   const f=await fixture();await assert.rejects(migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env,...changes}));assert.deepEqual(observed(f.dataDir),f.before);
  }
+});
+test('two or three explicitly selected admins retain every separate library and progress row',async()=>{
+ for(const owners of [['local-owner','second-owner'],['local-owner','second-owner','public-fictional']]){
+  const f=await fixture();let accounts=JSON.parse(env.LEARNLOOP_GOOGLE_ACCOUNTS);
+  if(owners.length===3){
+   const db=new DatabaseSync(join(f.dataDir,'learnloop.sqlite'));db.prepare("UPDATE auth_identities SET access_kind='invited' WHERE user_id=?").run('public-fictional');db.close();
+   accounts.push({sub:'public-fictional',ownerId:'public-fictional'});
+  }
+  const before=observed(f.dataDir),selected={...env,LEARNLOOP_GOOGLE_ACCOUNTS:JSON.stringify(accounts),LEARNLOOP_ADMIN_OWNERS:JSON.stringify(owners),LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify(owners.map(digest).sort())};
+  const result=await migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(before),env:selected});preservation(before,observed(f.dataDir));assert.deepEqual(result.adminOwnerSha256s,owners.map(digest).sort());
+  for(const name of ['library_metadata','learning_sets','items','progress','review_events'])assert.deepEqual(observed(f.dataDir).rows[name],before.rows[name]);
+ }
+});
+test('an omitted, duplicate or extra selected-admin digest refuses without a partial role or data change',async()=>{
+ for(const hashes of [[],[digest('local-owner'),digest('local-owner')],[digest('second-owner')],[digest('local-owner'),'0'.repeat(64)]]){
+  const f=await fixture();await assert.rejects(migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env:{...env,LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify(hashes)}}));assert.deepEqual(observed(f.dataDir),f.before);
+ }
+});
+test('hosted admins retain normal own-library study access and the ordinary learner cannot administer or see another library',async()=>{
+ const f=await fixture(),owners=['local-owner','second-owner'],selected={...env,LEARNLOOP_ADMIN_OWNERS:JSON.stringify(owners),LEARNLOOP_RELEASE_ADMIN_SHA256S:JSON.stringify(owners.map(digest).sort())};
+ await migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env:selected});
+ const db=new DatabaseSync(join(f.dataDir,'learnloop.sqlite')),tokens=new Map();
+ for(const [index,owner]of ['local-owner','second-owner','public-fictional'].entries()){
+  const identity=db.prepare('SELECT issuer,subject FROM auth_identities WHERE user_id=?').get(owner),token=Buffer.alloc(32,index+1).toString('base64url');tokens.set(owner,token);
+  db.prepare('INSERT INTO hosted_sessions VALUES(?,?,?,?,?)').run(digest(token),Date.now()+86400000,owner,identity.issuer,identity.subject);
+ }
+ db.close();const before=observed(f.dataDir),{createApp}=await load(releaseDir,'server.mjs'),{readConfig}=await load(releaseDir,'lib/config.mjs'),app=await createApp({dataDir:f.dataDir,config:readConfig(selected),googleProvider:{}});
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ const get=(owner,path)=>new Promise((resolve,reject)=>httpGet({hostname:'127.0.0.1',port:app.server.address().port,path,headers:{Host:'learn.allstreetlabs.com','X-Forwarded-Proto':'https','X-Forwarded-For':'127.0.0.1',Cookie:'__Host-learnloop='+tokens.get(owner)}},res=>{const chunks=[];res.on('data',b=>chunks.push(b));res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(Buffer.concat(chunks))}));}).on('error',reject));
+ try{
+  for(const owner of tokens.keys()){
+   const state=await get(owner,'/api/state?ownerId=someone-else');assert.equal(state.status,200);assert.equal(state.body.library.ownerId,owner);assert.equal(state.body.permissions.manageCatalog,owners.includes(owner));assert.deepEqual(state.body.library,app.getLibrary(owner));assert(Array.isArray(state.body.available));
+   assert.equal((await get(owner,'/api/admin/catalog')).status,owners.includes(owner)?200:403);
+  }
+ }finally{await new Promise(r=>app.server.close(r));}
+ assert.deepEqual(observed(f.dataDir),before);
 });
 test('all logical rows and schema are protected including sqliteX user objects',async()=>{
  const f=await fixture();await migrate({releaseDir,dataDir:f.dataDir,mode:'apply',expectedFingerprint:fingerprint(f.before),env});const after=observed(f.dataDir);

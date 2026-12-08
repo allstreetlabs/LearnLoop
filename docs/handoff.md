@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Multi-admin preparation supersedes singular operators
+
+Read the new admin followup in docs/operations/official-private-release-2026-12-08.md. Sam's requested additional admins retain normal learner access; packaged hosted HTTP and preservation/recovery checks confirm this. Use explicit sorted owner-digest arrays and revised operations, never the prior single-owner renderer/receipt for a multiple-admin grant. HQ received matching actual old389 baseline, owns all terminal steps and will privately map candidates using source-cleared probe03cd82b0; unmatched/public/subject-only identities remain unresolved, with no silent promotion or learner copy. APP0af/package unchanged. No actual grant/stage/deploy.
+
 ## December8 — Release owner handoff
 
 Sam authorized production for exact APP0af01e374df0724d968f5612e7f21ffb31b81994. Read docs/operations/official-private-release-2026-12-08.md for immutable package pins, tested additive migration/recovery, prior permission/WAL protections, containment/rollback and remaining actual gates. HQ alone prompts terminal input; admin selection remains with Sam in Design Review. Prepared/tested locally, not installed. Do not stage the fictional operator-fixture-v2 or reuse December7 recovery acceptance. Preserve live389 and learner data until the coordinated attended release; keep app stopped/disabled after mutation until actual D recovery. The release changes official/admin and private separation only.

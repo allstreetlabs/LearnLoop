@@ -4,7 +4,7 @@ from unittest.mock import patch
 REPO=pathlib.Path(__file__).resolve().parents[1]
 BASE=pathlib.Path('/mnt/d/Codex/LearnLoop')
 APP=BASE/'releases/official-private-20261208-0af01e3/app'
-MATERIAL=BASE/'tests/official-release-20261208/operator-fixture-v4/upgrade-materials'
+MATERIAL=BASE/'tests/official-release-20261208/operator-fixture-multi/upgrade-materials'
 OLD=BASE/'releases/public-google-a1-b1-20261205-389491f'
 NODE=BASE/'tests/runtime-v24.22.3/node-v24.22.3-linux-x64/bin/node'
 def load(name,path):
@@ -20,7 +20,7 @@ legacy.PACKAGE=Package();legacy.OLD_PACKAGE=OLD;legacy.module=lambda:load('offic
 def source_fixture():
  for p in sorted((BASE/'tests/official-release-20261208').glob('rehearsal-*/learnloop.sqlite')):
   with contextlib.closing(sqlite3.connect(p.as_uri()+'?mode=ro&immutable=1',uri=True)) as db:
-   if not db.execute("SELECT 1 FROM sqlite_master WHERE name='curated_course_drafts'").fetchone() and db.execute('SELECT count(*) FROM users').fetchone()==(3,):return p
+   if not db.execute("SELECT 1 FROM sqlite_master WHERE name='curated_course_drafts'").fetchone() and db.execute('SELECT count(*) FROM users').fetchone()==(3,) and {r[0] for r in db.execute('SELECT id FROM subject_registry')}=={'language','industry','technology','other'} and [r[1] for r in db.execute('PRAGMA table_info(sessions)')]==['token','expires','user_id']:return p
  raise ValueError('Run synthetic migration fixture first')
 legacy.FIXTURE=source_fixture()
 class Fixture:

@@ -30,7 +30,11 @@ def private_selector():
 
 def main():
  if os.geteuid()!=0 or len(sys.argv)!=1 or socket.gethostname().split('.')[0]!='asl-hq':raise ValueError('Expected attended HQ root')
- selector_sha=private_selector()
+ selectors=[]
+ for slot in range(1,4):
+  print('Read-only admin candidate '+str(slot)+' of 3 (same selected order).',file=sys.stderr)
+  selectors.append(private_selector())
+ if len(set(selectors))!=3:raise ValueError('Selected identities must be distinct')
  path=pathlib.Path('/etc/learnloop/learnloop.env')
  for p in (path,*path.parents):
   s=p.lstat()
@@ -67,29 +71,44 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const digest=x=>createHash('sha256').update(x).digest('hex');
-const release='/opt/learnloop/releases/389491f28ad5dffe7373df4277602b50cc4c37cc',selectedDigest=SELECTOR_DIGEST;
+const release='/opt/learnloop/releases/389491f28ad5dffe7373df4277602b50cc4c37cc',selectedDigests=SELECTOR_DIGESTS;
 const {readConfig}=await import(pathToFileURL(release+'/lib/config.mjs'));
-const config=readConfig(process.env),matches=config.accounts.filter(a=>a.selector.startsWith('email:')&&digest(a.selector)===selectedDigest);
-if(matches.length!==1)throw Error('No unique invited selector');
-const owner=matches[0].ownerId,db=new DatabaseSync('/var/lib/learnloop/learnloop.sqlite',{readOnly:true});
+const config=readConfig(process.env),db=new DatabaseSync('/var/lib/learnloop/learnloop.sqlite',{readOnly:true});
 try{
- const users=db.prepare('SELECT id FROM users WHERE id=?').all(owner);
- const identities=db.prepare('SELECT invitation_hash,access_kind,email FROM auth_identities WHERE user_id=?').all(owner);
- const row=identities[0];
- const linked=identities.length===1&&row.invitation_hash===selectedDigest&&row.access_kind==='invited'&&(!row.email||digest('email:'+row.email.toLowerCase())===selectedDigest);
- if(users.length!==1||!linked)throw Error('Identity is not a unique linked invitation');
- console.log(JSON.stringify({schema:'learnloop.admin-owner-inspection/1',configMatches:1,userMatches:1,identityMatches:1,invited:true,selectorLinked:true,ownerSha256:digest(owner),readOnly:true}));
+ const results=selectedDigests.map((selectedDigest,index)=>{
+  const slot=index+1,matches=config.accounts.filter(a=>a.selector.startsWith('email:')&&digest(a.selector)===selectedDigest);
+  if(matches.length===0){
+   const identities=db.prepare('SELECT email,access_kind FROM auth_identities').all().filter(r=>r.email&&digest('email:'+r.email.toLowerCase())===selectedDigest);
+   if(identities.length===0)return {slot,status:'not-bound'};
+   if(identities.length!==1)return {slot,status:'ambiguous'};
+   return {slot,status:identities[0].access_kind==='public'?'public-needs-reviewed-invitation':'requires-selector-review'};
+  }
+  if(matches.length!==1)return {slot,status:'ambiguous'};
+  const owner=matches[0].ownerId,users=db.prepare('SELECT id FROM users WHERE id=?').all(owner),identities=db.prepare('SELECT invitation_hash,access_kind,email FROM auth_identities WHERE user_id=?').all(owner),row=identities[0];
+  if(users.length!==1||identities.length!==1||row.invitation_hash!==selectedDigest||row.access_kind!=='invited'||(row.email&&digest('email:'+row.email.toLowerCase())!==selectedDigest))return {slot,status:'invitation-not-linked'};
+  return {slot,status:'invited-match',ownerSha256:digest(owner)};
+ });
+ console.log(JSON.stringify({results}));
 }finally{db.close();}
 '''
  allowed={'NODE_ENV','LEARNLOOP_AUTH_MODE','LEARNLOOP_PUBLIC_ORIGIN','GOOGLE_CLIENT_ID','GOOGLE_CLIENT_SECRET','GOOGLE_REDIRECT_URI','LEARNLOOP_GOOGLE_ACCOUNTS','LEARNLOOP_PUBLIC_SIGNUP','LEARNLOOP_PUBLIC_USER_LIMIT'}
- code=code.replace('SELECTOR_DIGEST',json.dumps(selector_sha))
+ code=code.replace('SELECTOR_DIGESTS',json.dumps(selectors))
  if trusted_bytes(path,65536)!=env_bytes or trusted_bytes(sums,65536)!=sum_bytes or pathlib.Path('/opt/learnloop/current').resolve(strict=True)!=release:raise ValueError('Baseline changed before inspection')
  result=subprocess.run([str(node),'--input-type=module','-'],input=code,env={**{k:v for k,v in values.items() if k in allowed},'PATH':'/usr/bin:/bin','HOME':'/var/lib/learnloop','LC_ALL':'C.UTF-8'},user=account.pw_uid,group=account.pw_gid,extra_groups=[],cwd='/',capture_output=True,text=True,timeout=30)
  if result.returncode:raise ValueError('Owner inspection refused')
  report=json.loads(result.stdout)
- expected={'schema':'learnloop.admin-owner-inspection/1','configMatches':1,'userMatches':1,'identityMatches':1,'invited':True,'selectorLinked':True,'readOnly':True}
- if set(report)!=set(expected)|{'ownerSha256'} or any(report[k]!=v or type(report[k])!=type(v) for k,v in expected.items()) or not re.fullmatch('[a-f0-9]{64}',report.get('ownerSha256','')):raise ValueError('Inspection result differs')
- print(json.dumps({**expected,'ownerSha256':report['ownerSha256']}))
+ if set(report)!={'results'} or not isinstance(report['results'],list) or len(report['results'])!=3:raise ValueError('Inspection result differs')
+ results=[];owners=[]
+ statuses={'not-bound','ambiguous','public-needs-reviewed-invitation','requires-selector-review','invitation-not-linked'}
+ for slot,row in enumerate(report['results'],1):
+  if type(row.get('slot'))!=int or row['slot']!=slot:raise ValueError('Result slot differs')
+  if row.get('status')=='invited-match':
+   if set(row)!={'slot','status','ownerSha256'} or not re.fullmatch('[a-f0-9]{64}',row.get('ownerSha256','')):raise ValueError('Invited result differs')
+   owners.append(row['ownerSha256']);results.append({'slot':slot,'status':'invited-match','ownerSha256':row['ownerSha256']})
+  elif row.get('status') in statuses and set(row)=={'slot','status'}:results.append({'slot':slot,'status':row['status']})
+  else:raise ValueError('Inspection status differs')
+ if len(set(owners))!=len(owners):raise ValueError('Two candidates map to one owner')
+ print(json.dumps({'schema':'learnloop.admin-owner-inspection/2','requested':3,'matchedInvited':len(owners),'results':results,'readOnly':True}))
 
 if __name__=='__main__':
  try:main()
