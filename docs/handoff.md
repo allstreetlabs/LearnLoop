@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Live APP0af, anonymous acceptance passed
+
+Guarded publication and actual HQ service/listener/HTTPS readback passed after actual D recovery. All17 public assets independently match exact0af; fresh anonymous phone/PC checks passed without sign-in/provider requests or learner/admin writes. The app is active/enabled and loopback-bound; combined backup/timer successful. HQ owns the remaining real main-admin, second-admin and ordinary learner UI checks and Intel closeout. Do not claim these authenticated checks from synthetic tests or anonymous401. Use docs/operations/official-private-release-2026-12-08.md for exact receipts/pins, prior learner preservation and scope. Source app0af remains frozen; operational/docs commits are not the installed app source.
+
 ## December8 — Actual off-host gate passed
 
 HQ relayed Sam's successful independent D recovery for exact0af/run083851Z snapshotd041d874.../checkpoint53042df0..., all logical rows and exact admin pair preserved, A1+B1/72available in memory. Two recovered hosted sessions revoked only in the candidate. This clears the off-host gate, not public/live acceptance. HQ owns protected3d34 publication and subsequent live readback; no duplicate prompt or host action from build. Canonical exact receipt in docs/operations/official-private-release-2026-12-08.md; wait for actual publication/readback before claiming live.

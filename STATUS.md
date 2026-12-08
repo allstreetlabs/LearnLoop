@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Official/private release published; authenticated checks pending
+
+Actual guarded publication of APP0af01e374df0724d968f5612e7f21ffb31b81994/run083851Z succeeded after the exact independent D recovery. HQ's live readback: current0af, app active/enabled/success, loopback-only127.0.0.1:8830 PID2000945, shared backup inactive/success/exit0, timer active/enabled, HTTPS ready. Isolation passed; approved two-admin config installed and excluded account untouched. Independent anonymous live QA matched all17 public assets to the immutable package, verified health/public signup and signed-out401 protection, and passed fresh Chrome320/390/1180 phone/PC checks with0errors and no provider/write requests. **Actual authenticated main-admin/second-admin/ordinary-learner acceptance is still pending with HQ**; no blanket account/functionality claim from fixtures. Canonical publication/recovery/live receipt in docs/operations/official-private-release-2026-12-08.md. Intel hold remains with HQ through acceptance; no build hold-release or live learner mutation.
+
 ## December8 — Actual independent D recovery passed; publication pending
 
 Sam's independent Windows/D recovery passed exact snapshotd041d87472d7840f83354fd9e8bf06b53bdcb771e1b7d9f4ee2ecc93403c8cd6, sourceAPP0af and checkpoint53042df0e3424e249d219673e72d4b6b22da65c0548d876b520de8c6e0c9ca61. All logical rows/schema and the approved two-admin set verified; counts3/296/306/296/17/296/31 preserved, subjects4/catalog1/revision1/drafts0, A1+B1/72ideas. Two hosted sessions cleared only in the recovered copy; no live learner change. HQ now owns the protected publication command and actual live acceptance. No publication receipt received yet; hold remains, no independent prompt/action from build.

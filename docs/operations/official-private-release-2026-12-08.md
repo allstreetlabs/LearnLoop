@@ -1,5 +1,21 @@
 # Official courses and private libraries — December 8 release
 
+## December8 — Published; independent anonymous live acceptance passed
+
+HQ relayed actual guarded publication **upgrade-published/published-awaiting-live-acceptance** for APP **0af01e374df0724d968f5612e7f21ffb31b81994**, run **upgrade-20261208T083851Z**, after actual independent D recovery of snapshotd041d87472d7840f83354fd9e8bf06b53bdcb771e1b7d9f4ee2ecc93403c8cd6/checkpoint53042df0e3424e249d219673e72d4b6b22da65c0548d876b520de8c6e0c9ca61. The earlier stopped/private/publication-pending statements below are historical.
+
+Root publication isolation passed procHidden/privatePathsDenied. Service boot state enabled; public signup true/capacity250; exact approved two-admin config installed. Unit7056b96d..., adapter8d87aa43..., helper90359696..., Caddy703d67e4... and drop-inc8af35d0... match the full pins recorded below; Caddy/drop-in unchanged. The private environment hash is retained by HQ/protected result; no full value is inferred here.
+
+Actual attended live readback in HQ: current/source0af, LearnLoop active/enabled/success; listener **only127.0.0.1:8830**, PID2000945; shared backup inactive/static/last result success/exit0; timer active/enabled/success; validated HTTPS health readytrue; anonymous admin catalog401.
+
+Independent build-lane read-only live check at2026-12-08T09:15:24.748Z (December8 Central) passed using normal validated TLS/system CAs and DNS162.35.191.47. All **17** public assets, including catalog-ui.js and service-worker script, returned200 and byte-for-byte SHA256 matched the independently reviewed183-entry APP0af package/SUMSa41d36df0557616243cc8d259aa77c0af4ddf0ee87658fd91a8778433b62bf76. Anonymous health200/readytrue and auth200/{google,publicSignuptrue,authenticatedfalse} passed; anonymous state and admin catalog returned401 without learner data. This proves signed-out protection, not authenticated non-admin403.
+
+Fresh isolated Chrome **320×650,390×840,1180×840** checks passed: Welcome/public A1+B1/private-account copy; signed-out main navigation hidden; offline copy unchecked by default; Google CTA initially in view; no horizontal overflow; first keyboard Tab reached Google; local privacy disclosure opened. Zero page errors and zero provider/write requests. A320px public screenshot was visually inspected. The Google button was never activated; no sign-in, provider config, learner/admin data change or real course publication occurred.
+
+Evidence lives only on D:/Codex/LearnLoop/tests/official-release-20261208/live-readonly-20261208T083851Z/public-acceptance.json and three public screenshots; reproducible read-only harness test/support/live-official-readonly.mjs. It uses fresh browser contexts, so this is not physical Android, existing-device service-worker upgrade/offline or delayed-learning acceptance.
+
+**Actual authenticated main-admin/second-admin/ordinary-learner checks remain pending in HQ.** HQ alone is guiding the manual account readback without publishing/editing/grading material. Do not infer that matrix from fixtures or these anonymous checks. Intel hold remains until HQ's live/containment acceptance and closeout; build has not released it. Existing learner counts/preservation and two recovered-copy session revocations are recorded below, with no live learner changes by the build lane.
+
 ## December8 — Actual independent Windows/D recovery passed
 
 HQ relayed Sam's actual independent off-host acceptance for snapshot **d041d87472d7840f83354fd9e8bf06b53bdcb771e1b7d9f4ee2ecc93403c8cd6**, source **0af01e374df0724d968f5612e7f21ffb31b81994**, source/checkpoint SHA256 **53042df0e3424e249d219673e72d4b6b22da65c0548d876b520de8c6e0c9ca61**. This supersedes the pending D-recovery statements below.
