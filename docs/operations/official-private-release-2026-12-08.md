@@ -6,6 +6,8 @@ Sam explicitly confirmed in HQ: “those 2 accounts are fine.” Final set is th
 
 Production candidate **upgrade-20261208T083851Z** is rendered locally under D:/Codex/LearnLoop/releases/official-private-20261208-0af01e3/upgrade-materials, from opsd55599b and exact APP0af. No host upload/stage/apply has occurred. HQ owns source review, fresh Intel/shared-write coordination, preimage rechecks and the sole attended terminal stream.
 
+HQ subsequently independently verified all12 public files, recovery scripts/SUMS and exact confirmed set, and source-cleared the production render after independently normalizing the same bounded fixture delta. HQ reports Intel confirmed the exact window and matched baseline. It is awaiting Sam's read-only unused-path output before the first write. No upload/staging has occurred; the actual off-host recovery gate remains. Do not duplicate HQ's queued command or treat source concurrence as completed installation.
+
 | Production artifact | SHA256 |
 |---|---|
 | prepare-official.py | 24fb299da85af5ce3bf1a13e97929ade85ddb15b5f4b837245ca24cff2077e43 |
