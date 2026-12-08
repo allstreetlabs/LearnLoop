@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December8 — Official/private release approved
+
+Sam approved deploying APP0af. Immutable Linux package and synthetic migration/operator/recovery/rollback checks are complete. Remaining: selected invited admin mapping, fresh root/Intel window, final owner-bound/source-reviewed operators, attended backup/private installation, actual D recovery, guarded publication and live access/preservation checks. HQ is the single terminal stream. New courses, invitation sharing, Community catalog and marketplace/payments remain outside this release. See docs/operations/official-private-release-2026-12-08.md.
+
 ## December7 — Independently cleared for Sam's deployment decision
 
 Accepted application0af01e374df0724d968f5612e7f21ffb31b81994. Final independent ledger e7b5e6bdd79de6b77208813a7615fba12beada25 closes allAC-01–06, including both real two-browser editing-parent/conflict cases, original export after reload, concurrent shared-draft preservation and regressions of the other five fixes. Design Review independently passed12targeted tests and29browser checks; build's full121tests/36syntax passed. No further app code change is part of this clearance receipt.

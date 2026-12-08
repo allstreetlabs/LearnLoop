@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Release owner handoff
+
+Sam authorized production for exact APP0af01e374df0724d968f5612e7f21ffb31b81994. Read docs/operations/official-private-release-2026-12-08.md for immutable package pins, tested additive migration/recovery, prior permission/WAL protections, containment/rollback and remaining actual gates. HQ alone prompts terminal input; admin selection remains with Sam in Design Review. Prepared/tested locally, not installed. Do not stage the fictional operator-fixture-v2 or reuse December7 recovery acceptance. Preserve live389 and learner data until the coordinated attended release; keep app stopped/disabled after mutation until actual D recovery. The release changes official/admin and private separation only.
+
 ## December7 — Independently cleared for Sam's deployment decision
 
 Accepted application0af01e374df0724d968f5612e7f21ffb31b81994. Final independent ledger e7b5e6bdd79de6b77208813a7615fba12beada25 closes allAC-01–06, including both real two-browser editing-parent/conflict cases, original export after reload, concurrent shared-draft preservation and regressions of the other five fixes. Design Review independently passed12targeted tests and29browser checks; build's full121tests/36syntax passed. No further app code change is part of this clearance receipt.

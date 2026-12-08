@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Approved release preparation; host steps pending
+
+Sam approved the accepted APP0af01e3 for official admin courses and private libraries. HQ owns the sole terminal stream and fresh host/Intel coordination; Design Review owns the pending admin-account question. Exact Linux package183files is built on D, advisory response empty. Eight packaged migration/recovery checks, eleven final UID077/main/WAL/operator/containment cases and two private-TTY checks passed; encrypted Windows rehearsal and old389 rollback compatibility passed. Reverse code/config switching remains private containment, with a separate actual recovery/restart gate if needed. No new staging, app stop, migration, role grant or publication has occurred. Final production operators bind the selected owner digest and fresh env pin; synthetic operator fixtures must never be deployed. Canonical release packet: docs/operations/official-private-release-2026-12-08.md. No invites, Community catalog, payment or new-course work is included.
+
 ## December7 — Independently cleared for Sam's deployment decision
 
 Accepted application0af01e374df0724d968f5612e7f21ffb31b81994. Final independent ledger e7b5e6bdd79de6b77208813a7615fba12beada25 closes allAC-01–06, including both real two-browser editing-parent/conflict cases, original export after reload, concurrent shared-draft preservation and regressions of the other five fixes. Design Review independently passed12targeted tests and29browser checks; build's full121tests/36syntax passed. No further app code change is part of this clearance receipt.
