@@ -111,3 +111,50 @@ test('SQLite capture/recovery preserves catalog versions, private drafts and sub
   try{for(const table of ['public_course_catalog','curated_course_drafts','curated_course_revisions','subject_registry'])assert.deepEqual(output.prepare('SELECT * FROM '+table+' ORDER BY rowid').all(),input.prepare('SELECT * FROM '+table+' ORDER BY rowid').all());assert.equal(output.prepare('SELECT count(*) n FROM sessions').get().n,0);}finally{input.close();output.close();}
  }finally{if(!closed)await f.close();}
 });
+
+test('AC-01 preview metadata is bound to the exact course and subject; changes after preview are refused',async()=>{
+ const f=await fixture();try{
+  const first=fictionalCourse();await f.publish(first);const listing=(await f.call('/api/catalog',f.learner.cookie)).body.courses.find(c=>c.id===first.id);assert.equal(listing.version,1);
+  const second=structuredClone(first);second.version=2;second.title='Revised fictional course';second.sections.push({id:'second-section',title:'Added section',ideas:[{...structuredClone(second.sections[0].ideas[0]),id:first.id+'-added'}]});await f.publish(second);
+  const p=(await f.call('/api/catalog/preview',f.learner.cookie,{id:first.id})).body;
+  assert.equal(p.course.version,2);assert.equal(p.course.title,second.title);assert.equal(p.course.sections,2);assert.equal(p.course.ideas,3);assert.equal(p.course.sha256,p.catalogHash);assert.equal(p.course.status,'available');assert.equal(p.summary.added,3);
+  const third=structuredClone(second);third.version=3;third.description='Changed after the learner preview';await f.publish(third);
+  assert.equal((await f.call('/api/catalog/enroll',f.learner.cookie,{id:first.id,...p,confirmation:'ADD_OR_UPDATE'})).status,409);
+  const fresh=(await f.call('/api/catalog/preview',f.learner.cookie,{id:first.id})).body;
+  const admin=(await f.call('/api/admin/catalog',f.admin.cookie)).body;await f.call('/api/admin/subjects',f.admin.cookie,{action:'rename',id:'industry',label:'Industrial practice',expectedHash:admin.subjectsHash});
+  assert.equal((await f.call('/api/catalog/enroll',f.learner.cookie,{id:first.id,...fresh,confirmation:'ADD_OR_UPDATE'})).status,409);
+  const latest=(await f.call('/api/catalog/preview',f.learner.cookie,{id:first.id})).body;assert.equal(latest.course.subjectLabel,'Industrial practice');const saved=await f.call('/api/catalog/enroll',f.learner.cookie,{id:first.id,...latest,confirmation:'ADD_OR_UPDATE'});assert.equal(saved.status,200);assert.equal(saved.body.library.sets.find(s=>s.id===first.id).courseDefinition.version,3);
+ }finally{await f.close();}
+});
+
+test('AC-02 required starter cannot be hidden or have its subject archived',async()=>{
+ const f=await fixture();try{
+  const admin=(await f.call('/api/admin/catalog',f.admin.cookie)).body,starter=admin.courses.find(c=>c.requiredStarter);assert(starter);
+  const hide=await f.call('/api/admin/catalog/availability',f.admin.cookie,{id:starter.id,version:starter.version,sha256:starter.sha256,expectedActive:true,active:false,confirmation:'HIDE'});assert.equal(hide.status,400);assert.match(hide.body.error,/required starter/);
+  assert.equal((await f.call('/api/admin/subjects',f.admin.cookie,{action:'archive',id:starter.subjectId,expectedHash:admin.subjectsHash})).status,400);
+  assert((await f.call('/api/catalog',f.learner.cookie)).body.courses.some(c=>c.id===starter.id));
+ }finally{await f.close();}
+});
+
+test('AC-03 stale draft recovery is read-only, preserves newer publication and refuses concurrent next-draft overwrite',async()=>{
+ const f=await fixture();try{
+  const one=fictionalCourse();await f.publish(one);const two=structuredClone(one);two.version=2;two.title='Latest official title';two.sections[0].ideas[0].answer='Newer published answer';await f.publish(two);
+  const stale=structuredClone(one);stale.description='My preserved device changes';const original=JSON.stringify(stale);let before=(await f.call('/api/admin/catalog',f.admin.cookie)).body;
+  assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:stale,expectedVersion:2})).status,409);
+  const r=await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale});assert.equal(r.status,200);assert.equal(r.body.mode,'recovered');assert.equal(r.body.definition.version,3);assert.equal(r.body.definition.description,stale.description);assert.equal(r.body.definition.title,two.title);assert.equal(r.body.definition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);assert.equal(JSON.stringify(stale),original);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
+  const conflicting=structuredClone(stale);conflicting.sections[0].ideas[0].answer='My different older answer';const conflict=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:conflicting})).body;assert.equal(conflict.mode,'conflict');assert(conflict.conflicts.some(p=>p.endsWith('.answer')));assert.equal(conflict.latestDefinition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);
+  const next=structuredClone(two);next.version=3;next.description='Another admin saved this next version';assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:next,expectedVersion:2})).status,200);before=(await f.call('/api/admin/catalog',f.admin.cookie)).body;
+  const existing=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale})).body;assert.equal(existing.mode,'existing');assert.equal(existing.draft.definition.description,next.description);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
+  assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:r.body.definition,expectedVersion:r.body.expectedVersion})).status,409);assert.equal((await f.call('/api/admin/catalog/recovery',f.learner.cookie,{definition:stale})).status,403);
+ }finally{await f.close();}
+});
+
+test('personal courses stay private and do not enter the official catalog',async()=>{
+ const f=await fixture();try{
+  const def=fictionalCourse(),preview=(await f.call('/api/courses/preview',f.learner.cookie,{definition:def})).body;
+  assert.equal((await f.call('/api/courses/publish',f.learner.cookie,{definition:def,...preview,confirmation:'PUBLISH'})).status,200);
+  for(const user of [f.admin.cookie,f.learner.cookie,f.other.cookie])assert(!(await f.call('/api/catalog',user)).body.courses.some(c=>c.id===def.id));
+  assert(!(await f.call('/api/state',f.other.cookie)).body.library.sets.some(c=>c.id===def.id));
+  assert(!(await f.call('/api/state',f.learner.cookie)).body.curatedCourseIds.includes(def.id));
+ }finally{await f.close();}
+});

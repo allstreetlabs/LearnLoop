@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## December 7 — AC-01–06 corrected locally; official/private scope clarified
+
+Independent review of21a9677 found six issues. All are accepted and corrected locally: exact-version Add/Update confirmation, required starter visibility/signup protection, safe old-draft recovery with concurrency guards, visible keyboard error feedback, filter/subject consistency and admin/device wording. Full119tests,35syntax, targeted14review Chrome, original9catalog Chrome and14private-flow checks passed; see docs/reviews/admin-course-publishing-fixes-2026-12-07.md. Independent recheck remains required before deployment approval.
+
+Sam clarified official courses must be curated separately from user-created public courses. Based on his conditional scope direction, finish official/private first: explicit Official courses/admin publishing, personal work private by default. Invite sharing and a separate Community catalog are next-stage work; creator sales and platform share remain later. See docs/product/course-visibility.md. No production data, permissions, provider, service/helper changes or deployment. Live389/manual-account acceptance receipts remain on their owning public branch.
+
+
 ## December 7 — Local admin publishing candidate, not deployed
 
 Sam authorized draft/preview/catalog publication with admin-controlled subjects, local tests and independent Design Review before deployment. Work is isolated at C:/Users/studi/.codex/worktrees/admin-course-publishing-20261207/LearnLoop on build/admin-course-publishing-20261207; heavy/synthetic data is on D:/Codex/LearnLoop/tests/admin-catalog-20261207. Local0.6 adds server-authorized admin drafts and immutable catalog versions, learner opt-in add/update, preserved schedules/history for unchanged ideas, selective restart for corrections, course hide/show and subject management. Existing B1 legacy enrollment stays unchanged. Creator sales/platform share is later roadmap scope only.

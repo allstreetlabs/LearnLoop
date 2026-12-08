@@ -10,7 +10,7 @@ import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
 import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
 import {subjectFor} from './public/course-schema.js';
-import {initializeCatalog,catalogList,catalogMembership,adminCatalog,saveCatalogDraft,previewCatalog,publishCatalog,catalogAvailability,subjectAction,previewEnrollment,enrollCatalog} from './lib/catalog.mjs';
+import {initializeCatalog,catalogList,catalogMembership,adminCatalog,saveCatalogDraft,previewCatalog,publishCatalog,catalogAvailability,subjectAction,previewEnrollment,enrollCatalog,prepareCatalogRecovery} from './lib/catalog.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 export async function createApp({ dataDir = join(root, 'data'), now = () => new Date().toISOString(), config = readConfig(), googleProvider, time = Date.now } = {}) {
@@ -90,6 +90,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
         if(req.method==='POST'){
           const input=await body(req);let result;
           if(path==='/api/admin/catalog/draft')result=transaction(()=>saveCatalogDraft(store,input,userId,now()));
+          else if(path==='/api/admin/catalog/recovery')return json(200,prepareCatalogRecovery(store,input));
           else if(path==='/api/admin/catalog/preview')return json(200,previewCatalog(store,input,now()));
           else if(path==='/api/admin/catalog/publish')result=transaction(()=>publishCatalog(store,input,userId,now()));
           else if(path==='/api/admin/catalog/availability')result=transaction(()=>catalogAvailability(store,input,now()));

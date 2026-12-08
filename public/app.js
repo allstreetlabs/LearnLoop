@@ -7,7 +7,7 @@ import {DEFAULT_SUBJECTS,validateCourse} from './course-schema.js';
 import {builderView,createEditor,collectEditor,newIdea} from './course-builder.js';
 import {courseTarget} from './library-navigation.js';
 import {sections} from './sections.js';
-import {catalogScreen,adminCatalogScreen} from './catalog-ui.js';
+import {catalogScreen,adminCatalogScreen,catalogMatches} from './catalog-ui.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uuid = () => crypto.randomUUID();
@@ -141,6 +141,7 @@ function status(i) {
   return stageName[i.stage];
 }
 function notify(message) { const n = document.querySelector('#notice'); n.textContent = message; n.classList.add('visible'); clearTimeout(notify.timer); notify.timer = setTimeout(() => {n.classList.remove('visible');n.textContent='';}, 6000); }
+function clearNotice(){clearTimeout(notify.timer);const n=document.querySelector('#notice');n?.classList.remove('visible');if(n)n.textContent='';}
 async function request(path, data) {
   const generation=accountGeneration;
   const r = await fetch(path, { method: data === undefined ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store', ...(data !== undefined ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(12000) });
@@ -217,7 +218,7 @@ function shell(content){
   const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences','course-builder','catalog','admin-catalog'];
  const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
  const tabs=[['today','Study'],['sections','Library'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
- const message=error?'<div role="alert" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
+ const message=error?'<div role="alert" id="app-error" tabindex="-1" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
  const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
  const secondary=sectionViews.includes(view)&&view!=='sections';
  const back=secondary?'<button class="text-link back" data-library-home>‹ Library</button>':'';
@@ -301,7 +302,7 @@ function render(focus=false) {
   if(foldOwner!==ownerId){foldState=new Map();foldOwner=ownerId;}
   else for(const el of app.querySelectorAll('details[data-fold]'))foldState.set(lastShellView+'|'+el.dataset.fold,el.open);
   lastShellView=view;
-  if(lib&&view==='sections'&&!libraryCourseId)content=content.replace('<div class="shelf">','<div class="shelf"><div class="catalog-entry"><button data-catalog-action="browse">Browse courses</button>'+(permissions.manageCatalog?'<button data-catalog-action="admin">Publish courses · admin</button>':'')+'</div>');
+  if(lib&&view==='sections'&&!libraryCourseId)content=content.replace('<div class="shelf">','<div class="shelf"><div class="catalog-entry"><button data-catalog-action="browse">Browse official courses</button>'+(permissions.manageCatalog?'<button data-catalog-action="admin">Manage official courses · admin</button>':'')+'</div>');
   app.innerHTML=shell(content);
   for(const el of app.querySelectorAll('details[data-fold]')){
     const key=view+'|'+el.dataset.fold;
@@ -311,6 +312,7 @@ function render(focus=false) {
   if(focus){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);}
   else if(shelfInput){const input=app.querySelector('#course-search');if(input){input.focus({preventScroll:true});if(Number.isInteger(shelfInput.start))input.setSelectionRange(shelfInput.start,shelfInput.end);}}
   else if(catalogField){const input=document.getElementById(catalogField.id);if(input){input.focus({preventScroll:true});if(Number.isInteger(catalogField.start)&&input.type!=='number')input.setSelectionRange(catalogField.start,catalogField.end);}}
+  if(error){clearNotice();lessonFocusAfterRender='';const alert=app.querySelector('#app-error');alert?.focus();alert?.scrollIntoView({block:'start'});}
 }
 async function startItem(i) {
   if(!available(i))throw new Error('This item is not available yet.');
@@ -350,7 +352,13 @@ async function importCourseDraft(raw){const definition=validateCourse(raw,{draft
 async function openAdminCatalog(){
  if(!permissions.manageCatalog)throw new Error('Administrator access is required.');
  await keepCourseEditor();const data=await request('/api/admin/catalog');
- adminCatalogState={...adminCatalogState,...data,deviceDrafts:Object.entries(courseEditors).filter(([,d])=>d.scope==='catalog').map(([key,d])=>({key,...d}))};
+ const deviceDrafts=[];
+ for(const [key,d]of Object.entries(courseEditors).filter(([,d])=>d.scope==='catalog')){
+  const digest=await courseDigest(d.definition),snapshot=data.publishedVersions?.find(r=>r.id===d.definition.id&&r.version===d.definition.version);
+  if(snapshot?.sha256===digest)continue;
+  const published=data.courses.find(c=>c.id===d.definition.id);deviceDrafts.push({key,...d,stale:!!published&&d.definition.version<=published.version});
+ }
+ adminCatalogState={...adminCatalogState,...data,deviceDrafts};
  subjectCatalog=data.subjects;view='admin-catalog';builderPreview=null;render(true);
 }
 async function openCatalogEditor(definition,draftVersion=0,{saved=false}={}){
@@ -368,17 +376,20 @@ async function importCatalogDraft(raw){
  if(local&&!sameCourseDraft(local.definition,definition))throw new Error('A different device catalog draft exists. Reopen it or export a copy before importing.');
  await openCatalogEditor(definition,adminCatalogState?.drafts?.find(d=>d.id===definition.id)?.revision||0);
 }
-async function saveCatalogEditor(){
+async function courseDigest(definition){
+ try{const def=validateCourse(definition,{subjects:[{id:definition.subjectId}]});const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(def)));return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');}catch{return '';}
+}
+async function saveCatalogEditor(notifySaved=true){
  const result=await request('/api/admin/catalog/draft',{definition:courseEditor.definition,expectedVersion:courseEditor.draftVersion});
- courseEditor.draftVersion=result.result.revision;await accept(result);adminCatalogState={...adminCatalogState,...result};await persistCourseEditor();notify('Private catalog draft saved.');
+ courseEditor.draftVersion=result.result.revision;await accept(result);adminCatalogState={...adminCatalogState,...result};await persistCourseEditor();if(notifySaved)notify('Saved draft · Admins only.');
 }
 async function catalogAction(b){
- clearTimeout(notify.timer);document.querySelector('#notice')?.classList.remove('visible');
+ clearNotice();
  await keepAttempt();await keepLessonDraft();await keepCourseEditor();
  const action=b.dataset.catalogAction;
- if(action==='browse'){const data=await request('/api/catalog');catalogState={...catalogState,...data,preview:null,selectedId:''};view='catalog';render(true);return;}
+ if(action==='browse'){const data=await request('/api/catalog');subjectCatalog=data.subjects;await save({subjectCatalog});catalogState={...catalogState,...data,preview:null,selectedId:''};view='catalog';render(true);return;}
  if(action==='admin'){await openAdminCatalog();return;}
- if(b.dataset.catalogPreview){const id=b.dataset.catalogPreview;catalogState.preview=await request('/api/catalog/preview',{id});catalogState.selectedId=id;lessonFocusAfterRender='builder-preview';render();return;}
+ if(b.dataset.catalogPreview){const id=b.dataset.catalogPreview,result=await request('/api/catalog/preview',{id});if(result.course?.id!==id)throw new Error('The official course preview is unavailable. Browse again.');subjectCatalog=result.subjects;await save({subjectCatalog});catalogState.courses=catalogState.courses.map(c=>c.id===id?{...c,...result.course}:c);if(!catalogMatches(result.course,catalogState.query,catalogState.subjectId)){catalogState.preview=null;catalogState.selectedId='';render(true);notify('Course changed. Adjust filters and preview again.');return;}catalogState.preview=result;catalogState.selectedId=id;lessonFocusAfterRender='builder-preview';render();return;}
  if(action==='cancel'){catalogState.preview=null;catalogState.selectedId='';render(true);return;}
  if(action==='enroll'){
   if(pending.length)throw new Error('Sync pending learning before adding or updating a course.');
@@ -386,10 +397,19 @@ async function catalogAction(b){
  }
  if(b.dataset.catalogOpen){libraryCourseId=b.dataset.catalogOpen;librarySubjectId='';view='sections';render(true);return;}
  if(!permissions.manageCatalog)throw new Error('Administrator access is required.');
+ if(b.dataset.catalogRecover){const editor=courseEditors[b.dataset.catalogRecover];if(!editor||editor.scope!=='catalog')throw new Error('Device copy unavailable.');const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition});adminCatalogState.recovery={prepared,editor:structuredClone(editor)};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}
+ if(action==='export-recovery'){download('learnloop-preserved-device-course.json',adminCatalogState.recovery.editor.definition);return;}
+ if(action==='close-recovery'){adminCatalogState.recovery=null;render(true);return;}
+ if(action==='open-recovery'){
+  const {prepared,editor}=adminCatalogState.recovery;
+  if(prepared.mode==='existing'){await openCatalogEditor(prepared.draft.definition,prepared.draft.revision,{saved:true});adminCatalogState.recovery=null;return;}
+  const def=prepared.mode==='conflict'?prepared.latestDefinition:prepared.definition,key='catalog:'+def.id+'@'+def.version+'@recovered-'+uuid();
+  await openCourseEditor({definition:structuredClone(def),scope:'catalog',cacheKey:key,draftVersion:prepared.expectedVersion,section:0,idea:0,copyLabel:'Recovered from v'+editor.definition.version});adminCatalogState.recovery=null;return;
+ }
  if(action==='new'){const editor=createEditor();await openCatalogEditor(editor.definition);return;}
  if(action==='import'){await importCatalogDraft(JSON.parse(adminCatalogState.json||''));return;}
  if(b.dataset.catalogLocal){const editor=courseEditors[b.dataset.catalogLocal];if(!editor||editor.scope!=='catalog')throw new Error('Device draft unavailable.');await openCourseEditor(editor);return;}
- if(b.dataset.catalogDraft){const draft=adminCatalogState.drafts.find(d=>d.id===b.dataset.catalogDraft);if(!draft)throw new Error('Reload catalog drafts.');await openCatalogEditor(draft.definition,draft.revision,{saved:true});return;}
+ if(b.dataset.catalogDraft){const draft=adminCatalogState.drafts.find(d=>d.id===b.dataset.catalogDraft);if(!draft)throw new Error('Reload catalog drafts.');const published=adminCatalogState.courses.find(c=>c.id===draft.id);if(published&&draft.definition.version<=published.version){const key='catalog:'+draft.id+'@'+draft.definition.version+'@saved-recovery-'+uuid(),editor={definition:structuredClone(draft.definition),scope:'catalog',cacheKey:key,draftVersion:draft.revision,section:0,idea:0,copyLabel:'Preserved saved admin draft'};courseEditors[key]=editor;await save({courseEditors});const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition});adminCatalogState.recovery={prepared,editor};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}await openCatalogEditor(draft.definition,draft.revision,{saved:true});return;}
  if(b.dataset.catalogEdit){const course=adminCatalogState.courses.find(c=>c.id===b.dataset.catalogEdit);const draft=adminCatalogState.drafts.find(d=>d.id===course.id);if(draft?.definition.version===course.version+1){await openCatalogEditor(draft.definition,draft.revision,{saved:true});return;}const def=structuredClone(course.definition);def.version++;await openCatalogEditor(def,draft?.revision||0);return;}
  if(b.dataset.catalogAvailability){const c=adminCatalogState.courses.find(c=>c.id===b.dataset.catalogAvailability);await request('/api/admin/catalog/availability',{id:c.id,version:c.version,sha256:c.sha256,expectedActive:c.active,active:!c.active,confirmation:c.active?'HIDE':'SHOW'});await openAdminCatalog();notify(c.active?'Hidden from future enrollment. Saved courses are kept.':'Course visible in the catalog.');return;}
  let input;
@@ -426,7 +446,7 @@ async function builderAction(action){
   if(undo.kind==='section'){def.sections.splice(undo.index,0,undo.value);courseEditor.section=undo.index;courseEditor.idea=0;}else{const index=def.sections.findIndex(s=>s.id===undo.sectionId);if(index<0)throw new Error('Restore the section before restoring this idea.');def.sections[index].ideas.splice(undo.index,0,undo.value);courseEditor.section=index;courseEditor.idea=undo.index;}builderPreview=null;
  }
  else if(action==='export'){download('learnloop-course-'+def.id+'.json',def);return;}
- else if(action==='preview'){if(courseEditor.scope==='catalog'){await saveCatalogEditor();builderPreview=await request('/api/admin/catalog/preview',{definition:def,expectedVersion:courseEditor.draftVersion});}else builderPreview=await request('/api/courses/preview',{definition:def});builderPreviewIndex=0;}
+ else if(action==='preview'){if(courseEditor.scope==='catalog'){await saveCatalogEditor(false);builderPreview=await request('/api/admin/catalog/preview',{definition:def,expectedVersion:courseEditor.draftVersion});}else builderPreview=await request('/api/courses/preview',{definition:def});builderPreviewIndex=0;}
  else if(action==='previous'||action==='next'){builderPreviewIndex=Math.max(0,builderPreviewIndex+(action==='next'?1:-1));}
  else if(action==='publish'){
   if(!builderPreview)throw new Error('Preview the current course before publishing.');
@@ -443,9 +463,9 @@ app.addEventListener('click',async event=>{
   const b=event.target.closest('button,a[data-nav],a[data-native-backup]');if(!b||b.disabled||busy)return;
   let ownsBusy=false;
   try {
-    error='';
+    error='';clearNotice();
     if(b.closest('[data-builder-preview]'))return;
-    if(b.dataset.catalogAction||b.dataset.catalogPreview||b.dataset.catalogOpen||b.dataset.catalogDraft||b.dataset.catalogLocal||b.dataset.catalogEdit||b.dataset.catalogAvailability||b.dataset.catalogRename||b.dataset.catalogArchive||b.dataset.catalogRestore){busy=true;ownsBusy=true;await catalogAction(b);return;}
+    if(b.dataset.catalogAction||b.dataset.catalogPreview||b.dataset.catalogOpen||b.dataset.catalogDraft||b.dataset.catalogLocal||b.dataset.catalogRecover||b.dataset.catalogEdit||b.dataset.catalogAvailability||b.dataset.catalogRename||b.dataset.catalogArchive||b.dataset.catalogRestore){busy=true;ownsBusy=true;await catalogAction(b);return;}
     if(b.dataset.builder){busy=true;ownsBusy=true;lessonFocusAfterRender=b.dataset.builder==='preview'?'builder-preview':b.dataset.builder==='next'?'builder-next':b.dataset.builder==='previous'?'builder-previous':'main';app.querySelectorAll('button').forEach(button=>button.disabled=true);await builderAction(b.dataset.builder);return;}
     if(b.dataset.builderLocal||b.dataset.builderDraft){
       await keepCourseEditor();const id=b.dataset.builderDraft,saved=lib.courseDrafts?.find(d=>d.id===id);let editor;
@@ -551,7 +571,7 @@ app.addEventListener('click',async event=>{
 });
 app.addEventListener('input',async e=>{
   try{
-    if(e.target.id==='catalog-search'){catalogState.query=e.target.value;const start=e.target.selectionStart;render();const input=app.querySelector('#catalog-search');input.focus();input.setSelectionRange(start,start);return;}
+    if(e.target.id==='catalog-search'){catalogState.query=e.target.value;catalogState.preview=null;catalogState.selectedId='';const start=e.target.selectionStart;render();const input=app.querySelector('#catalog-search');input.focus();input.setSelectionRange(start,start);return;}
     if(e.target.id==='catalog-json'){adminCatalogState.json=e.target.value;return;}
     if(e.target.id==='catalog-subject-id'||e.target.id==='catalog-subject-label'){adminCatalogState.subjectForm||={};adminCatalogState.subjectForm[e.target.id==='catalog-subject-id'?'id':'label']=e.target.value;return;}
     if(e.target.dataset.subjectLabel){(adminCatalogState.subjectLabels||={})[e.target.dataset.subjectLabel]=e.target.value;return;}
@@ -568,7 +588,7 @@ app.addEventListener('input',async e=>{
 });
 app.addEventListener('change',async e=>{
   try{
-    if(e.target.id==='catalog-subject'){catalogState.subjectId=e.target.value;render();app.querySelector('#catalog-subject')?.focus();return;}
+    if(e.target.id==='catalog-subject'){catalogState.subjectId=e.target.value;catalogState.preview=null;catalogState.selectedId='';render();app.querySelector('#catalog-subject')?.focus();return;}
     if(e.target.id==='catalog-file'){const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw new Error('Choose course JSON under1MB.');await importCatalogDraft(JSON.parse(await file.text()));return;}
     if(e.target.id==='course-file'){const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw new Error('Choose a course JSON file smaller than 1 MB.');await importCourseDraft(JSON.parse(await file.text()));return;}
     if(e.target.closest('#course-builder-form')){collectEditor(courseEditor,app.querySelector('#course-builder-form'));builderPreview=null;await persistCourseEditor();if(['choiceEnabled','practiceKind'].includes(e.target.name)){const name=e.target.name;render();app.querySelector('[name="'+name+'"]')?.focus();}return;}

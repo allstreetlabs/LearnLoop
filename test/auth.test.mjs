@@ -275,6 +275,16 @@ test('malformed published catalog is unavailable without locking an invited lear
  try{const login=await f.callback(await f.start());assert.equal(login.status,303);const saved=await f.call('/api/state',{cookie:login.cookie});assert.equal(saved.status,200);assert.equal(saved.body.library.items.length,24);assert.equal((await f.call('/api/catalog',{cookie:login.cookie})).status,503);}finally{await f.close();}
 });
 
+test('AC-02 already-hidden required A1 still enrolls a fresh signed identity with A1 and B1',async()=>{
+ const f=await fixture({env:publicEnv});
+ try{
+  const db=new DatabaseSync(join(f.dataDir,'learnloop.sqlite'));try{db.prepare('UPDATE public_course_catalog SET active=0 WHERE auto_enroll=1').run();}finally{db.close();}
+  const login=await f.callback(await f.start({sub:'fictional-hidden-starter',email:'fictional-hidden-starter@example.com'}));assert.equal(login.status,303);
+  const lib=(await f.call('/api/state',{cookie:login.cookie})).body.library;assert.equal(lib.sets.length,2);assert.equal(lib.items.length,72);assert.equal(lib.events.length,0);assert(lib.sets.some(c=>c.id==='ll-es-a1-first-conversations'));assert(lib.sets.some(c=>/B1/.test(c.title)));
+  const returned=await f.callback(await f.start({sub:'fictional-hidden-starter',email:'fictional-hidden-starter@example.com'}));assert.equal(hash((await f.call('/api/state',{cookie:returned.cookie})).body.library),hash(lib));
+ }finally{await f.close();}
+});
+
 test('private checkpoint recovery preserves public mappings/catalog and revokes sessions without reseeding',async()=>{
  const f=await fixture({env:publicEnv});let original,owner,checkpoint;
  try{const login=await f.callback(await f.start({sub:'recovery-user',email:'recover@gmail.com'}));assert.equal(login.status,303);original=(await f.call('/api/state',{cookie:login.cookie})).body.library;owner=original.ownerId;checkpoint=await captureData({source:join(f.dataDir,'learnloop.sqlite'),destination:dir(),releaseSha:'a'.repeat(40)});}finally{await f.close();}
