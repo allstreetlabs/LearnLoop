@@ -1,5 +1,21 @@
 # Official courses and private libraries — December 8 release
 
+## December8 — Actual private installation; independent recovery pending
+
+HQ relayed Sam's successful attended ROOT apply for exact **0af01e374df0724d968f5612e7f21ffb31b81994**, run **upgrade-20261208T083851Z**. The new unit, adapter, helper and exact approved two-owner admin config are installed privately. AppStartedfalse and UnitFileStatedisabled: the app remains stopped/boot-disabled. The earlier preparation-only statements below are historical. **This is server cloud retrieval, not off-host acceptance or publication.**
+
+| Actual ROOT receipt | Value |
+|---|---|
+| Combined cloud snapshot | d041d87472d7840f83354fd9e8bf06b53bdcb771e1b7d9f4ee2ecc93403c8cd6 |
+| Retrieved checkpoint SHA256 | 53042df0e3424e249d219673e72d4b6b22da65c0548d876b520de8c6e0c9ca61 |
+| Encrypted LearnLoop export SHA256 | cf8f401724812e7774ef4971cf7ea943193cf9520a166d151da3f7e737df3faa |
+| Backup invocation | 622915b6435c4d6cb26d3795e866e833 |
+| Preserved post-migration raw-row/schema fingerprint | 51e42f9e736ce1a6025a7dc72a57dae8a4b06a829d0c9ca491b0b18090216678 |
+
+Preserved counts:users3,items296,sources306,item_revisions296,review_events17,progress296,accepted_actions31. NewItems0; public catalog1,immutable official revisions1,admin drafts0. Both approved identities match the locked set; excluded third candidate received no onboarding/permission action. The new unit7056b96d5ebc3e08265e743646fda0666e6f20cc78b04dd2e84718c91a4853fd, adapter8d87aa43132db8d839a47ceaccdc534960d692595abad6188aee38fe240d89ba and helper903596961d7618b712c4f3535d83f399cf6ada006dc28fb2803d30ffc1158a22 were installed; Caddy and drop-in remain unchanged. The private environment is updated for the selected admins; its full actual hash will be retained in the protected deployment receipt, not inferred from a prefix.
+
+HQ is assigning Sam the sole download of only recovery-export.enc and deployment-result.json, followed by exact receipt/ciphertext checks and the frozen Windows verifier. No actual D acceptance has been received yet. Build is not downloading, unwrapping, running a competing verifier, starting services or issuing a second prompt. Keep the app stopped/disabled and Intel hold through actual off-host recovery and subsequent guarded live acceptance.
+
 ## December8 — Confirmed two-admin production candidate
 
 Sam explicitly confirmed in HQ: “those 2 accounts are fine.” Final set is the two distinct live invited matches from slots1 and3. Slot2 is excluded from this release, with no onboarding or permission change. Normal learner access remains. The earlier pending-choice statements below are historical and superseded by this confirmation.

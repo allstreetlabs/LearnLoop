@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Actual private installation passed; off-host acceptance pending
+
+HQ relayed successful attended ROOT apply for APP0af01e374df0724d968f5612e7f21ffb31b81994/run upgrade-20261208T083851Z. Server combined cloud backup/retrieval passed. All prior learner rows were preserved:3users/296items/306sources/296revisions/17events/296progress/31accepted actions,0new items; official catalog/revision1/1,drafts0. Exact two approved admin owners configured; excluded account untouched. New unit7056b96d/adapter8d87aa43/helper90359696 installed, Caddy/drop-in unchanged. App remains stopped and boot-disabled; **not published**. Actual D recovery has not been accepted. HQ alone owns download/hash/verifier and later publication; no duplicate recovery or prompt from build. Full receipt in docs/operations/official-private-release-2026-12-08.md.
+
 ## December8 — Two admins confirmed; production render awaits HQ
 
 Sam confirmed the two live invited matches and excluded the unbound third candidate. Production candidate upgrade-20261208T083851Z is rendered against exact APP0af with the explicit two-owner set;12-file/delta/syntax checks passed. Private DPAPI recovery-key/public-pair readiness passed on D; no actual new export/recovery yet. HQ has per-file pins and owns exact render review/Intel window/preimage recheck/terminal steps. Nothing uploaded, staged, stopped, granted or deployed. New production continuation3d34e9db and canonical docs/operations/official-private-release-2026-12-08.md supersede fictional fixture pins for this run.

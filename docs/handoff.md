@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Actual private apply complete; do not start the app yet
+
+HQ's attended ROOT apply for exact APP0af/run083851Z passed cloud retrieval and preservation with0new items and all3existing libraries retained. New unit/adapter/helper/admin config installed; app stopped+disabled. This is not D recovery or public acceptance. HQ owns Sam's only download/hash/frozen-verifier stream; build must not independently download, unwrap or run recovery while that stream is active. Keep Intel hold and stopped state until actual independent recovery and guarded publication. Canonical receipt/pins in docs/operations/official-private-release-2026-12-08.md; no public-release claim yet.
+
 ## December8 — Confirmed two-owner production candidate
 
 Sam's HQ choice finalized the two live invited matches; unbound third account excluded. Exact run upgrade-20261208T083851Z, local D release materials and protected private recovery root are ready. Production prepare24fb299d/continue3d34e9db/manifest4298b7c4 and all12 file pins are in the canonical release note and HQ handoff. Delta vs fully tested fixture is only run/confirmed owner set/derived hashes. App0af/package unchanged. Actual key/public-pair readiness is not actual cloud retrieval/recovery; no host action yet. HQ alone reviews and conducts attended operations with fresh Intel/preimage gates. Never stage fictional material or upload private D content.
