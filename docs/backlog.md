@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## December7 — Actual editing-parent fix awaits focused AC-03 recheck
+
+Independent63f1cae closed AC-01,02,04,05,06 on6316bdc, but reproduced a real two-admin AC-03 race missed by earlier tests. Recovery now records/verifies the true immutable editing parent separately from intended version, persists it with shared drafts, identifies conflicting edits, preserves originals and uses explicit manual reconciliation when legacy lineage is unknown. No inference from intended version. Local121tests/36syntax, six actual two-browser lineage/export/concurrency checks, fourteen legacy/review checks and nine catalog checks pass. See docs/reviews/admin-course-lineage-fix-2026-12-07.md; focused independent recheck is still required before deployment approval.
+
+Official/private first-stage scope is unchanged. Invite sharing/Community catalog and paid marketplace remain later; no production catalog, learner, admin grant, provider, host/helper or deployment action. Proposed release/backup/rollback gates are recorded in docs/operations/admin-course-publishing-release-plan-2026-12-07.md. Earlier claims of all local corrections are historical and do not establish independent AC-03 closure.
+
+
 ## December 7 — AC-01–06 corrected locally; official/private scope clarified
 
 Independent review of21a9677 found six issues. All are accepted and corrected locally: exact-version Add/Update confirmation, required starter visibility/signup protection, safe old-draft recovery with concurrency guards, visible keyboard error feedback, filter/subject consistency and admin/device wording. Full119tests,35syntax, targeted14review Chrome, original9catalog Chrome and14private-flow checks passed; see docs/reviews/admin-course-publishing-fixes-2026-12-07.md. Independent recheck remains required before deployment approval.

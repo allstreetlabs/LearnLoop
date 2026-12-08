@@ -1,5 +1,7 @@
 # Admin publishing review fixes — December7
 
+**First independent recheck:** AC-01,02,04,05,06 closed on6316bdc; AC-03 remained open for an actual two-browser intended-v2/base-v1 race. Earlier local claims below are not AC-03 closure. See admin-course-lineage-fix-2026-12-07.md for the actual-parent correction and normal-entry reproduction.
+
 Frozen finding target:21a96772f8c8e33f1ba89e9e293c78d6dfdcd21e. Independent report: [c532cdd3](https://github.com/allstreetlabs/LearnLoop/blob/c532cdd344b6aa4daee917e3e27d55ba4be72b6d/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/admin-course-publishing-review.md). All six findings accepted. Sam explicitly asked build and Design Review to correct/recheck issues before deployment approval. The corrected source pin will be sent for independent recheck; local passes below are not independent closures.
 
 ## Disposition

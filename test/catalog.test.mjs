@@ -11,6 +11,7 @@ import {hash,makeBackup,validateBackup} from '../lib/domain.mjs';
 import {sections,sectionEvidence} from '../public/sections.js';
 import {captureData} from '../scripts/capture-data.mjs';
 import {prepareRecovery} from '../scripts/prepare-recovery.mjs';
+import {openStore} from '../lib/storage.mjs';
 
 const base=process.env.LEARNLOOP_TEST_ROOT||tmpdir();
 export function fictionalCourse(){
@@ -104,7 +105,7 @@ test('subjects and retirement are admin-controlled, CAS guarded and retain saved
 test('SQLite capture/recovery preserves catalog versions, private drafts and subjects; config grants no default admin',async()=>{
  assert.deepEqual(readConfig({}).adminOwners,[]);assert.throws(()=>readConfig({LEARNLOOP_ADMIN_OWNERS:'["bad id"]'}));assert.throws(()=>readConfig({LEARNLOOP_ADMIN_OWNERS:'["x","x"]'}));
  const f=await fixture();let closed=false;try{
-  const def=fictionalCourse();await f.publish(def);const v2=structuredClone(def);v2.version=2;v2.title='Private next draft';await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:v2,expectedVersion:1});await f.enroll(def.id);await f.close();closed=true;
+  const def=fictionalCourse();await f.publish(def);const v2=structuredClone(def);v2.version=2;v2.title='Private next draft';const parent=(await f.call('/api/admin/catalog',f.admin.cookie)).body.publishedVersions.find(v=>v.id===def.id&&v.version===1);await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:v2,expectedVersion:1,baseVersion:1,baseSha256:parent.sha256});await f.enroll(def.id);await f.close();closed=true;
   const dest=mkdtempSync(join(base,'catalog-backup-'));const capture=await captureData({source:join(f.dataDir,'learnloop.sqlite'),destination:dest,releaseSha:'a'.repeat(40)});
   const receipt=await prepareRecovery({source:join(capture.directory,'learnloop.sqlite'),destination:join(dest,'recovered'),sha256:capture.files[0].sha256});assert.equal(receipt.requiresFreshSignIn,true);
   const input=new DatabaseSync(join(capture.directory,'learnloop.sqlite'),{readOnly:true}),output=new DatabaseSync(join(dest,'recovered','learnloop.sqlite'),{readOnly:true});
@@ -139,14 +140,34 @@ test('AC-02 required starter cannot be hidden or have its subject archived',asyn
 test('AC-03 stale draft recovery is read-only, preserves newer publication and refuses concurrent next-draft overwrite',async()=>{
  const f=await fixture();try{
   const one=fictionalCourse();await f.publish(one);const two=structuredClone(one);two.version=2;two.title='Latest official title';two.sections[0].ideas[0].answer='Newer published answer';await f.publish(two);
-  const stale=structuredClone(one);stale.description='My preserved device changes';const original=JSON.stringify(stale);let before=(await f.call('/api/admin/catalog',f.admin.cookie)).body;
+  const stale=structuredClone(one);stale.version=2;stale.description='My preserved device changes';const original=JSON.stringify(stale);let before=(await f.call('/api/admin/catalog',f.admin.cookie)).body;const base=before.publishedVersions.find(v=>v.id===one.id&&v.version===1);const lineage={baseVersion:1,baseSha256:base.sha256};
   assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:stale,expectedVersion:2})).status,409);
-  const r=await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale});assert.equal(r.status,200);assert.equal(r.body.mode,'recovered');assert.equal(r.body.definition.version,3);assert.equal(r.body.definition.description,stale.description);assert.equal(r.body.definition.title,two.title);assert.equal(r.body.definition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);assert.equal(JSON.stringify(stale),original);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
-  const conflicting=structuredClone(stale);conflicting.sections[0].ideas[0].answer='My different older answer';const conflict=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:conflicting})).body;assert.equal(conflict.mode,'conflict');assert(conflict.conflicts.some(p=>p.endsWith('.answer')));assert.equal(conflict.latestDefinition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);
+  const r=await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale,...lineage});assert.equal(r.status,200);assert.equal(r.body.mode,'recovered');assert.equal(r.body.definition.version,3);assert.equal(r.body.definition.description,stale.description);assert.equal(r.body.definition.title,two.title);assert.equal(r.body.definition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);assert.equal(JSON.stringify(stale),original);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
+  const conflicting=structuredClone(stale);conflicting.sections[0].ideas[0].answer='My different older answer';const conflict=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:conflicting,...lineage})).body;assert.equal(conflict.mode,'conflict');assert(conflict.conflicts.some(p=>p.endsWith('.answer')));assert.equal(conflict.latestDefinition.sections[0].ideas[0].answer,two.sections[0].ideas[0].answer);
+  const titleConflict=structuredClone(stale);titleConflict.title='Device-only title';const overlap=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:titleConflict,...lineage})).body;assert.equal(overlap.mode,'conflict');assert(overlap.conflicts.includes('title'));assert.equal(overlap.latestDefinition.title,two.title);
+  const unknown=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale})).body;assert.equal(unknown.mode,'manual');assert.equal(unknown.definition,undefined);assert.equal(unknown.latestDefinition.title,two.title);
+  const wrong=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale,baseVersion:1,baseSha256:'0'.repeat(64)})).body;assert.equal(wrong.mode,'manual');
   const next=structuredClone(two);next.version=3;next.description='Another admin saved this next version';assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:next,expectedVersion:2})).status,200);before=(await f.call('/api/admin/catalog',f.admin.cookie)).body;
-  const existing=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale})).body;assert.equal(existing.mode,'existing');assert.equal(existing.draft.definition.description,next.description);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
+  const existing=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:stale,...lineage})).body;assert.equal(existing.mode,'existing');assert.equal(existing.draft.definition.description,next.description);assert.deepEqual((await f.call('/api/admin/catalog',f.admin.cookie)).body,before);
   assert.equal((await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:r.body.definition,expectedVersion:r.body.expectedVersion})).status,409);assert.equal((await f.call('/api/admin/catalog/recovery',f.learner.cookie,{definition:stale})).status,403);
  }finally{await f.close();}
+});
+
+test('AC-03 immutable editing parent is persisted with shared drafts and missing legacy lineage is never inferred',async()=>{
+ const f=await fixture();try{
+  const one=fictionalCourse();await f.publish(one);const admin=(await f.call('/api/admin/catalog',f.admin.cookie)).body,base=admin.publishedVersions.find(v=>v.id===one.id&&v.version===1);const draft=structuredClone(one);draft.version=2;draft.description='Shared device edit';
+  const saved=await f.call('/api/admin/catalog/draft',f.admin.cookie,{definition:draft,expectedVersion:1,baseVersion:1,baseSha256:base.sha256});assert.equal(saved.status,200);assert.equal(saved.body.result.baseVersion,1);assert.equal(saved.body.result.baseSha256,base.sha256);const loaded=(await f.call('/api/admin/catalog',f.admin.cookie)).body.drafts.find(d=>d.id===one.id);assert.equal(loaded.baseVersion,1);assert.equal(loaded.baseSha256,base.sha256);
+  const second=structuredClone(draft);second.title='Another client new official title';const preview=(await f.call('/api/admin/catalog/preview',f.admin.cookie,{definition:draft,expectedVersion:loaded.revision})).body;assert.equal(preview.summary.changed,0);
+  await f.publish(second);const recovered=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:draft,baseVersion:1,baseSha256:base.sha256})).body;assert.equal(recovered.mode,'recovered');assert.equal(recovered.definition.title,second.title);assert.equal(recovered.definition.description,draft.description);assert.equal(recovered.baseVersion,1);assert.equal(recovered.latestVersion,2);
+  const legacy=(await f.call('/api/admin/catalog/recovery',f.admin.cookie,{definition:draft})).body;assert.equal(legacy.mode,'manual');assert.equal(legacy.latestDefinition.version,3);assert.equal(legacy.latestDefinition.title,second.title);
+ }finally{await f.close();}
+});
+
+test('AC-03 pre-lineage admin draft schema upgrades without inventing a parent or changing private learning',async()=>{
+ mkdirSync(base,{recursive:true});const dataDir=mkdtempSync(join(base,'catalog-legacy-parent-')),store=await openStore(dataDir),def=fictionalCourse();const before=structuredClone(store.get('local-owner'));
+ store.db.exec('CREATE TABLE curated_course_drafts(id TEXT PRIMARY KEY,revision INTEGER NOT NULL,definition_json TEXT NOT NULL,updated_at TEXT NOT NULL,actor_id TEXT NOT NULL)');store.db.prepare('INSERT INTO curated_course_drafts VALUES(?,?,?,?,?)').run(def.id,1,JSON.stringify(def),'2026-12-07T12:00:00Z','local-owner');store.close();
+ const app=await createApp({dataDir});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ try{assert.deepEqual(app.getLibrary(),before);const db=new DatabaseSync(join(dataDir,'learnloop.sqlite'),{readOnly:true});try{const row=db.prepare('SELECT * FROM curated_course_drafts WHERE id=?').get(def.id);assert.equal(row.definition_json,JSON.stringify(def));assert.equal(row.base_version,null);assert.equal(row.base_sha256,null);assert.equal(row.revision,1);}finally{db.close();}}finally{await new Promise(r=>app.server.close(r));}
 });
 
 test('personal courses stay private and do not enter the official catalog',async()=>{

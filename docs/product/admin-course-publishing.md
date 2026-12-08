@@ -18,6 +18,8 @@ Admin drafts and actor IDs are absent from learner catalog responses and persona
 
 Saved draft · Admins only means a shared editorial draft; On this device means a local copy. Exact published device copies are hidden from working drafts. Divergent older drafts can be recovered against their immutable base/latest version in memory. Conflicting edits remain preserved for explicit reconciliation; an existing next-version draft is never automatically overwritten. Saving edits over a published version is refused. Errors receive visible keyboard focus, clear prior success messages and retain the editor data.
 
+The editing envelope records the actual immutable starting version/hash separately from the intended course version. Saved shared drafts retain that lineage for another device. Recovery never infers ancestry from the intended number. Missing/unverified legacy ancestry requires explicit manual reconciliation with the original kept/exportable. Known stale starting versions cannot save or preview over a newer publication until recovered.
+
 ## Versions, progress and storage
 
 The existing public_course_catalog table holds the latest visible definition and availability/first-login enrollment metadata. New curated_course_drafts and curated_course_revisions tables retain global drafts and immutable published content respectively. Subject authority stays in subject_registry. These are additive schema-2 tables, included in full SQLite capture/recovery; personal JSON backups intentionally contain the learner's copy and progress only. Full recovery tests preserve the global tables while revoking recovered sessions.

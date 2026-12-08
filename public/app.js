@@ -356,17 +356,17 @@ async function openAdminCatalog(){
  for(const [key,d]of Object.entries(courseEditors).filter(([,d])=>d.scope==='catalog')){
   const digest=await courseDigest(d.definition),snapshot=data.publishedVersions?.find(r=>r.id===d.definition.id&&r.version===d.definition.version);
   if(snapshot?.sha256===digest)continue;
-  const published=data.courses.find(c=>c.id===d.definition.id);deviceDrafts.push({key,...d,stale:!!published&&d.definition.version<=published.version});
+  const published=data.courses.find(c=>c.id===d.definition.id);deviceDrafts.push({key,...d,stale:!!published&&(d.definition.version<=published.version||Number.isSafeInteger(d.baseVersion)&&d.baseVersion<published.version)});
  }
  adminCatalogState={...adminCatalogState,...data,deviceDrafts};
  subjectCatalog=data.subjects;view='admin-catalog';builderPreview=null;render(true);
 }
-async function openCatalogEditor(definition,draftVersion=0,{saved=false}={}){
+async function openCatalogEditor(definition,draftVersion=0,{saved=false,baseVersion=null,baseSha256=null}={}){
  const key='catalog:'+definition.id+'@'+definition.version,local=courseEditors[key];
  if(local&&saved&&!sameCourseDraft(local.definition,definition)){
   const copyKey=key+'@device-'+uuid();courseEditors[copyKey]={...structuredClone(local),cacheKey:copyKey,copyLabel:'Preserved device copy'};
  }
- const editor=!saved&&local?local:{definition:structuredClone(definition),scope:'catalog',cacheKey:key,draftVersion,section:0,idea:0};
+ const editor=!saved&&local?local:{definition:structuredClone(definition),scope:'catalog',cacheKey:key,draftVersion,baseVersion,baseSha256,section:0,idea:0};
  await openCourseEditor(editor);
 }
 async function importCatalogDraft(raw){
@@ -380,8 +380,8 @@ async function courseDigest(definition){
  try{const def=validateCourse(definition,{subjects:[{id:definition.subjectId}]});const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(def)));return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');}catch{return '';}
 }
 async function saveCatalogEditor(notifySaved=true){
- const result=await request('/api/admin/catalog/draft',{definition:courseEditor.definition,expectedVersion:courseEditor.draftVersion});
- courseEditor.draftVersion=result.result.revision;await accept(result);adminCatalogState={...adminCatalogState,...result};await persistCourseEditor();if(notifySaved)notify('Saved draft · Admins only.');
+ const result=await request('/api/admin/catalog/draft',{definition:courseEditor.definition,expectedVersion:courseEditor.draftVersion,baseVersion:courseEditor.baseVersion,baseSha256:courseEditor.baseSha256});
+ courseEditor.draftVersion=result.result.revision;courseEditor.baseVersion=result.result.baseVersion;courseEditor.baseSha256=result.result.baseSha256;await accept(result);adminCatalogState={...adminCatalogState,...result};await persistCourseEditor();if(notifySaved)notify('Saved draft · Admins only.');
 }
 async function catalogAction(b){
  clearNotice();
@@ -397,20 +397,20 @@ async function catalogAction(b){
  }
  if(b.dataset.catalogOpen){libraryCourseId=b.dataset.catalogOpen;librarySubjectId='';view='sections';render(true);return;}
  if(!permissions.manageCatalog)throw new Error('Administrator access is required.');
- if(b.dataset.catalogRecover){const editor=courseEditors[b.dataset.catalogRecover];if(!editor||editor.scope!=='catalog')throw new Error('Device copy unavailable.');const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition});adminCatalogState.recovery={prepared,editor:structuredClone(editor)};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}
+ if(b.dataset.catalogRecover){const editor=courseEditors[b.dataset.catalogRecover];if(!editor||editor.scope!=='catalog')throw new Error('Device copy unavailable.');const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition,baseVersion:editor.baseVersion,baseSha256:editor.baseSha256});adminCatalogState.recovery={prepared,editor:structuredClone(editor)};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}
  if(action==='export-recovery'){download('learnloop-preserved-device-course.json',adminCatalogState.recovery.editor.definition);return;}
  if(action==='close-recovery'){adminCatalogState.recovery=null;render(true);return;}
  if(action==='open-recovery'){
   const {prepared,editor}=adminCatalogState.recovery;
-  if(prepared.mode==='existing'){await openCatalogEditor(prepared.draft.definition,prepared.draft.revision,{saved:true});adminCatalogState.recovery=null;return;}
-  const def=prepared.mode==='conflict'?prepared.latestDefinition:prepared.definition,key='catalog:'+def.id+'@'+def.version+'@recovered-'+uuid();
-  await openCourseEditor({definition:structuredClone(def),scope:'catalog',cacheKey:key,draftVersion:prepared.expectedVersion,section:0,idea:0,copyLabel:'Recovered from v'+editor.definition.version});adminCatalogState.recovery=null;return;
+  if(prepared.mode==='existing'){await openCatalogEditor(prepared.draft.definition,prepared.draft.revision,{saved:true,baseVersion:prepared.draft.baseVersion,baseSha256:prepared.draft.baseSha256});adminCatalogState.recovery=null;return;}
+  const def=['conflict','manual'].includes(prepared.mode)?prepared.latestDefinition:prepared.definition,key='catalog:'+def.id+'@'+def.version+'@recovered-'+uuid();
+  await openCourseEditor({definition:structuredClone(def),scope:'catalog',cacheKey:key,draftVersion:prepared.expectedVersion,baseVersion:prepared.latestVersion,baseSha256:prepared.latestSha256,section:0,idea:0,copyLabel:prepared.mode==='manual'?'Manual reconciliation copy':'Recovered device changes'});adminCatalogState.recovery=null;return;
  }
  if(action==='new'){const editor=createEditor();await openCatalogEditor(editor.definition);return;}
  if(action==='import'){await importCatalogDraft(JSON.parse(adminCatalogState.json||''));return;}
  if(b.dataset.catalogLocal){const editor=courseEditors[b.dataset.catalogLocal];if(!editor||editor.scope!=='catalog')throw new Error('Device draft unavailable.');await openCourseEditor(editor);return;}
- if(b.dataset.catalogDraft){const draft=adminCatalogState.drafts.find(d=>d.id===b.dataset.catalogDraft);if(!draft)throw new Error('Reload catalog drafts.');const published=adminCatalogState.courses.find(c=>c.id===draft.id);if(published&&draft.definition.version<=published.version){const key='catalog:'+draft.id+'@'+draft.definition.version+'@saved-recovery-'+uuid(),editor={definition:structuredClone(draft.definition),scope:'catalog',cacheKey:key,draftVersion:draft.revision,section:0,idea:0,copyLabel:'Preserved saved admin draft'};courseEditors[key]=editor;await save({courseEditors});const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition});adminCatalogState.recovery={prepared,editor};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}await openCatalogEditor(draft.definition,draft.revision,{saved:true});return;}
- if(b.dataset.catalogEdit){const course=adminCatalogState.courses.find(c=>c.id===b.dataset.catalogEdit);const draft=adminCatalogState.drafts.find(d=>d.id===course.id);if(draft?.definition.version===course.version+1){await openCatalogEditor(draft.definition,draft.revision,{saved:true});return;}const def=structuredClone(course.definition);def.version++;await openCatalogEditor(def,draft?.revision||0);return;}
+ if(b.dataset.catalogDraft){const draft=adminCatalogState.drafts.find(d=>d.id===b.dataset.catalogDraft);if(!draft)throw new Error('Reload catalog drafts.');const published=adminCatalogState.courses.find(c=>c.id===draft.id);if(published&&draft.definition.version<=published.version){const key='catalog:'+draft.id+'@'+draft.definition.version+'@saved-recovery-'+uuid(),editor={definition:structuredClone(draft.definition),scope:'catalog',cacheKey:key,draftVersion:draft.revision,baseVersion:draft.baseVersion,baseSha256:draft.baseSha256,section:0,idea:0,copyLabel:'Preserved saved admin draft'};courseEditors[key]=editor;await save({courseEditors});const prepared=await request('/api/admin/catalog/recovery',{definition:editor.definition,baseVersion:editor.baseVersion,baseSha256:editor.baseSha256});adminCatalogState.recovery={prepared,editor};render(true);app.querySelector('#catalog-recovery-heading')?.focus();return;}await openCatalogEditor(draft.definition,draft.revision,{saved:true,baseVersion:draft.baseVersion,baseSha256:draft.baseSha256});return;}
+ if(b.dataset.catalogEdit){const course=adminCatalogState.courses.find(c=>c.id===b.dataset.catalogEdit);const draft=adminCatalogState.drafts.find(d=>d.id===course.id);if(draft?.definition.version===course.version+1){await openCatalogEditor(draft.definition,draft.revision,{saved:true,baseVersion:draft.baseVersion,baseSha256:draft.baseSha256});return;}const def=structuredClone(course.definition);def.version++;await openCatalogEditor(def,draft?.revision||0,{baseVersion:course.version,baseSha256:course.sha256});return;}
  if(b.dataset.catalogAvailability){const c=adminCatalogState.courses.find(c=>c.id===b.dataset.catalogAvailability);await request('/api/admin/catalog/availability',{id:c.id,version:c.version,sha256:c.sha256,expectedActive:c.active,active:!c.active,confirmation:c.active?'HIDE':'SHOW'});await openAdminCatalog();notify(c.active?'Hidden from future enrollment. Saved courses are kept.':'Course visible in the catalog.');return;}
  let input;
  if(action==='add-subject')input={action:'add',...adminCatalogState.subjectForm};
