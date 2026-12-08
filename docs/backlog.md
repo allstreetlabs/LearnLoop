@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## December7 — Independently cleared for Sam's deployment decision
+
+Accepted application0af01e374df0724d968f5612e7f21ffb31b81994. Final independent ledger e7b5e6bdd79de6b77208813a7615fba12beada25 closes allAC-01–06, including both real two-browser editing-parent/conflict cases, original export after reload, concurrent shared-draft preservation and regressions of the other five fixes. Design Review independently passed12targeted tests and29browser checks; build's full121tests/36syntax passed. No further app code change is part of this clearance receipt.
+
+Scope: Official courses are admin-controlled; personal courses remain private. Invite sharing, a separate Community catalog and the creator marketplace are later work. The candidate is ready for Sam's separate deployment decision, not deployed. Immutable release material, admin-owner selection, compatible backup/operator pins, fresh HQ/Intel coordination and actual off-host/live acceptance remain the attended release process. Use source0af01e3, not a later documentation-only HEAD, when packaging. See docs/operations/admin-course-publishing-release-plan-2026-12-07.md and the independent review link in docs/reviews/admin-course-lineage-fix-2026-12-07.md.
+
+
 ## December7 — Actual editing-parent fix awaits focused AC-03 recheck
 
 Independent63f1cae closed AC-01,02,04,05,06 on6316bdc, but reproduced a real two-admin AC-03 race missed by earlier tests. Recovery now records/verifies the true immutable editing parent separately from intended version, persists it with shared drafts, identifies conflicting edits, preserves originals and uses explicit manual reconciliation when legacy lineage is unknown. No inference from intended version. Local121tests/36syntax, six actual two-browser lineage/export/concurrency checks, fourteen legacy/review checks and nine catalog checks pass. See docs/reviews/admin-course-lineage-fix-2026-12-07.md; focused independent recheck is still required before deployment approval.

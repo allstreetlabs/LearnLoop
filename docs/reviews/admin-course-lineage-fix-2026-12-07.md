@@ -1,5 +1,10 @@
 # AC-03 actual editing-parent correction
 
+## Independent closure receipt
+
+[Final review e7b5e6bd](https://github.com/allstreetlabs/LearnLoop/blob/e7b5e6bdd79de6b77208813a7615fba12beada25/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/admin-course-publishing-review.md) independently closes AC-03 on application0af01e374df0724d968f5612e7f21ffb31b81994 and preserves the other five closures after regression. Both original failing scenarios were replayed in separate Chrome contexts with UI-authored initial content. Non-overlapping edits, overlapping title conflict, original export after reload, saved-v3 integrity and manual reconciliation passed. Independent12targeted tests and29supplied Chrome checks passed; local full121/36syntax remains separate evidence. This clears the app candidate for Sam's deployment decision. No production/provider action occurred; earlier pending-recheck wording below is historical.
+
+
 Independent first recheck [63f1cae8](https://github.com/allstreetlabs/LearnLoop/blob/63f1cae87d9d69471a0638c87cb5aecace70e990/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/admin-course-publishing-review.md) closed AC-01,02,04,05,06 on6316bdc. AC-03 remained open: in two actual admin browsers, an unsaved intended-v2 draft was based on immutable v1 while another browser published v2. Recovery incorrectly used the intended number2 as its starting version, reverting the newly published title and missing a same-field title conflict. Earlier119tests and injected-legacy browser cases did not cover this; they are not evidence of closure.
 
 ## Corrected behavior
