@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Confirmed two-owner production candidate
+
+Sam's HQ choice finalized the two live invited matches; unbound third account excluded. Exact run upgrade-20261208T083851Z, local D release materials and protected private recovery root are ready. Production prepare24fb299d/continue3d34e9db/manifest4298b7c4 and all12 file pins are in the canonical release note and HQ handoff. Delta vs fully tested fixture is only run/confirmed owner set/derived hashes. App0af/package unchanged. Actual key/public-pair readiness is not actual cloud retrieval/recovery; no host action yet. HQ alone reviews and conducts attended operations with fresh Intel/preimage gates. Never stage fictional material or upload private D content.
+
 ## December8 — Multi-admin preparation supersedes singular operators
 
 Read the new admin followup in docs/operations/official-private-release-2026-12-08.md. Sam's requested additional admins retain normal learner access; packaged hosted HTTP and preservation/recovery checks confirm this. Use explicit sorted owner-digest arrays and revised operations, never the prior single-owner renderer/receipt for a multiple-admin grant. HQ received matching actual old389 baseline, owns all terminal steps and will privately map candidates using source-cleared probe03cd82b0; unmatched/public/subject-only identities remain unresolved, with no silent promotion or learner copy. APP0af/package unchanged. No actual grant/stage/deploy.

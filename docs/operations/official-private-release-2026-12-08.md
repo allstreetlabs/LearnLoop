@@ -1,5 +1,24 @@
 # Official courses and private libraries — December 8 release
 
+## December8 — Confirmed two-admin production candidate
+
+Sam explicitly confirmed in HQ: “those 2 accounts are fine.” Final set is the two distinct live invited matches from slots1 and3. Slot2 is excluded from this release, with no onboarding or permission change. Normal learner access remains. The earlier pending-choice statements below are historical and superseded by this confirmation.
+
+Production candidate **upgrade-20261208T083851Z** is rendered locally under D:/Codex/LearnLoop/releases/official-private-20261208-0af01e3/upgrade-materials, from opsd55599b and exact APP0af. No host upload/stage/apply has occurred. HQ owns source review, fresh Intel/shared-write coordination, preimage rechecks and the sole attended terminal stream.
+
+| Production artifact | SHA256 |
+|---|---|
+| prepare-official.py | 24fb299da85af5ce3bf1a13e97929ade85ddb15b5f4b837245ca24cff2077e43 |
+| continue-official.py | 3d34e9dbeede01056522f02a17decf30891729468e60f066966b9ea24816eb46 |
+| upgrade-manifest.json | 4298b7c4404bfc65c7f5452182b5ed00abc0297701886551c28def2f5f454c86 |
+| continuation-manifest-official.json | 81794d3adc0c0288ac070862fa87c6755ccac25d2cc1288940d8f3aa5aad2d83 |
+| Windows Node verifier | 5f3bc9824fbf5694eecb4258e7978039435dc812c6668dfd45607fe9b4dcda80 |
+| Windows PowerShell wrapper | ffae60b9541e086a8b5cd8c9ae423607d35414700c9901a2c4f66108fd816379 |
+
+The12-file transfer allowlist and all exact hashes are in the local operator-receipt.json and were sent to HQ. Do not upload the entire materials directory, any private D root, or later source checkout. App archive/SUMS/unit/adapter/helper/runtime pins remain those listed below. The production delta check test/support/official-production-delta.mjs passed: only unique run, exact confirmed owner-digest set and derived manifest/verifier hashes differ from the fully tested multi-admin fixture; all12 payload hashes checked. Production prepare bytes are identical to the test fixture. Python/Node production syntax passed.
+
+Protected D:/Codex/LearnLoop/private/upgrade-20261208T083851Z is newly prepared with inheritance blocked/current user+SYSTEM ACL. It contains only the copied DPAPI-protected recovery key and a readiness receipt. The key was unprotected in memory and its public pair matched24292a5c776c33e48ff6eddafb9a6dd0a2553e3174fa9e845cfe3bc5e5b485fe using PowerShell7.6.9/Node24.22.3; no plaintext key was saved. **No actual snapshot/export has been retrieved, and actual off-host recovery has not passed for this rollout.** Keep the app stopped/disabled after mutation until that new gate is satisfied; do not reuse a synthetic or December7 acceptance.
+
 ## December8 followup — multiple publishing admins
 
 Sam requested additional admins, conditional on their accounts retaining normal learning access. That condition is supported by APP0af without application changes. Prepare the three-account target recorded privately in the owning/HQ chat; actual role activation waits for distinct verified invited identities, with no alias inference or implicit partial grant. The earlier sole-admin question and single-owner operations are superseded by this bounded-set preparation.

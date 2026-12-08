@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Two admins confirmed; production render awaits HQ
+
+Sam confirmed the two live invited matches and excluded the unbound third candidate. Production candidate upgrade-20261208T083851Z is rendered against exact APP0af with the explicit two-owner set;12-file/delta/syntax checks passed. Private DPAPI recovery-key/public-pair readiness passed on D; no actual new export/recovery yet. HQ has per-file pins and owns exact render review/Intel window/preimage recheck/terminal steps. Nothing uploaded, staged, stopped, granted or deployed. New production continuation3d34e9db and canonical docs/operations/official-private-release-2026-12-08.md supersede fictional fixture pins for this run.
+
 ## December8 — Additional admin target; fresh HQ baseline matched
 
 Sam requested additional publishing admins while retaining ordinary account use. APP0af already supports that additive role. Multi-admin operations bind the whole distinct verified owner set; no partial grants or identity alias guesses. Ten packaged migration checks, hosted two-admin/ordinary-learner isolation, encrypted two-admin Windows recovery, four private identity/pty cases and all eleven revised Linux operator regressions passed. HQ source-cleared the private three-slot probe03cd82b0; actual mapping matched two distinct invitations with slot2 unbound. HQ owns the pending user choice about two verified admins versus waiting for all3; no implicit subset. Actual fresh host pins/source389 and services matched, with no writes. Final set/render/window remain; no role grant, staging or deployment. See docs/operations/official-private-release-2026-12-08.md.
