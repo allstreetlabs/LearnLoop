@@ -1,5 +1,20 @@
 # Admin publishing and learner enrollment · December 7, 2026
 
+## Final independent decision · All six findings closed
+
+**Ready for Sam’s deployment decision.** AC-03 closed on `0af01e374df0724d968f5612e7f21ffb31b81994`. The other five closures on `6316bdc` passed regression checks on this final candidate. This decision covers admin-managed official courses and personal libraries. Invite sharing and the community catalog are future work. [Final implementation packet](https://github.com/allstreetlabs/LearnLoop/blob/0af01e374df0724d968f5612e7f21ffb31b81994/docs/reviews/admin-course-lineage-fix-2026-12-07.md)
+
+I repeated both failing scenarios in separate Chrome contexts, starting with the editor and publishing the fictional v1 through the normal UI. The device now remembers that its draft for v2 started from v1.
+
+- **Different edits.** A new official title and a device-only description both appeared in the recovered v3. A second admin saved another v3 before the recovered draft was saved. The app refused the stale save. After reload I downloaded the original device copy, checked its title and description, and reopened the other admin’s saved v3 with its contents intact.
+- **Competing edits.** Two different title changes triggered an explicit title conflict. The original export contained the device's proposed title. Opening the latest version for manual comparison kept the current official title. The legacy replay also required manual comparison when the starting revision was unknown.
+
+![Corrected phone view names the conflicting field and offers the original for export](ac03-overlap-corrected.png)
+
+**Regression evidence.** I reran 11 catalog tests and the signed-fictional signup test for an already-hidden A1 starter. All 12 passed, including draft metadata recovery, older schema upgrade, learner isolation and scheduled evidence. The three supplied Chrome walkthroughs passed all 29 checks with zero page errors. They covered preview races, subject and search changes, protected signup, visible keyboard refusals, saved answers, private and official destinations, and ordinary retirement. MVP Development separately reported the full 121-test run on this pin.
+
+Independent synthetic run IDs were `aJPDt6` and `KEnnHl` for the two original reproductions, `nPzT5j` for the six recovery checks, `9DDvWC` for the fourteen targeted checks and `Hx7Boo` for the nine original checks. This was a local review with fictional data and browser viewport sizes. Real Google sign-in, physical phones and production deployment belong to release acceptance.
+
 ## First recheck · 6316bdc
 
 **AC-01, AC-02 and AC-04–06 closed. AC-03 stays open.** Sam selected the official collection and private library for this release. Invitation sharing and community publishing follow later. The corrected local candidate passed all 119 tests and the three supplied Chrome walkthroughs (14 targeted, nine catalog, fourteen private). A separate two-browser edit exposed an incorrect recovery assumption. Hold for its recheck. [Corrected application and dispositions](https://github.com/allstreetlabs/LearnLoop/blob/6316bdc344c36a83cb158d93b8e17e7f5a92fed0/docs/reviews/admin-course-publishing-fixes-2026-12-07.md)
