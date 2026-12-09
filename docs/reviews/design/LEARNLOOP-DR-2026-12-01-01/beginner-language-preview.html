@@ -1,0 +1,110 @@
+<div id="ll-language-preview" class="viz-dotted-background">
+  <div class="ll-phone">
+    <header><b>LearnLoop</b><small>Design preview</small></header>
+    <article>
+      <small>Spanish A1 · First conversations</small>
+      <section data-screen="welcome">
+        <h2>Your first Spanish conversations</h2>
+        <p>Read an example, try a few questions, then say an answer from memory.</p>
+        <p>Tap <strong>ES</strong> for Spanish or <strong>EN</strong> for English. Try it here.</p>
+        <div class="ll-line ll-sample"><span id="ll-demo" lang="en">Choose a greeting.</span><button class="ll-flip" data-key="demo">ES</button></div>
+        <details><summary>Instruction language</summary><label for="ll-pref">Start new instructions in</label>
+          <select id="ll-pref"><option value="auto">Course default</option><option value="en">English</option><option value="es">Spanish</option></select>
+        </details>
+        <button class="ll-primary" data-go="match">Try matching</button>
+      </section>
+      <section data-screen="match" hidden>
+        <small class="ll-label">Matching practice</small>
+        <div class="ll-line"><h2 id="ll-match" lang="en">Match each situation to a greeting or goodbye.</h2><button class="ll-flip" data-key="match">ES</button></div>
+        <div id="ll-rows"></div>
+        <button class="ll-primary" id="ll-check" disabled>Check matches</button>
+        <p aria-live="polite" id="ll-result"></p>
+      </section>
+      <section data-screen="recall" hidden>
+        <small class="ll-label">Answer from memory</small>
+        <div class="ll-line"><h2 id="ll-recall" lang="en">You arrive at a gathering at 9 p.m. Greet someone in Spanish for that time of day.</h2><button class="ll-flip" data-key="recall">ES</button></div>
+        <p>Say your greeting aloud.</p><button class="ll-primary" id="ll-compare" aria-controls="ll-model" aria-expanded="false">Compare my answer</button>
+        <div id="ll-model" hidden><small>One possible answer</small><p lang="es">Buenas noches.</p></div>
+      </section>
+    </article>
+    <nav aria-label="Preview screens"><button data-go="welcome">Welcome</button><button data-go="match">Matching</button><button data-go="recall">Recall</button></nav>
+  </div>
+</div>
+<style>
+#ll-language-preview .ll-phone{color-scheme:light;max-width:390px;margin:auto;background:#f4f2e9;color:#183631;font:16px/1.48 "Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
+#ll-language-preview *{box-sizing:border-box}#ll-language-preview [hidden]{display:none}
+#ll-language-preview header,#ll-language-preview nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#ll-language-preview header b{font-size:20px;letter-spacing:-1px}#ll-language-preview small{font-size:13px}
+#ll-language-preview article{background:#fffef8;border:1px solid #d4d9ca;border-radius:18px;padding:20px;margin:16px 0 8px}
+#ll-language-preview h2{font:normal 30px/1.12 Georgia,serif;margin:16px 0}#ll-language-preview p{margin:12px 0}
+#ll-language-preview .ll-line{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:6px}
+#ll-language-preview .ll-label{display:block;margin-top:16px;font-weight:600}
+#ll-language-preview button,#ll-language-preview select{font:inherit;min-height:44px}
+#ll-language-preview button{color:#235c43;background:transparent;border:0;cursor:pointer}
+#ll-language-preview button.ll-flip{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#ll-language-preview .ll-sample,#ll-language-preview #ll-model{background:#edf2e7;border-radius:10px;padding:8px 12px}
+#ll-language-preview details{margin-top:16px}#ll-language-preview summary{padding:10px 0;cursor:pointer}
+#ll-language-preview select{width:100%;background:#fffef8;color:#183631;padding:6px;border:1px solid #9dad9d;border-radius:8px}
+#ll-language-preview .ll-primary{background:#285e43;color:white;border-radius:9px;width:100%;margin-top:18px;font-weight:600}
+#ll-language-preview .ll-primary:disabled{background:#e4e9dd;color:#58675e;cursor:default}
+#ll-language-preview nav button{flex:1;font-size:14px}#ll-language-preview nav button[aria-current=page]{font-weight:700;background:#e2eadc;border-radius:8px}
+#ll-language-preview #ll-result:empty{display:none}#ll-language-preview .ll-row{margin:8px 0}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('ll-language-preview'),find=s=>root.querySelector(s);
+  const passages={
+    demo:['Choose a greeting.','Elige un saludo.'],
+    match:['Match each situation to a greeting or goodbye.','Relaciona cada situación con el saludo o la despedida.'],
+    recall:['You arrive at a gathering at 9 p.m. Greet someone in Spanish for that time of day.','Llegas a una reunión a las nueve de la noche. Saluda a alguien en español según la hora.'],
+    row0:['It’s eight in the morning.','Son las ocho de la mañana.'],
+    row1:['It’s three in the afternoon.','Son las tres de la tarde.'],
+    row2:['We’ll see each other tomorrow.','Nos vemos mañana.']
+  };
+  const labels={demo:'example instruction',match:'matching instruction',recall:'recall instruction',row0:'first situation',row1:'second situation',row2:'third situation'};
+  const answers=['Buenos días.','Buenas tardes.','Hasta mañana.'];
+  const state={screen:'welcome',pref:'auto',langs:{},values:['','',''],checked:false,compared:false};
+  const nodes=answers.map((_,i)=>{
+    const row=document.createElement('div'),key='row'+i;row.className='ll-row';
+    row.innerHTML='<div class="ll-line"><label id="ll-'+key+'" for="ll-select-'+i+'"></label><button class="ll-flip" data-key="'+key+'"></button></div><select id="ll-select-'+i+'"><option value="">Choose a match</option></select>';
+    const select=row.querySelector('select');
+    [2,0,1].forEach(n=>{const o=new Option(answers[n],String(n));o.lang='es';select.add(o);});
+    find('#ll-rows').append(row);
+    select.onchange=()=>{state.values[i]=select.value;state.checked=false;drawMatches();remember();};return select;
+  });
+  function lang(key){return state.langs[key]||(key.startsWith('row')?'es':'en');}
+  function paintPassage(key){
+    const l=lang(key),to=l==='es'?'en':'es',node=find('#ll-'+key),button=find('[data-key="'+key+'"]');
+    node.textContent=passages[key][l==='es'?1:0];node.lang=l;
+    button.textContent=to.toUpperCase();button.setAttribute('aria-label','Show '+labels[key]+' in '+(to==='es'?'Spanish':'English'));button.setAttribute('aria-controls',node.id);
+  }
+  function drawMatches(){
+    find('#ll-check').disabled=state.values.some(v=>v==='')||state.checked;
+    find('#ll-result').textContent=state.checked?(state.values.every((v,i)=>v===String(i))?'✓ All three match.':'Take another look. Adjust your matches and check again.'):'';
+  }
+  function draw(){
+    root.querySelectorAll('[data-screen]').forEach(s=>s.hidden=s.dataset.screen!==state.screen);
+    root.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===state.screen?'page':'false'));
+    Object.keys(passages).forEach(paintPassage);nodes.forEach((n,i)=>n.value=state.values[i]);
+    find('#ll-pref').value=state.pref;find('#ll-model').hidden=!state.compared;find('#ll-compare').setAttribute('aria-expanded',String(state.compared));find('#ll-compare').textContent=state.compared?'Hide example':'Compare my answer';drawMatches();
+  }
+  function remember(){window.openai?.setWidgetState?.({privateContent:state,modelContent:null})?.catch(()=>{});}
+  function restore(saved){
+    const s=saved?.privateContent;if(!s||!['welcome','match','recall'].includes(s.screen))return;
+    state.screen=s.screen;state.pref=['en','es'].includes(s.pref)?s.pref:'auto';
+    for(const key of Object.keys(passages))if(['en','es'].includes(s.langs?.[key]))state.langs[key]=s.langs[key];
+    state.values=nodes.map((_,i)=>['0','1','2'].includes(s.values?.[i])?s.values[i]:'');
+    state.checked=s.checked===true;state.compared=s.compared===true;
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.key){const k=b.dataset.key;state.langs[k]=lang(k)==='es'?'en':'es';paintPassage(k);}
+    if(b.dataset.go){state.screen=b.dataset.go;const k=state.screen==='welcome'?'demo':state.screen;if(!state.langs[k])state.langs[k]=state.pref==='auto'?'en':state.pref;draw();if(b.closest('section'))find('nav [aria-current="page"]').focus();}
+    if(b.id==='ll-check'){state.checked=true;drawMatches();}
+    if(b.id==='ll-compare'){state.compared=!state.compared;draw();}
+    remember();
+  });
+  find('#ll-pref').onchange=e=>{state.pref=e.target.value;remember();};
+  restore(window.openai?.widgetState);draw();window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);draw();});
+})();
+</script>
