@@ -1,5 +1,11 @@
 # MVP backlog and release boundaries
 
+## December8 — Learner polish batch: matching-row translations
+
+Sam requested an independent EN/ES helper for each sentence immediately above a matching dropdown, in addition to the existing question-heading helper. Dropdown answer options stay Spanish. Examples from A1 activity11: “Son las ocho de la mañana.” → “It's eight in the morning.”; “Son las tres de la tarde.” → “It's three in the afternoon.”; “Nos vemos mañana.” → “See you tomorrow.”
+
+Keep each row's switch independent, phone-sized and keyboard/screen-reader usable; toggling must preserve selections, never open/submit its dropdown, advance the activity or affect recall/scheduling credit. Use authored source-scoped helpers with export/editor round-trip; do not silently borrow translations for arbitrary native-course text. The present renderer has only a heading helper, so row support needs implementation/content planning. Preserve existing learning evidence when adding helper metadata. Additional user observations are expected before freezing the next polish batch. This is queued separately from the pinned sync-fix reviewf7bf4c4; no live/content/schema/deployment change has been made for it.
+
 ## December8 — Course-start sync alert followup
 
 False/stale first-reading sync alert reproduced on live source0af and fixed/tested locally on fix/course-start-sync-20261208. Await independent design verification, then a separate release decision. Preserve real offline alerts/outbox and unrelated server refusals. This is a client timing fix, not new learning content, account administration or production data repair. See docs/reviews/lesson-sync-warning-2026-12-08.md.
