@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December 8 — Beginner guidance and two-way passage language
+
+Sam requested English-first A1 instructions, a gradual move toward Spanish defaults, ES/EN switching in both directions (including later recall prompts), and a short course welcome demonstrating the toggle. Concrete copy, schema gaps and proposed preservation/accessibility checks are in docs/design/beginner-language-guidance-2026-12-08.md. Combine the design with independent matching-row helpers below; keep target answers/tiles Spanish and translations from revealing recall answers. This is a design proposal awaiting refinement with Design Review and further user observations, not implemented or deployed. The sync-review application pin remains 826467256a3f518246f8debc3814e881435027c9.
+
 ## December8 — Learner polish batch: matching-row translations
 
 Sam requested an independent EN/ES helper for each sentence immediately above a matching dropdown, in addition to the existing question-heading helper. Dropdown answer options stay Spanish. Examples from A1 activity11: “Son las ocho de la mañana.” → “It's eight in the morning.”; “Son las tres de la tarde.” → “It's three in the afternoon.”; “Nos vemos mañana.” → “See you tomorrow.”
