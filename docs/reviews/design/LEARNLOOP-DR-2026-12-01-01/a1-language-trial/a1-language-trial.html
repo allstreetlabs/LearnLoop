@@ -1,0 +1,108 @@
+<div id="ll-a1-trial" class="viz-dotted-background">
+ <div class="ll-shell">
+  <header><b>LearnLoop</b><small>Design preview</small></header>
+  <main class="ll-card" aria-label="Course preview"></main>
+  <nav aria-label="Main"><button data-nav="study">Study</button><button data-nav="library">Library</button><button data-nav="progress">Progress</button></nav>
+ </div>
+</div>
+<style>
+#ll-a1-trial *{box-sizing:border-box}
+#ll-a1-trial .ll-shell{color-scheme:light;max-width:390px;margin:auto;padding:14px;background:#f4f2e9;color:#183631;font:16px/1.45 "Segoe UI",sans-serif}
+#ll-a1-trial header,#ll-a1-trial .ll-meta,#ll-a1-trial nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ll-a1-trial header b{font-size:20px;letter-spacing:-1px}#ll-a1-trial small{font-size:13px}
+#ll-a1-trial .ll-card{margin:14px 0 8px;padding:18px;background:#fffef8;border:1px solid #d4d9ca;border-radius:16px}
+#ll-a1-trial h2{font:normal 29px/1.14 Georgia,serif;margin:12px 0}#ll-a1-trial p{margin:10px 0}
+#ll-a1-trial button,#ll-a1-trial select{font:inherit;min-height:44px}
+#ll-a1-trial button{cursor:pointer;background:transparent;border:0;color:#21573f}
+#ll-a1-trial .ll-text{text-align:left;text-decoration:underline;padding:0 4px}
+#ll-a1-trial .ll-line{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:5px}
+#ll-a1-trial .ll-flip{font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#ll-a1-trial .ll-primary,#ll-a1-trial .ll-option{display:block;width:100%;padding:9px 12px;border-radius:8px;margin-top:8px}
+#ll-a1-trial .ll-primary{background:#285e43;color:white;font-weight:600;margin-top:14px}
+#ll-a1-trial .ll-option,#ll-a1-trial select{border:1px solid #98ab9d;background:#fffef8;color:#183631;text-align:left}
+#ll-a1-trial .ll-primary:disabled{background:#e2e9de;color:#5e685f;cursor:default}
+#ll-a1-trial select{width:100%;border-radius:8px;padding:5px}
+#ll-a1-trial summary{padding:10px 0;min-height:44px;cursor:pointer}
+#ll-a1-trial .ll-box{background:#edf2e7;padding:8px 11px;border-radius:9px}
+#ll-a1-trial .ll-miss{color:#922c2a;font-weight:600}#ll-a1-trial .ll-hit{color:#23603c;font-weight:600}
+#ll-a1-trial progress{width:100%;height:5px;display:block;margin:8px 0 16px;border:0;accent-color:#37704b}
+#ll-a1-trial progress::-webkit-progress-bar{background:#dee7db;border-radius:4px}#ll-a1-trial progress::-webkit-progress-value{background:#37704b;border-radius:4px}
+#ll-a1-trial nav{position:sticky;bottom:0;background:#fffef8;border-top:1px solid #d4d9ca;padding:4px}
+#ll-a1-trial nav button{flex:1;font-size:14px}#ll-a1-trial [aria-current=page]{background:#e2eadc;border-radius:8px;font-weight:700}
+#ll-a1-trial .ll-focus:focus{outline-offset:3px}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('ll-a1-trial'),main=root.querySelector('main');
+ const optionText=['Buenas tardes.','Hasta mañana.','Buenos días.'];
+ const units={
+  read:{section:'Say hello and goodbye',step:1,kind:'Read the idea'},
+  match:{section:'Say hello and goodbye',step:11,kind:'Matching practice'},
+  night:{section:'Say hello and goodbye',step:17,kind:'Answer from memory'},
+  origin:{section:'Say where you are from',step:2,kind:'Choose an answer'},
+  help:{section:'Ask for help or a slower pace',step:19,kind:'Your three turns'}
+ };
+ const text={
+  demo:['Choose a greeting.','Elige un saludo.','en','example instruction'],
+  example:['Hello, Lucía.','Hola, Lucía.','es','reading example'],
+  match:['Match each situation to a greeting or goodbye.','Relaciona cada situación con el saludo o la despedida.','en','matching instruction'],
+  r0:['It’s eight in the morning.','Son las ocho de la mañana.','es','first situation'],
+  r1:['It’s three in the afternoon.','Son las tres de la tarde.','es','second situation'],
+  r2:['We’ll see each other tomorrow.','Nos vemos mañana.','es','third situation'],
+  night:['You arrive at a gathering at 9 p.m. Greet someone in Spanish for that time of day.','Llegas a una reunión a las nueve de la noche. Saluda a alguien en español según la hora.','en','evening recall instruction'],
+  origin:['You want to say you are from Peru. Which phrase states your origin?','Quieres decir que eres de Perú. ¿Qué frase expresa tu origen?','es','origin question'],
+  help:['Greet a new classmate and introduce yourself. Their reply is too fast. Politely ask to hear it again or at a slower pace. Then thank them. Use any name.','Saluda a un compañero nuevo y preséntate con el nombre que quieras. Tu compañero habla muy rápido. Pídele con amabilidad que diga lo mismo otra vez o que hable con más calma. Al final, agradécele la ayuda.','en','three-turn recall instruction']
+ };
+ const st={view:'welcome',unit:'read',back:'',pref:'auto',langs:{},rows:['','',''],assessed:false,choice:null,reveals:{},seen:[]};
+ const go=(id,label,css='ll-text')=>'<button class="'+css+'" data-go="'+id+'">'+label+'</button>';
+ const tag=(key)=>['match','night','origin','help'].includes(key);
+ function language(key){if(!st.langs[key])st.langs[key]=tag(key)&&st.pref!=='auto'?st.pref:text[key][2];return st.langs[key];}
+ function pair(key,el='p',attr=''){
+  const l=language(key),to=l==='es'?'English':'Spanish';
+  return '<div class="ll-line"><'+el+' '+attr+' id="llp-'+key+'" lang="'+l+'">'+text[key][l==='es'?1:0]+'</'+el+'><button class="ll-flip" data-flip="'+key+'" aria-controls="llp-'+key+'" aria-label="Show '+text[key][3]+' in '+to+'">'+(l==='es'?'EN':'ES')+'</button></div>';
+ }
+ function prefs(){return '<details><summary>Instruction language</summary><label for="ll-course-lang">New instructions start in</label><select id="ll-course-lang">'+[['auto','Course default'],['en','English'],['es','Spanish']].map(([v,k])=>'<option value="'+v+'" '+(st.pref===v?'selected':'')+'>'+k+'</option>').join('')+'</select></details>';}
+ function list(){return Object.entries(units).map(([k,u])=>go(k,u.section+' · '+u.kind,'ll-option')).join('');}
+ function match(){
+  const rows=['2','0','1'].map((correct,n)=>{
+   const label=pair('r'+n,'label','for="llrow'+n+'"');
+   const options=optionText.map((t,i)=>'<option lang="es" value="'+i+'" '+(st.rows[n]===String(i)?'selected':'')+'>'+t+'</option>').join('');
+   const mark=st.rows[n]===correct?'<span class="ll-hit">✓ Correct match</span>':'<span class="ll-miss">× Your match</span><br>Correct match · <span lang="es">'+optionText[Number(correct)]+'</span>';
+   return label+'<select id="llrow'+n+'" data-row="'+n+'" '+(st.assessed?'disabled aria-describedby="llresult'+n+'"':'')+'><option value="">Choose a match</option>'+options+'</select>'+(st.assessed?'<p id="llresult'+n+'" class="ll-box">'+mark+'</p>':'');
+  });
+  return pair('match','h2')+rows.join('')+(st.assessed?go('night','Continue to recall sample','ll-primary'):'<button id="llcheck" class="ll-primary" '+(st.rows.includes('')?'disabled':'')+'>Check matches</button>');
+ }
+ function activity(){
+  const k=st.unit,u=units[k];
+  let task;
+  if(k==='read')task='<h2 lang="es">Hola</h2>'+pair('example')+go('match','Continue to matching sample','ll-primary');
+  if(k==='match')task=match();
+  if(k==='origin'){const options=['Voy a Perú.','Soy de Perú.','Vivo en Perú.'];task=pair(k,'h2')+(st.choice===null?options.map((t,i)=>'<button class="ll-option" data-answer="'+i+'" lang="es">'+t+'</button>').join(''):'<p class="ll-box" role="status">'+(st.choice===1?'✓ That’s right.':'× Your choice · '+options[st.choice])+'<br>✓ <span lang="es">Soy de Perú.</span></p>'+go('help','Next sample','ll-primary'));}
+  if(k==='night'||k==='help')task=pair(k,'h2')+'<p>Say your answer aloud.</p>'+(st.reveals[k]?'<div class="ll-box"><small>One possible answer</small><p lang="es">'+(k==='night'?'Buenas noches, Elena.':'Hola, me llamo Eva. ¿Puedes repetir más despacio, por favor? Muchas gracias.')+'</p></div>'+go(k==='night'?'origin':'library','Next sample','ll-primary'):'<button id="llcompare" class="ll-primary">Compare my answer</button>');
+  return '<div class="ll-meta"><small>'+u.section+'</small>'+go('library','All sections')+'</div><small>'+u.step+' of 19</small><progress value="'+(u.step-1)+'" max="19" aria-label="Section activity progress" aria-valuetext="Activity '+u.step+' of 19"></progress><small>'+u.kind+'</small>'+task;
+ }
+ function paint(focus=false){
+  const v=st.view;
+  if(v==='welcome')main.innerHTML='<small>Spanish A1 · First conversations</small><h2>Your first Spanish conversations</h2><p>Read, practise, then try an answer from memory.</p><p>Tap <b>ES</b> for Spanish or <b>EN</b> for English.</p><div class="ll-box">'+pair('demo')+'</div>'+prefs()+go(st.back||'read',st.back?'Return to '+(st.back==='study'?'lesson':'Library'):'Start learning','ll-primary');
+  else if(v==='library')main.innerHTML='<small>Spanish A1 · First conversations</small><h2>Sample activities</h2>'+list()+go('welcome','Course welcome')+prefs();
+  else if(v==='progress')main.innerHTML='<small>Design preview</small><h2>Your sample activities</h2><p>'+st.seen.length+' of 5 opened</p>'+go('study','Return to lesson','ll-primary');
+  else main.innerHTML=activity()+'<div>'+go('welcome','Course welcome')+'</div>';
+  root.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===(v==='welcome'?'study':v)?'page':'false'));
+  if(focus){const h=main.querySelector('h2');h.tabIndex=-1;h.classList.add('ll-focus');h.focus();}
+ }
+ function open(to){if(to==='welcome')st.back=st.view==='library'?'library':'study';if(units[to]){st.unit=to;to='study';}st.view=to;if(to==='study'&&!st.seen.includes(st.unit))st.seen.push(st.unit);paint(true);}
+ function remember(){window.openai?.setWidgetState?.({privateContent:st,modelContent:null})?.catch(()=>{});}
+ function restore(saved){const x=saved?.privateContent;if(!x||!Object.hasOwn(units,x.unit)||!['study','welcome','library','progress'].includes(x.view))return;
+  Object.assign(st,{unit:x.unit,view:x.view,back:['library','study'].includes(x.back)?x.back:'',pref:['en','es'].includes(x.pref)?x.pref:'auto',assessed:x.assessed===true,choice:[0,1,2].includes(x.choice)?x.choice:null,seen:Object.keys(units).filter(k=>x.seen?.includes(k)),rows:[0,1,2].map(i=>['0','1','2'].includes(x.rows?.[i])?x.rows[i]:'')});
+  st.langs=Object.fromEntries(Object.keys(text).filter(k=>['en','es'].includes(x.langs?.[k])).map(k=>[k,x.langs[k]]));st.reveals={help:x.reveals?.help===true,night:x.reveals?.night===true};}
+ root.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.flip){const k=b.dataset.flip,l=language(k)==='es'?'en':'es';st.langs[k]=l;const n=main.querySelector('#llp-'+k);n.lang=l;n.textContent=text[k][l==='es'?1:0];b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label','Show '+text[k][3]+' in '+(l==='es'?'English':'Spanish'));}
+  else if(b.dataset.go||b.dataset.nav)open(b.dataset.go||b.dataset.nav);
+  else if(b.id==='llcheck'){st.assessed=true;paint(true);}
+  else if(b.id==='llcompare'){st.reveals[st.unit]=true;paint(true);}
+  else if(b.dataset.answer!==undefined){st.choice=Number(b.dataset.answer);paint(true);}remember();};
+ root.onchange=e=>{const n=e.target;if(n.id==='ll-course-lang')st.pref=n.value;
+  if(n.dataset.row!==undefined){st.rows[Number(n.dataset.row)]=n.value;main.querySelector('#llcheck').disabled=st.rows.includes('');}remember();};
+ restore(window.openai?.widgetState);paint();window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);paint();});
+})();
+</script>
