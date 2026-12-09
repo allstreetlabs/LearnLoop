@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December 8 — Sync application accepted independently
+
+Use exact application cf0bd8c232ef34544c3178011cebde3532e1216f for any later approved release, not a subsequent documentation-only commit. Independent ledger 33584c7da528ce6c2fc78a1dd96e9452b64a388a closes LS-01–04. See docs/reviews/lesson-sync-warning-followup-2026-12-08.md for the final receipt. No deployment is authorized by that review. HQ retains sole attended release operations; a future patch needs immutable code-only packaging and compatible backup/recovery pins, not repeated catalog migration/import. Current live source0af and all learner data remain untouched. Translation/welcome proposal is separate.
+
 ## December8 — Revised sync patch for LS-02/03 recheck
 
 f7bf4c4 remains the independently reviewed LS-01 pin, not the complete new patch. Read docs/reviews/lesson-sync-warning-followup-2026-12-08.md: guard late same-owner/epoch snapshots and old request context; reconcile other-tab completion only from the exact own authenticated receipt, keeping genuine rejection and unknown proof visible. Optional state receipt is read-only against the existing ledger, with no schema/migration. Local tests include full122 plus actual UI late GET, two tabs, restore and genuine correction. Deployment remains separate; row translation helpers remain queued, not implemented by this sync patch.

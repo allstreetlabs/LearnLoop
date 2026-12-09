@@ -1,5 +1,11 @@
 # Sync review followup — LS-02 and LS-03
 
+## Final independent disposition — December 8
+
+Accepted application: **cf0bd8c232ef34544c3178011cebde3532e1216f**. Design Review's [final ledger](https://github.com/allstreetlabs/LearnLoop/blob/33584c7da528ce6c2fc78a1dd96e9452b64a388a/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/lesson-sync-warning-review.md) independently closes LS-04 and preserves LS-01–03 closures. Signed-fictional passive expiry immediately drew welcome without a tap; same-account draft and learner rows were preserved. Ordinary signup, account switching and desktop resume passed (gblRjK), both original independent cases passed on this final pin, as did six state cases and the original race/offline replay. This supersedes pending-recheck statements in the chronological notes below. No further application change or test repetition is required for this documentation-only receipt.
+
+Ready for Sam's separate deployment decision; no production action or deployment is implied. Live source remains 0af. The beginner language/welcome proposal is separate and unimplemented.
+
 Independent review 34564aac73d8eaac2f1187d06f7ee06182e36a97 closed LS-01 on f7bf4c4 and found two additional defects on that candidate. Both are corrected locally for a new pinned recheck; neither is claimed independently closed here. Live application remains 0af and no deployment is part of this work. Matching-row translation helpers are a separate queued polish request, not included in this patch.
 
 ## LS-02: delayed successful state could undo newer progress

@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 8 — Independent sync review complete; deployment separate
+
+Design Review independently passed application cf0bd8c232ef34544c3178011cebde3532e1216f. Ledger 33584c7da528ce6c2fc78a1dd96e9452b64a388a closes LS-04 and preserves LS-01–03. Independent passive expiry/same-account draft preservation, ordinary signup/account switching/desktop resume, both original delayed-state/other-tab reproductions, six state cases and original race/offline replay passed. This is ready for Sam's separate deployment decision, not deployed. Live APP0af, learner data and release receipts remain unchanged. Beginner translation/welcome design remains separate, unimplemented work.
+
 ## December 8 — Hosted lock redraw corrected locally for LS-04
 
 Design Review identified that a current-session 401 could clear state without repainting the lesson. Immediate lock redraw now precedes the stale-refresh return, with a post-await generation check preserved. Synthetic server-expiry UI test confirms welcome appears without a click, normal re-sign-in restores the private device draft and learner rows stay identical. Hosted account-switch/resume flows and all six lesson-state browser cases passed again. Return this new pin for independent LS-02/03/04 recheck; no independent closure or deployment claimed. Beginner language guidance is a separate design-only proposal in docs/design/beginner-language-guidance-2026-12-08.md.
