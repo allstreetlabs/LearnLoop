@@ -1,4 +1,4 @@
-const CACHE = 'learnloop-admin-catalog-v1';
+const CACHE = 'learnloop-course-sync-v1';
 const SHELL = ['/course-schema.js','/course-builder.js','/library-navigation.js','/pilot-guidance.js','/guided-content.js','/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
 SHELL.push('/catalog-ui.js');
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));

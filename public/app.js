@@ -55,6 +55,7 @@ async function changePending(change) {
   });
 }
 let lib = null, pending = [], device, connected = false, authNeeded = false, busy = false, syncing = false;
+let syncPromise=null,pendingSyncNotice=null;
 let view = 'sections', selected = null, filter = 'all', search = '', practice = null, summary = null, formValue = null, preview = null, error = '', storagePersistent = false;
 let sessionCount = 0, sessionStarted = null, lastRejected = null, dueOnly=false;
 let fileMode='import';
@@ -74,11 +75,13 @@ function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSession
 async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
 async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
 async function chooseLesson(id){await keepLessonDraft();lessonSessionId=id;const round=lib.lessonSessions.find(s=>s.id===id),course=sections(lib).find(c=>c.sections.some(s=>s.id===round?.sectionId));if(course){coursePositions[course.id]=id;await save({coursePositions});}await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);if(busy)lessonFocusAfterRender='main';}
-async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw new Error('Section start is pending sync. Reconnect to continue.');const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
-async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw new Error('This check is saved on this device, pending sync. Reconnect before continuing.');await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
+function pendingLessonError(action){const message='Your progress is saved on this device. Reconnect to sync it before continuing.';pendingSyncNotice={id:action.id,message};return new Error(message);}
+async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
+async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('learnloop-account'):null;
 function lockHosted(){
+  pendingSyncNotice=null;
   permissions={manageCatalog:false};curatedCourseIds=[];catalogState=null;adminCatalogState=null;
   accountGeneration++;
   shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';
@@ -166,15 +169,17 @@ async function refresh(renderAfter = true) {
   if(authMode==='google'&&lib&&sessionExpiresAt<=now()){lockHosted();render();return;}
   if (syncing||busy) return;
   const lessonBefore=lib?`${lib.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`:'';
+  const errorBefore=error;
   try { await accept(await request('/api/state')); await sync(); }
   catch(e) { connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
   await loadLessonDraft();
-  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`)) render();
+  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`||errorBefore!==error)) render();
 }
 async function sync() {
-  if (syncing || !connected) return;
+  if (syncPromise) return syncPromise;
+  if (!connected) return;
   syncing = true;
-  try {
+  const job=(async()=>{
     pending=await read('pending')||[];
     while (pending.length) {
       const action = pending[0];
@@ -183,6 +188,7 @@ async function sync() {
         const result = await request('/api/action', action);
         await accept(result);
         await changePending(list=>list.filter(a=>a.id!==action.id));
+        if(pendingSyncNotice?.id===action.id){if(error===pendingSyncNotice.message)error='';pendingSyncNotice=null;}
         if (result.conflict) notify('Another session changed an item. Review the conflict in Library.');
         if(result.settingsConflict)lastRejected={id:action.id,message:result.message};
       } catch(e) {
@@ -196,7 +202,9 @@ async function sync() {
         break;
       }
     }
-  } finally { syncing = false; }
+  })();
+  syncPromise=job;
+  try { await job; } finally { if(syncPromise===job)syncPromise=null;syncing=false; }
 }
 async function act(type, data = {}, item = null, version = item?.version, epoch = lib?.epoch) {
   if (!lib) throw new Error('Open the library first.');
@@ -210,6 +218,10 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
     return [...list,action];
   });
   await sync();
+  // A flight already in progress may have read the old queue before this write.
+  // Re-read persisted state, then drain this action instead of treating it as offline.
+  pending=await read('pending')||[];
+  if(connected&&pending.some(a=>a.id===action.id))await sync();
   if(lastRejected?.id===action.id)throw new Error(lastRejected.message);
   return action;
 }

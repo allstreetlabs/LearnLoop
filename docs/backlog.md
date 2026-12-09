@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December8 — Course-start sync alert followup
+
+False/stale first-reading sync alert reproduced on live source0af and fixed/tested locally on fix/course-start-sync-20261208. Await independent design verification, then a separate release decision. Preserve real offline alerts/outbox and unrelated server refusals. This is a client timing fix, not new learning content, account administration or production data repair. See docs/reviews/lesson-sync-warning-2026-12-08.md.
+
 ## December8 — Published official/private first stage
 
 APP0af is actually published after verified combined cloud backup/retrieval, exact prior-row preservation and independent D recovery. Official admin publishing, admin-controlled subjects, learner opt-in add/update and private personal courses are deployed. Two confirmed existing admins are configured; unbound candidate excluded. Normal learner use is retained; authenticated actual-account acceptance remains with HQ, while independent anonymous17-asset/phone/desktop acceptance passed. See docs/operations/official-private-release-2026-12-08.md.

@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Local sync-warning patch for independent review
+
+Use isolated fix/course-start-sync-20261208 and docs/reviews/lesson-sync-warning-2026-12-08.md. Frozen0af baseline shows the exact stale first-reading alert under a controlled background outbox-read delay. Candidate preserves durable actions, waits for sync and clears only an acknowledged warning;121tests and targeted UI/offline/refusal/structure/hosted checks passed. Keep deployment separate; do not clear user storage or touch production learner data. Main official/private release receipts remain preserved on build/admin-course-publishing-20261207.
+
 ## December8 — Live APP0af, anonymous acceptance passed
 
 Guarded publication and actual HQ service/listener/HTTPS readback passed after actual D recovery. All17 public assets independently match exact0af; fresh anonymous phone/PC checks passed without sign-in/provider requests or learner/admin writes. The app is active/enabled and loopback-bound; combined backup/timer successful. HQ owns the remaining real main-admin, second-admin and ordinary learner UI checks and Intel closeout. Do not claim these authenticated checks from synthetic tests or anonymous401. Use docs/operations/official-private-release-2026-12-08.md for exact receipts/pins, prior learner preservation and scope. Source app0af remains frozen; operational/docs commits are not the installed app source.

@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — First-reading sync warning corrected locally; review pending
+
+Sam's separate Google login displayed both Spanish courses (user-reported availability). The first-reading warning was reproduced on frozen live0af: a background sync returned early to the caller, and a stale alert remained after the reading was accepted. Local fix/course-start-sync-20261208 waits for the flight, rechecks/drains its durable action and clears only its resolved sync alert. Genuine offline persistence/retry and unrelated400 warnings remain. Full121tests/32required syntax plus real UI race/offline/refusal, structure14 and hosted signup/browser checks pass. No new deployment or live learner mutation. Independent Design Review requested next; packet docs/reviews/lesson-sync-warning-2026-12-08.md.
+
 ## December8 — Official/private release published; authenticated checks pending
 
 Actual guarded publication of APP0af01e374df0724d968f5612e7f21ffb31b81994/run083851Z succeeded after the exact independent D recovery. HQ's live readback: current0af, app active/enabled/success, loopback-only127.0.0.1:8830 PID2000945, shared backup inactive/success/exit0, timer active/enabled, HTTPS ready. Isolation passed; approved two-admin config installed and excluded account untouched. Independent anonymous live QA matched all17 public assets to the immutable package, verified health/public signup and signed-out401 protection, and passed fresh Chrome320/390/1180 phone/PC checks with0errors and no provider/write requests. **Actual authenticated main-admin/second-admin/ordinary-learner acceptance is still pending with HQ**; no blanket account/functionality claim from fixtures. Canonical publication/recovery/live receipt in docs/operations/official-private-release-2026-12-08.md. Intel hold remains with HQ through acceptance; no build hold-release or live learner mutation.
