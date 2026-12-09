@@ -1,5 +1,13 @@
 # Beginner language guidance — proposed polish batch
 
+## Joint design recommendation
+
+Start with English instructions in sections 1–2. From section 3, use Spanish for familiar guided tasks and keep English first for instructions with several steps or unfamiliar vocabulary. The learner's course preference applies to new instructions, while a passage the learner has already switched keeps its current language. Keep the optional welcome short. Starting through a specific section should take the learner to that section after the welcome. Resuming existing work opens the saved step directly. [Independent specification and phone trial](https://github.com/allstreetlabs/LearnLoop/blob/b2c47f6952a70084a6d77ad686dc6c6e10a95ef4/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/a1-language-trial/SPEC.md)
+
+For implementation, prototype optional course-level presentation metadata keyed by stable idea, activity and passage identity. Bind each set of display strings to the expected original instruction or matching-row identity. Validate those references during preview, import and publication. Use the current authored source when a reference no longer matches after a real correction. Keep translations outside the existing per-idea comparison so the display update leaves item revisions, due dates, events and saved rounds intact. This also gives legacy definitions a clear fallback when the metadata is absent. Verify a translated course update and an actual answer correction against the same synthetic saved round before choosing the final storage design.
+
+The translation review should preserve the effect of the question. Keep the English word *water* in either version of the question that asks how to say it in Spanish. Keep the Spanish blank masked in both versions of a fill-in activity, and preserve the level of formality when the task calls for it. The two matching activities in this A1 course have six translated situations ready for review in the independent specification. Real beginner pacing and Android accessibility remain learner trial questions.
+
 Sam's December 8 phone feedback: early A1 instructions are Spanish with an English helper, while later recall instructions are English with no Spanish helper. He wants switching in either direction, English-first support at the beginning, a gradual move toward Spanish, and a short introductory card demonstrating the toggle. His previous request adds separate helpers to matching-row situations. This is local design input for refinement with Design Review, not implemented or deployed behavior. Keep the sync candidate 826467256a3f518246f8debc3814e881435027c9 frozen for its independent recheck.
 
 ## Current implementation and gap

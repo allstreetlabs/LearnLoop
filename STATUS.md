@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 8 — Sync release authorized and prepared for HQ baseline
+
+Sam approved deploying reviewed cf0bd8c using the HQ backup and rollback process. Exact Linux package, forward and reverse operators, seven local Linux checks, packaged browser signup/resume/expiry and scoped HQ failure-path review are complete. HQ has the read-only protected baseline prompt. Exact production pins and shared write window follow the baseline. No stage or publication receipt yet. Canonical packet docs/operations/lesson-sync-release-2026-12-08.md. The joint beginner design now proposes English-first sections 1–2, familiar Spanish-first practice from section 3 and two-way per-passage help while preserving existing learning evidence. Design review b2c47f6 contains the phone trial.
+
 ## December 8 — Independent sync review complete; deployment separate
 
 Design Review independently passed application cf0bd8c232ef34544c3178011cebde3532e1216f. Ledger 33584c7da528ce6c2fc78a1dd96e9452b64a388a closes LS-04 and preserves LS-01–03. Independent passive expiry/same-account draft preservation, ordinary signup/account switching/desktop resume, both original delayed-state/other-tab reproductions, six state cases and original race/offline replay passed. This is ready for Sam's separate deployment decision, not deployed. Live APP0af, learner data and release receipts remain unchanged. Beginner translation/welcome design remains separate, unimplemented work.
