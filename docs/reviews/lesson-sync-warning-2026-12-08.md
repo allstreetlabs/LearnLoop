@@ -1,5 +1,7 @@
 # First-reading sync warning — local fix for review
 
+Followup: independent review34564aac closed LS-01 on f7bf4c4 but found LS-02 delayed-state regression and LS-03 another-tab acknowledgment warning. The revised local candidate includes an optional owner-scoped read-only action receipt on /api/state; the original client-only description below applies to f7bf4c4. See lesson-sync-warning-followup-2026-12-08.md for the new changes, tests and pending independent closure. No live change.
+
 Sam reported successful separate-Google-account access to both Spanish courses and attached a phone screenshot of A1 section1/activity1 showing “Ready to practise?” with the alert “This check is saved on this device, pending sync. Reconnect before continuing.” It disappeared later. That is a sync alert, not authored lesson text. The report alone does not establish the precise network/save state of his phone or prove account isolation/admin acceptance.
 
 ## Reproduced defect

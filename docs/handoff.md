@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December8 — Revised sync patch for LS-02/03 recheck
+
+f7bf4c4 remains the independently reviewed LS-01 pin, not the complete new patch. Read docs/reviews/lesson-sync-warning-followup-2026-12-08.md: guard late same-owner/epoch snapshots and old request context; reconcile other-tab completion only from the exact own authenticated receipt, keeping genuine rejection and unknown proof visible. Optional state receipt is read-only against the existing ledger, with no schema/migration. Local tests include full122 plus actual UI late GET, two tabs, restore and genuine correction. Deployment remains separate; row translation helpers remain queued, not implemented by this sync patch.
+
 ## December8 — Local sync-warning patch for independent review
 
 Use isolated fix/course-start-sync-20261208 and docs/reviews/lesson-sync-warning-2026-12-08.md. Frozen0af baseline shows the exact stale first-reading alert under a controlled background outbox-read delay. Candidate preserves durable actions, waits for sync and clears only an acknowledged warning;121tests and targeted UI/offline/refusal/structure/hosted checks passed. Keep deployment separate; do not clear user storage or touch production learner data. Main official/private release receipts remain preserved on build/admin-course-publishing-20261207.

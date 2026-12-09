@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December8 — Sync-review followups corrected locally; new recheck pending
+
+Independent34564aac closed LS-01 on f7bf4c4 but found LS-02 delayed snapshot rollback and LS-03 warning retained after another tab saves. Local followup refuses older same-owner/epoch revisions and stale refresh contexts, preserves genuine new corrections/restores, and verifies an exact authenticated action receipt to reconcile the other tab. The existing /api/state optionally reads the session owner's accepted-action hash; no write, schema change, permission widening or replay-on-absence. Full122tests, existing structure14/hosted flows and focused snapshot/other-tab/refusal/wrong-proof/restore/correction checks are recorded in docs/reviews/lesson-sync-warning-followup-2026-12-08.md. No deployment; new independent closure is required. Matching-row EN toggles are queued separately with other learner polish notes.
+
 ## December8 — First-reading sync warning corrected locally; review pending
 
 Sam's separate Google login displayed both Spanish courses (user-reported availability). The first-reading warning was reproduced on frozen live0af: a background sync returned early to the caller, and a stale alert remained after the reading was accepted. Local fix/course-start-sync-20261208 waits for the flight, rechecks/drains its durable action and clears only its resolved sync alert. Genuine offline persistence/retry and unrelated400 warnings remain. Full121tests/32required syntax plus real UI race/offline/refusal, structure14 and hosted signup/browser checks pass. No new deployment or live learner mutation. Independent Design Review requested next; packet docs/reviews/lesson-sync-warning-2026-12-08.md.

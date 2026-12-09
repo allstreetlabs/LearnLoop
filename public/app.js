@@ -72,10 +72,22 @@ async function loadCourseEditors(){courseEditors=await read('courseEditors')||{}
 async function persistCourseEditor(){if(!courseEditor)return;courseEditors[editorKey(courseEditor)]=structuredClone(courseEditor);await save({courseEditors,activeCourseEditor:editorKey(courseEditor)});}
 async function keepCourseEditor(){if(!courseEditor)return;if(view==='course-builder'&&!builderList)collectEditor(courseEditor,app.querySelector('#course-builder-form'));await persistCourseEditor();}
 function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
+function lessonRefreshKey(){const s=activeLesson();return lib?`${lib.epoch}:${s?.id}:${s?.version}:${s?sessionCurrent(lib,s):''}`:'';}
 async function loadLessonDraft(){const s=activeLesson(),key=s?`section-draft:${lib.epoch}:${s.id}:${s.cursor}`:'';if(key!==lessonDraftKey){lessonDraftKey=key;lessonDraft=key?await read(key)||{}:{};}}
 async function keepLessonDraft(){if(lessonDraftKey)await save({[lessonDraftKey]:lessonDraft});}
 async function chooseLesson(id){await keepLessonDraft();lessonSessionId=id;const round=lib.lessonSessions.find(s=>s.id===id),course=sections(lib).find(c=>c.sections.some(s=>s.id===round?.sectionId));if(course){coursePositions[course.id]=id;await save({coursePositions});}await save({selectedLesson:id});await loadLessonDraft();view='today';practice=null;drill=null;render(true);if(busy)lessonFocusAfterRender='main';}
-function pendingLessonError(action){const message='Your progress is saved on this device. Reconnect to sync it before continuing.';pendingSyncNotice={id:action.id,message};return new Error(message);}
+function pendingLessonError(action){const message='Your progress is saved on this device. Reconnect to sync it before continuing.';pendingSyncNotice={id:action.id,action,message};return new Error(message);}
+async function actionHash(action){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(action)));return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');}
+async function reconcileSyncNotice(receipt){
+  const notice=pendingSyncNotice;if(!notice||notice.action.ownerId!==ownerId||notice.action.epoch!==lib?.epoch)return;
+  const queued=await read('pending')||[];if(queued.some(a=>a.id===notice.id))return;
+  const fingerprint=await actionHash(notice.action);
+  if(notice!==pendingSyncNotice||notice.action.ownerId!==ownerId||notice.action.epoch!==lib?.epoch)return;
+  const accepted=receipt?.accepted===true&&receipt.id===notice.id&&receipt.epoch===notice.action.epoch&&receipt.requestHash===fingerprint;
+  if(accepted){if(error===notice.message)error='';pendingSyncNotice=null;return;}
+  const rejected=(await read('rejected')||[]).find(r=>r.action?.id===notice.id&&JSON.stringify(r.action)===JSON.stringify(notice.action));
+  if(rejected&&notice===pendingSyncNotice&&notice.action.ownerId===ownerId&&notice.action.epoch===lib?.epoch){if(error===notice.message)error=rejected.error;pendingSyncNotice=null;}
+}
 async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
 async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
@@ -130,6 +142,7 @@ async function activateProfile(input){
   if(pending.length)throw new Error('Sync pending work in this profile before switching. Your drafts and attempts are kept.');
   const result=await request('/api/session',input);
   ownerId=result.library.ownerId;profile=result.profile;
+  pendingSyncNotice=null;
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
   practice=null;drill=null;paceDraft=null;backupText='';importDraft='';formValue=null;preview=null;view='sections';shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';lessonSessionId=await read('selectedLesson')||'';lessonDraftKey='';setDraft=await read('setDraft')||{};
@@ -157,6 +170,8 @@ async function request(path, data) {
 async function accept(result) {
   if (!result.library) return;
   if(result.library.ownerId!==ownerId){authNeeded=true;connected=false;if(authMode==='google')lockHosted();throw new Error('Another tab changed the account. Sign in again; the previous account’s pending work is kept separately.');}
+  // An older successful response must not move this owner's current epoch backward.
+  if(lib?.ownerId===result.library.ownerId&&lib.epoch===result.library.epoch&&Number.isSafeInteger(lib.revision)&&Number.isSafeInteger(result.library.revision)&&result.library.revision<lib.revision){connected=true;authNeeded=false;return;}
   lib = result.library; connected = true; authNeeded = false;
   permissions=result.permissions||{manageCatalog:false};curatedCourseIds=result.curatedCourseIds||[];
   if(initialSubjectId){libraryCourseId='';librarySubjectId=initialSubjectId;view='sections';initialSubjectId='';}
@@ -168,12 +183,16 @@ async function refresh(renderAfter = true) {
   if(authMode==='google'&&!hostedUnlocked)return;
   if(authMode==='google'&&lib&&sessionExpiresAt<=now()){lockHosted();render();return;}
   if (syncing||busy) return;
-  const lessonBefore=lib?`${lib.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`:'';
+  const lessonBefore=lessonRefreshKey();
   const errorBefore=error;
-  try { await accept(await request('/api/state')); await sync(); }
-  catch(e) { connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
+  const context={ownerId,generation:accountGeneration,epoch:lib?.epoch};let admitted=false;
+  const sameContext=()=>ownerId===context.ownerId&&accountGeneration===context.generation&&lib?.epoch===context.epoch;
+  const notice=pendingSyncNotice,path=notice?'/api/state?receiptEpoch='+encodeURIComponent(notice.action.epoch)+'&receiptId='+encodeURIComponent(notice.id):'/api/state';
+  try { const result=await request(path);if(!sameContext())return;admitted=true;await accept(result);await sync();await reconcileSyncNotice(result.actionReceipt); }
+  catch(e) { if(ownerId!==context.ownerId||accountGeneration!==context.generation||(!admitted&&!sameContext()))return;connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
+  if(ownerId!==context.ownerId||accountGeneration!==context.generation)return;
   await loadLessonDraft();
-  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==`${lib?.epoch}:${activeLesson()?.id}:${activeLesson()?.version}`||errorBefore!==error)) render();
+  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==lessonRefreshKey()||errorBefore!==error)) render();
 }
 async function sync() {
   if (syncPromise) return syncPromise;
@@ -198,7 +217,7 @@ async function sync() {
           await changePending(list=>list.filter(a=>a.id!==action.id));
         }
         if (!e.status || e.status >= 500 || e.status === 401) connected = false;
-        if(!e.status){error='';notify('Connection unavailable. Pending work is kept on this device.');}else error=e.message;
+        if(!e.status){notify('Connection unavailable. Pending work is kept on this device.');}else error=e.message;
         break;
       }
     }

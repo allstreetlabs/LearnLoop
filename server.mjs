@@ -106,7 +106,16 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
         if(path.endsWith('/preview'))return json(200,previewEnrollment(store,get(userId),input,now()));
         return json(200,transaction(()=>{const result=enrollCatalog(store,get(userId),input,now());if(!result.summary.duplicate)put(result.library);return {...views(get(userId)),summary:result.summary,setId:result.setId};}));
       }
-      if (req.method === 'GET' && path === '/api/state') return json(200, views(get(userId)));
+      if (req.method === 'GET' && path === '/api/state') {
+        const result=views(get(userId));
+        if(url.searchParams.has('receiptEpoch')||url.searchParams.has('receiptId')){
+          const epoch=url.searchParams.get('receiptEpoch'),id=url.searchParams.get('receiptId');
+          if(![epoch,id].every(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(v)))throw new Problem('Choose a valid saved action receipt.');
+          const row=db.prepare('SELECT request_hash FROM accepted_actions WHERE owner_id=? AND id=?').get(userId,epoch+':'+id);
+          result.actionReceipt={epoch,id,accepted:!!row,requestHash:row?.request_hash||null};
+        }
+        return json(200,result);
+      }
       if(req.method==='GET'&&path==='/api/subjects')return json(200,{subjects:store.subjects()});
       if(req.method==='POST'&&path==='/api/subjects/suggest'){
         const input=await body(req);if(typeof input.label!=='string'||!input.label.trim()||input.label.length>80)throw new Problem('Suggest a subject in 1–80 characters.');
