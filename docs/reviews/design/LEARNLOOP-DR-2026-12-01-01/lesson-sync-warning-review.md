@@ -1,5 +1,17 @@
 # First-lesson sync warning · Independent review, December 8, 2026
 
+## Follow-up recheck · 8264672
+
+**LS-02 and LS-03 closed** on `826467256a3f518246f8debc3814e881435027c9`. LS-01 passed again. One new hosted screen-transition finding, LS-04, remains open before release. [Follow-up implementation](https://github.com/allstreetlabs/LearnLoop/blob/826467256a3f518246f8debc3814e881435027c9/docs/reviews/lesson-sync-warning-followup-2026-12-08.md)
+
+- **Delayed refresh.** Releasing the original activity-1 snapshot after Continue left the next Spanish choice actionable. One tap sent version 3, the server accepted the choice, and two results remained with no alert (`BMhA3c`).
+- **Cross-tab acknowledgment.** A failed check in A first showed the pending warning. B sent the saved action. Refresh in A restored the exact choice feedback and cleared the warning (`f7pp9e`). In a separate run an omitted receipt kept the warning (`g2V2es`). Losing the response after the server had accepted the choice and then reloading retried the same ID once and preserved the exact result (`xJLkty`).
+- **Regressions.** The supplied six-case browser walkthrough passed accepted and rejected actions, wrong receipt hash, genuine restore with an older reply in flight, and genuine course correction. The original check/continue and offline walkthrough also passed (`aC8yvG`). The hosted walkthrough passed normal sign-out, account switching and desktop resume (`RHI4Dk`). The private builder passed 14 checks (`JNArqY`). A full 117-activity A1 replay retained an unfinished typed answer and checked feedback through reload (`GMtzep`). Ledger lookup in the reviewed server source uses the authenticated owner. Build reported the full 122-test suite. These are synthetic local results.
+
+**LS-04 · P2 · Projected stale lesson display after a hosted session ends.** High confidence from source inspection, with passive expiry screen behavior pending browser verification. On a current-session 401, the request handler locks the account and increments its generation. The new refresh error handler then exits on that generation change before repainting. Future background refreshes short-circuit while locked. A learner could continue seeing the previously drawn lesson until another interaction. This concerns the screen shown after the server has refused access. Draw the welcome screen as soon as the current account locks. Keep an older response from disturbing a newly signed-in account. Verify a passive session end, a normal account switch and return to a retained draft in the original account. MVP Development accepted the finding for local correction.
+
+## Original decision · f7bf4c4
+
 **Decision.** The original online warning is fixed on local candidate `f7bf4c4ce218e4f64261629502af1fb10e23a061`. Hold the patch for two further timing cases, LS-02 and LS-03. The real phone report is consistent with LS-01. These tests cannot establish what happened on Sam's device. [Build packet](https://github.com/allstreetlabs/LearnLoop/blob/f7bf4c4ce218e4f64261629502af1fb10e23a061/docs/reviews/lesson-sync-warning-2026-12-08.md)
 
 | ID | Observed behavior and learner impact | Decision |
