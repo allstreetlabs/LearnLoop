@@ -163,7 +163,7 @@ async function request(path, data) {
   const r = await fetch(path, { method: data === undefined ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store', ...(data !== undefined ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(12000) });
   const result = await r.json();
   if(authMode==='google'&&generation!==accountGeneration)throw Object.assign(new Error('The account changed. Sign in again.'),{status:401,accountLocked:true});
-  if (r.status === 401) {authNeeded = true;if(authMode==='google'){await save({authDenied:true}).catch(()=>{});lockHosted();}}
+  if (r.status === 401) {authNeeded = true;if(authMode==='google'){await save({authDenied:true}).catch(()=>{});if(generation===accountGeneration){lockHosted();render();}}}
   if (!r.ok && !result.conflict && !result.settingsConflict) { const e = new Error(result.error || 'Could not save.'); e.status = r.status; throw e; }
   return result;
 }

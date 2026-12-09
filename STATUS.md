@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 8 — Hosted lock redraw corrected locally for LS-04
+
+Design Review identified that a current-session 401 could clear state without repainting the lesson. Immediate lock redraw now precedes the stale-refresh return, with a post-await generation check preserved. Synthetic server-expiry UI test confirms welcome appears without a click, normal re-sign-in restores the private device draft and learner rows stay identical. Hosted account-switch/resume flows and all six lesson-state browser cases passed again. Return this new pin for independent LS-02/03/04 recheck; no independent closure or deployment claimed. Beginner language guidance is a separate design-only proposal in docs/design/beginner-language-guidance-2026-12-08.md.
+
 ## December8 — Sync-review followups corrected locally; new recheck pending
 
 Independent34564aac closed LS-01 on f7bf4c4 but found LS-02 delayed snapshot rollback and LS-03 warning retained after another tab saves. Local followup refuses older same-owner/epoch revisions and stale refresh contexts, preserves genuine new corrections/restores, and verifies an exact authenticated action receipt to reconcile the other tab. The existing /api/state optionally reads the session owner's accepted-action hash; no write, schema change, permission widening or replay-on-absence. Full122tests, existing structure14/hosted flows and focused snapshot/other-tab/refusal/wrong-proof/restore/correction checks are recorded in docs/reviews/lesson-sync-warning-followup-2026-12-08.md. No deployment; new independent closure is required. Matching-row EN toggles are queued separately with other learner polish notes.

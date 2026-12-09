@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 import {mkdtempSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,isAbsolute} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
 import assert from 'node:assert/strict';
 import {generateKeyPair,exportJWK,createLocalJWKSet,SignJWT} from 'jose';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -52,5 +53,13 @@ try{
 
 
  await b.page.getByRole('button',{name:'Library',exact:true}).last().click();await b.page.getByText('Library tools',{exact:true}).click();await b.page.getByRole('button',{name:'Import, backup & account',exact:true}).click();assert.match(await b.page.locator('.profile-bar').innerText(),/beta-fixture@gmail.com/);assert(!/alpha-fixture@gmail.com/.test(await b.page.locator('.profile-bar').innerText()));checks.push('PS-04 Account displays only the current verified identity');await b.page.getByRole('button',{name:'Sign out of this device →',exact:true}).click();await b.page.getByRole('button',{name:'Sign out & clear device',exact:true}).click();await b.page.getByRole('heading',{name:'Welcome to LearnLoop.',exact:true}).waitFor();assert.equal(await b.page.getByRole('navigation',{name:'Main',exact:true}).count(),0);assert.equal((await b.context.request.get(origin+'/api/state')).status(),401);checks.push('sign out clears browser access and returns to public welcome');
+ // Passive server expiry must repaint the locked screen without a user click.
+ // Expire only this fictional auth session; learner/course records are untouched.
+ await a2.page.getByRole('button',{name:'Library',exact:true}).last().click();await a2.page.getByText('Library tools',{exact:true}).click();await a2.page.locator('[data-builder="new"]').click();await a2.page.getByLabel('Course title',{exact:true}).fill('Fictional draft kept through expiry');await a2.page.getByLabel('Course description',{exact:true}).fill('Unsaved local description stays private.');await a2.page.locator('[data-builder="close"]').click();
+ await a2.page.getByRole('button',{name:'Study',exact:true}).last().click();await a2.page.locator('.choice-explanation').waitFor();
+ const alphaOwner=evidence.library.ownerId,beforeExpiry=structuredClone(app.getLibrary(alphaOwner)),sessionDb=new DatabaseSync(join(dataDir,'learnloop.sqlite'));
+ try{sessionDb.prepare('UPDATE hosted_sessions SET expires=0 WHERE user_id=?').run(alphaOwner);}finally{sessionDb.close();}
+ await a2.page.evaluate(()=>window.dispatchEvent(new Event('focus')));await a2.page.getByRole('heading',{name:'Welcome to LearnLoop.',exact:true}).waitFor();assert.equal(await a2.page.getByRole('navigation',{name:'Main',exact:true}).count(),0);assert.equal(await a2.page.locator('[data-builder-local]').count(),0);assert.equal(await a2.page.locator('.lesson-card').count(),0);
+ await a2.page.getByRole('button',{name:'Continue with Google →',exact:true}).click();await a2.page.getByRole('link',{name:'alpha-fixture',exact:true}).click();await a2.page.getByRole('button',{name:'Library',exact:true}).last().click();await a2.page.getByText('Library tools',{exact:true}).click();await a2.page.getByRole('button',{name:'Course drafts / import JSON',exact:true}).click();await a2.page.getByRole('button',{name:/Fictional draft kept through expiry · v1/}).click();assert.equal(await a2.page.getByLabel('Course description',{exact:true}).inputValue(),'Unsaved local description stays private.');assert.deepEqual(app.getLibrary(alphaOwner),beforeExpiry);checks.push('LS-04 passive server expiry immediately redraws welcome; private device draft survives same-account sign-in with learner rows unchanged');
  assert.deepEqual(app.getLibrary(),pilotBefore);assert.deepEqual(errors,[]);writeFileSync(join(dataDir,'browser-result.json'),JSON.stringify({status:'passed',checks,errors},null,2));console.log(JSON.stringify({status:'public-signup-browser-passed',appRoot,dataDir,checks,errors}));
 }finally{if(browser)await browser.close();await new Promise(r=>proxy.close(r));await new Promise(r=>app.server.close(r));}
