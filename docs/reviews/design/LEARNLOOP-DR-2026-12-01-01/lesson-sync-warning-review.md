@@ -1,5 +1,13 @@
 # First-lesson sync warning · Independent review, December 8, 2026
 
+## Final local decision · All four findings closed
+
+**Ready for Sam’s deployment decision on `cf0bd8c232ef34544c3178011cebde3532e1216f`.** LS-04 closed. In the signed-fictional Chrome replay, a learner left a private draft on the device and returned to a checked lesson. When the server session expired, the next background check replaced the lesson with the welcome screen without a tap. The same learner signed back in and reopened the exact draft. Their saved library matched the pre-expiry snapshot. Ordinary sign-out, separate learners and desktop resume also passed in run `gblRjK`. [Corrected source and build evidence](https://github.com/allstreetlabs/LearnLoop/blob/cf0bd8c232ef34544c3178011cebde3532e1216f/docs/reviews/lesson-sync-warning-followup-2026-12-08.md)
+
+**LS-01–03 still pass.** The first reading advanced once. A genuinely interrupted submission used the same action ID on retry. A delayed refresh left the next answer usable, and a second tab’s successful retry cleared the original tab’s warning while retaining its feedback. The six-case replay also distinguished a refused answer from an accepted one, kept a warning when the receipt hash was wrong, and applied genuine course corrections and restores. Evidence includes original independent scenarios `ja1orv` and `ICXEnk`, initial-sync replay `EZgVBo` and six successful state cases on this pin.
+
+This decision covers the local sync and session-display patch. Real Google sessions, Sam’s physical phone and production rollout were outside this review.
+
 ## Follow-up recheck · 8264672
 
 **LS-02 and LS-03 closed** on `826467256a3f518246f8debc3814e881435027c9`. LS-01 passed again. One new hosted screen-transition finding, LS-04, remains open before release. [Follow-up implementation](https://github.com/allstreetlabs/LearnLoop/blob/826467256a3f518246f8debc3814e881435027c9/docs/reviews/lesson-sync-warning-followup-2026-12-08.md)
