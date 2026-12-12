@@ -1,8 +1,8 @@
 # LearnLoop active state
 
-## December 12 — Personal tracks ready for local design review
+## December 12 — Personal tracks corrected for independent recheck
 
-Three original, source-linked starter courses are available in a synthetic trial. First Conversations adds reversible bilingual instructions and an optional welcome. My Account, private copy invitations, singular subject IDs with separate browse groups, and ASL attribution are implemented. Full course pathways and wider sharing are follow-ups. See [local review and replay](docs/reviews/personal-tracks-2026-12-12.md).
+Three original, source-linked starter courses are available in a synthetic trial. First Conversations adds reversible bilingual instructions and an optional welcome. My Account, private copy invitations, singular subject IDs with separate browse groups, and ASL attribution are implemented. The follow-up resolves edited-code previews and revocation labels, adds guided choices in all twelve new sections, improves source locators and unifies reviewed Spanish starters in browse. Full course pathways and wider sharing are follow-ups. See [local review and replay](docs/reviews/personal-tracks-2026-12-12.md).
 
 ## December 8 — Sync release authorized and prepared for HQ baseline
 

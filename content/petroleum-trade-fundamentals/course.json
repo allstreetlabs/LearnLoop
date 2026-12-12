@@ -11,24 +11,6 @@
       "title": "01 · Follow a diesel shipment",
       "ideas": [
         {
-          "id": "ll-petroleum-trade-fundamentals-product",
-          "readingTitle": "Crude and refined products",
-          "prompt": "How does a crude oil shipment differ from a diesel shipment?",
-          "answer": "Crude oil is a refinery feedstock. Diesel is a refined product with a specified grade and intended use. For an account inquiry, confirm the exact product and grade early and use the customer's specification to scope the work.",
-          "explanation": "A product name by itself leaves important details open, such as grade and intended use.",
-          "required_points": [
-            "Crude is feedstock and diesel is a refined product",
-            "Confirm the product and grade"
-          ],
-          "recallMode": "aloud",
-          "source": {
-            "title": "U.S. Energy Information Administration · Oil and petroleum products explained",
-            "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/",
-            "locator": "Overview of crude oil, refining and petroleum products.",
-            "excerpt": ""
-          }
-        },
-        {
           "id": "ll-petroleum-trade-fundamentals-route",
           "readingTitle": "From origin to destination",
           "prompt": "Trace a simple seaborne diesel shipment from origin to the receiving terminal.",
@@ -55,6 +37,47 @@
               "Receiving terminal accepts and stores it"
             ],
             "hint": "Follow the movement of the product."
+          },
+          "choice": {
+            "question": "What sequence fits the fictional coastal-to-overseas diesel voyage?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Load at the origin terminal, carry by tanker, then discharge into agreed storage at the receiving terminal.",
+                "correct": true,
+                "feedback": "Start an account conversation by drawing this route. It shows where you need counterparties, timing and records."
+              },
+              {
+                "id": "other-a",
+                "text": "Discharge at the destination before the ship takes the product aboard.",
+                "correct": false,
+                "feedback": "Receiving takes place after loading and carriage."
+              },
+              {
+                "id": "other-b",
+                "text": "Load the ship at origin, then book land storage at the destination as proof of delivery.",
+                "correct": false,
+                "feedback": "A booking does not establish that product was physically discharged and received."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-product",
+          "readingTitle": "Crude and refined products",
+          "prompt": "For the fictional shipment, how does crude differ from diesel, and what product detail would you confirm when the request comes in?",
+          "answer": "Crude oil is a refinery feedstock. Diesel is a refined product with a specified grade and intended use. For an account inquiry, confirm the exact product and grade early and use the customer's specification to scope the work.",
+          "explanation": "A product name by itself leaves important details open, such as grade and intended use.",
+          "required_points": [
+            "Crude is feedstock and diesel is a refined product",
+            "Confirm the product and grade"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "U.S. Energy Information Administration · Oil and petroleum products explained",
+            "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/",
+            "locator": "Overview of crude oil, refining and petroleum products.",
+            "excerpt": ""
           }
         },
         {
@@ -62,7 +85,7 @@
           "readingTitle": "Who does what",
           "prompt": "Which parties sell the product, arrange the voyage, handle the transfer and verify the evidence?",
           "answer": "The seller and buyer agree the product and sale terms. The party responsible for the voyage arranges carriage, often through a charterer. The carrier operates the transport service, and terminal teams coordinate transfers ashore. An independent inspector can observe, measure and sample within the agreed scope.",
-          "explanation": "One organization may perform more than one role, so ask who actually holds each responsibility.",
+          "explanation": "One organization may perform more than one role, so ask who actually holds each responsibility. A charterer contracts to use a ship or cargo space for the voyage.",
           "required_points": [
             "Separate buyer and seller from the transport roles",
             "Recognize the terminal and independent inspector"
@@ -86,7 +109,7 @@
           "readingTitle": "Confirm the nomination",
           "prompt": "A customer asks for “full inspection” on tomorrow’s cargo. What should you confirm before accepting?",
           "answer": "Ask for the cargo grade, location, planned dates, transfer points, quantity and quality scope, agreed methods or specification, reporting deadlines, and recipients. Confirm site access and local lab capability. Confirm what can be delivered and what needs escalation.",
-          "explanation": "A written scope gives the field and lab teams enough information to plan the service.",
+          "explanation": "A written scope gives the field and lab teams enough information to plan the service. The nominated product is the product named in the shipment instructions. Confirm its exact grade before quoting inspection.",
           "required_points": [
             "Confirm cargo, locations and timing",
             "Confirm scope, method and turnaround",
@@ -96,7 +119,7 @@
           "source": {
             "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
             "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
-            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "locator": "Public catalog entries on petroleum measurement and sampling. The scope checklist is an original fictional application.",
             "excerpt": ""
           }
         },
@@ -117,6 +140,29 @@
             "url": "https://library.iccwbo.org/clp/clp-incoterms-qa-2020.htm?AGENT=ICC_HQ",
             "locator": "Overview of delivery, risk and costs for trade terms. Look up the agreed rule and named place for an actual deal.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "The seller pays sea freight. What else should you verify before describing who bears the transit risk?",
+            "options": [
+              {
+                "id": "target",
+                "text": "The contract’s delivery term and point of risk transfer.",
+                "correct": true,
+                "feedback": "A good account question is: Where do you want evidence taken, and which agreement determines that point?"
+              },
+              {
+                "id": "other-a",
+                "text": "The receiving terminal’s tank capacity.",
+                "correct": false,
+                "feedback": "Capacity affects storage, with no answer about risk allocation."
+              },
+              {
+                "id": "other-b",
+                "text": "The shipper name on the bill of lading.",
+                "correct": false,
+                "feedback": "That identifies a party on a document. The sale contract’s delivery terms govern the agreed allocation."
+              }
+            ]
           }
         },
         {
@@ -194,9 +240,32 @@
           "recallMode": "aloud",
           "source": {
             "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
-            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
-            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf#page=8",
+            "locator": "PDF page 8, MPMS Chapter 8 Sampling, including manual and automatic sampling entries.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Two precise reports used samples drawn at different times. What should you check first?",
+            "options": [
+              {
+                "id": "target",
+                "text": "What each sample represents, including location, timing and sampling scope.",
+                "correct": true,
+                "feedback": "A clean-looking report cannot resolve a mismatch in sample identity or sampling scope."
+              },
+              {
+                "id": "other-a",
+                "text": "Which result gives more decimal places.",
+                "correct": false,
+                "feedback": "Adding precision cannot make different samples comparable."
+              },
+              {
+                "id": "other-b",
+                "text": "Which report was delivered first.",
+                "correct": false,
+                "feedback": "Delivery order leaves the sampling question open."
+              }
+            ]
           }
         },
         {
@@ -259,6 +328,29 @@
             "url": "https://www.iso.org/standard/66912.html",
             "locator": "Competence, impartiality and consistent laboratory operation.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "A customer requests an accredited result for a particular cargo test. What should you confirm?",
+            "options": [
+              {
+                "id": "target",
+                "text": "The performing lab’s current scope for the method and material, and how it will report the result.",
+                "correct": true,
+                "feedback": "Use an accurate statement about the location and test being offered."
+              },
+              {
+                "id": "other-a",
+                "text": "That the lab group displays an accreditation logo.",
+                "correct": false,
+                "feedback": "The logo cannot establish the performing lab’s scope."
+              },
+              {
+                "id": "other-b",
+                "text": "That a certificate exists, regardless of the method.",
+                "correct": false,
+                "feedback": "Accreditation is for defined work. The method and material matter."
+              }
+            ]
           }
         },
         {
@@ -310,7 +402,7 @@
           "readingTitle": "Read a test report",
           "prompt": "The fictional diesel shipment has arrived. One lab result is close to an agreed limit. What do you verify before updating the customer?",
           "answer": "Check sample identity, method, units and applicable specification or contract version. Ask the lab how it reports measurement uncertainty where relevant and what decision rule applies to a statement of conformance. Have the authorized technical reviewer clarify the conclusion.",
-          "explanation": "Your customer update can summarize the reported facts and the review underway without making a premature pass/fail call.",
+          "explanation": "Your customer update can summarize the reported facts and the review underway without making a premature pass/fail call. A decision rule tells the laboratory how to judge whether a reported result meets an agreed requirement, including how to account for measurement uncertainty where applicable.",
           "required_points": [
             "Check sample, method, units and limit",
             "Confirm decision rule with the lab",
@@ -318,29 +410,52 @@
           ],
           "recallMode": "aloud",
           "source": {
-            "title": "ISO · ISO/IEC 17025 overview",
-            "url": "https://www.iso.org/standard/66912.html",
-            "locator": "Competence, impartiality and consistent laboratory operation.",
+            "title": "Global ACI · Decision rules and statements of conformity",
+            "url": "https://global-aci.org/en/global_aci-documents/?cat_id=5",
+            "locator": "Global ACI-TECH-1-002, sections on decisions and reporting conformity.",
             "excerpt": ""
           }
         },
         {
           "id": "ll-petroleum-trade-fundamentals-customer-update",
           "readingTitle": "Give a clear customer update",
-          "prompt": "The receiving terminal has signed the quantity record for the fictional diesel shipment. The lab has not completed its quality review. Say a short update to the customer, including when they will hear from you again.",
-          "answer": "The receiving terminal has signed the discharge quantity record. We are still waiting for the laboratory to finish reviewing the sample, so the grade decision is open. I will confirm the expected report time with the lab and update you by the agreed time.",
+          "prompt": "The receiving terminal has signed the discharge quantity record for the fictional diesel shipment. The quality review is open. Your next update is due by 3 p.m. local time. Give the customer a short status update.",
+          "answer": "The receiving terminal signed the discharge quantity record. The lab is still reviewing quality, so the grade decision is open. I’ll check the lab’s expected report time and update you by 3 p.m. local time.",
           "explanation": "Report the status of each deliverable separately. Give a time you can commit to for the next update, even if the technical decision may still be pending.",
           "required_points": [
             "State what the quantity record confirms",
             "Keep the quality decision pending until the lab confirms",
-            "Name the next step and give a follow-up commitment"
+            "Commit to an update by 3 p.m. local time"
           ],
           "recallMode": "aloud",
           "source": {
-            "title": "ISO · ISO/IEC 17025 overview",
-            "url": "https://www.iso.org/standard/66912.html",
-            "locator": "Laboratory competence and consistent operation. The customer update is an original fictional application.",
+            "title": "Global ACI · Decision rules and statements of conformity",
+            "url": "https://global-aci.org/en/global_aci-documents/?cat_id=5",
+            "locator": "Global ACI-TECH-1-002, context for statements of conformity. The call deadline and quantity status are fictional.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "The discharge quantity record is signed, but quality review is open. Your next update is due by 3 p.m. local time. Which message fits?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Confirm the signed quantity record, say quality review is pending and commit to an update by 3 p.m. local time.",
+                "correct": true,
+                "feedback": "Report the status of each deliverable separately. Give a time you can commit to for the next update, even if the technical decision may still be pending."
+              },
+              {
+                "id": "other-a",
+                "text": "Tell the customer the cargo passed based on the signed quantity record.",
+                "correct": false,
+                "feedback": "The signature does not establish quality conformance."
+              },
+              {
+                "id": "other-b",
+                "text": "Wait until the lab finishes before giving any status.",
+                "correct": false,
+                "feedback": "The verified quantity status and a follow-up time can be shared now."
+              }
+            ]
           }
         }
       ]
@@ -361,9 +476,9 @@
           ],
           "recallMode": "aloud",
           "source": {
-            "title": "ASTM International · In-service lubricant condition monitoring",
-            "url": "https://store.astm.org/e2412-23.html",
-            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "title": "ASTM D5185 · Metals in lubricating oils",
+            "url": "https://store.astm.org/d5185-26.html",
+            "locator": "Public scope and significance of elemental analysis. Compare with the separate cargo conformance scenario.",
             "excerpt": ""
           }
         },
@@ -379,10 +494,33 @@
           ],
           "recallMode": "aloud",
           "source": {
-            "title": "ASTM International · In-service lubricant condition monitoring",
-            "url": "https://store.astm.org/e2412-23.html",
-            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "title": "ASTM D7669 · Lubricant condition data trends",
+            "url": "https://store.astm.org/d7669-20.html",
+            "locator": "Public scope and significance of comparing lubricant condition data. The customer scenarios are fictional.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Wear metal readings rise after a change in sampling point. What comes first?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Gather the earlier results and maintenance history, confirm the change and ask which samples are comparable.",
+                "correct": true,
+                "feedback": "Monitoring approaches use complementary measurements. One test or reading rarely establishes an equipment diagnosis on its own."
+              },
+              {
+                "id": "other-a",
+                "text": "Conclude that the equipment started wearing faster at the time of the change.",
+                "correct": false,
+                "feedback": "The sampling change can affect what was measured."
+              },
+              {
+                "id": "other-b",
+                "text": "Discard the earlier readings and start over.",
+                "correct": false,
+                "feedback": "Their context can help a specialist interpret the change."
+              }
+            ]
           }
         },
         {
@@ -398,9 +536,9 @@
           ],
           "recallMode": "aloud",
           "source": {
-            "title": "ASTM International · In-service lubricant condition monitoring",
-            "url": "https://store.astm.org/e2412-23.html",
-            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "title": "ASTM D7669 · Lubricant condition data trends",
+            "url": "https://store.astm.org/d7669-20.html",
+            "locator": "Public scope and significance of comparing lubricant condition data. The customer scenarios are fictional.",
             "excerpt": ""
           }
         }

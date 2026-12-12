@@ -62,26 +62,26 @@ export function accountView({profile,connected,authMode,storagePersistent}){
     </section></div>`;
 }
 export function courseInviteView(state,sets){
-  const {courseId,invites=[],created,preview}=state||{};
+  const {courseId,invites=[],created,preview,code=''}=state||{};
   const course=sets.find(s=>s.id===courseId);
   const open=course?invites.filter(i=>i.courseId===course.id):invites;
   return `<div class="utilities"><button class="text-link" data-nav="account">‹ My Account</button><h1>Course invitations</h1>
     ${course?`<form class="card" id="invite-create-form"><h2>Invite someone to ${e(course.title)}</h2>
-      <p>The learner gets their own copy of this version and starts with fresh progress.</p>
+      <p>The first eligible account with the code can accept a copy and start with fresh progress. You can revoke the code while it is pending.</p>
       <label class="check"><input type="checkbox" name="copyConsent" required> <span>I understand that the recipient keeps their accepted copy.</span></label>
       <button class="btn primary" type="submit">Create invitation code</button></form>`:''}
-    ${created?`<section class="card"><h2>Your invitation code</h2><label for="created-code">Copy and send to one person you trust.</label>
+    ${created?`<section class="card"><h2>Your invitation code</h2><p>${e(created.title)} · Version ${e(created.version)} · Ref ${e(created.reference)}</p><label for="created-code">Copy and send to one person you trust.</label>
       <input id="created-code" value="${e(created.code)}" readonly>
       <p>Ask them to sign in and enter it under My Account → Course invitations. It expires in seven days and can be used once.</p></section>`:''}
     ${!course?`<form class="card" id="invite-preview-form"><h2>Accept an invitation</h2><label for="invitation-code">Invitation code</label>
-      <input id="invitation-code" name="inviteCode" value="${e(preview?.code||'')}" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off" required>
+      <input id="invitation-code" name="inviteCode" value="${e(code)}" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off" required>
       <button class="btn primary" type="submit">Preview course</button></form>`:''}
-    ${preview?`<section class="card"><h2>${e(preview.title)}</h2><p>${e(preview.description)}</p>
+    ${preview?`<section class="card" data-invite-preview><h2>${e(preview.title)}</h2><p>${e(preview.description)}</p>
       <p>Version ${e(preview.version)} · ${e(preview.sections)} sections. Your copy will be private.</p>
       <button class="btn primary" type="button" data-invite-accept>Add to my library</button></section>`:''}
     <section class="card"><h2>Pending invitations</h2>
-    ${open.length?open.map(i=>`<div class="history"><p>${e(sets.find(s=>s.id===i.courseId)?.title||'Private course')} · expires ${e(new Date(i.expiresAt).toLocaleDateString())}</p>
-      <button class="btn" type="button" data-invite-revoke="${e(i.id)}">Revoke invitation</button></div>`).join(''):'<p>No pending invitations.</p>'}
+    ${open.length?open.map(i=>`<div class="history"><p>${e(i.title)} · Version ${e(i.version)} · Ref ${e(i.reference)} · expires ${e(new Date(i.expiresAt).toLocaleDateString())}</p>
+      <button class="btn" type="button" data-invite-revoke="${e(i.id)}" aria-label="Revoke invitation ${e(i.reference)}">Revoke invitation</button></div>`).join(''):'<p>No pending invitations.</p>'}
     </section></div>`;
 }
 export function dataView({lib,profile,pending,connected,preview,fileMode,storagePersistent,backupText,importDraft,authMode='local'}){

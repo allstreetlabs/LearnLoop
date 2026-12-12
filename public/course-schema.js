@@ -22,6 +22,12 @@ export function subjectFor(set){
  if(/cyber|software|comput|technology/i.test(set.title))return 'technology';
  return 'other';
 }
+export function browseSubjectFor(set,library,subjects){
+ const saved=subjectFor(set);
+ if(saved!=='language'||!subjects.some(s=>s.id==='spanish'&&s.active!==false))return saved;
+ const reviewed=set.id==='ll-es-a1-first-conversations'||library.pilotCatalogReceipts?.some(r=>r.key==='spanish-b1'&&r.setId===set.id);
+ return reviewed?'spanish':saved;
+}
 const insist=(v,m)=>{if(!v)throw new Error(m);};
 const identifier=(v,name)=>insist(typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(v),name+' needs a stable identifier.');
 function string(v,name,max=6000,required=true){insist(typeof v==='string'&&v.length<=max&&(!required||v.trim()),name+' is required and must fit within '+max+' characters.');return v.trim();}

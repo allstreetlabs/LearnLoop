@@ -94,7 +94,7 @@ export function studyView(lib,r,draft,sources,dueCount=0,subjects,languagePrefer
  if(!sessionCurrent(lib,r))return card(heading('Source updated','This section has a correction.')+'<p>Open the current section to study the revised material. Your earlier round stays in history.</p>'+nav('Choose a section','sections','primary'));
  const section=findSection(lib,r.sectionId),course=lib.sets.find(s=>s.id===section.setId);
  const context=compactTitle(course)+' / '+esc(section.title);
- const wrap=body=>card(body)+breadcrumbs(course,subjects)+(course.id===spanishStarterId?button('How to practice','data-course-welcome','text-link'):'');
+ const wrap=body=>card(body)+breadcrumbs(course,subjects,lib)+(course.id===spanishStarterId?button('How to practice','data-course-welcome','text-link'):'');
  const allSections=button('All sections','data-library-course="'+esc(course.id)+'"','text-link all-sections');
  if(r.completedAt){
   const e=sectionEvidence(lib,section),rounds=roundsFor(lib,section);

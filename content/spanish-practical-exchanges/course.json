@@ -23,8 +23,31 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Basic social exchanges and arranging a time and place. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "You know where the meeting is. You still need the time. What do you ask?",
+            "options": [
+              {
+                "id": "target",
+                "text": "¿A qué hora es la reunión?",
+                "correct": true,
+                "feedback": "¿A qué hora…? asks when a specific event takes place."
+              },
+              {
+                "id": "other-a",
+                "text": "¿Dónde es la reunión?",
+                "correct": false,
+                "feedback": "This asks where the meeting is."
+              },
+              {
+                "id": "other-b",
+                "text": "¿A qué hora termina la reunión?",
+                "correct": false,
+                "feedback": "This asks when it ends."
+              }
+            ]
           }
         },
         {
@@ -40,8 +63,31 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Basic social exchanges and arranging a time and place. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "You know the meeting is at three. How do you ask where it is?",
+            "options": [
+              {
+                "id": "target",
+                "text": "¿Dónde es la reunión?",
+                "correct": true,
+                "feedback": "For an event, ¿Dónde es…? is a useful way to ask where it is held."
+              },
+              {
+                "id": "other-a",
+                "text": "¿A qué hora es la reunión?",
+                "correct": false,
+                "feedback": "This asks about the time."
+              },
+              {
+                "id": "other-b",
+                "text": "¿Dónde está el café?",
+                "correct": false,
+                "feedback": "This asks where the café is, without establishing where the meeting is."
+              }
+            ]
           }
         },
         {
@@ -58,7 +104,7 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Basic social exchanges and arranging a time and place. Examples are original.",
             "excerpt": ""
           }
         },
@@ -76,8 +122,31 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Basic social exchanges and arranging a time and place. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Your friend suggests the café tomorrow at three. Which reply repeats the whole plan?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Sí, nos vemos mañana a las tres en el café.",
+                "correct": true,
+                "feedback": "The reply repeats the time and location so both people can check the plan."
+              },
+              {
+                "id": "other-a",
+                "text": "Sí, nos vemos mañana en el café.",
+                "correct": false,
+                "feedback": "This confirms the day and place but leaves out the time."
+              },
+              {
+                "id": "other-b",
+                "text": "Sí, nos vemos hoy a las tres en el café.",
+                "correct": false,
+                "feedback": "This changes tomorrow to today."
+              }
+            ]
           }
         }
       ]
@@ -99,8 +168,31 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Routine transactions such as accommodation and requests. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Which line tells reception you completed the booking yesterday?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Ayer reservé una habitación.",
+                "correct": true,
+                "feedback": "Reservé is the first-person form for a completed past booking."
+              },
+              {
+                "id": "other-a",
+                "text": "Mañana voy a reservar una habitación.",
+                "correct": false,
+                "feedback": "This says you plan to book tomorrow."
+              },
+              {
+                "id": "other-b",
+                "text": "Ayer quería reservar una habitación.",
+                "correct": false,
+                "feedback": "This says you wanted to book. It leaves the booking itself unclear."
+              }
+            ]
           }
         },
         {
@@ -116,7 +208,7 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Routine transactions such as accommodation and requests. Examples are original.",
             "excerpt": ""
           }
         },
@@ -134,15 +226,38 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Routine transactions such as accommodation and requests. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Reception asks what change you need. Which reply asks politely to move the booking to Friday?",
+            "options": [
+              {
+                "id": "target",
+                "text": "¿Podría cambiar la reserva para el viernes?",
+                "correct": true,
+                "feedback": "Podría softens the request. Para el viernes gives the proposed booking day."
+              },
+              {
+                "id": "other-a",
+                "text": "¿Podría cancelar la reserva del viernes?",
+                "correct": false,
+                "feedback": "This asks to cancel a Friday reservation."
+              },
+              {
+                "id": "other-b",
+                "text": "¿Me puede confirmar la reserva del viernes?",
+                "correct": false,
+                "feedback": "This asks to confirm a Friday reservation."
+              }
+            ]
           }
         },
         {
           "id": "ll-spanish-next-units-confirm-date",
           "readingTitle": "Close the exchange",
           "prompt": "Ask them to confirm the new date in an email.",
-          "answer": "¿Me puede confirmar la nueva fecha por correo?",
+          "answer": "¿Me puede confirmar la nueva fecha por correo electrónico?",
           "required_points": [
             "Ask for confirmation of the new date",
             "Ask for it by email"
@@ -152,8 +267,31 @@
           "source": {
             "title": "Instituto Cervantes · Spanish reference levels",
             "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
-            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "locator": "Routine transactions such as accommodation and requests. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Friday is available. Ask for confirmation of the new date by email.",
+            "options": [
+              {
+                "id": "target",
+                "text": "¿Me puede confirmar la nueva fecha por correo electrónico?",
+                "correct": true,
+                "feedback": "Asking for confirmation is useful when either person might have misunderstood the new date."
+              },
+              {
+                "id": "other-a",
+                "text": "¿Me puede confirmar la dirección del hotel?",
+                "correct": false,
+                "feedback": "This asks for the hotel's address."
+              },
+              {
+                "id": "other-b",
+                "text": "¿Me puede llamar para confirmar la nueva fecha?",
+                "correct": false,
+                "feedback": "This asks for confirmation by phone."
+              }
+            ]
           }
         }
       ]
@@ -176,8 +314,31 @@
           "source": {
             "title": "Council of Europe · CEFR descriptors",
             "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
-            "locator": "Interaction and production goals. Practice prompts are original.",
+            "locator": "Giving an update, explaining a problem and proposing a next step. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "The shipment was due Monday, arrived Tuesday and had a transport problem. Which update includes all three facts?",
+            "options": [
+              {
+                "id": "target",
+                "text": "El envío debía llegar el lunes, pero llegó el martes porque hubo un problema de transporte.",
+                "correct": true,
+                "feedback": "Debía llegar frames the expectation. Llegó reports the outcome."
+              },
+              {
+                "id": "other-a",
+                "text": "El envío debía llegar el martes, pero llegó el lunes.",
+                "correct": false,
+                "feedback": "This reverses the planned and actual dates."
+              },
+              {
+                "id": "other-b",
+                "text": "El envío llegó el martes, pero no sabemos por qué.",
+                "correct": false,
+                "feedback": "This states the arrival day and omits the scheduled day and known cause."
+              }
+            ]
           }
         },
         {
@@ -194,8 +355,31 @@
           "source": {
             "title": "Council of Europe · CEFR descriptors",
             "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
-            "locator": "Interaction and production goals. Practice prompts are original.",
+            "locator": "Giving an update, explaining a problem and proposing a next step. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Which sentence says the delay pushed installation back by one day?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Por eso, tuvimos que aplazar la instalación un día.",
+                "correct": true,
+                "feedback": "Por eso connects the explanation to its consequence."
+              },
+              {
+                "id": "other-a",
+                "text": "Por eso, tuvimos que adelantar la instalación un día.",
+                "correct": false,
+                "feedback": "Adelantar brings installation forward."
+              },
+              {
+                "id": "other-b",
+                "text": "Por eso, tuvimos que cancelar la instalación.",
+                "correct": false,
+                "feedback": "Cancelar says the installation was called off."
+              }
+            ]
           }
         },
         {
@@ -212,8 +396,31 @@
           "source": {
             "title": "Council of Europe · CEFR descriptors",
             "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
-            "locator": "Interaction and production goals. Practice prompts are original.",
+            "locator": "Giving an update, explaining a problem and proposing a next step. Examples are original.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Which message proposes confirming the date today and informing the customer tomorrow?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Propongo que confirmemos la nueva fecha hoy y que informemos al cliente mañana.",
+                "correct": true,
+                "feedback": "Propongo que introduces a proposed action and uses the subjunctive in this construction."
+              },
+              {
+                "id": "other-a",
+                "text": "Propongo que informemos al cliente hoy y confirmemos la nueva fecha mañana.",
+                "correct": false,
+                "feedback": "This reverses the sequence."
+              },
+              {
+                "id": "other-b",
+                "text": "Ya confirmamos la nueva fecha y ya informamos al cliente.",
+                "correct": false,
+                "feedback": "This presents both actions as already done."
+              }
+            ]
           }
         },
         {
@@ -231,7 +438,7 @@
           "source": {
             "title": "Council of Europe · CEFR descriptors",
             "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
-            "locator": "Interaction and production goals. Practice prompts are original.",
+            "locator": "Giving an update, explaining a problem and proposing a next step. Examples are original.",
             "excerpt": ""
           }
         }

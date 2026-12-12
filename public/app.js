@@ -35,7 +35,7 @@ function openDatabase() {
   return database;
 }
 async function rawRead(key) { const connection=await openDatabase(); return new Promise((resolve, reject) => { const r = connection.transaction('kv').objectStore('kv').get(key); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); }); }
-async function rawSave(values) { const connection=await openDatabase(); return new Promise((resolve, reject) => { const t = connection.transaction('kv', 'readwrite'); for (const [k,v] of Object.entries(values)) t.objectStore('kv').put(v,k); t.oncomplete = resolve; t.onerror = () => reject(t.error); t.onabort = () => reject(t.error); }); }
+async function rawSave(values) { const connection=db||await openDatabase(); return new Promise((resolve, reject) => { const t = connection.transaction('kv', 'readwrite'); for (const [k,v] of Object.entries(values)) t.objectStore('kv').put(v,k); t.oncomplete = resolve; t.onerror = () => reject(t.error); t.onabort = () => reject(t.error); }); }
 const storageKey=k=>k==='device'?k:`${ownerId}:${k}`;
 const read=k=>rawRead(storageKey(k));
 const save=values=>rawSave(Object.fromEntries(Object.entries(values).map(([k,v])=>[storageKey(k),v])));
@@ -280,14 +280,13 @@ function spanishWelcome(){
   const action=courseWelcome?.sectionId?'Start learning':courseWelcome?.back==='today'?'Return to lesson':'Back to course';
   return `<article class="card"><div class="kicker">Spanish A1 · First conversations</div><h1>How to practice</h1>
     <p>Read an example, try a few activities, then answer from memory. You can usually say your answer aloud.</p>
-    <p>Tap ES or EN to switch a passage. Try it here.</p>
+    <p>Try ES or EN to switch the instructions. Answers stay in Spanish.</p>
     <div class="passage"><p id="welcome-example"><span lang="en">Choose a greeting.</span><span lang="es" hidden>Elige un saludo.</span></p>
       <button class="passage-toggle" type="button" data-passage="welcome-example" data-source-label="EN" data-source-name="Show the example in English" aria-pressed="false" aria-controls="welcome-example" aria-label="Show the example in Spanish">ES</button></div>
-    <p>Leave the answers and word tiles in Spanish.</p>
+    <button type="button" class="btn primary" data-welcome-continue>${action}</button>
     <details><summary>Instruction language</summary><label for="spanish-instructions">Start new instructions in</label>
       <select id="spanish-instructions">${[['auto','Course default'],['en','English'],['es','Spanish']].map(([id,label])=>`<option value="${id}" ${spanishPreference===id?'selected':''}>${label}</option>`).join('')}</select>
-      <p class="small muted">This preference is saved for your account on this device.</p></details>
-    <button type="button" class="btn primary" data-welcome-continue>${action}</button></article>`;
+      <p class="small muted">This preference is saved for your account on this device.</p></details></article>`;
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
 function sources(c) {
@@ -408,8 +407,12 @@ async function openCourseInvites(courseId){
 async function actOnCourseInvite(action,details={}){
   const context=inviteState;
   if(!context)throw new Error('Open course invitations first.');
-  const result=await request('/api/course-invites',{ownerId,action,...details});
-  if(inviteState!==context)return;
+  const codeRevision=context.codeRevision;
+  const stale=()=>inviteState!==context||action==='preview'&&context.codeRevision!==codeRevision;
+  let result;
+  try{result=await request('/api/course-invites',{ownerId,action,...details});}
+  catch(error){if(stale())return;throw error;}
+  if(stale())return;
   if(result.invites)context.invites=result.invites;
   if(action==='create')context.created=result.invite;
   if(action==='revoke'&&context.created?.id===details.id)context.created=null;
@@ -594,7 +597,11 @@ app.addEventListener('click',async event=>{
       busy=true;ownsBusy=true;
       if(b.hasAttribute('data-open-invites'))await openCourseInvites(b.dataset.openInvites);
       else if(b.dataset.inviteRevoke)await actOnCourseInvite('revoke',{id:b.dataset.inviteRevoke});
-      else if(inviteState?.preview)await actOnCourseInvite('accept',{id:inviteState.preview.id,code:inviteState.preview.code,confirm:'ADD_COPY'});
+      else {
+        const shown=app.querySelector('#invitation-code')?.value.trim();
+        const preview=inviteState?.preview;
+        if(preview&&shown===preview.code)await actOnCourseInvite('accept',{id:preview.id,code:shown,confirm:'ADD_COPY'});
+      }
       return;
     }
     if(b.dataset.catalogAction||b.dataset.catalogPreview||b.dataset.catalogOpen||b.dataset.catalogDraft||b.dataset.catalogLocal||b.dataset.catalogRecover||b.dataset.catalogEdit||b.dataset.catalogAvailability||b.dataset.catalogRename||b.dataset.catalogArchive||b.dataset.catalogRestore){busy=true;ownsBusy=true;await catalogAction(b);return;}
@@ -614,15 +621,17 @@ app.addEventListener('click',async event=>{
     if(b.dataset.passage){
       const [original,alternate]=document.getElementById(b.dataset.passage).children;
       const showAlternate=!original.hidden;
+      if(b.dataset.rememberPassage){
+        b.disabled=true;
+        (lessonDraft.languages||={})[b.dataset.rememberPassage]=(showAlternate?alternate:original).lang;
+        try{await keepLessonDraft();}finally{b.disabled=false;}
+        if(!b.isConnected)return;
+      }
       original.hidden=showAlternate;alternate.hidden=!showAlternate;
       b.setAttribute('aria-pressed',String(showAlternate));
       b.textContent=b.dataset.originalLabel||(b.dataset.originalLabel=b.textContent);
       b.dataset.originalName||=b.getAttribute('aria-label');
       if(showAlternate){b.textContent=b.dataset.sourceLabel||'Original';b.setAttribute('aria-label',b.dataset.sourceName||'Original passage');}else b.setAttribute('aria-label',b.dataset.originalName);
-      if(b.dataset.rememberPassage){
-        (lessonDraft.languages||={})[b.dataset.rememberPassage]=(showAlternate?alternate:original).lang;
-        await keepLessonDraft();
-      }
       return;
     }
     if(b.hasAttribute('data-read-next')){
@@ -707,6 +716,13 @@ app.addEventListener('click',async event=>{
 });
 app.addEventListener('input',async e=>{
   try{
+    if(e.target.id==='invitation-code'&&inviteState){
+      inviteState.code=e.target.value;
+      inviteState.codeRevision=(inviteState.codeRevision||0)+1;
+      inviteState.preview=null;
+      app.querySelector('[data-invite-preview]')?.remove();
+      return;
+    }
     if(e.target.id==='catalog-search'){catalogState.query=e.target.value;catalogState.preview=null;catalogState.selectedId='';const start=e.target.selectionStart;render();const input=app.querySelector('#catalog-search');input.focus();input.setSelectionRange(start,start);return;}
     if(e.target.id==='catalog-json'){adminCatalogState.json=e.target.value;return;}
     if(e.target.id==='catalog-subject-id'||e.target.id==='catalog-subject-label'){adminCatalogState.subjectForm||={};adminCatalogState.subjectForm[e.target.id==='catalog-subject-id'?'id':'label']=e.target.value;return;}
@@ -777,7 +793,9 @@ app.addEventListener('submit',async e=>{
       if(e.target.id==='invite-create-form')await actOnCourseInvite('create',{courseId:inviteState.courseId,confirm:data.has('copyConsent')?'SHARE_COPY':''});
       else{
         inviteState.preview=null;
-        await actOnCourseInvite('preview',{code:data.get('inviteCode')});
+        inviteState.code=String(data.get('inviteCode')||'');
+        app.querySelector('[data-invite-preview]')?.remove();
+        await actOnCourseInvite('preview',{code:inviteState.code.trim()});
       }
     }catch(e){error=e.message;}
     finally{busy=false;render();}

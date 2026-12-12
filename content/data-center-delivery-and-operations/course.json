@@ -26,6 +26,29 @@
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
             "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "The owner wants service to continue during planned maintenance. What makes that an actionable requirement?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Specify the loads and conditions, then agree how to demonstrate continuity.",
+                "correct": true,
+                "feedback": "This gives procurement, construction and testing a common reference."
+              },
+              {
+                "id": "other-a",
+                "text": "Choose the UPS vendor and document the purchase.",
+                "correct": false,
+                "feedback": "Choosing a vendor cannot establish which loads must remain available."
+              },
+              {
+                "id": "other-b",
+                "text": "Record it as a training requirement for maintenance.",
+                "correct": false,
+                "feedback": "The team still needs design requirements and acceptance evidence."
+              }
+            ]
           }
         },
         {
@@ -59,10 +82,33 @@
           "explanation": "Delivery of the equipment is one milestone. The systems it depends on determine readiness to test.",
           "recallMode": "auto",
           "source": {
-            "title": "Schneider Electric University · Data Centre Certified Associate",
-            "url": "https://www.se.com/ae/en/about-us/university/",
-            "locator": "Overview of physical infrastructure topics and independent provider training.",
+            "title": "WBDG · Commissioning documentation",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Documentation Contents, commissioning checklists, test procedures and issues log.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "A cooling unit is installed. Its alarm is absent from monitoring. Where should the team start?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Confirm the controls interface, expected alarm, test and owners on both sides.",
+                "correct": true,
+                "feedback": "Delivery of the equipment is one milestone. The systems it depends on determine readiness to test."
+              },
+              {
+                "id": "other-a",
+                "text": "Close installation and treat it as a warranty request.",
+                "correct": false,
+                "feedback": "First clarify the expected signal and who owns the interface."
+              },
+              {
+                "id": "other-b",
+                "text": "Use the local alarm as proof of remote integration.",
+                "correct": false,
+                "feedback": "A local alarm cannot verify receipt in the monitoring system."
+              }
+            ]
           }
         },
         {
@@ -77,9 +123,9 @@
           "explanation": "An evidence-based handoff helps the commissioning team distinguish installation defects from functional problems.",
           "recallMode": "auto",
           "source": {
-            "title": "Whole Building Design Guide · Commissioning documents",
+            "title": "WBDG · Commissioning documentation",
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
-            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "locator": "Documentation Contents, construction checklists, test procedures and submittal reviews.",
             "excerpt": ""
           }
         }
@@ -101,10 +147,33 @@
           "explanation": "An isolated pass does not by itself show the whole facility responds as the owner expects.",
           "recallMode": "auto",
           "source": {
-            "title": "Whole Building Design Guide · Commissioning documents",
+            "title": "WBDG · Commissioning documentation",
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
-            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "locator": "Documentation Contents, functional and performance test data reports.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "A unit passes its local test. What would show that the monitoring system detects it changing state?",
+            "options": [
+              {
+                "id": "target",
+                "text": "An integrated test tracing the unit’s change through the monitoring system.",
+                "correct": true,
+                "feedback": "An isolated pass does not by itself show the whole facility responds as the owner expects."
+              },
+              {
+                "id": "other-a",
+                "text": "A repeated local test with a different witness.",
+                "correct": false,
+                "feedback": "That still tests within the unit boundary."
+              },
+              {
+                "id": "other-b",
+                "text": "An as-built drawing showing the connection.",
+                "correct": false,
+                "feedback": "The drawing describes the connection. It cannot prove the signal behaved as expected."
+              }
+            ]
           }
         },
         {
@@ -119,9 +188,9 @@
           "explanation": "Use the sequence to ask who owns each handoff in the actual project.",
           "recallMode": "auto",
           "source": {
-            "title": "Whole Building Design Guide · Commissioning documents",
+            "title": "WBDG · Commissioning documentation",
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
-            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "locator": "Documentation Process, construction and testing documentation.",
             "excerpt": ""
           },
           "practice": {
@@ -148,17 +217,40 @@
           "explanation": "The evidence should be usable by the people taking the next shift.",
           "recallMode": "auto",
           "source": {
-            "title": "Whole Building Design Guide · Commissioning documents",
+            "title": "WBDG · Commissioning documentation",
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
-            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "locator": "Documentation Contents, systems manual, training records and issues log.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Which handover package supports operating the facility on day one?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Accepted tests, as-builts, procedures, training and open issues with named owners.",
+                "correct": true,
+                "feedback": "The evidence should be usable by the people taking the next shift."
+              },
+              {
+                "id": "other-a",
+                "text": "Approved change orders and the contractor’s invoice.",
+                "correct": false,
+                "feedback": "Commercial records cannot replace operating evidence."
+              },
+              {
+                "id": "other-b",
+                "text": "As-builts and a list of open issues without owners.",
+                "correct": false,
+                "feedback": "Operators also need test evidence, training and assigned follow-up."
+              }
+            ]
           }
         },
         {
           "id": "ll-data-center-delivery-and-operations-case",
           "readingTitle": "Unresolved alarm discrepancy",
-          "prompt": "A new hall has passing equipment tests, but operations found inconsistent alarm descriptions. How should a coordinator handle it?",
-          "answer": "Record the discrepancy against the required behavior and affected asset. Ask the commissioning and controls owners to reconcile the evidence with operations. Agree whether the issue affects handover, what retest is needed, and how it will be confirmed.",
+          "prompt": "AHU-07, an air-handling unit, passes its local check. Its alarm still does not reach the control room. The project has a designated controls lead named Alex. What goes into the handover issue record, and who should coordinate the review?",
+          "answer": "Log AHU-07, the expected remote alarm, observed failure and test evidence. Assign Alex, the controls lead, to coordinate an integrated retest with commissioning and operations. Ask the designated acceptance owner to record whether handover is conditional, and name the follow-up date.",
           "required_points": [
             "Capture the discrepancy and requirements",
             "Route to responsible teams and agree evidence for closure"
@@ -166,9 +258,9 @@
           "explanation": "A coordinator can manage next steps without assuming authority to clear an unresolved readiness issue.",
           "recallMode": "auto",
           "source": {
-            "title": "Whole Building Design Guide · Commissioning documents",
+            "title": "WBDG · Commissioning documentation",
             "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
-            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "locator": "Documentation Contents, issues and resolution log. The unit and named team member are fictional.",
             "excerpt": ""
           }
         }
@@ -194,6 +286,29 @@
             "url": "https://legacy.wbdg.org/building-commissioning/ongoing-commissioning",
             "locator": "Monitoring, operating objectives and follow-up throughout building operation.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Temperature readings have risen for several hours. What makes a useful shift handoff?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Location, times and values, known changes, impact and next reviewer.",
+                "correct": true,
+                "feedback": "Trend context lets operators decide whether investigation or further measurement is needed."
+              },
+              {
+                "id": "other-a",
+                "text": "The highest reading alone.",
+                "correct": false,
+                "feedback": "One value omits duration and operating context."
+              },
+              {
+                "id": "other-b",
+                "text": "The daily average for the whole site.",
+                "correct": false,
+                "feedback": "An average can hide the trend in the affected area."
+              }
+            ]
           }
         },
         {
@@ -212,6 +327,29 @@
             "url": "https://legacy.wbdg.org/building-commissioning/ongoing-commissioning",
             "locator": "Monitoring, operating objectives and follow-up throughout building operation.",
             "excerpt": ""
+          },
+          "choice": {
+            "question": "Equipment in a live area needs maintenance. What must be clarified before selecting a window?",
+            "options": [
+              {
+                "id": "target",
+                "text": "Affected systems, redundancy impact, approved procedure, authority, communications and return conditions.",
+                "correct": true,
+                "feedback": "An agreed window is the setting for work by authorized teams under approved procedures."
+              },
+              {
+                "id": "other-a",
+                "text": "The supplier’s duration estimate and preferred start time.",
+                "correct": false,
+                "feedback": "These details matter after scope and impact are understood."
+              },
+              {
+                "id": "other-b",
+                "text": "Whether the asset is due for maintenance.",
+                "correct": false,
+                "feedback": "Due status does not establish that the planned window is approved or suitable."
+              }
+            ]
           }
         },
         {

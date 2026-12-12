@@ -10,7 +10,7 @@ import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
 import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
 import {initCourseInvites,listCourseInvites,createCourseInvite,revokeCourseInvite,previewCourseInvite,acceptCourseInvite} from './lib/course-invites.mjs';
-import {subjectFor} from './public/course-schema.js';
+import {browseSubjectFor} from './public/course-schema.js';
 import {initializeCatalog,catalogList,catalogMembership,adminCatalog,saveCatalogDraft,previewCatalog,publishCatalog,catalogAvailability,subjectAction,previewEnrollment,enrollCatalog,prepareCatalogRecovery} from './lib/catalog.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -56,7 +56,10 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if(req.method==='GET'&&path==='/api/auth'){
         const s=auth?.session(req);
         const lib=s?.access_kind==='public'?get(s.user_id):null;
-        const firstSubjectId=lib?.sets.length&&!lib.events.length&&!lib.lessonSessions?.length&&lib.sets.every(set=>subjectFor(set)==='language')?'language':undefined;
+        const subjects=lib?store.subjects():[];
+        const shelf=lib?.sets.map(set=>browseSubjectFor(set,lib,subjects))||[];
+        const firstSubjectId=lib&&!lib.events.length&&!lib.lessonSessions?.length&&
+          ['language','spanish'].includes(shelf[0])&&shelf.every(id=>id===shelf[0])?shelf[0]:undefined;
         return json(200,{mode:config.mode,publicSignup:config.publicSignup===true,authenticated:!!s,...(s?{profile:accountProfile(s.user_id),sessionExpiresAt:s.expires,...(firstSubjectId?{firstSubjectId}:{})}:{})});
       }
       if(req.method==='GET'&&path==='/healthz'){db.prepare('SELECT 1').get();return json(200,{ready:true});}

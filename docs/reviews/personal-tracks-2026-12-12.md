@@ -4,17 +4,17 @@ This branch is a local learner trial. Start the sample library with Node 24 from
 
 ```powershell
 $env:LEARNLOOP_TEST_ROOT='D:\Codex\LearnLoop\tests\personal-tracks-20261212'
-node test/support/personal-tracks-preview.mjs 18528
+node test/support/personal-tracks-preview.mjs 18529
 ```
 
-Open http://127.0.0.1:18528/ and choose **Open local library**. The launcher creates a fresh SQLite directory and imports four reviewed or draft definitions through the ordinary course preview and private publication endpoints. It binds to localhost. It uses no live or real-account data.
+Open http://127.0.0.1:18529/ and choose **Open local library**. The launcher creates a fresh SQLite directory and imports four reviewed or draft definitions through the ordinary course preview and private publication endpoints. It binds to localhost. It uses no live or real-account data.
 
 ## What to try
 
 | Course | Local trial |
 | --- | --- |
 | Petroleum Trade & Inspection Fundamentals | 17 ideas in six short sections. Follow one fictional diesel voyage from transport and appointments through quantity, sampling, lab QA and a spoken customer update. Finish with a separate in-service oil monitoring case. Use publicly cited references and general account-manager judgment. |
-| Data Centers: Build, Commission, Operate | 11 ideas in three units about construction, integrated testing, turnover and maintenance. Use DOE and WBDG as references and the Schneider learning portal for orientation. This is original learning material for a first trial. |
+| Data Centers: Build, Commission, Operate | 11 ideas in three units about construction, integrated testing, turnover and maintenance. Use DOE and WBDG as references. The [Schneider Electric learning portal](https://www.se.com/ae/en/about-us/university/) is an optional next step for orientation. This is original learning material for a first trial. |
 | Spanish A1 to B1: Practical Exchanges | 12 ideas in three sample units for arranging a meeting, changing a booking and explaining a delay. The existing Spanish A1 First Conversations trial is also loaded. |
 
 First Conversations opens with an optional instruction card and bilingual example. New guided questions in sections 1–2 open in English. Later familiar choice instructions open in Spanish. Spanish and English switches operate independently on reviewed passages, including six matching-row cues and 36 spoken or written recall cues. Answers and dropdown options stay in Spanish. An explicit instruction preference is saved for this device and account. A1's bundled display metadata is bound to the exact reviewed learning content, so a changed answer, rubric, choice or matching pair suppresses its old supplemental translation. The trial leaves existing idea definitions, practice revisions and scheduling rules intact. General authoring, import and export for these extra helpers remain open.
@@ -33,3 +33,7 @@ New courses use singular subject IDs: `spanish`, `data-centers` and `petroleum-t
 Please review the petroleum sequence and public-source locators, untaught terms and recall quality. Check whether A1 guidance is clear at 320 pixels and whether flips preserve matching selections and answers behind Compare. Try owner/recipient account switches and code reuse/revocation. Review the wording of the permanent-copy boundary. See [design direction](https://github.com/allstreetlabs/LearnLoop/blob/923bb95421d9c879f0d2ed5154cbb2f121fbf729/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/personal-tracks-2026-12-12.md).
 
 Follow-up work includes the complete Spanish A1/A2/B1 sequences, deeper construction and O&M practice, additional commercial petroleum scenarios, and measured learner recall across visits. Branding, friends' activity, teams and a marketplace remain backlog ideas. Separate deployment approval is required for this candidate.
+
+## Design Review follow-up
+
+The first pinned review is [PT-01–10](https://github.com/allstreetlabs/LearnLoop/blob/287cb122cb94dfd661fe1f327ef42a0c39cf50a5/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/personal-tracks-e11db36.md). The local follow-up clears edited or stale invitation previews, gives every pending invitation a non-secret reference and snapshot label, and adds 21 original guided checks across all 12 new sections. The three Spanish sample units use three written responses among 21 questions. Petroleum now separates wear-metal testing and trend interpretation sources, defines new terms before the customer update, and gives the fictional follow-up deadline. Commissioning references point to the corresponding documentation, with a fictional named controls owner and issue. The reviewed Spanish starters share a Spanish browse tile by stable ID and pilot receipt. Stored classifications and prior revisions are unchanged. The A1 welcome action sits above the preferences disclosure. The language switch now displays after the current draft and language preference have both been saved. The independent recheck remains open.

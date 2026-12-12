@@ -10,6 +10,9 @@ import {prepareRecovery} from '../scripts/prepare-recovery.mjs';
 import {publishCourse} from '../lib/courses.mjs';
 import {seedLibrary} from '../lib/domain.mjs';
 import {spanishStarterSupport} from '../public/spanish-a1-support.js';
+import {sections,lessonPlan} from '../public/sections.js';
+import {DEFAULT_SUBJECTS,SPECIFIC_SUBJECTS} from '../public/course-schema.js';
+import {writtenSteps} from '../public/section-screens.js';
 import {openStore,initializeLearningTracks} from '../lib/storage.mjs';
 
 const course=JSON.parse(readFileSync(new URL('../content/petroleum-trade-fundamentals/course.json',import.meta.url)));
@@ -93,6 +96,21 @@ test('a neutral course imports, invites a fresh copy, and isolates learner data 
     assert.equal((await invite(recipient,receiver,'preview',{code:fresh.code})).body.preview.courseId,accepted.body.courseId);
     assert.equal((await invite(recipient,receiver,'create',{courseId:accepted.body.courseId,confirm:'SHARE_COPY'})).status,404);
     assert.deepEqual((await call('/api/state',sender.cookie)).body.library,saved.body.library);
+    const keep=(await create()).body.invite;
+    const cancel=(await create()).body.invite;
+    assert.notEqual(keep.reference,cancel.reference);
+    assert.equal((await invite(other,outsider,'preview',{code:cancel.code})).body.preview.id,cancel.id);
+    const renamed={...course,version:2,title:'Fictional course title after sharing'};
+    const revisionPreview=await call('/api/courses/preview',sender.cookie,{definition:renamed});
+    const revision=await call('/api/courses/publish',sender.cookie,{...revisionPreview.body,definition:renamed,confirmation:'PUBLISH'});
+    assert.equal(revision.status,200);
+    const pending=(await call(path,sender.cookie)).body.invites;
+    assert.equal(pending.find(i=>i.id===keep.id).title,course.title);
+    assert.equal(pending.find(i=>i.id===keep.id).version,1);
+    assert.equal(pending.find(i=>i.id===cancel.id).reference,cancel.reference);
+    assert.equal((await invite(sender,own,'revoke',{id:cancel.id})).status,200);
+    assert.equal((await invite(other,outsider,'accept',{code:cancel.code,id:cancel.id,confirm:'ADD_COPY'})).status,404);
+    assert.equal((await invite(other,outsider,'preview',{code:keep.code})).body.preview.title,course.title);
     const db=new DatabaseSync(join(dataDir,'learnloop.sqlite'),{readOnly:true});
     try{
       assert(!db.prepare('SELECT token_hash FROM private_course_invites').all().some(row=>row.token_hash===fresh.code));
@@ -128,4 +146,38 @@ test('moving a specific subject to a different browse group survives reopening a
     assert.deepEqual(reopened.browseGroups().find(g=>g.id==='petroleum').subjects,['petroleum-trade']);
     assert.deepEqual(reopened.get('local-owner'),baseline);
   }finally{reopened.close();}
+});
+
+
+test('each starter section provides guided feedback before recall',()=>{
+  const now='2026-12-12T17:00:00Z';
+  for(const [folder,expected] of [
+    ['spanish-practical-exchanges',9],
+    ['data-center-delivery-and-operations',6],
+    ['petroleum-trade-fundamentals',6]
+  ]){
+    const definition=JSON.parse(readFileSync(new URL('../content/'+folder+'/course.json',import.meta.url)));
+    const {library}=publishCourse(seedLibrary(now),definition,now,[...DEFAULT_SUBJECTS,...SPECIFIC_SUBJECTS]);
+    const enrolled=sections(library).find(set=>set.id===definition.id);
+    let choices=0,written=0,questions=0;
+    for(const section of enrolled.sections){
+      const plan=lessonPlan(section);
+      const firstRecall=plan.findIndex(step=>step.kind==='recall');
+      const guides=plan.slice(0,firstRecall).filter(step=>step.kind==='choice');
+      assert(guides.length,section.title);
+      for(const step of guides){
+        const options=section.items.find(item=>item.id===step.itemId).revisions.at(-1).choice.options;
+        assert.equal(options.filter(option=>option.correct).length,1);
+        assert(options.every(option=>option.feedback));
+      }
+      choices+=guides.length;
+      written+=writtenSteps(library,{plan}).size;
+      questions+=plan.filter(step=>step.kind!=='read').length;
+    }
+    assert.equal(choices,expected);
+    if(folder==='spanish-practical-exchanges'){
+      assert.equal(written,3);
+      assert.equal(questions,21);
+    }
+  }
 });

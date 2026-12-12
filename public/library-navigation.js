@@ -1,5 +1,5 @@
 import {sections,sectionEvidence,sessionCurrent,courseShelf,remainingLearningItems} from './sections.js';
-import {DEFAULT_SUBJECTS,subjectFor} from './course-schema.js';
+import {DEFAULT_SUBJECTS,subjectFor,browseSubjectFor} from './course-schema.js';
 import {spanishStarterId} from './spanish-a1-support.js';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(label,attrs,style='')=>`<button type="button" class="${style}" ${attrs}>${label}</button>`;
@@ -18,11 +18,11 @@ export function courseTarget(lib,courseId,preferred){
  return {kind:'results',label:'View results'};
 }
 export function courseTotals(lib,c){const ev=c.sections.map(s=>sectionEvidence(lib,s));return {covered:ev.reduce((n,x)=>n+x.covered,0),total:ev.reduce((n,x)=>n+x.total,0),recalled:ev.reduce((n,x)=>n+x.recalled,0),recallTotal:ev.reduce((n,x)=>n+x.recallTotal,0)};}
-export function breadcrumbs(course,subjects=DEFAULT_SUBJECTS){const subject=subjects.find(s=>s.id===subjectFor(course));return `<div class="course-breadcrumbs">${b('Library','data-library-home','text-link')}<span>›</span>${b(e(subject?.label||'Other'),`data-library-subject="${e(subject?.id||'other')}"`,'text-link')}<span>›</span>${b(e(course.title.split(' · ')[0]),`data-library-course="${e(course.id)}"`,'text-link')}</div>`;}
+export function breadcrumbs(course,subjects=DEFAULT_SUBJECTS,lib){const id=lib?browseSubjectFor(course,lib,subjects):subjectFor(course);const subject=subjects.find(s=>s.id===id);return `<div class="course-breadcrumbs">${b('Library','data-library-home','text-link')}<span>›</span>${b(e(subject?.label||'Other'),`data-library-subject="${e(subject?.id||'other')}"`,'text-link')}<span>›</span>${b(e(course.title.split(' · ')[0]),`data-library-course="${e(course.id)}"`,'text-link')}</div>`;}
 function meter(t){return `<progress aria-label="Course activities covered" value="${t.covered}" max="${Math.max(t.total,1)}"></progress><p class="sub">${t.total?Math.round(t.covered*100/t.total):0}% covered · ${t.covered} of ${t.total} activities</p>`;}
 function courseCardBody(lib,c,{connected=true,pending=[],subjects=DEFAULT_SUBJECTS,progress=false}={}){
  const t=courseTotals(lib,c),started=t.covered>0||(lib.lessonSessions||[]).some(r=>c.sections.some(s=>s.id===r.sectionId)),saving=pending.some(a=>a.type==='favoriteSet'&&a.setId===c.id),target=courseTarget(lib,c.id);
- return `<article class="card course-card"><div class="course-card-head"><div><p class="sub">${e(subjects.find(s=>s.id===subjectFor(c))?.label||'Other')} · ${c.sections.length} sections · ${c.publisher==='private'?'Private course':'Saved course'}</p>${b(e(c.title.split(' · ')[0]),`data-library-course="${e(c.id)}"`,'course-title')}</div>${b(c.favorite?'★':'☆',`data-favorite-set="${e(c.id)}" aria-pressed="${!!c.favorite}" aria-label="${e((c.favorite?'Unstar ':'Star ')+c.title)}" ${!connected||saving?'disabled':''}`,'course-star')}</div>${c.description?`<p class="sub">${e(c.description)}</p>`:''}${started?meter(t):'<p class="sub">Not started</p>'}${progress?`<p>${t.recalled} of ${t.recallTotal} ideas recalled without hints</p>`:''}<div class="paired-actions">${b((target?.label||'Start course')+' →',`data-course-resume="${e(c.id)}"`,'primary')}${b('View sections',`data-library-course="${e(c.id)}"`)}</div>${c.courseDefinition?b('Edit course',`data-builder-edit="${e(c.id)}"`,'text-link'):''}</article>`;
+ return `<article class="card course-card"><div class="course-card-head"><div><p class="sub">${e(subjects.find(s=>s.id===browseSubjectFor(c,lib,subjects))?.label||'Other')} · ${c.sections.length} sections · ${c.publisher==='private'?'Private course':'Saved course'}</p>${b(e(c.title.split(' · ')[0]),`data-library-course="${e(c.id)}"`,'course-title')}</div>${b(c.favorite?'★':'☆',`data-favorite-set="${e(c.id)}" aria-pressed="${!!c.favorite}" aria-label="${e((c.favorite?'Unstar ':'Star ')+c.title)}" ${!connected||saving?'disabled':''}`,'course-star')}</div>${c.description?`<p class="sub">${e(c.description)}</p>`:''}${started?meter(t):'<p class="sub">Not started</p>'}${progress?`<p>${t.recalled} of ${t.recallTotal} ideas recalled without hints</p>`:''}<div class="paired-actions">${b((target?.label||'Start course')+' →',`data-course-resume="${e(c.id)}"`,'primary')}${b('View sections',`data-library-course="${e(c.id)}"`)}</div>${c.courseDefinition?b('Edit course',`data-builder-edit="${e(c.id)}"`,'text-link'):''}</article>`;
 }
 export function courseCard(lib,c,opts={}){
  let html=courseCardBody(lib,c,opts);
@@ -31,7 +31,10 @@ export function courseCard(lib,c,opts={}){
 }
 export function libraryNavigation(lib,opts,row){
  const {query='',favoritesOnly=false,subjectId='',courseId='',subjects=DEFAULT_SUBJECTS,browseGroups=[]}=opts;
- const classified=c=>({...c,subjectId:subjects.some(s=>s.id===subjectFor(c))?subjectFor(c):'other'});
+ const classified=c=>{
+  const id=browseSubjectFor(c,lib,subjects);
+  return {...c,subjectId:subjects.some(s=>s.id===id)?id:'other'};
+ };
  const all=sections(lib).map(classified),course=all.find(c=>c.id===courseId);
  if(course){
   const t=courseTotals(lib,course);
