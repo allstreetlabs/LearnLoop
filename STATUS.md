@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 12 — Personal tracks repaired and awaiting actual off-host recovery
+
+HQ observed the attended repair and corrected combined cloud backup pass. Existing learner rows and the official catalog were preserved. LearnLoop is stopped and boot disabled until independent D: recovery of the actual snapshot. No publication or private trial import occurred. See [attended evidence](docs/operations/personal-tracks-release-2026-12-12.md).
+
 ## December 12 — Personal tracks stopped at backup admission
 
 Protected staging passed, but the backup adapter still expected 183 files when the new release had 198. The app is stopped and boot disabled. HQ confirmed the schema migration had not started. The corrected admission was verified in the local Linux fixture. HQ is reviewing the one-time continuation against the retained pre-upgrade hashes. See [incident and release handoff](docs/operations/personal-tracks-release-2026-12-12.md).
