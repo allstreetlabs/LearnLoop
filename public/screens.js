@@ -40,6 +40,50 @@ export function preferencesScreen(settings,draft){
   const p={...pace(settings),...draft};
   return `<p class="eyebrow">Make it manageable</p><h1>Your learning pace.</h1><p class="muted">Choose a small routine you can return to. These limits shape your sessions; FSRS still calculates return times from production recall.</p><form id="preferences-form" class="card"><label for="new-per-day">New ideas per day <span class="small muted">0 pauses introductions</span></label><input id="new-per-day" name="newPerDay" type="number" min="0" max="10" step="1" value="${e(p.newPerDay)}" required><label for="session-minutes">Session length in minutes</label><input id="session-minutes" name="sessionMinutes" type="number" min="3" max="15" step="1" value="${e(p.sessionMinutes)}" required><label for="session-attempts">Practice attempts per scheduled session</label><input id="session-attempts" name="sessionAttempts" type="number" min="3" max="20" step="1" value="${e(p.sessionAttempts)}" required><label for="intro-mode">How to introduce new ideas</label><select id="intro-mode" name="introMode"><option value="guided" ${p.introMode==='guided'?'selected':''}>Guided: review → choice checks → recall</option><option value="recall" ${p.introMode==='recall'?'selected':''}>Recall first: review → recall</option></select><p class="small muted section">Recall first skips authored choice checks for future introductions; it does not mark existing items complete or change their schedules. Personal notes without choice checks already use review → recall.</p><p class="small muted">The introduction limit is shared across this profile’s sets. Sessions pause at the first limit reached when moving to the next question; an in-progress answer is never cut off. Extra practice is separate.</p><div class="actions"><button class="btn primary" type="submit">Save learning preferences</button><button class="btn" type="button" data-nav="today">Back to today</button></div></form>`;
 }
+export function accountView({profile,connected,authMode,storagePersistent}){
+  const hosted=authMode==='google';
+  return `<div class="utilities"><h1>My Account</h1>
+    <form id="account-name-form" class="card" data-saved-name="${e(profile.name)}">
+      <h2>Your profile</h2>
+      ${hosted&&profile.email?`<p class="small muted">Signed in with ${e(profile.email)}</p>`:''}
+      <label for="account-display-name">Display name</label>
+      <input id="account-display-name" name="displayName" value="${e(profile.name)}" maxlength="80" required>
+      <button class="btn primary" type="submit" ${connected?'':'disabled'}>Save display name</button>
+      ${connected?'':'<p class="small muted">Reconnect to save your display name.</p>'}
+    </form>
+    <section class="card"><h2>Learning preferences</h2>
+      <p>Set a study pace that works for you.</p><button class="btn" data-do="preferences">Adjust my learning pace</button>
+    </section>
+    <section class="card"><h2>Privacy and this device</h2>
+      <p>Your personal library and progress are private. ${storagePersistent?'Persistent storage is available in this browser.':'This browser can clear its saved device copy.'}</p>
+      <div class="actions"><button class="btn" data-nav="data">Data, backups &amp; sync</button>
+      <button class="btn" data-open-invites>Course invitations</button>
+      ${hosted?'<button class="btn" data-do="signout">Sign out of this device →</button>':'<button class="btn" data-do="profiles">Local profiles</button>'}</div>
+    </section></div>`;
+}
+export function courseInviteView(state,sets){
+  const {courseId,invites=[],created,preview}=state||{};
+  const course=sets.find(s=>s.id===courseId);
+  const open=course?invites.filter(i=>i.courseId===course.id):invites;
+  return `<div class="utilities"><button class="text-link" data-nav="account">‹ My Account</button><h1>Course invitations</h1>
+    ${course?`<form class="card" id="invite-create-form"><h2>Invite someone to ${e(course.title)}</h2>
+      <p>The learner gets their own copy of this version and starts with fresh progress.</p>
+      <label class="check"><input type="checkbox" name="copyConsent" required> <span>I understand that the recipient keeps their accepted copy.</span></label>
+      <button class="btn primary" type="submit">Create invitation code</button></form>`:''}
+    ${created?`<section class="card"><h2>Your invitation code</h2><label for="created-code">Copy and send to one person you trust.</label>
+      <input id="created-code" value="${e(created.code)}" readonly>
+      <p>Ask them to sign in and enter it under My Account → Course invitations. It expires in seven days and can be used once.</p></section>`:''}
+    ${!course?`<form class="card" id="invite-preview-form"><h2>Accept an invitation</h2><label for="invitation-code">Invitation code</label>
+      <input id="invitation-code" name="inviteCode" value="${e(preview?.code||'')}" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off" required>
+      <button class="btn primary" type="submit">Preview course</button></form>`:''}
+    ${preview?`<section class="card"><h2>${e(preview.title)}</h2><p>${e(preview.description)}</p>
+      <p>Version ${e(preview.version)} · ${e(preview.sections)} sections. Your copy will be private.</p>
+      <button class="btn primary" type="button" data-invite-accept>Add to my library</button></section>`:''}
+    <section class="card"><h2>Pending invitations</h2>
+    ${open.length?open.map(i=>`<div class="history"><p>${e(sets.find(s=>s.id===i.courseId)?.title||'Private course')} · expires ${e(new Date(i.expiresAt).toLocaleDateString())}</p>
+      <button class="btn" type="button" data-invite-revoke="${e(i.id)}">Revoke invitation</button></div>`).join(''):'<p>No pending invitations.</p>'}
+    </section></div>`;
+}
 export function dataView({lib,profile,pending,connected,preview,fileMode,storagePersistent,backupText,importDraft,authMode='local'}){
   const unresolved=lib.conflicts.filter(c=>!c.resolvedAt);
   return `<p class="eyebrow">Your data</p><h1>A library you can keep.</h1><div class="profile-bar">${authMode==='google'?'Your account':'Local profile'}: <strong>${e(profile.name)}</strong>${authMode==='google'&&profile.email?' · '+e(profile.email):''} ${authMode==='google'?'<button class="plain" data-do="signout">Sign out of this device →</button>':'<button class="plain" data-do="profiles">Local profiles →</button>'}</div><p class="muted">${authMode==='google'?'Your accepted library and progress are shared when you sign in on another device. Offline access is opt-in for a personal device; signing out clears saved site data.':'Separate profile libraries with a practice copy on this device. This build is available only on this computer.'}</p>

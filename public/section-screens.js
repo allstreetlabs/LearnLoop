@@ -1,4 +1,5 @@
 import {pilotPassages} from './pilot-guidance.js';
+import {spanishStarterId,spanishStarterSupport} from './spanish-a1-support.js';
 import { sections, courseShelf, findSection, sectionEvidence, sessionCurrent, extraFor, lessonContent, sectionGoal, selfCheckPoints, remainingLearningItems } from './sections.js';
 import { clozeParts } from './learning.js';
 import {libraryNavigation,courseCard,breadcrumbs} from './library-navigation.js';
@@ -84,7 +85,7 @@ export function writtenSteps(lib,round){
  for(const step of recall){const mode=items.get(step.itemId)?.revisions.at(-1).recallMode;if(mode==='typed')selected.add(step.id);if(mode==='aloud')selected.delete(step.id);}
  return selected;
 }
-export function studyView(lib,r,draft,sources,dueCount=0,subjects){
+export function studyView(lib,r,draft,sources,dueCount=0,subjects,languagePreference='auto'){
  const all=lib.lessonSessions||[];
  if(!r){
   const prev=all.findLast(r=>!r.completedAt&&sessionCurrent(lib,r));
@@ -93,13 +94,17 @@ export function studyView(lib,r,draft,sources,dueCount=0,subjects){
  if(!sessionCurrent(lib,r))return card(heading('Source updated','This section has a correction.')+'<p>Open the current section to study the revised material. Your earlier round stays in history.</p>'+nav('Choose a section','sections','primary'));
  const section=findSection(lib,r.sectionId),course=lib.sets.find(s=>s.id===section.setId);
  const context=compactTitle(course)+' / '+esc(section.title);
- const wrap=body=>card(body)+breadcrumbs(course,subjects);
+ const wrap=body=>card(body)+breadcrumbs(course,subjects)+(course.id===spanishStarterId?button('How to practice','data-course-welcome','text-link'):'');
  const allSections=button('All sections','data-library-course="'+esc(course.id)+'"','text-link all-sections');
  if(r.completedAt){
   const e=sectionEvidence(lib,section),rounds=roundsFor(lib,section);
   return wrap('<div class="lesson-header"><p class="sub">'+context+'</p>'+allSections+'</div>'+heading(r.mode==='quick'?'Quick review':'Your section','Section results')+'<p><strong>'+e.recalled+' of '+e.recallTotal+' ideas recalled without hints</strong> at their latest check.</p>'+meter(e.covered,e.total)+'<p class="sub">'+fraction(e)+' · '+rounds.filter(r=>r.completedAt).length+' completed rounds</p>'+(e.weak.length?launch(section,'Relearn '+e.weak.length+' to revisit','weak','primary'):'')+launch(section,'Quick review · recall only','quick',e.weak.length?'':'primary')+launch(section,'Repeat section','learn','',true)+nav('Choose another section','sections')+disclosure('result-history','Review history',history(rounds)));
  }
  const step=r.plan[r.cursor],item=lib.items.find(i=>i.id===step.itemId),c=lessonContent(current(item)),ex=extraFor(item),result=r.results[r.cursor];
+ const spanish=spanishStarterSupport(course.id,item.id,c);
+ const choiceLanguage=spanish&&(languagePreference==='auto'?(spanish.englishFirst?'en':'es'):languagePreference);
+ const practiceLanguage=spanish&&(languagePreference==='auto'?'en':languagePreference);
+ const passageSettings=(part,defaultLanguage)=>spanish?{language:draft.languages?.[part]||defaultLanguage,persist:true}:{};
  const top='<div class="lesson-header"><p class="sub">'+context+(r.mode==='quick'?' · Quick review':'')+' · '+(r.cursor+1)+' of '+r.plan.length+'</p>'+allSections+'</div>'+(r.plan.some(step=>step.kind==='explain')?'<details><summary>Saved earlier round</summary><p>Your existing draft and checks are kept. New rounds use guided practice before recall.</p>'+launch(section,'Start a new guided round','learn','text-link',true)+'</details>':'');
  const skip=cmd('Skip for now','skip','minor');
  if(result){
@@ -110,20 +115,32 @@ export function studyView(lib,r,draft,sources,dueCount=0,subjects){
  let body='';
  if(step.kind==='read'){
   const topic=c.readingTitle||(/^DCF-\d+$/.test(item.id)&&c.revision===1?starterTopics[Number(item.id.slice(4))-1]:null)||section.title;
-  body=heading('Read the idea',esc(topic))+passage(c.answer,'example','p','',authoredHelper(c,'answerAlternative'))+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub',authoredHelper(c,'explanationAlternative')):'')+sources(c)+button('Continue','data-read-next','primary');
+  body=heading('Read the idea',esc(topic))+passage(c.answer,'example','p','',authoredHelper(c,'answerAlternative'),passageSettings('example','es'))+(c.explanation&&c.explanation!==c.answer?passage(c.explanation,'explanation','p','sub',authoredHelper(c,'explanationAlternative'),passageSettings('explanation','es')):'')+sources(c)+button('Continue','data-read-next','primary');
  }
- else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question,authoredHelper(c,'questionAlternative'))+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
+ else if(step.kind==='choice')body=promptHeading('Choose an answer',c.choice.question,authoredHelper(c,'questionAlternative'),passageSettings('question',choiceLanguage))+orderedOptions(c.choice.options,r.id+step.id).map(o=>button(esc(o.text),'data-direct-choice="'+esc(o.id)+'"')).join('')+skip;
  else if(step.kind==='exercise'&&ex.kind==='sequence'){
   const order=draft.order||[], tiles=ex.steps.map((_,n)=>n).reverse().filter(n=>!order.includes(n));
-  body=promptHeading('Sequence practice',ex.question,authoredHelper(c,'practiceAlternative'))+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
- }else if(step.kind==='exercise'&&ex.kind==='match')body=promptHeading('Matching practice',ex.question,authoredHelper(c,'practiceAlternative'))+ex.pairs.map(([t],i)=>'<label for="m'+i+'">'+esc(t)+'</label><select class="match" id="m'+i+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('')+'</select>').join('')+cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
+  body=promptHeading('Sequence practice',ex.question,authoredHelper(c,'practiceAlternative'),passageSettings('question',practiceLanguage))+'<p class="sub">Tap steps to build your answer. Tap a chosen step to remove it.</p><div class="tile-label">Your order · '+order.length+' of '+ex.steps.length+'</div><div class="tray tiles">'+(order.map((n,i)=>button('<span class="position">'+(i+1)+'</span>'+esc(ex.steps[n])+' ×','data-lesson-remove="'+i+'" aria-label="Remove step '+(i+1)+', '+esc(ex.steps[n])+'"','placed')).join('')||'<small>Choose your first step below.</small>')+'</div><div class="tiles">'+tiles.map(n=>button(esc(ex.steps[n]),'data-lesson-tile="'+n+'"')).join('')+'</div>'+cmd('Check order','check','primary practice-submit',tiles.length>0)+skip;
+ }else if(step.kind==='exercise'&&ex.kind==='match'){
+  body=promptHeading('Matching practice',ex.question,authoredHelper(c,'practiceAlternative'),passageSettings('question',practiceLanguage));
+  body+=ex.pairs.map(([text],i)=>{
+    const part='match-'+(i+1),field='m'+i;
+    const label=passage(text,part,'label','',spanish?.englishRows?.[i]?translation(spanish.englishRows[i],'es','en'):null,
+      {...passageSettings(part,'es'),forId:field});
+    const options=ex.pairs.map((_,k)=>ex.pairs.length-1-k).map(k=>'<option value="'+k+'" '+(draft.matches?.[i]===k?'selected':'')+'>'+esc(ex.pairs[k][1])+'</option>').join('');
+    return label+'<select class="match" id="'+field+'" data-lesson-match="'+i+'"><option value="">Choose a match</option>'+options+'</select>';
+  }).join('');
+  body+=cmd('Check matches','check','primary',!ex.pairs.every((_,i)=>Number.isInteger(draft.matches?.[i])))+skip;
+ }
  else {
   const gap=step.kind==='exercise'?clozeParts(ex.template):null,points=selfCheckPoints(step,c,ex);
   if(draft.revealed)body=heading('Check your recall','What did you remember?')+(draft.response?'<p>Your answer<br>'+esc(draft.response)+'</p>':'')+answerReference(c,gap,sources)+'<fieldset><legend>Ideas I recalled</legend>'+points.map((p,n)=>'<label class="check"><input type="checkbox" data-lesson-point="'+n+'" '+(draft.points?.includes(n)?'checked':'')+' '+(draft.method==='unknown'?'disabled':'')+'>'+esc(p)+'</label>').join('')+'</fieldset>'+button('I remembered it all','data-lesson-rating="Good" '+(draft.method==='unknown'||draft.points?.length!==points.length?'disabled':''),'primary')+button('I missed part of it','data-lesson-rating="Again"');
   else {
    const prompt=gap?gap.before.trimEnd()+' […]'+gap.after:c.prompt;
    const written=!!draft.response||writtenSteps(lib,r).has(step.id);
-   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt,step.kind==='exercise'?authoredHelper(c,'practiceAlternative'):(c.courseSchema?null:undefined));
+   const helper=step.kind==='exercise'?authoredHelper(c,'practiceAlternative'):spanish?translation(spanish.spanishRecall,'en','es'):(c.courseSchema?null:undefined);
+   const defaultLanguage=gap&&spanish?'es':languagePreference==='es'?'es':'en';
+   body=promptHeading(gap?'Fill the gap':step.kind==='recall'?'From memory':'In your own words',prompt,helper,passageSettings('question',defaultLanguage));
    if(written)body+='<label for="lesson-response">Your answer</label><textarea id="lesson-response">'+esc(draft.response||'')+'</textarea>'+cmd('Compare my answer','reveal','primary',!draft.response?.trim())+button('I answered aloud','data-spoken','minor');
    else body+='<p>Say your answer to yourself, then check it.</p>'+button('I answered · Compare','data-spoken','primary');
    body+=cmd('I don’t know yet','unknown','minor')+skip;
@@ -210,19 +227,24 @@ const plainPassages = new Map([
  ['A shopping account password leaks. What helps keep the same leak from opening your email?','Someone learns your shopping password. What helps keep them out of your inbox?']
 ]);
 function authoredHelper(c,key){const text=c.presentation?.[key];return text?{text,kind:c.presentation.helperKind||'alternative',sourceLanguage:c.presentation.sourceLanguage||'',helperLanguage:c.presentation.helperLanguage||''}:c.courseSchema?null:undefined;}
+const translation=(text,sourceLanguage,helperLanguage)=>({text,kind:'translation',sourceLanguage,helperLanguage});
 const languageName=code=>({en:'English',es:'Spanish',fr:'French',de:'German',pt:'Portuguese'}[String(code).split('-')[0]]||code);
-function passage(text,part,tag='p',cls='',alternative){
+function passage(text,part,tag='p',cls='',alternative,{language,persist=false,forId}={}){
  const translated=alternative!==null&&englishPassages.has(text),alt=alternative===null?null:alternative||(translated?englishPassages.get(text):plainPassages.get(text));
- const attrs=cls?' class="'+cls+'"':'';
+ const attrs=(cls?' class="'+cls+'"':'')+(forId?' for="'+esc(forId)+'"':'');
  if(!alt)return '<'+tag+attrs+'>'+esc(text)+'</'+tag+'>';
  const meta=typeof alt==='object'?alt:{text:alt,kind:translated?'translation':'plain',sourceLanguage:translated?'es':'en',helperLanguage:'en'};
  const id='passage-'+part,label=meta.kind==='translation'?(meta.helperLanguage||'Translation').toUpperCase():meta.kind==='plain'?'Simpler':'Alternative';
  const name=meta.kind==='translation'?languageName(meta.helperLanguage)+' translation':meta.kind==='plain'?(meta.helperLanguage==='en'?'Plain English':'Plain language'):'Alternative wording';
- return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span'+(meta.sourceLanguage?' lang="'+esc(meta.sourceLanguage)+'"':'')+'>'+esc(text)+'</span><span'+(meta.helperLanguage?' lang="'+esc(meta.helperLanguage)+'"':'')+' hidden>'+esc(meta.text)+'</span></'+tag+'>'+button(label,'data-passage="'+id+'" data-source-label="'+esc(meta.kind==='translation'&&meta.sourceLanguage?meta.sourceLanguage.toUpperCase():'Original')+'" data-source-name="'+esc('Original '+languageName(meta.sourceLanguage)+' for '+part)+'" aria-controls="'+id+'" aria-pressed="false" aria-label="'+esc(name+' for '+part)+'"', 'passage-toggle')+'</div>';
+ const alternate=meta.kind==='translation'&&meta.helperLanguage===language;
+ const originalLabel=meta.kind==='translation'&&meta.sourceLanguage?meta.sourceLanguage.toUpperCase():'Original';
+ const originalName='Original '+languageName(meta.sourceLanguage)+' for '+part;
+ const helperName=name+' for '+part;
+ return '<div class="passage"><'+tag+attrs+' id="'+id+'"><span'+(meta.sourceLanguage?' lang="'+esc(meta.sourceLanguage)+'"':'')+(alternate?' hidden':'')+'>'+esc(text)+'</span><span'+(meta.helperLanguage?' lang="'+esc(meta.helperLanguage)+'"':'')+(alternate?'':' hidden')+'>'+esc(meta.text)+'</span></'+tag+'>'+button(alternate?esc(originalLabel):esc(label),'data-passage="'+id+'" data-source-label="'+esc(originalLabel)+'" data-source-name="'+esc(originalName)+'" data-original-label="'+esc(label)+'" data-original-name="'+esc(helperName)+'" '+(persist?'data-remember-passage="'+esc(part)+'" ':'')+'aria-controls="'+id+'" aria-pressed="'+alternate+'" aria-label="'+esc(alternate?originalName:helperName)+'"', 'passage-toggle')+'</div>';
 }
-function promptHeading(kicker,text,alternative){
+function promptHeading(kicker,text,alternative,options){
  if(alternative===null)return heading(kicker,esc(text));
- if(alternative)return '<div class="kicker">'+esc(kicker)+'</div>'+passage(text,'question','h1','',alternative);
+ if(alternative)return '<div class="kicker">'+esc(kicker)+'</div>'+passage(text,'question','h1','',alternative,options);
  const split=text.indexOf(' ¿');
  const context=split>=0?text.slice(0,split):'';
  const question=split>=0?text.slice(split+1):text;

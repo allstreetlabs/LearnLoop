@@ -23,7 +23,7 @@ try{
   };
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url()===origin+'/api/action')actions.push(r.postDataJSON());});
- await page.goto(origin);await page.getByRole('button',{name:'Open local library',exact:true}).click();await page.locator('[data-library-subject="language"]').click();await page.getByRole('button',{name:'Start course →',exact:true}).click();await page.locator('[data-read-next]').waitFor();
+ await page.goto(origin);await page.getByRole('button',{name:'Open local library',exact:true}).click();await page.locator('[data-library-subject="language"]').click();await page.getByRole('button',{name:'Start course →',exact:true}).click();await page.locator('[data-welcome-continue],[data-read-next]').first().waitFor();if(await page.locator('[data-welcome-continue]').count())await page.locator('[data-welcome-continue]').click();await page.locator('[data-read-next]').waitFor();
  const first=structuredClone(app.getLibrary().lessonSessions.at(-1)),cards=app.getLibrary().items.map(i=>({id:i.id,card:i.card}));assert.equal(first.cursor,0);
  await page.evaluate(()=>{window.__holdNextPending=true;window.dispatchEvent(new Event('focus'));});await page.waitForFunction(()=>window.__pendingHeld===true);
  await page.locator('[data-read-next]').click();

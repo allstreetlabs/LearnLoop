@@ -1,5 +1,12 @@
 # MVP backlog and release boundaries
 
+## December 12 — Personal learner trial
+
+- Review the three starter courses and measure recall before expanding Spanish A1/A2/B1, data center build/operations/maintenance, and company-neutral petroleum trade and inspection.
+- Review the A1 welcome, bilingual recall and matching rows. For other courses, add reusable presentation authoring with exact learning-revision binding and backup round-trip.
+- Review My Account and private invite copies. Consider managed shared access if a later use case requires withdrawal after acceptance. Keep immutable course subjects separate from browse groups.
+- Keep distinct branding, friends' progress, team roles and marketplace/payments as later product decisions.
+
 ## December 8 — Beginner guidance and two-way passage language
 
 Sam requested English-first A1 instructions, a gradual move toward Spanish defaults, ES/EN switching in both directions (including later recall prompts), and a short course welcome demonstrating the toggle. Concrete copy, schema gaps and proposed preservation/accessibility checks are in docs/design/beginner-language-guidance-2026-12-08.md. Combine the design with independent matching-row helpers below; keep target answers/tiles Spanish and translations from revealing recall answers. This is a design proposal awaiting refinement with Design Review and further user observations, not implemented or deployed. The sync-review application pin remains 826467256a3f518246f8debc3814e881435027c9.

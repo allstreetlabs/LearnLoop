@@ -5,6 +5,16 @@ export const DEFAULT_SUBJECTS=Object.freeze([
  {id:'language',label:'Language',active:true},{id:'industry',label:'Industry',active:true},
  {id:'technology',label:'Technology',active:true},{id:'other',label:'Other',active:true}
 ]);
+export const SPECIFIC_SUBJECTS=Object.freeze([
+ {id:'spanish',label:'Spanish',active:true},
+ {id:'data-centers',label:'Data Centers',active:true},
+ {id:'petroleum-trade',label:'Petroleum Trade & Inspection',active:true},
+]);
+export const INITIAL_BROWSE_GROUPS=Object.freeze([
+ {id:'languages',label:'Languages',subjects:['language','spanish']},
+ {id:'industry-engineering',label:'Industry & Engineering',subjects:['industry','data-centers','petroleum-trade']},
+ {id:'technology-ai',label:'Technology & AI',subjects:['technology']},
+]);
 export function subjectFor(set){
  if(set.subjectId)return set.subjectId;
  if(/spanish|español|language/i.test(set.title))return 'language';

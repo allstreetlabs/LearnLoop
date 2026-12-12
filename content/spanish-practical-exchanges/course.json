@@ -1,0 +1,241 @@
+{
+  "schema": "learnloop.course/1",
+  "id": "ll-spanish-next-units",
+  "version": 1,
+  "title": "Spanish A1 to B1: Practical Exchanges",
+  "description": "Three short practice units that supplement the existing Spanish courses. Start with arranging a meeting, handle a routine problem, then explain an issue and propose a next step.",
+  "subjectId": "spanish",
+  "sections": [
+    {
+      "id": "ll-spanish-next-units-a1",
+      "title": "A1 · Arrange a meeting",
+      "ideas": [
+        {
+          "id": "ll-spanish-next-units-time",
+          "readingTitle": "Ask the time",
+          "prompt": "Ask what time a meeting is.",
+          "answer": "¿A qué hora es la reunión?",
+          "required_points": [
+            "Ask what time the meeting is"
+          ],
+          "explanation": "¿A qué hora…? asks when a specific event takes place.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-place",
+          "readingTitle": "Ask the location",
+          "prompt": "Ask where the meeting is.",
+          "answer": "¿Dónde es la reunión?",
+          "required_points": [
+            "Ask where the event takes place"
+          ],
+          "explanation": "For an event, ¿Dónde es…? is a useful way to ask where it is held.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-suggest",
+          "readingTitle": "Suggest a time",
+          "prompt": "Suggest meeting tomorrow at three.",
+          "answer": "¿Nos vemos mañana a las tres?",
+          "required_points": [
+            "Suggest meeting tomorrow",
+            "Include three o’clock"
+          ],
+          "explanation": "Mañana means tomorrow here. A las tres means at three.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-confirm",
+          "readingTitle": "Confirm time and place",
+          "prompt": "Confirm that you will meet at the café tomorrow at three.",
+          "answer": "Sí, nos vemos mañana a las tres en el café.",
+          "required_points": [
+            "Confirm tomorrow at three",
+            "State the café"
+          ],
+          "explanation": "The reply repeats the time and location so both people can check the plan.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-spanish-next-units-a2",
+      "title": "A2 · Change a booking",
+      "ideas": [
+        {
+          "id": "ll-spanish-next-units-past",
+          "readingTitle": "Explain what happened",
+          "prompt": "Tell reception you booked a room yesterday.",
+          "answer": "Ayer reservé una habitación.",
+          "required_points": [
+            "Say you booked a room yesterday"
+          ],
+          "explanation": "Reservé is the first-person form for a completed past booking.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-problem",
+          "readingTitle": "Describe the problem",
+          "prompt": "Tell reception there was a mistake with the date.",
+          "answer": "Hubo un error con la fecha.",
+          "required_points": [
+            "State that there was a mistake with the date"
+          ],
+          "explanation": "Hubo lets you explain that something happened without assigning blame.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-change",
+          "readingTitle": "Ask for a change",
+          "prompt": "Politely ask if you can change the booking to Friday.",
+          "answer": "¿Podría cambiar la reserva para el viernes?",
+          "required_points": [
+            "Make a polite request",
+            "Ask to change the reservation to Friday"
+          ],
+          "explanation": "Podría softens the request. Para el viernes gives the proposed booking day.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-confirm-date",
+          "readingTitle": "Close the exchange",
+          "prompt": "Ask them to confirm the new date in an email.",
+          "answer": "¿Me puede confirmar la nueva fecha por correo?",
+          "required_points": [
+            "Ask for confirmation of the new date",
+            "Ask for it by email"
+          ],
+          "explanation": "Asking for confirmation is useful when either person might have misunderstood the new date.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Instituto Cervantes · Spanish reference levels",
+            "url": "https://cervantes.org/es/sobre-nosotros/publicaciones/plan-curricular-instituto-cervantes-niveles-referencia-espanol",
+            "locator": "Curriculum reference. Spanish examples in this course are original.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-spanish-next-units-b1",
+      "title": "B1 · Explain a project delay",
+      "ideas": [
+        {
+          "id": "ll-spanish-next-units-summary",
+          "readingTitle": "Give a short update",
+          "prompt": "Tell a colleague the shipment was due Monday, but it arrived Tuesday because there was a transport issue.",
+          "answer": "El envío debía llegar el lunes, pero llegó el martes porque hubo un problema de transporte.",
+          "required_points": [
+            "Mention the planned and actual arrival days",
+            "Explain the transport problem"
+          ],
+          "explanation": "Debía llegar frames the expectation. Llegó reports the outcome.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Council of Europe · CEFR descriptors",
+            "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+            "locator": "Interaction and production goals. Practice prompts are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-impact",
+          "readingTitle": "Explain the effect",
+          "prompt": "Explain that the delay meant the team had to move the installation back a day.",
+          "answer": "Por eso, tuvimos que aplazar la instalación un día.",
+          "required_points": [
+            "Connect the delay to the effect",
+            "Say the installation had to move by one day"
+          ],
+          "explanation": "Por eso connects the explanation to its consequence.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Council of Europe · CEFR descriptors",
+            "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+            "locator": "Interaction and production goals. Practice prompts are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-proposal",
+          "readingTitle": "Propose a follow-up",
+          "prompt": "Suggest confirming the new date today and updating the customer tomorrow.",
+          "answer": "Propongo que confirmemos la nueva fecha hoy y que informemos al cliente mañana.",
+          "required_points": [
+            "Propose confirming the date today",
+            "Propose informing the customer tomorrow"
+          ],
+          "explanation": "Propongo que introduces a proposed action and uses the subjunctive in this construction.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Council of Europe · CEFR descriptors",
+            "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+            "locator": "Interaction and production goals. Practice prompts are original.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-spanish-next-units-transfer",
+          "readingTitle": "Put the update together",
+          "prompt": "In Spanish, brief a colleague on a delayed project. Explain what was expected, what changed, and what you propose next. Use your own details.",
+          "answer": "Esperábamos recibir el equipo el lunes. Llegó el martes por un problema de transporte. Propongo que confirmemos la fecha de instalación hoy y que avisemos al cliente mañana.",
+          "required_points": [
+            "Give the original expectation",
+            "Explain the change and a reason",
+            "Propose a next action"
+          ],
+          "explanation": "A good update gives context and a clear next step. Other coherent wording and details are welcome.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Council of Europe · CEFR descriptors",
+            "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+            "locator": "Interaction and production goals. Practice prompts are original.",
+            "excerpt": ""
+          }
+        }
+      ]
+    }
+  ]
+}

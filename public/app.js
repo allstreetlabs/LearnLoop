@@ -1,5 +1,5 @@
 import {pace,validatePace,exerciseFromForm,clozeParts,checkCloze,checkOrder,shuffledOrder} from './learning.js';
-import {practiceFields,practiceLibrary,drillScreen,preferencesScreen,dataView} from './screens.js';
+import {practiceFields,practiceLibrary,drillScreen,preferencesScreen,dataView,accountView,courseInviteView} from './screens.js';
 import {canOpenOffline,signInScreen,signOutScreen} from './account.js';
 import {sessionCurrent,selfCheckPoints,extraFor} from './sections.js';
 import {sectionsView,studyView,progressView} from './section-screens.js';
@@ -8,6 +8,7 @@ import {builderView,createEditor,collectEditor,newIdea} from './course-builder.j
 import {courseTarget} from './library-navigation.js';
 import {sections} from './sections.js';
 import {catalogScreen,adminCatalogScreen,catalogMatches} from './catalog-ui.js';
+import {spanishStarterId} from './spanish-a1-support.js';
 const app = document.querySelector('#app');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uuid = () => crypto.randomUUID();
@@ -62,13 +63,15 @@ let fileMode='import';
 let drill=null,paceDraft=null,paceDraftVersion=0,backupText='',importDraft='';
 let lessonSessionId='',lessonDraft={},lessonDraftKey='',setDraft={},lessonFocusAfterRender='';
 let shelfQuery='',favoritesOnly=false,shelfFocusAfterRender='';
-let subjectCatalog=DEFAULT_SUBJECTS,librarySubjectId='',libraryCourseId='',coursePositions={};
+let subjectCatalog=DEFAULT_SUBJECTS,browseGroups=[],librarySubjectId='',libraryCourseId='',coursePositions={};
+let inviteState=null;
+let courseWelcome=null,spanishPreference='auto';
 let courseEditors={},courseEditor=null,builderList=true,builderPreview=null,builderPreviewIndex=0;
 let permissions={manageCatalog:false},curatedCourseIds=[],catalogState=null,adminCatalogState=null;
 const editorKey=editor=>editor.cacheKey||editor.definition.id+'@'+editor.definition.version;
 const localEditorFor=(id,version)=>courseEditors[id+'@'+version]||Object.values(courseEditors).find(e=>e.scope!=='catalog'&&e.definition.id===id&&e.definition.version===version);
 function sameCourseDraft(a,b){try{return JSON.stringify(validateCourse(a,{draft:true,subjects:subjectCatalog}))===JSON.stringify(validateCourse(b,{draft:true,subjects:subjectCatalog}));}catch{return false;}}
-async function loadCourseEditors(){courseEditors=await read('courseEditors')||{};courseEditor=structuredClone(courseEditors[await read('activeCourseEditor')]||null);coursePositions=await read('coursePositions')||{};subjectCatalog=await read('subjectCatalog')||DEFAULT_SUBJECTS;}
+async function loadCourseEditors(){courseEditors=await read('courseEditors')||{};courseEditor=structuredClone(courseEditors[await read('activeCourseEditor')]||null);coursePositions=await read('coursePositions')||{};subjectCatalog=await read('subjectCatalog')||DEFAULT_SUBJECTS;browseGroups=await read('browseGroups')||[];spanishPreference=await read('spanishPreference')||'auto';}
 async function persistCourseEditor(){if(!courseEditor)return;courseEditors[editorKey(courseEditor)]=structuredClone(courseEditor);await save({courseEditors,activeCourseEditor:editorKey(courseEditor)});}
 async function keepCourseEditor(){if(!courseEditor)return;if(view==='course-builder'&&!builderList)collectEditor(courseEditor,app.querySelector('#course-builder-form'));await persistCourseEditor();}
 function activeLesson(){return lib?.lessonSessions?.find(s=>s.id===lessonSessionId)||null;}
@@ -88,17 +91,29 @@ async function reconcileSyncNotice(receipt){
   const rejected=(await read('rejected')||[]).find(r=>r.action?.id===notice.id&&JSON.stringify(r.action)===JSON.stringify(notice.action));
   if(rejected&&notice===pendingSyncNotice&&notice.action.ownerId===ownerId&&notice.action.epoch===lib?.epoch){if(error===notice.message)error=rejected.error;pendingSyncNotice=null;}
 }
-async function beginLesson(sectionId,mode,restart){const saved=await act('lesson',{command:'begin',sectionId,mode,restart});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);const s=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));await chooseLesson(s.id);}
+async function beginLesson(sectionId,mode,restart,welcomed=false){
+  const course=sections(lib).find(c=>c.sections.some(s=>s.id===sectionId));
+  if(!welcomed&&course?.id===spanishStarterId&&(mode||'learn')==='learn'&&
+    !(lib.lessonSessions||[]).some(round=>course.sections.some(s=>s.id===round.sectionId))){
+    courseWelcome={sectionId,mode,restart};view='course-welcome';render(true);return;
+  }
+  const saved=await act('lesson',{command:'begin',sectionId,mode,restart});
+  if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);
+  const session=lib.lessonSessions.findLast(s=>s.sectionId===sectionId&&s.mode===(mode||'learn')&&!s.completedAt&&sessionCurrent(lib,s));
+  await chooseLesson(session.id);
+}
 async function lessonCommand(command,extra={}){const s=activeLesson();if(!s)throw new Error('Choose a section first.');await keepLessonDraft();const saved=await act('lesson',{command,sessionId:s.id,sessionVersion:s.version,...extra});if(pending.some(a=>a.id===saved.id))throw pendingLessonError(saved);await loadLessonDraft();render(true);lessonFocusAfterRender=command==='check'?'feedback':'main';}
 let authMode='unknown',sessionExpiresAt=0,accountGeneration=0,hostedUnlocked=false;
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('learnloop-account'):null;
 function lockHosted(){
+  inviteState=null;
+  courseWelcome=null;spanishPreference='auto';
   pendingSyncNotice=null;
   permissions={manageCatalog:false};curatedCourseIds=[];catalogState=null;adminCatalogState=null;
   accountGeneration++;
   shelfQuery='';favoritesOnly=false;shelfFocusAfterRender='';
   lessonSessionId='';lessonDraft={};lessonDraftKey='';setDraft={};
-  courseEditors={};courseEditor=null;builderPreview=null;libraryCourseId='';librarySubjectId='';coursePositions={};subjectCatalog=DEFAULT_SUBJECTS;
+  courseEditors={};courseEditor=null;builderPreview=null;libraryCourseId='';librarySubjectId='';coursePositions={};subjectCatalog=DEFAULT_SUBJECTS;browseGroups=[];
   hostedUnlocked=false;
   connected=false;authNeeded=true;lib=null;pending=[];practice=null;drill=null;formValue=null;paceDraft=null;backupText='';importDraft='';preview=null;view='today';
 }
@@ -142,6 +157,8 @@ async function activateProfile(input){
   if(pending.length)throw new Error('Sync pending work in this profile before switching. Your drafts and attempts are kept.');
   const result=await request('/api/session',input);
   ownerId=result.library.ownerId;profile=result.profile;
+  inviteState=null;
+  courseWelcome=null;
   pendingSyncNotice=null;
   await rawSave({activeOwner:ownerId});
   pending=await read('pending')||[];activeSetId=await read('selectedSet')||'';
@@ -176,6 +193,7 @@ async function accept(result) {
   permissions=result.permissions||{manageCatalog:false};curatedCourseIds=result.curatedCourseIds||[];
   if(initialSubjectId){libraryCourseId='';librarySubjectId=initialSubjectId;view='sections';initialSubjectId='';}
   profile=result.profile||profile;ensureSets();
+  if(result.browseGroups){browseGroups=result.browseGroups;await save({browseGroups});}
   if(result.subjects){subjectCatalog=result.subjects;await save({subjectCatalog});}
   await save({ library: lib, profile });
 }
@@ -192,7 +210,7 @@ async function refresh(renderAfter = true) {
   catch(e) { if(ownerId!==context.ownerId||accountGeneration!==context.generation||(!admitted&&!sameContext()))return;connected = false; if (e.status !== 401 && !lib) error = 'The local server is unavailable. Start LearnLoop and try again.'; }
   if(ownerId!==context.ownerId||accountGeneration!==context.generation)return;
   await loadLessonDraft();
-  if (renderAfter && !practice && !['add','edit','data','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==lessonRefreshKey()||errorBefore!==error)) render();
+  if (renderAfter && !practice && !['add','edit','data','account','course-invites','course-welcome','drill','preferences','sets','course-builder'].includes(view) && (!(view==='today'&&activeLesson())||lessonBefore!==lessonRefreshKey()||errorBefore!==error)) render();
 }
 async function sync() {
   if (syncPromise) return syncPromise;
@@ -247,13 +265,29 @@ async function act(type, data = {}, item = null, version = item?.version, epoch 
 function shell(content){
  const locked=authMode==='google'&&!lib;
   const sectionViews=['sections','library','sets','add','edit','data','profiles','detail','lab','drill','preferences','course-builder','catalog','admin-catalog'];
- const selected=view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
+ const selected=['account','course-invites'].includes(view)?'':view==='progress'?'progress':sectionViews.includes(view)?'sections':'today';
  const tabs=[['today','Study'],['sections','Library'],['progress','Progress']].map(([k,title])=>'<button data-nav="'+k+'" '+(selected===k?'aria-current="page"':'')+'>'+title+'</button>').join('');
  const message=error?'<div role="alert" id="app-error" tabindex="-1" class="error-box">'+esc(error)+' <button class="text-link" data-do="clear-error">Dismiss</button></div>':'';
  const status=lib&&(pending.length||!connected)?'<p role="status" class="msg">'+(pending.length?pending.length+' changes awaiting sync.':'Offline · saved copy')+' <button class="text-link" data-nav="data">Details</button></p>':'';
  const secondary=sectionViews.includes(view)&&view!=='sections';
  const back=secondary?'<button class="text-link back" data-library-home>‹ Library</button>':'';
- return '<header><span class="brand">LearnLoop</span><span class="study">Your learning</span></header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+'</main>'+(locked?'':'<nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>');
+ const account=lib?'<button class="text-link account-link" data-nav="account" '+(view==='account'?'aria-current="page"':'')+'>My Account</button>':'<span class="study">Your learning</span>';
+ const inLesson=(view==='today'&&activeLesson())||['practice','drill'].includes(view);
+ const footer=inLesson?'':'<footer class="initiative-footer">An initiative of <a href="https://allstreetlabs.com/" target="_blank" rel="noopener noreferrer">AllStreet Labs</a></footer>';
+ return '<header><span class="brand">LearnLoop</span>'+account+'</header><main tabindex="-1" id="main">'+message+status+back+(secondary?'<div class="utilities">'+content+'</div>':content)+footer+'</main>'+(locked?'':'<nav aria-label="Main"><div class="tabs">'+tabs+'</div></nav>');
+}
+function spanishWelcome(){
+  const action=courseWelcome?.sectionId?'Start learning':courseWelcome?.back==='today'?'Return to lesson':'Back to course';
+  return `<article class="card"><div class="kicker">Spanish A1 · First conversations</div><h1>How to practice</h1>
+    <p>Read an example, try a few activities, then answer from memory. You can usually say your answer aloud.</p>
+    <p>Tap ES or EN to switch a passage. Try it here.</p>
+    <div class="passage"><p id="welcome-example"><span lang="en">Choose a greeting.</span><span lang="es" hidden>Elige un saludo.</span></p>
+      <button class="passage-toggle" type="button" data-passage="welcome-example" data-source-label="EN" data-source-name="Show the example in English" aria-pressed="false" aria-controls="welcome-example" aria-label="Show the example in Spanish">ES</button></div>
+    <p>Leave the answers and word tiles in Spanish.</p>
+    <details><summary>Instruction language</summary><label for="spanish-instructions">Start new instructions in</label>
+      <select id="spanish-instructions">${[['auto','Course default'],['en','English'],['es','Spanish']].map(([id,label])=>`<option value="${id}" ${spanishPreference===id?'selected':''}>${label}</option>`).join('')}</select>
+      <p class="small muted">This preference is saved for your account on this device.</p></details>
+    <button type="button" class="btn primary" data-welcome-continue>${action}</button></article>`;
 }
 function flow(stage) { return `<div class="flow" aria-label="Learning progression">${[['review','Review'],['choice','Check'],['repeat','Repeat'],['recall','Recall']].map(([k,v])=>`<span ${stage===k?'class="active" aria-current="step"':''}>${v}</span>`).join('')}</div>`; }
 function sources(c) {
@@ -326,10 +360,13 @@ function render(focus=false) {
   if(authMode==='google'&&!lib)content=signInScreen(publicSignup);
   else if(authMode==='google'&&view==='signout')content=signOutScreen(pending);
   else if(!lib) content='<article class="card"><div class="kicker">Your library</div><h1>LearnLoop</h1><button class="primary" data-do="open">Open local library</button></article>';
+  else if(view==='account')content=accountView({profile,connected,authMode,storagePersistent});
+  else if(view==='course-invites')content=courseInviteView(inviteState,lib.sets);
+  else if(view==='course-welcome')content=spanishWelcome();
   else if(view==='catalog')content=catalogScreen(catalogState||{},subjectCatalog).replace('id="catalog-preview-heading"','id="course-preview-heading"');
   else if(view==='admin-catalog')content=permissions.manageCatalog?adminCatalogScreen(adminCatalogState||{}):'<article class="card"><h1>Admin access unavailable</h1><button data-nav="sections">Back to Library</button></article>';
   else if(view==='course-builder')content=courseEditor?.scope==='catalog'&&!permissions.manageCatalog?'<article class="card"><h1>Admin access unavailable</h1><p>Your device draft is kept. Catalog publishing requires administrator access.</p><button data-nav="sections">Back to Library</button></article>':builderView(lib,builderList?null:courseEditor,subjectCatalog,builderPreview,builderPreviewIndex,courseEditors,{catalog:courseEditor?.scope==='catalog'});
-  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending,subjectId:librarySubjectId,courseId:libraryCourseId,subjects:subjectCatalog,curatedCourseIds}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,{subjects:subjectCatalog,connected,pending,curatedCourseIds}):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,subjectCatalog):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice&&current(i).practice.kind!=='match'),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
+  else content = view==='sections'?sectionsView(lib,sources,{query:shelfQuery,favoritesOnly,connected,pending,subjectId:librarySubjectId,courseId:libraryCourseId,subjects:subjectCatalog,browseGroups,curatedCourseIds}):view==='progress'?progressView(lib,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,{subjects:subjectCatalog,connected,pending,curatedCourseIds}):view==='today'?studyView(lib,activeLesson(),lessonDraft,sources,lib.items.filter(i=>i.stage==='recall'&&available(i)).length,subjectCatalog,spanishPreference):view==='practice'&&practice?practiceScreen():view==='lab'?`${setPicker()}${practiceLibrary({lib,items:lib.items.filter(i=>inSet(i)&&current(i).practice&&current(i).practice.kind!=='match'),pending,connected})}`:view==='drill'&&drill?drillScreen(drill,sources):view==='preferences'?preferencesScreen(lib.settings,paceDraft):view==='sets'?setsScreen():view==='profiles'?profilesScreen():view==='library'?library():view==='detail'?detail():view==='add'||view==='edit'?editor():view==='data'?dataScreen():view==='summary'?endScreen():today();
   if(foldOwner!==ownerId){foldState=new Map();foldOwner=ownerId;}
   else for(const el of app.querySelectorAll('details[data-fold]'))foldState.set(lastShellView+'|'+el.dataset.fold,el.open);
   lastShellView=view;
@@ -357,7 +394,42 @@ async function keepAttempt() { if(practice?.stage==='recall')await save({[`attem
 function finish() { summary={count:sessionCount,dueOnly};dueOnly=false;practice=null;view='summary';render(true); }
 async function next(exclude) { const p=pace(lib.settings);if(sessionCount>=p.sessionAttempts||sessionStarted&&now()-sessionStarted>p.sessionMinutes*60000)return finish();const i=queue(exclude).filter(i=>!dueOnly||i.stage==='recall')[0];if(i)await startItem(i);else finish(); }
 function download(name,obj) { const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000); }
-async function navigate(nextView) { await keepAttempt();await keepLessonDraft();await keepCourseEditor();practice=null;drill=null;dueOnly=false;view=nextView;error='';preview=null;if(nextView==='add')formValue=await read('editor')||null;if(nextView==='sections'){libraryCourseId='';librarySubjectId='';}await loadLessonDraft();render(true); }
+async function navigate(nextView) { await keepAttempt();await keepLessonDraft();await keepCourseEditor();practice=null;drill=null;dueOnly=false;view=nextView;error='';preview=null;if(nextView!=='course-invites')inviteState=null;if(nextView==='add')formValue=await read('editor')||null;if(nextView==='sections'){libraryCourseId='';librarySubjectId='';}await loadLessonDraft();render(true); }
+
+async function openCourseInvites(courseId){
+  const requestedOwner=ownerId;
+  const generation=accountGeneration;
+  const result=await request('/api/course-invites?ownerId='+encodeURIComponent(requestedOwner));
+  if(generation!==accountGeneration||ownerId!==requestedOwner)return;
+  inviteState={courseId,invites:result.invites};
+  await navigate('course-invites');
+}
+
+async function actOnCourseInvite(action,details={}){
+  const context=inviteState;
+  if(!context)throw new Error('Open course invitations first.');
+  const result=await request('/api/course-invites',{ownerId,action,...details});
+  if(inviteState!==context)return;
+  if(result.invites)context.invites=result.invites;
+  if(action==='create')context.created=result.invite;
+  if(action==='revoke'&&context.created?.id===details.id)context.created=null;
+  if(action==='preview'){
+    if(result.preview.alreadyAccepted){openSharedCourse(result.preview.courseId);return;}
+    context.preview={...result.preview,code:details.code};
+  }
+  if(action==='accept'){
+    await accept(result);
+    if(inviteState===context)openSharedCourse(result.courseId);
+  }
+}
+
+function openSharedCourse(courseId){
+  if(!lib?.sets.some(set=>set.id===courseId))throw new Error('This copy is no longer in your library.');
+  inviteState=null;
+  libraryCourseId=courseId;
+  librarySubjectId='';shelfQuery='';favoritesOnly=false;view='sections';
+  render(true);
+}
 function startDrill(item){
   if(pending.some(a=>a.itemId===item.id))throw new Error('Sync this item’s pending work before practising again.');
   drill={item:structuredClone(item),version:item.version,epoch:lib.epoch,response:'',order:current(item).practice.kind==='sequence'?shuffledOrder(current(item).practice.steps.length):[],hintUsed:false,outcome:null,message:''};
@@ -496,6 +568,35 @@ app.addEventListener('click',async event=>{
   try {
     error='';clearNotice();
     if(b.closest('[data-builder-preview]'))return;
+    if(b.hasAttribute('data-course-welcome')){
+      if(view==='today'&&activeLesson()){
+        for(const toggle of app.querySelectorAll('[data-remember-passage]')){
+          const visible=document.getElementById(toggle.dataset.passage)?.querySelector('span:not([hidden])');
+          if(visible?.lang)(lessonDraft.languages||={})[toggle.dataset.rememberPassage]=visible.lang;
+        }
+        await keepLessonDraft();
+      }
+      courseWelcome={back:view};view='course-welcome';render(true);return;
+    }
+    if(b.hasAttribute('data-welcome-continue')){
+      const welcome=courseWelcome;
+      if(welcome?.sectionId){
+        busy=true;ownsBusy=true;
+        await beginLesson(welcome.sectionId,welcome.mode,welcome.restart,true);
+      }else{
+        view=welcome?.back==='today'?'today':'sections';
+        if(view==='sections')libraryCourseId=spanishStarterId;
+        render(true);
+      }
+      courseWelcome=null;return;
+    }
+    if(b.hasAttribute('data-open-invites')||b.dataset.inviteRevoke||b.hasAttribute('data-invite-accept')){
+      busy=true;ownsBusy=true;
+      if(b.hasAttribute('data-open-invites'))await openCourseInvites(b.dataset.openInvites);
+      else if(b.dataset.inviteRevoke)await actOnCourseInvite('revoke',{id:b.dataset.inviteRevoke});
+      else if(inviteState?.preview)await actOnCourseInvite('accept',{id:inviteState.preview.id,code:inviteState.preview.code,confirm:'ADD_COPY'});
+      return;
+    }
     if(b.dataset.catalogAction||b.dataset.catalogPreview||b.dataset.catalogOpen||b.dataset.catalogDraft||b.dataset.catalogLocal||b.dataset.catalogRecover||b.dataset.catalogEdit||b.dataset.catalogAvailability||b.dataset.catalogRename||b.dataset.catalogArchive||b.dataset.catalogRestore){busy=true;ownsBusy=true;await catalogAction(b);return;}
     if(b.dataset.builder){busy=true;ownsBusy=true;lessonFocusAfterRender=b.dataset.builder==='preview'?'builder-preview':b.dataset.builder==='next'?'builder-next':b.dataset.builder==='previous'?'builder-previous':'main';app.querySelectorAll('button').forEach(button=>button.disabled=true);await builderAction(b.dataset.builder);return;}
     if(b.dataset.builderLocal||b.dataset.builderDraft){
@@ -518,6 +619,10 @@ app.addEventListener('click',async event=>{
       b.textContent=b.dataset.originalLabel||(b.dataset.originalLabel=b.textContent);
       b.dataset.originalName||=b.getAttribute('aria-label');
       if(showAlternate){b.textContent=b.dataset.sourceLabel||'Original';b.setAttribute('aria-label',b.dataset.sourceName||'Original passage');}else b.setAttribute('aria-label',b.dataset.originalName);
+      if(b.dataset.rememberPassage){
+        (lessonDraft.languages||={})[b.dataset.rememberPassage]=(showAlternate?alternate:original).lang;
+        await keepLessonDraft();
+      }
       return;
     }
     if(b.hasAttribute('data-read-next')){
@@ -618,6 +723,9 @@ app.addEventListener('input',async e=>{
   }catch(e){notify('Device storage could not save this draft. Keep a copy before leaving.');}
 });
 app.addEventListener('change',async e=>{
+  if(e.target.id==='spanish-instructions'&&['auto','en','es'].includes(e.target.value)){
+    spanishPreference=e.target.value;await save({spanishPreference});return;
+  }
   try{
     if(e.target.id==='catalog-subject'){catalogState.subjectId=e.target.value;catalogState.preview=null;catalogState.selectedId='';render();app.querySelector('#catalog-subject')?.focus();return;}
     if(e.target.id==='catalog-file'){const file=e.target.files[0];if(!file)return;if(file.size>1000000)throw new Error('Choose course JSON under1MB.');await importCatalogDraft(JSON.parse(await file.text()));return;}
@@ -640,6 +748,41 @@ app.addEventListener('change',async e=>{
   }catch(e){error=e.message;preview=null;render();}
 });
 app.addEventListener('submit',async e=>{
+  if(e.target.id==='account-name-form'){
+    e.preventDefault();if(busy)return;
+    const input=e.target.elements.displayName;
+    const name=input.value;
+    try{
+      busy=true;error='';
+      const result=await request('/api/account/name',{ownerId,name,expectedName:e.target.dataset.savedName});
+      if(result.profile?.id!==ownerId)throw new Error('Reopen your account to save changes.');
+      profile=result.profile;
+      await save({profile});
+      notify('Display name saved.');
+    }catch(e){error=e.message;}
+    finally{
+      busy=false;render();
+      if(error&&lib&&view==='account'){
+        const field=app.querySelector('#account-display-name');
+        if(field)field.value=name;
+      }
+    }
+    return;
+  }
+  if(['invite-create-form','invite-preview-form'].includes(e.target.id)){
+    e.preventDefault();if(busy||!inviteState)return;
+    const data=new FormData(e.target);
+    try{
+      busy=true;error='';
+      if(e.target.id==='invite-create-form')await actOnCourseInvite('create',{courseId:inviteState.courseId,confirm:data.has('copyConsent')?'SHARE_COPY':''});
+      else{
+        inviteState.preview=null;
+        await actOnCourseInvite('preview',{code:data.get('inviteCode')});
+      }
+    }catch(e){error=e.message;}
+    finally{busy=false;render();}
+    return;
+  }
   if(e.target.id==='preferences-form'){
     e.preventDefault();if(busy)return;
     try{busy=true;const f=Object.fromEntries(new FormData(e.target));paceDraft={newPerDay:Number(f.newPerDay),sessionMinutes:Number(f.sessionMinutes),sessionAttempts:Number(f.sessionAttempts),introMode:f.introMode};validatePace(paceDraft);await act('settings',{preferences:paceDraft,settingsVersion:paceDraftVersion});paceDraft=null;view='today';render(true);notify('Learning pace saved. Existing return times are unchanged.');}catch(e){error=e.message;paceDraftVersion=lib.settingsVersion||0;render();}finally{busy=false;render();}return;

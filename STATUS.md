@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 12 — Personal tracks ready for local design review
+
+Three original, source-linked starter courses are available in a synthetic trial. First Conversations adds reversible bilingual instructions and an optional welcome. My Account, private copy invitations, singular subject IDs with separate browse groups, and ASL attribution are implemented. Full course pathways and wider sharing are follow-ups. See [local review and replay](docs/reviews/personal-tracks-2026-12-12.md).
+
 ## December 8 — Sync release authorized and prepared for HQ baseline
 
 Sam approved deploying reviewed cf0bd8c using the HQ backup and rollback process. Exact Linux package, forward and reverse operators, seven local Linux checks, packaged browser signup/resume/expiry and scoped HQ failure-path review are complete. HQ has the read-only protected baseline prompt. Exact production pins and shared write window follow the baseline. No stage or publication receipt yet. Canonical packet docs/operations/lesson-sync-release-2026-12-08.md. The joint beginner design now proposes English-first sections 1–2, familiar Spanish-first practice from section 3 and two-way per-passage help while preserving existing learning evidence. Design review b2c47f6 contains the phone trial.

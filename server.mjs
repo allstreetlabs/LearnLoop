@@ -4,11 +4,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_OWNER, applyAction, makeBackup, validateBackup, importContent, hash, queue, Problem } from './lib/domain.mjs';
-import { openStore } from './lib/storage.mjs';
+import { openStore, initializeLearningTracks } from './lib/storage.mjs';
 import { readConfig, requestContext } from './lib/config.mjs';
 import { createGoogleProvider } from './lib/google.mjs';
 import { createHostedAuth, createLimiter } from './lib/auth.mjs';
 import {publishCourse,saveCourseDraft} from './lib/courses.mjs';
+import {initCourseInvites,listCourseInvites,createCourseInvite,revokeCourseInvite,previewCourseInvite,acceptCourseInvite} from './lib/course-invites.mjs';
 import {subjectFor} from './public/course-schema.js';
 import {initializeCatalog,catalogList,catalogMembership,adminCatalog,saveCatalogDraft,previewCatalog,publishCatalog,catalogAvailability,subjectAction,previewEnrollment,enrollCatalog,prepareCatalogRecovery} from './lib/catalog.mjs';
 
@@ -21,13 +22,13 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
   const store=await openStore(dataDir,now);
   const {db,get,put,transaction}=store;
   let auth;
-  try { if(config.mode==='google')auth=await createHostedAuth(store,dataDir,config,googleProvider||createGoogleProvider(config),time); initializeCatalog(store,now()); }
+  try { if(config.mode==='google')auth=await createHostedAuth(store,dataDir,config,googleProvider||createGoogleProvider(config),time); initializeCatalog(store,now());initializeLearningTracks(store);initCourseInvites(db); }
   catch(e){store.close();throw e;}
   const limit=createLimiter();
   const digest = s => createHash('sha256').update(s).digest('hex');
   const accountProfile=id=>{const profile=store.profiles().find(p=>p.id===id),email=auth?db.prepare('SELECT email FROM auth_identities WHERE user_id=?').get(id)?.email:null;return {...profile,...(email?{email}:{})};};
   const canManage=id=>(config.adminOwners||[]).includes(id)&&(!auth||db.prepare('SELECT access_kind FROM auth_identities WHERE user_id=?').get(id)?.access_kind==='invited');
-  const views = lib => ({ library: lib, subjects:store.subjects(),profile:accountProfile(lib.ownerId),permissions:{manageCatalog:canManage(lib.ownerId)},curatedCourseIds:catalogMembership(store,lib), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
+  const views = lib => ({ library: lib, subjects:store.subjects(),browseGroups:store.browseGroups(),profile:accountProfile(lib.ownerId),permissions:{manageCatalog:canManage(lib.ownerId)},curatedCourseIds:catalogMembership(store,lib), serverNow: now(), available: queue(lib, now()).map(i => i.id) });
   async function body(req) {
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) throw new Problem('Use JSON for this request.', 415);
     const chunks = []; let size = 0;
@@ -36,6 +37,7 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
   }
   const assets = { '/course-schema.js':['course-schema.js','text/javascript'], '/course-builder.js':['course-builder.js','text/javascript'], '/library-navigation.js':['library-navigation.js','text/javascript'], '/pilot-guidance.js':['pilot-guidance.js','text/javascript'], '/guided-content.js':['guided-content.js','text/javascript'], '/': ['index.html', 'text/html; charset=utf-8'], '/app.js': ['app.js', 'text/javascript'], '/learning.js':['learning.js','text/javascript'], '/screens.js':['screens.js','text/javascript'], '/sections.js':['sections.js','text/javascript'], '/section-screens.js':['section-screens.js','text/javascript'], '/account.js':['account.js','text/javascript'], '/style.css': ['style.css', 'text/css'], '/sw.js': ['sw.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'] };
   assets['/catalog-ui.js']=['catalog-ui.js','text/javascript'];
+  assets['/spanish-a1-support.js']=['spanish-a1-support.js','text/javascript'];
   const server = http.createServer(async (req, res) => {
     const json = (code, value, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...headers }); res.end(JSON.stringify(value)); };
     res.setHeader('Cache-Control', 'no-store');
@@ -84,6 +86,43 @@ export async function createApp({ dataDir = join(root, 'data'), now = () => new 
       if (!session) throw new Problem(auth?'Sign in to reconnect. Pending work stays on this device.':'Open your local library to reconnect. Pending attempts are kept on this device.', 401);
       const userId=session.user_id;
       if(auth)limit('user:'+userId,180,time());
+      if(path==='/api/course-invites'){
+        if(req.method==='GET'){
+          if(url.searchParams.get('ownerId')!==userId)throw new Problem('This device is signed into a different account. Reopen the app.',409);
+          return json(200,{invites:listCourseInvites(db,userId,time())});
+        }
+        const input=await body(req);
+        if(input?.ownerId!==userId)throw new Problem('This device is signed into a different account. Reopen the app.',409);
+        if(auth)limit('invite:'+userId,30,time());
+        if(input.action==='create'){
+          const invite=transaction(()=>createCourseInvite(store,userId,input,time()));
+          return json(201,{invite,invites:listCourseInvites(db,userId,time())});
+        }
+        if(input.action==='preview')return json(200,{preview:previewCourseInvite(db,userId,input.code,time())});
+        if(input.action==='accept'){
+          const courseId=acceptCourseInvite(store,userId,input,now(),time());
+          return json(200,{...views(get(userId)),courseId});
+        }
+        if(input.action==='revoke'){
+          transaction(()=>revokeCourseInvite(db,userId,input.id,time()));
+          return json(200,{invites:listCourseInvites(db,userId,time())});
+        }
+        throw new Problem('Choose a course invitation action.');
+      }
+      if(req.method==='POST'&&path==='/api/account/name'){
+        const input=await body(req);
+        if(input?.ownerId!==userId)throw new Problem('This device is signed into a different account. Reopen My Account.',409);
+        const name=typeof input?.name==='string'?input.name.trim():'';
+        if(!name||name.length>80||/[\u0000-\u001f\u007f]/u.test(name))throw new Problem('Enter a display name of 1–80 characters.');
+        const profile=transaction(()=>{
+          const current=accountProfile(userId);
+          if(current.name===name)return current;
+          const update=db.prepare('UPDATE users SET display_name=? WHERE id=? AND display_name=?').run(name,userId,typeof input.expectedName==='string'?input.expectedName:'');
+          if(!update.changes)throw new Problem('Your display name changed on another device. Reopen My Account and try again.',409);
+          return accountProfile(userId);
+        });
+        return json(200,{profile});
+      }
       if(path.startsWith('/api/admin/')){
         if(!canManage(userId))throw new Problem('Catalog administration is not available to this account.',403);
         if(req.method==='GET'&&path==='/api/admin/catalog')return json(200,adminCatalog(store));

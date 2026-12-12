@@ -1,5 +1,6 @@
 import {sections,sectionEvidence,sessionCurrent,courseShelf,remainingLearningItems} from './sections.js';
 import {DEFAULT_SUBJECTS,subjectFor} from './course-schema.js';
+import {spanishStarterId} from './spanish-a1-support.js';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(label,attrs,style='')=>`<button type="button" class="${style}" ${attrs}>${label}</button>`;
 export function currentCourseRound(lib,courseId,preferred){
@@ -29,15 +30,34 @@ export function courseCard(lib,c,opts={}){
  return html;
 }
 export function libraryNavigation(lib,opts,row){
- const {query='',favoritesOnly=false,subjectId='',courseId='',subjects=DEFAULT_SUBJECTS}=opts;
+ const {query='',favoritesOnly=false,subjectId='',courseId='',subjects=DEFAULT_SUBJECTS,browseGroups=[]}=opts;
  const classified=c=>({...c,subjectId:subjects.some(s=>s.id===subjectFor(c))?subjectFor(c):'other'});
  const all=sections(lib).map(classified),course=all.find(c=>c.id===courseId);
- if(course){const t=courseTotals(lib,course);return `<article class="card course-sections"><div class="kicker">${e(subjects.find(s=>s.id===subjectFor(course))?.label||'Other')}</div><h1>${e(course.title.split(' · ')[0])}</h1>${meter(t)}<p>${t.recalled} of ${t.recallTotal} ideas recalled without hints</p>${b(courseTarget(lib,course.id).label,`data-course-resume="${e(course.id)}"`,'primary')}<h2>Sections</h2>${course.sections.map(s=>row(lib,s,courseTarget(lib,course.id).kind==='results')).join('')||'<p>Add material to create your first section.</p>'}</article>${breadcrumbs(course,subjects)}`;}
+ if(course){
+  const t=courseTotals(lib,course);
+  const invite=course.courseDefinition&&course.publisher==='private'&&!course.sharedCopy&&!opts.curatedCourseIds?.includes(course.id)
+    ? b('Invite someone',`data-open-invites="${e(course.id)}"`,'text-link'):'';
+  const welcome=course.id===spanishStarterId?b('How to practice','data-course-welcome','text-link'):'';
+  return `<article class="card course-sections"><div class="kicker">${e(subjects.find(s=>s.id===subjectFor(course))?.label||'Other')}</div><h1>${e(course.title.split(' · ')[0])}</h1>${meter(t)}<p>${t.recalled} of ${t.recallTotal} ideas recalled without hints</p>${b(courseTarget(lib,course.id).label,`data-course-resume="${e(course.id)}"`,'primary')}${invite}${welcome}<h2>Sections</h2>${course.sections.map(s=>row(lib,s,courseTarget(lib,course.id).kind==='results')).join('')||'<p>Add material to create your first section.</p>'}</article>${breadcrumbs(course,subjects)}`;
+ }
  const search=`<div class="browse"><label class="sr" for="course-search">Search courses</label><input type="text" role="searchbox" id="course-search" placeholder="Search all courses" maxlength="200" value="${e(query)}">${b('★ Favorites',`data-course-filter="${favoritesOnly?'all':'favorites'}" aria-pressed="${favoritesOnly}"`,'favorite-filter')}</div>`;
- const filtered=!!query||favoritesOnly||!!subjectId,list=courseShelf(lib,{query,favoritesOnly}).map(classified).filter(c=>query||favoritesOnly||!subjectId||subjectFor(c)===subjectId);
+ const group=browseGroups.find(g=>'group:'+g.id===subjectId);
+ const populated=subjects.filter(s=>all.some(c=>subjectFor(c)===s.id));
+ const groupSubjects=g=>populated.filter(s=>g.subjects.includes(s.id));
+ const grouped=browseGroups.filter(g=>groupSubjects(g).length>1);
+ const subjectTile=s=>tile(s.label,s.id,[s.id]);
+ const tile=(label,id,ids)=>{
+   const count=all.filter(c=>ids.includes(subjectFor(c))).length;
+   return b(`<strong>${e(label)}</strong><span>${count} ${count===1?'course':'courses'} →</span>`,`data-library-subject="${e(id)}"`,'subject-tile');
+ };
+ const filtered=!!query||favoritesOnly||!!subjectId&&!group;
+ const list=courseShelf(lib,{query,favoritesOnly}).map(classified).filter(c=>query||favoritesOnly||!subjectId||subjectFor(c)===subjectId);
  const subject=subjects.find(s=>s.id===subjectId);
- const header=query||favoritesOnly?`<div class="course-breadcrumbs">${b('‹ Library','data-library-home','text-link')}</div><div class="kicker">Your library</div><h1>${query?'Search results':'Favorite courses'}</h1>`:subjectId?`<div class="course-breadcrumbs">${b('‹ Library','data-library-home','text-link')}</div><div class="kicker">Courses</div><h1>${e(subject?.label||'Other')}</h1>`:'<div class="kicker">Your library</div><h1>Subjects</h1>';
- const tiles=subjects.filter(s=>all.some(c=>subjectFor(c)===s.id)).map(s=>{const count=all.filter(c=>subjectFor(c)===s.id).length;return b(`<strong>${e(s.label)}</strong><span>${count} ${count===1?'course':'courses'} →</span>`,`data-library-subject="${e(s.id)}"`,'subject-tile');}).join('');
+ const header=query||favoritesOnly?`<div class="course-breadcrumbs">${b('‹ Library','data-library-home','text-link')}</div><div class="kicker">Your library</div><h1>${query?'Search results':'Favorite courses'}</h1>`:subjectId?`<div class="course-breadcrumbs">${b('‹ Library','data-library-home','text-link')}</div><div class="kicker">${group?'Subjects':'Courses'}</div><h1>${e(group?.label||subject?.label||'Other')}</h1>`:'<div class="kicker">Your library</div><h1>Subjects</h1>';
+ const tiles=group?groupSubjects(group).map(subjectTile).join(''):[
+   ...grouped.map(g=>tile(g.label,'group:'+g.id,g.subjects)),
+   ...populated.filter(s=>!grouped.some(g=>g.subjects.includes(s.id))).map(subjectTile)
+ ].join('');
  const tools=`<details data-fold="library-tools"><summary>Library tools</summary>${b('Create a course','data-builder="new"','text-link')}${b('Course drafts / import JSON','data-builder="drafts"','text-link')}${b('Find an item or edit its source','data-nav="library"','text-link')}${b('Add material','data-nav="add"','text-link')}${b('Import, backup &amp; account','data-nav="data"','text-link')}<details><summary>Suggest a subject</summary><label for="subject-suggestion">Suggested subject</label><input id="subject-suggestion" maxlength="80">${b('Send suggestion','data-suggest-subject','text-link')}</details></details>`;
  return `<div class="shelf">${header}${search}${filtered?`<div role="status" class="sr">${list.length} of ${lib.sets.length} courses</div>${list.map(c=>courseCard(lib,c,opts)).join('')||'<p>No matching courses.</p>'+b('Show all courses','data-do="reset-course-shelf"','text-link')}`:`<div class="subject-grid">${tiles}</div>`}${tools}</div>`;
 }

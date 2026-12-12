@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,sep} from 'node:path';
 import {seedLibrary,hash,makeBackup,validateBackup,applyAction} from '../lib/domain.mjs';
 import {publishCourse,saveCourseDraft,checkedCourse} from '../lib/courses.mjs';
-import {DEFAULT_SUBJECTS,validateCourse,newCourse,newIdea} from '../public/course-schema.js';
+import {DEFAULT_SUBJECTS,SPECIFIC_SUBJECTS,validateCourse,newCourse,newIdea} from '../public/course-schema.js';
 import {sections,lessonPlan,sessionCurrent,sectionEvidence,lessonContent,extraFor} from '../public/sections.js';
 import {pilotCards} from '../public/pilot-guidance.js';
 import {sectionsView,studyView,progressView} from '../public/section-screens.js';
@@ -83,8 +83,9 @@ test('HTTP course workflow is owner-isolated, previewed, atomic, idempotent and 
   assert.deepEqual((await call('/api/courses/export?id='+c.id,a.cookie)).body,checkedCourse(c,{subjects:DEFAULT_SUBJECTS}));assert.equal((await call('/api/courses/export?id='+c.id,b.cookie)).status,404);
   assert.equal(hash((await call('/api/state',b.cookie)).body.library),secondBefore);
   const duplicatePreview=await call('/api/courses/preview',a.cookie,{definition:c});assert.equal(duplicatePreview.body.summary.duplicate,true);
-  assert.equal((await call('/api/subjects',a.cookie,{id:'made-up',label:'Injected'})).status,404);assert.equal((await call('/api/subjects',a.cookie)).body.subjects.length,4);
-  assert.equal((await call('/api/subjects/suggest',a.cookie,{label:'Fictional category'})).status,200);assert.equal((await call('/api/subjects',a.cookie)).body.subjects.length,4);
+  const expectedSubjects=[...DEFAULT_SUBJECTS,...SPECIFIC_SUBJECTS].map(s=>s.id);
+  assert.equal((await call('/api/subjects',a.cookie,{id:'made-up',label:'Injected'})).status,404);assert.deepEqual((await call('/api/subjects',a.cookie)).body.subjects.map(s=>s.id),expectedSubjects);
+  assert.equal((await call('/api/subjects/suggest',a.cookie,{label:'Fictional category'})).status,200);assert.deepEqual((await call('/api/subjects',a.cookie)).body.subjects.map(s=>s.id),expectedSubjects);
   const invalid=structuredClone(c);invalid.id=randomUUID();invalid.sections[0].ideas[2].practice={kind:'match',question:'Invalid',pairs:[['A','same'],['B','same']]};const snapshot=hash((await call('/api/state',a.cookie)).body.library);assert.equal((await call('/api/courses/preview',a.cookie,{definition:invalid})).status,400);assert.equal(hash((await call('/api/state',a.cookie)).body.library),snapshot);
   const next=structuredClone(c);next.version=2;next.description='Stale-preview fixture';const stale=await call('/api/courses/preview',a.cookie,{definition:next});const current=(await call('/api/state',a.cookie)).body.library;await call('/api/action',a.cookie,{id:randomUUID(),epoch:current.epoch,type:'favoriteSet',setId:c.id,favorite:true});assert.equal((await call('/api/courses/publish',a.cookie,{...stale.body,definition:next,confirmation:'PUBLISH'})).status,409);
  }finally{await new Promise(r=>app.server.close(r));assert(resolve(dataDir).startsWith(resolve(tmpdir())+sep+'learnloop-course-'));rmSync(dataDir,{recursive:true,force:true});}

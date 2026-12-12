@@ -1,0 +1,410 @@
+{
+  "schema": "learnloop.course/1",
+  "id": "ll-petroleum-trade-fundamentals",
+  "version": 1,
+  "title": "Petroleum Trade & Inspection Fundamentals",
+  "description": "Follow a fictional oil shipment, then learn how inspection, laboratory testing, trade requirements and in-service oil monitoring support customer decisions. An introductory business course for new account managers.",
+  "subjectId": "petroleum-trade",
+  "sections": [
+    {
+      "id": "ll-petroleum-trade-fundamentals-shipment",
+      "title": "01 · Follow a diesel shipment",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-product",
+          "readingTitle": "Crude and refined products",
+          "prompt": "How does a crude oil shipment differ from a diesel shipment?",
+          "answer": "Crude oil is a refinery feedstock. Diesel is a refined product with a specified grade and intended use. For an account inquiry, confirm the exact product and grade early and use the customer's specification to scope the work.",
+          "explanation": "A product name by itself leaves important details open, such as grade and intended use.",
+          "required_points": [
+            "Crude is feedstock and diesel is a refined product",
+            "Confirm the product and grade"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "U.S. Energy Information Administration · Oil and petroleum products explained",
+            "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/",
+            "locator": "Overview of crude oil, refining and petroleum products.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-route",
+          "readingTitle": "From origin to destination",
+          "prompt": "Trace a simple seaborne diesel shipment from origin to the receiving terminal.",
+          "answer": "In this example, a refinery makes diesel and sends it to a loading terminal. The terminal stores the nominated product and transfers it onto a tanker. The tanker carries it to the destination terminal, which receives and stores it for onward distribution. Pipelines, rail, trucks or barges can connect other legs.",
+          "explanation": "Start an account conversation by drawing this route. It shows where you need counterparties, timing and records.",
+          "required_points": [
+            "Recognize the loading terminal, vessel and receiving terminal",
+            "Allow for different inland transport legs"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "U.S. Energy Information Administration · Petroleum movements by rail",
+            "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_move_rail_tbldef2.asp",
+            "locator": "Petroleum movements and mode definitions. The route in this lesson is fictional.",
+            "excerpt": ""
+          },
+          "practice": {
+            "kind": "sequence",
+            "question": "Put the simplified physical route in order.",
+            "steps": [
+              "Refinery makes the diesel",
+              "Loading terminal receives and stores it",
+              "Tanker carries it between terminals",
+              "Receiving terminal accepts and stores it"
+            ],
+            "hint": "Follow the movement of the product."
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-parties",
+          "readingTitle": "Who does what",
+          "prompt": "Which parties sell the product, arrange the voyage, handle the transfer and verify the evidence?",
+          "answer": "The seller and buyer agree the product and sale terms. The party responsible for the voyage arranges carriage, often through a charterer. The carrier operates the transport service, and terminal teams coordinate transfers ashore. An independent inspector can observe, measure and sample within the agreed scope.",
+          "explanation": "One organization may perform more than one role, so ask who actually holds each responsibility.",
+          "required_points": [
+            "Separate buyer and seller from the transport roles",
+            "Recognize the terminal and independent inspector"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "HM Revenue & Customs · Background on shipping contracts",
+            "url": "https://www.gov.uk/hmrc-internal-manuals/tonnage-tax-manual/ttm15140",
+            "locator": "Bills of lading and charter parties, as described in the UK guidance. The course case is fictional.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-petroleum-trade-fundamentals-scope",
+      "title": "02 · Confirm the job and its records",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-nomination",
+          "readingTitle": "Confirm the nomination",
+          "prompt": "A customer asks for “full inspection” on tomorrow’s cargo. What should you confirm before accepting?",
+          "answer": "Ask for the cargo grade, location, planned dates, transfer points, quantity and quality scope, agreed methods or specification, reporting deadlines, and recipients. Confirm site access and local lab capability. Confirm what can be delivered and what needs escalation.",
+          "explanation": "A written scope gives the field and lab teams enough information to plan the service.",
+          "required_points": [
+            "Confirm cargo, locations and timing",
+            "Confirm scope, method and turnaround",
+            "Check local delivery capability"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
+            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-terms",
+          "readingTitle": "Cost, risk and custody",
+          "prompt": "Can you assume the person paying freight also holds cargo risk through discharge? Explain.",
+          "answer": "No. Delivery, risk transfer and the allocation of transport costs must be checked against the agreed trade rule, named place and contract. Physical custody, ownership and insurance are separate questions. Confirm what each document actually establishes.",
+          "explanation": "A good account question is: Where do you want evidence taken, and which agreement determines that point?",
+          "required_points": [
+            "Cost and risk can change at different points",
+            "Check named place and agreed terms",
+            "Distinguish custody and title from risk"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ICC · Delivery, risk and costs in the Incoterms® 2020 rules",
+            "url": "https://library.iccwbo.org/clp/clp-incoterms-qa-2020.htm?AGENT=ICC_HQ",
+            "locator": "Overview of delivery, risk and costs for trade terms. Look up the agreed rule and named place for an actual deal.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-records",
+          "readingTitle": "Documents across the shipment",
+          "prompt": "What would you ask to see when matching one delivery to the agreed scope and the inspection report?",
+          "answer": "Start with the nomination or scope, then match the product, vessel or shipment reference and locations across the shipping document, quantity record, sample log and test report. A bill of lading can document shipment and serve carriage-related purposes; the laboratory report gives results for the sample it identifies.",
+          "explanation": "Matching reference numbers and sample IDs helps reveal where two documents describe different material.",
+          "required_points": [
+            "Compare scope and shipment reference",
+            "Link quantity records and sample IDs to the report",
+            "Distinguish the shipping document from test evidence"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "HM Revenue & Customs · Background on shipping contracts",
+            "url": "https://www.gov.uk/hmrc-internal-manuals/tonnage-tax-manual/ttm15140",
+            "locator": "Bills of lading and charter parties, as described in the UK guidance. The course case is fictional.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-petroleum-trade-fundamentals-inspection",
+      "title": "03 · Quantity, quality and the sample",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-quantity",
+          "readingTitle": "Quantity and quality",
+          "prompt": "A customer asks whether all the cargo arrived and whether it met grade. What are the two questions?",
+          "answer": "Quantity asks how much was transferred or received and on what measurement basis. Quality asks what properties a representative sample shows against the applicable grade or agreed limits. Each relies on different evidence and both may matter during a discrepancy.",
+          "explanation": "Scope the question before promising a test or report.",
+          "required_points": [
+            "Quantity is amount on a defined basis",
+            "Quality is properties against agreed requirements"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
+            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "excerpt": ""
+          },
+          "practice": {
+            "kind": "match",
+            "question": "Match the customer question to the evidence it first calls for.",
+            "pairs": [
+              [
+                "How much was transferred?",
+                "Quantity record and measurement basis"
+              ],
+              [
+                "Did the cargo meet the agreed grade?",
+                "Sample results and the applicable specification"
+              ],
+              [
+                "Does this sample correspond to the shipment?",
+                "Sample identity and custody record"
+              ]
+            ],
+            "hint": "Distinguish measurements, properties and traceability."
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-sampling",
+          "readingTitle": "Representative sampling",
+          "prompt": "Why should you ask where and when a sample came from, even if the lab report looks precise?",
+          "answer": "A precise measurement describes the material that entered the test. To infer something about the cargo, establish what the sample represents, its collection point and timing, the agreed sampling procedure and its identity through receipt. Escalate an unexplained gap before treating the result as representative.",
+          "explanation": "A clean-looking report cannot resolve a mismatch in sample identity or sampling scope.",
+          "required_points": [
+            "Test precision does not establish representativeness",
+            "Verify collection scope and sample traceability"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
+            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-handoff",
+          "readingTitle": "Preserve the chain of custody",
+          "prompt": "What should be traceable from sample collection through laboratory receipt?",
+          "answer": "Track the sample ID, shipment or asset reference, collection location and time, container or seal identifiers where used, relevant handling information and the record of transfers and receipt. Record anomalies such as a broken seal, unclear ID or late receipt and ask the responsible technical team how to handle them.",
+          "explanation": "Chain of custody establishes traceability. Sampling design addresses whether the sample represents the cargo or asset.",
+          "required_points": [
+            "Match sample ID, context and receipt",
+            "Document transfers and anomalies",
+            "Separate traceability from representativeness"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
+            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-variance",
+          "readingTitle": "A difference across terminals",
+          "prompt": "A loading and discharge record show different quantities. What do you ask before calling it a loss?",
+          "answer": "Ask whether both figures refer to the same product and interval, and compare units, measurement points and bases. Identify what records each figure comes from and whether the agreed reconciliation process was followed. Ask the inspection lead to investigate before attributing a cause.",
+          "explanation": "The first customer update can state that there is a difference and identify the next review step without assigning blame.",
+          "required_points": [
+            "Check like-for-like figures and records",
+            "Use the agreed reconciliation process",
+            "Escalate before attributing a cause"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "American Petroleum Institute · Petroleum measurement standards catalogue",
+            "url": "https://www.api.org/-/media/files/publications/2025-catalog/03_measurement_2025.pdf",
+            "locator": "MPMS measurement and sampling chapters. Check the required edition and applicability with technical staff.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-petroleum-trade-fundamentals-qa",
+      "title": "04 · Methods, accreditation and rules",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-accreditation",
+          "readingTitle": "Accredited scope",
+          "prompt": "A brochure says the lab is accredited. What do you check before promising an accredited result?",
+          "answer": "Check the actual laboratory and its current scope for the relevant method and material. Confirm with the laboratory whether the requested work falls under that scope and how it will be reported. Accreditation concerns competence for defined work.",
+          "explanation": "Use an accurate statement about the location and test being offered.",
+          "required_points": [
+            "Verify the lab and current scope for the method and material",
+            "Confirm how the result will be reported"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ISO · ISO/IEC 17025 overview",
+            "url": "https://www.iso.org/standard/66912.html",
+            "locator": "Competence, impartiality and consistent laboratory operation.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-layers",
+          "readingTitle": "Methods, limits and rules",
+          "prompt": "What is the difference between a test method, a contract limit and a regulation?",
+          "answer": "A test method defines how to measure or evaluate a property. A specification or contract gives the required limit or reporting terms. An applicable regulation can impose duties, such as pollution-prevention obligations on ships under MARPOL Annex I. Identify each separately and consult the responsible specialist about applicability.",
+          "explanation": "The same test result can answer different questions under different contracts. A maritime pollution rule is not a cargo quality limit.",
+          "required_points": [
+            "Method says how to measure",
+            "Specification or contract supplies acceptance terms",
+            "Regulation creates applicable obligations"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "International Maritime Organization · MARPOL Annex I",
+            "url": "https://www.imo.org/en/ourwork/environment/pages/oilpollution-default.aspx",
+            "locator": "Prevention of pollution by oil from ships. Actual obligations depend on the operation and applicable jurisdiction.",
+            "excerpt": ""
+          },
+          "practice": {
+            "kind": "match",
+            "question": "Match the document to the question it answers.",
+            "pairs": [
+              [
+                "Test method",
+                "How do we measure this property?"
+              ],
+              [
+                "Agreed specification",
+                "What limit or grade was required?"
+              ],
+              [
+                "Applicable regulation",
+                "What obligation applies to this operation?"
+              ]
+            ],
+            "hint": "Each document serves a different purpose."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-petroleum-trade-fundamentals-update",
+      "title": "05 · Read the report and update the customer",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-report",
+          "readingTitle": "Read a test report",
+          "prompt": "The fictional diesel shipment has arrived. One lab result is close to an agreed limit. What do you verify before updating the customer?",
+          "answer": "Check sample identity, method, units and applicable specification or contract version. Ask the lab how it reports measurement uncertainty where relevant and what decision rule applies to a statement of conformance. Have the authorized technical reviewer clarify the conclusion.",
+          "explanation": "Your customer update can summarize the reported facts and the review underway without making a premature pass/fail call.",
+          "required_points": [
+            "Check sample, method, units and limit",
+            "Confirm decision rule with the lab",
+            "Communicate reported facts and next step"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ISO · ISO/IEC 17025 overview",
+            "url": "https://www.iso.org/standard/66912.html",
+            "locator": "Competence, impartiality and consistent laboratory operation.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-customer-update",
+          "readingTitle": "Give a clear customer update",
+          "prompt": "The receiving terminal has signed the quantity record for the fictional diesel shipment. The lab has not completed its quality review. Say a short update to the customer, including when they will hear from you again.",
+          "answer": "The receiving terminal has signed the discharge quantity record. We are still waiting for the laboratory to finish reviewing the sample, so the grade decision is open. I will confirm the expected report time with the lab and update you by the agreed time.",
+          "explanation": "Report the status of each deliverable separately. Give a time you can commit to for the next update, even if the technical decision may still be pending.",
+          "required_points": [
+            "State what the quantity record confirms",
+            "Keep the quality decision pending until the lab confirms",
+            "Name the next step and give a follow-up commitment"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ISO · ISO/IEC 17025 overview",
+            "url": "https://www.iso.org/standard/66912.html",
+            "locator": "Laboratory competence and consistent operation. The customer update is an original fictional application.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-petroleum-trade-fundamentals-monitoring",
+      "title": "06 · In-service oil monitoring",
+      "ideas": [
+        {
+          "id": "ll-petroleum-trade-fundamentals-purpose",
+          "readingTitle": "Cargo quality or equipment condition?",
+          "prompt": "A trader disputes a delivered fuel grade and a fleet manager asks about rising wear metals. How do these requests differ?",
+          "answer": "The first asks about conformance of a shipment to an agreed grade or contract. The second asks what a series of in-service lubricant results might show about equipment or oil condition. It needs asset context, history and technical interpretation.",
+          "explanation": "Offer the appropriate service and expert for the question the customer is actually asking.",
+          "required_points": [
+            "Separate cargo conformance from in-service trends",
+            "Identify the need for asset context and technical review"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ASTM International · In-service lubricant condition monitoring",
+            "url": "https://store.astm.org/e2412-23.html",
+            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-trend",
+          "readingTitle": "Look at the history",
+          "prompt": "What do you ask for when a customer points to a single unusual oil analysis result?",
+          "answer": "Ask which asset and sampling point it came from, which oil is used, time in service, previous results, and any changes such as topping up, maintenance, a new oil or a change in sampling. Ask the lab or reliability specialist whether the samples are comparable and what follow-up is appropriate.",
+          "explanation": "Monitoring approaches use complementary measurements. One test or reading rarely establishes an equipment diagnosis on its own.",
+          "required_points": [
+            "Collect comparable history and operating context",
+            "Ask a specialist what the trend and other tests support"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ASTM International · In-service lubricant condition monitoring",
+            "url": "https://store.astm.org/e2412-23.html",
+            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-petroleum-trade-fundamentals-call",
+          "readingTitle": "Run the customer handoff",
+          "prompt": "Two customers call. One has a cargo quality dispute; the other sees an oil trend in equipment. Plan a useful first response to each.",
+          "answer": "For the cargo, establish the shipment, sample, test method, contract specification and source of the two results. Route the matter to inspection and laboratory teams. For equipment monitoring, identify the asset and the sampling and maintenance history. Route the trend to a lab or reliability specialist. Give each customer a named contact, agreed next step and update time.",
+          "explanation": "The commercial skill is to convert an ambiguous call into a clear decision path without guessing the technical outcome.",
+          "required_points": [
+            "Identify different evidence for the two cases",
+            "Route each case to the right technical people",
+            "Give a clear next step and update time"
+          ],
+          "recallMode": "aloud",
+          "source": {
+            "title": "ASTM International · In-service lubricant condition monitoring",
+            "url": "https://store.astm.org/e2412-23.html",
+            "locator": "Public scope and significance. Trend evidence and method limits.",
+            "excerpt": ""
+          }
+        }
+      ]
+    }
+  ]
+}

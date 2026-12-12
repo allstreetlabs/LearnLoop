@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December 12 — Personal tracks candidate
+
+Use branch `build/personal-tracks-20261212` and its pinned review handoff. Start from [the local fixture instructions](reviews/personal-tracks-2026-12-12.md). Keep this candidate separate from the approved sync-only release. Expand the three curricula after feedback on the starter units. Verify the subject/permission and recovery boundaries before any review of hosting.
+
 ## December 8 — Sync application accepted independently
 
 Use exact application cf0bd8c232ef34544c3178011cebde3532e1216f for any later approved release, not a subsequent documentation-only commit. Independent ledger 33584c7da528ce6c2fc78a1dd96e9452b64a388a closes LS-01–04. See docs/reviews/lesson-sync-warning-followup-2026-12-08.md for the final receipt. No deployment is authorized by that review. HQ retains sole attended release operations; a future patch needs immutable code-only packaging and compatible backup/recovery pins, not repeated catalog migration/import. Current live source0af and all learner data remain untouched. Translation/welcome proposal is separate.

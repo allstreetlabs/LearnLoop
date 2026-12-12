@@ -1,0 +1,238 @@
+{
+  "schema": "learnloop.course/1",
+  "id": "ll-data-center-delivery-and-operations",
+  "version": 1,
+  "title": "Data Centers: Build, Commission, Operate",
+  "description": "A first practice course in construction interfaces, commissioning handoffs, and operations and maintenance decisions. Uses a fictional facility and original practice cases.",
+  "subjectId": "data-centers",
+  "sections": [
+    {
+      "id": "ll-data-center-delivery-and-operations-construction",
+      "title": "01 · Build and install",
+      "ideas": [
+        {
+          "id": "ll-data-center-delivery-and-operations-owner",
+          "readingTitle": "Start from the owner’s requirements",
+          "prompt": "What should the owner, design team and commissioning team agree early for a new hall?",
+          "answer": "Agree on what the facility must deliver and how success will be demonstrated. Clarify load, capacity, resilience targets, operational constraints and acceptance evidence. Track design decisions to those requirements as systems are selected.",
+          "required_points": [
+            "Document required outcomes and constraints",
+            "Agree how acceptance will be demonstrated"
+          ],
+          "explanation": "This gives procurement, construction and testing a common reference.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-paths",
+          "readingTitle": "Follow power and heat",
+          "prompt": "Explain the electrical path to a rack and the heat path away from it.",
+          "answer": "Power flows from a supply through facility distribution and resilience equipment to the IT rack. Heat from IT equipment is carried away through the designed air or liquid cooling path before it is rejected. Identify the boundary where each equipment supplier or contractor takes over.",
+          "required_points": [
+            "Explain the supply-to-rack path",
+            "Explain heat removal and heat rejection",
+            "Identify coordination boundaries"
+          ],
+          "explanation": "With both paths visible, an account manager can recognize dependencies outside their own package.",
+          "recallMode": "auto",
+          "source": {
+            "title": "U.S. DOE · Data center design best practices",
+            "url": "https://www.energy.gov/cmei/femp/articles/best-practices-guide-energy-efficient-data-center-design",
+            "locator": "Electrical and cooling systems, environmental conditions and metrics.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-coordination",
+          "readingTitle": "Inspect the interfaces",
+          "prompt": "Cooling units have arrived, but controls and permanent power are unfinished. What needs coordinating before testing?",
+          "answer": "Track the unit installation, power, cooling loop or airflow path, controls points, alarm integration and access to the equipment. Agree who owns each incomplete item and whose approval is needed before the relevant test.",
+          "required_points": [
+            "Identify unfinished system interfaces",
+            "Assign ownership and confirm test readiness"
+          ],
+          "explanation": "Delivery of the equipment is one milestone. The systems it depends on determine readiness to test.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Schneider Electric University · Data Centre Certified Associate",
+            "url": "https://www.se.com/ae/en/about-us/university/",
+            "locator": "Overview of physical infrastructure topics and independent provider training.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-records",
+          "readingTitle": "Turn construction evidence into readiness",
+          "prompt": "What evidence would you request before handing an installed system to commissioning?",
+          "answer": "Ask for completed installation checks, approved drawings and submittals, open issues, upstream utility readiness and the applicable test plan. Confirm equipment identifiers and which system boundary is being handed over.",
+          "required_points": [
+            "Know the checks, approvals and open issues",
+            "Confirm the boundary and the dependent systems"
+          ],
+          "explanation": "An evidence-based handoff helps the commissioning team distinguish installation defects from functional problems.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-data-center-delivery-and-operations-commission",
+      "title": "02 · Commission and hand over",
+      "ideas": [
+        {
+          "id": "ll-data-center-delivery-and-operations-levels",
+          "readingTitle": "Component and integrated evidence",
+          "prompt": "A component passed its standalone test. What can integrated testing add?",
+          "answer": "A standalone test can establish that a particular component or system does what was asked within its test boundary. An integrated test checks interaction across systems under agreed scenarios, such as whether monitoring reflects an expected change in state.",
+          "required_points": [
+            "Distinguish local behavior from cross-system behavior",
+            "Use an agreed scenario and acceptance criteria"
+          ],
+          "explanation": "An isolated pass does not by itself show the whole facility responds as the owner expects.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-sequence",
+          "readingTitle": "Readiness to turnover",
+          "prompt": "Describe a simplified sequence from installation verification to operations handover.",
+          "answer": "Confirm installation and prerequisites, then check component or system function. Run agreed integrated tests, resolve or document open exceptions, and turn over accepted records and operator guidance. Real workstreams and signoffs can overlap.",
+          "required_points": [
+            "Verify readiness before dependent tests",
+            "Integrate evidence and deal with exceptions before turnover"
+          ],
+          "explanation": "Use the sequence to ask who owns each handoff in the actual project.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          },
+          "practice": {
+            "kind": "sequence",
+            "question": "Order this simplified dependency chain.",
+            "steps": [
+              "Verify installation and prerequisites",
+              "Test components and individual systems",
+              "Test agreed cross-system behavior",
+              "Record open exceptions and turn over accepted evidence"
+            ],
+            "hint": "Work from individual readiness toward a facility-level handoff."
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-packet",
+          "readingTitle": "What an operator needs",
+          "prompt": "What belongs in a practical turnover packet and who confirms readiness?",
+          "answer": "Provide the agreed test records, as-built references, operating and maintenance information, training records and open issue list. Identify issue owners and due dates. Confirm with the designated owner and operations team what is accepted and what remains conditional.",
+          "required_points": [
+            "Provide records, operator information and training",
+            "Record open issues and the party approving acceptance"
+          ],
+          "explanation": "The evidence should be usable by the people taking the next shift.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-case",
+          "readingTitle": "Unresolved alarm discrepancy",
+          "prompt": "A new hall has passing equipment tests, but operations found inconsistent alarm descriptions. How should a coordinator handle it?",
+          "answer": "Record the discrepancy against the required behavior and affected asset. Ask the commissioning and controls owners to reconcile the evidence with operations. Agree whether the issue affects handover, what retest is needed, and how it will be confirmed.",
+          "required_points": [
+            "Capture the discrepancy and requirements",
+            "Route to responsible teams and agree evidence for closure"
+          ],
+          "explanation": "A coordinator can manage next steps without assuming authority to clear an unresolved readiness issue.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Commissioning documents",
+            "url": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+            "locator": "Commissioning documentation, systems manual, issues and acceptance evidence.",
+            "excerpt": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ll-data-center-delivery-and-operations-operations",
+      "title": "03 · Operate and maintain",
+      "ideas": [
+        {
+          "id": "ll-data-center-delivery-and-operations-monitor",
+          "readingTitle": "See and report a trend",
+          "prompt": "What would you include when escalating a recurring cooling or power alarm?",
+          "answer": "Give the asset and location, observed times and values, trend and any known changes, the current impact, and the owner responsible for review. Compare like periods and agreed operating limits before drawing conclusions.",
+          "required_points": [
+            "Describe asset, pattern and impact",
+            "Name the reviewer and next step"
+          ],
+          "explanation": "Trend context lets operators decide whether investigation or further measurement is needed.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Ongoing commissioning",
+            "url": "https://legacy.wbdg.org/building-commissioning/ongoing-commissioning",
+            "locator": "Monitoring, operating objectives and follow-up throughout building operation.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-window",
+          "readingTitle": "Review a maintenance window",
+          "prompt": "Before committing to a maintenance window, what should you verify with the operation’s owner?",
+          "answer": "Confirm the affected assets, service and redundancy implications, approved method, the people who can authorize and perform the work, communications, and criteria to stop or return to service. Follow site-specific procedures and permissions.",
+          "required_points": [
+            "Confirm impact and authorization",
+            "Confirm communication and return-to-service criteria"
+          ],
+          "explanation": "An agreed window is the setting for work by authorized teams under approved procedures.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Ongoing commissioning",
+            "url": "https://legacy.wbdg.org/building-commissioning/ongoing-commissioning",
+            "locator": "Monitoring, operating objectives and follow-up throughout building operation.",
+            "excerpt": ""
+          }
+        },
+        {
+          "id": "ll-data-center-delivery-and-operations-maintenance-records",
+          "readingTitle": "Close the maintenance loop",
+          "prompt": "What should the team record after a planned maintenance task?",
+          "answer": "Record the assets and actual work, test or acceptance evidence, current state, unresolved findings and any follow-up owner or due date. Update the relevant operating records and make the result available to the next team.",
+          "required_points": [
+            "Record work, acceptance evidence and current state",
+            "Assign follow-up and update records"
+          ],
+          "explanation": "The next team needs enough information to distinguish a repeat issue from a new one.",
+          "recallMode": "auto",
+          "source": {
+            "title": "Whole Building Design Guide · Ongoing commissioning",
+            "url": "https://legacy.wbdg.org/building-commissioning/ongoing-commissioning",
+            "locator": "Monitoring, operating objectives and follow-up throughout building operation.",
+            "excerpt": ""
+          }
+        }
+      ]
+    }
+  ]
+}
