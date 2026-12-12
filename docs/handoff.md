@@ -2,7 +2,7 @@
 
 ## December 12 — Personal tracks candidate
 
-Use branch `build/personal-tracks-20261212` and its pinned review handoff. Start from [the local fixture instructions](reviews/personal-tracks-2026-12-12.md). Keep this candidate separate from the approved sync-only release. Expand the three curricula after feedback on the starter units. Verify the subject/permission and recovery boundaries before any review of hosting.
+Use `26afdfe4012699e1101ce4e1aaa3ccf2f5eed803` on branch `build/personal-tracks-20261212` as the reviewed application and content candidate. [Independent Design Review](https://github.com/allstreetlabs/LearnLoop/blob/ebd0f9515ffd6a52fb0eb7f6f50513a3fe855703/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/personal-tracks-26afdfe.md) closed all twelve findings. Separate release approval is pending. Start from [the local fixture instructions](reviews/personal-tracks-2026-12-12.md). Keep this candidate separate from the approved sync-only release. Expand the three curricula after feedback on the starter units. Verify the subject/permission and recovery boundaries before any review of hosting.
 
 ## December 8 — Sync application accepted independently
 
