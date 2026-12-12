@@ -104,8 +104,16 @@ try{
   await owner.locator('[data-read-next]').click();
   await owner.locator('[data-direct-choice]').first().waitFor();
   assert.equal(await owner.locator('#passage-question span:visible').getAttribute('lang'),'en');
-  await owner.locator('[data-passage="passage-question"]').click();
-  await owner.locator('#passage-question span[lang=es]').waitFor();
+  async function keyboardFlip(toggle,passage,first,second){
+    await toggle.focus();
+    await owner.keyboard.press('Enter');
+    await owner.locator('#'+passage+' span[lang='+second+']').waitFor();
+    assert(await toggle.evaluate(b=>b===document.activeElement));
+    await owner.keyboard.press('Space');
+    await owner.locator('#'+passage+' span[lang='+first+']').waitFor();
+    assert(await toggle.evaluate(b=>b===document.activeElement));
+  }
+  await keyboardFlip(owner.locator('[data-passage="passage-question"]'),'passage-question','en','es');
   const plan=app.getLibrary().lessonSessions.at(-1).plan;
   const matchIndex=plan.findIndex(step=>step.kind==='exercise');
   assert(matchIndex>1);
@@ -127,6 +135,7 @@ try{
   await first.waitFor();
   await first.selectOption('0');
   const row=owner.locator('[data-passage="passage-match-1"]');
+  await keyboardFlip(row,'passage-match-1','es','en');
   await row.click();
   await owner.locator('#passage-match-1 span[lang=en]').waitFor();
   assert.equal(await first.inputValue(),'0');

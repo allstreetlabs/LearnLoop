@@ -622,9 +622,10 @@ app.addEventListener('click',async event=>{
       const [original,alternate]=document.getElementById(b.dataset.passage).children;
       const showAlternate=!original.hidden;
       if(b.dataset.rememberPassage){
-        b.disabled=true;
+        if(b.getAttribute('aria-disabled')==='true')return;
+        b.setAttribute('aria-disabled','true');
         (lessonDraft.languages||={})[b.dataset.rememberPassage]=(showAlternate?alternate:original).lang;
-        try{await keepLessonDraft();}finally{b.disabled=false;}
+        try{await keepLessonDraft();}finally{b.removeAttribute('aria-disabled');}
         if(!b.isConnected)return;
       }
       original.hidden=showAlternate;alternate.hidden=!showAlternate;

@@ -1,4 +1,4 @@
-const CACHE = 'learnloop-personal-tracks-v2';
+const CACHE = 'learnloop-personal-tracks-v3';
 const SHELL = ['/course-schema.js','/course-builder.js','/library-navigation.js','/pilot-guidance.js','/guided-content.js','/', '/app.js', '/learning.js', '/screens.js','/sections.js','/section-screens.js', '/account.js', '/style.css', '/icon.svg', '/manifest.webmanifest'];
 SHELL.push('/catalog-ui.js');
 SHELL.push('/spanish-a1-support.js');
