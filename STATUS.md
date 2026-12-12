@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 12 — Personal tracks release authorized; attended baseline pending
+
+Sam approved the exact reviewed personal-tracks release and asked to keep the three new courses private. The immutable 198-file Linux package is built. Local schema, compatibility, rollback-opening and fictional sign-in checks passed. HQ owns the attended baseline and shared backup window. No protected stage, live modification or private course import has occurred. See [release preparation](docs/operations/personal-tracks-release-2026-12-12.md).
+
 ## December 12 — Personal tracks passed independent review
 
 Three original, source-linked starter courses are available in a synthetic trial. First Conversations adds reversible bilingual instructions and an optional welcome. My Account, private copy invitations, singular subject IDs with separate browse groups, and ASL attribution are implemented. The follow-up resolves edited-code previews and revocation labels, adds guided choices in all twelve new sections, improves source locators and unifies reviewed Spanish starters in browse. Full course pathways and wider sharing are follow-ups. See [local review and replay](docs/reviews/personal-tracks-2026-12-12.md).
