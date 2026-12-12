@@ -43,21 +43,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Load at the origin terminal, carry by tanker, then discharge into agreed storage at the receiving terminal.",
+                "text": "Load at origin, carry by tanker, then discharge into storage at the receiving terminal.",
                 "correct": true,
                 "feedback": "Start an account conversation by drawing this route. It shows where you need counterparties, timing and records."
               },
               {
                 "id": "other-a",
-                "text": "Discharge at the destination before the ship takes the product aboard.",
+                "text": "Load at origin, transfer into another vessel on arrival, then keep the product afloat for the buyer.",
                 "correct": false,
-                "feedback": "Receiving takes place after loading and carriage."
+                "feedback": "A vessel-to-vessel transfer is a different receiving arrangement. This case uses shore storage."
               },
               {
                 "id": "other-b",
-                "text": "Load the ship at origin, then book land storage at the destination as proof of delivery.",
+                "text": "Book storage and issue a delivery note before discharging into the receiving tank.",
                 "correct": false,
-                "feedback": "A booking does not establish that product was physically discharged and received."
+                "feedback": "A storage booking and paperwork do not establish physical receipt."
               }
             ]
           }
@@ -146,21 +146,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "The contract’s delivery term and point of risk transfer.",
+                "text": "The sale contract’s delivery rule and named point for risk transfer.",
                 "correct": true,
                 "feedback": "A good account question is: Where do you want evidence taken, and which agreement determines that point?"
               },
               {
                 "id": "other-a",
-                "text": "The receiving terminal’s tank capacity.",
+                "text": "The freight invoice and the date the seller paid the vessel operator.",
                 "correct": false,
-                "feedback": "Capacity affects storage, with no answer about risk allocation."
+                "feedback": "Freight payment alone does not establish when cargo risk passes."
               },
               {
                 "id": "other-b",
-                "text": "The shipper name on the bill of lading.",
+                "text": "The bill of lading and the date the terminal put the product on board.",
                 "correct": false,
-                "feedback": "That identifies a party on a document. The sale contract’s delivery terms govern the agreed allocation."
+                "feedback": "The on-board date helps reconstruct events. Check which event the sale contract uses to transfer risk."
               }
             ]
           }
@@ -249,21 +249,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "What each sample represents, including location, timing and sampling scope.",
+                "text": "Confirm which locations, times and cargo each sample represents.",
                 "correct": true,
                 "feedback": "A clean-looking report cannot resolve a mismatch in sample identity or sampling scope."
               },
               {
                 "id": "other-a",
-                "text": "Which result gives more decimal places.",
+                "text": "Confirm that both laboratories report in the same units and with the same precision.",
                 "correct": false,
-                "feedback": "Adding precision cannot make different samples comparable."
+                "feedback": "Matching units and precision help comparison once you know what each sample represents."
               },
               {
                 "id": "other-b",
-                "text": "Which report was delivered first.",
+                "text": "Confirm that both reports cite the same method and specification version.",
                 "correct": false,
-                "feedback": "Delivery order leaves the sampling question open."
+                "feedback": "Matching methods and specifications cannot make samples from different scopes equivalent."
               }
             ]
           }
@@ -334,21 +334,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "The performing lab’s current scope for the method and material, and how it will report the result.",
+                "text": "Check the performing lab’s scope for this method and material, and how it will report the result.",
                 "correct": true,
                 "feedback": "Use an accurate statement about the location and test being offered."
               },
               {
                 "id": "other-a",
-                "text": "That the lab group displays an accreditation logo.",
+                "text": "Check the parent laboratory group’s certificate and request its accreditation number.",
                 "correct": false,
-                "feedback": "The logo cannot establish the performing lab’s scope."
+                "feedback": "A group certificate cannot establish the performing site's scope."
               },
               {
                 "id": "other-b",
-                "text": "That a certificate exists, regardless of the method.",
+                "text": "Check the particular site’s certificate and ask whether its work on this cargo can be subcontracted.",
                 "correct": false,
-                "feedback": "Accreditation is for defined work. The method and material matter."
+                "feedback": "A site certificate and subcontracting information do not establish method and material coverage."
               }
             ]
           }
@@ -439,21 +439,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Confirm the signed quantity record, say quality review is pending and commit to an update by 3 p.m. local time.",
+                "text": "The discharge quantity is recorded. Quality review is open. I’ll update you by 3 p.m.",
                 "correct": true,
                 "feedback": "Report the status of each deliverable separately. Give a time you can commit to for the next update, even if the technical decision may still be pending."
               },
               {
                 "id": "other-a",
-                "text": "Tell the customer the cargo passed based on the signed quantity record.",
+                "text": "The signed quantity record closes our checks. I’ll send the report by 3 p.m.",
                 "correct": false,
-                "feedback": "The signature does not establish quality conformance."
+                "feedback": "The signed quantity record confirms quantity status. Quality is still under review."
               },
               {
                 "id": "other-b",
-                "text": "Wait until the lab finishes before giving any status.",
+                "text": "Quantity is recorded. I’ll set an update time once the lab checks in.",
                 "correct": false,
-                "feedback": "The verified quantity status and a follow-up time can be shared now."
+                "feedback": "You can commit to a status update by 3 p.m. while the laboratory continues its review."
               }
             ]
           }
@@ -504,21 +504,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Gather the earlier results and maintenance history, confirm the change and ask which samples are comparable.",
+                "text": "Verify the sampling change, collect past reports and ask which results can be compared.",
                 "correct": true,
                 "feedback": "Monitoring approaches use complementary measurements. One test or reading rarely establishes an equipment diagnosis on its own."
               },
               {
                 "id": "other-a",
-                "text": "Conclude that the equipment started wearing faster at the time of the change.",
+                "text": "Use the new results in the old trend because the laboratory used the same method.",
                 "correct": false,
-                "feedback": "The sampling change can affect what was measured."
+                "feedback": "The same lab method does not erase a change in sampling location."
               },
               {
                 "id": "other-b",
-                "text": "Discard the earlier readings and start over.",
+                "text": "Repeat the test from the new point, then confirm the equipment condition changed.",
                 "correct": false,
-                "feedback": "Their context can help a specialist interpret the change."
+                "feedback": "A repeated result at the new location cannot establish comparability with the old location."
               }
             ]
           }

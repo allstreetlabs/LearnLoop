@@ -32,21 +32,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Specify the loads and conditions, then agree how to demonstrate continuity.",
+                "text": "Define the loads that must stay up, the operating conditions and the evidence to verify continuity.",
                 "correct": true,
                 "feedback": "This gives procurement, construction and testing a common reference."
               },
               {
                 "id": "other-a",
-                "text": "Choose the UPS vendor and document the purchase.",
+                "text": "Select the resilience equipment and use the vendor’s availability targets.",
                 "correct": false,
-                "feedback": "Choosing a vendor cannot establish which loads must remain available."
+                "feedback": "Vendor targets cannot establish which loads the project must protect or under which operating conditions."
               },
               {
                 "id": "other-b",
-                "text": "Record it as a training requirement for maintenance.",
+                "text": "List the loads needing maintenance and assign uptime to the operations team.",
                 "correct": false,
-                "feedback": "The team still needs design requirements and acceptance evidence."
+                "feedback": "Assigning responsibility helps, but the project also needs a testable service requirement."
               }
             ]
           }
@@ -92,21 +92,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Confirm the controls interface, expected alarm, test and owners on both sides.",
+                "text": "Trace the alarm through the controls interface, identify both owners and agree how to test it.",
                 "correct": true,
                 "feedback": "Delivery of the equipment is one milestone. The systems it depends on determine readiness to test."
               },
               {
                 "id": "other-a",
-                "text": "Close installation and treat it as a warranty request.",
+                "text": "Have the mechanical installer repeat the unit’s local alarm test before logging a controls issue.",
                 "correct": false,
-                "feedback": "First clarify the expected signal and who owns the interface."
+                "feedback": "Repeating a local alarm test does not verify the signal reaching monitoring."
               },
               {
                 "id": "other-b",
-                "text": "Use the local alarm as proof of remote integration.",
+                "text": "Ask operations to add the alarm to its checklist and close the equipment installation issue.",
                 "correct": false,
-                "feedback": "A local alarm cannot verify receipt in the monitoring system."
+                "feedback": "A checklist records follow-up. It cannot verify the controls interface."
               }
             ]
           }
@@ -157,21 +157,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "An integrated test tracing the unit’s change through the monitoring system.",
+                "text": "Use an integrated test and watch for the alarm when the unit changes state.",
                 "correct": true,
                 "feedback": "An isolated pass does not by itself show the whole facility responds as the owner expects."
               },
               {
                 "id": "other-a",
-                "text": "A repeated local test with a different witness.",
+                "text": "Repeat the local test with a controls representative observing the unit.",
                 "correct": false,
-                "feedback": "That still tests within the unit boundary."
+                "feedback": "A different witness changes who sees the local check. It still lacks monitoring evidence."
               },
               {
                 "id": "other-b",
-                "text": "An as-built drawing showing the connection.",
+                "text": "Compare the controls sequence and installed wiring against the unit specification.",
                 "correct": false,
-                "feedback": "The drawing describes the connection. It cannot prove the signal behaved as expected."
+                "feedback": "Drawings and wiring checks help establish readiness. They do not show that monitoring received the signal."
               }
             ]
           }
@@ -227,21 +227,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Accepted tests, as-builts, procedures, training and open issues with named owners.",
+                "text": "Provide accepted tests, as-builts, procedures, training records and open issues with owners.",
                 "correct": true,
                 "feedback": "The evidence should be usable by the people taking the next shift."
               },
               {
                 "id": "other-a",
-                "text": "Approved change orders and the contractor’s invoice.",
+                "text": "Provide as-builts, approved equipment lists, operating manuals and commercial closeout.",
                 "correct": false,
-                "feedback": "Commercial records cannot replace operating evidence."
+                "feedback": "This leaves out acceptance evidence, training and issue ownership."
               },
               {
                 "id": "other-b",
-                "text": "As-builts and a list of open issues without owners.",
+                "text": "Provide vendor contacts, inspection results and open issues for operators to assign.",
                 "correct": false,
-                "feedback": "Operators also need test evidence, training and assigned follow-up."
+                "feedback": "Operations should know who owns unresolved work and have the agreed handover materials."
               }
             ]
           }
@@ -292,21 +292,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Location, times and values, known changes, impact and next reviewer.",
+                "text": "Give the affected location, time range, values, known changes, impact and next reviewer.",
                 "correct": true,
                 "feedback": "Trend context lets operators decide whether investigation or further measurement is needed."
               },
               {
                 "id": "other-a",
-                "text": "The highest reading alone.",
+                "text": "Give the peak value, site-wide average, time of the last reading and next scheduled shift.",
                 "correct": false,
-                "feedback": "One value omits duration and operating context."
+                "feedback": "This misses the local trend, impact and ownership for follow-up."
               },
               {
                 "id": "other-b",
-                "text": "The daily average for the whole site.",
+                "text": "Give the local threshold, affected alarm code, last calibration date and list of monitoring points.",
                 "correct": false,
-                "feedback": "An average can hide the trend in the affected area."
+                "feedback": "Threshold and instrumentation details may help diagnosis. They do not describe what changed and who reviews it."
               }
             ]
           }
@@ -333,21 +333,21 @@
             "options": [
               {
                 "id": "target",
-                "text": "Affected systems, redundancy impact, approved procedure, authority, communications and return conditions.",
+                "text": "Agree system impact, redundancy, work approvals and return-to-service checks.",
                 "correct": true,
                 "feedback": "An agreed window is the setting for work by authorized teams under approved procedures."
               },
               {
                 "id": "other-a",
-                "text": "The supplier’s duration estimate and preferred start time.",
+                "text": "Agree a low-demand time and require the supplier to send a detailed sequence after scheduling.",
                 "correct": false,
-                "feedback": "These details matter after scope and impact are understood."
+                "feedback": "Timing is useful after the affected systems, approvals and return checks are understood."
               },
               {
                 "id": "other-b",
-                "text": "Whether the asset is due for maintenance.",
+                "text": "Agree the duration, notice period and staffing based on the last maintenance window for this model.",
                 "correct": false,
-                "feedback": "Due status does not establish that the planned window is approved or suitable."
+                "feedback": "A previous window may inform planning. It does not establish current operating constraints or authority."
               }
             ]
           }
