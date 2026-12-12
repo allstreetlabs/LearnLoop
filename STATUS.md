@@ -1,8 +1,8 @@
 # LearnLoop active state
 
-## December 12 — Personal tracks release authorized; attended baseline pending
+## December 12 — Personal tracks production candidate ready for attended staging
 
-Sam approved the exact reviewed personal-tracks release and asked to keep the three new courses private. The immutable 198-file Linux package is built. Local schema, compatibility, rollback-opening and fictional sign-in checks passed. HQ owns the attended baseline and shared backup window. No protected stage, live modification or private course import has occurred. See [release preparation](docs/operations/personal-tracks-release-2026-12-12.md).
+Sam approved the exact reviewed personal-tracks release and asked to keep the three new courses private. The immutable 198-file Linux package is built. Local schema, compatibility, rollback-opening and fictional sign-in checks passed. The attended baseline matched the previous release and the exact production operators and protected Windows recovery folder are ready. HQ owns the shared backup window and remaining terminal steps. No protected stage, live modification or private course import has occurred. See [release preparation](docs/operations/personal-tracks-release-2026-12-12.md).
 
 ## December 12 — Personal tracks passed independent review
 

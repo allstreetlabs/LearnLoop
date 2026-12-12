@@ -22,3 +22,11 @@ HQ owns the sole attended terminal stream and Intel coordination. Anonymous HTTP
 ## Reverse path
 
 Take a new combined backup before touching a running new app. Reverse exact installed pins under the same idle and concurrency checks after stopping LearnLoop. Keep the canonical learner database, including any data accepted after go-live. Verify equality around the reversal, recover the new old-release backup to a separate off-host directory and require that attestation before restarting the old application. Leave ambiguous partial pins for HQ inspection.
+
+## Attended baseline and exact production render
+
+The December 12 attended read-only result confirmed `0af01e374df0724d968f5612e7f21ffb31b81994`, active/enabled LearnLoop, inactive successful shared backup and active/enabled timer. The unit, adapter, helper, Caddy, drop-in and Node matched the expected protected digest preimages. The environment digest for this render is `bc7d5ecafde1e50f84158c9e61625b53b711fd7771bfc682812ce123b662a36b`. The readback did not include ownership/modes, which remain enforced by staging and continuation.
+
+Run `upgrade-20261212T210354Z` is rendered locally in `D:/Codex/LearnLoop/tests/personal-tracks-release-20261212T203839Z/production-upgrade-20261212T210354Z`. The immutable package has 198 files. Use only the 12 exact files in the receipt’s transfer allowlist. The staged bootstrap is `9c420a074db5c1baf70b6e5ceee2b191cbe3fed0ff740a611d61f4b4ff31d068`, continuation is `7ac7704b00590f5462cd27ff0d6480eaf11978b4edb41b4c017c50c25b840db6` and stage manifest is `5060923964205e6474afc6e32ddace580194a49f979d9feed2e6a4f9c71038a1`. The expected shared-helper update is the admitted adapter pin only. The full outputs normalize to the tested fixture with the run ID, protected environment digest and derived digests substituted. The final fixture passed ten operator cases, including refusal to start either release after an attested database drifts.
+
+The protected D recovery folder was verified with the matching DPAPI key pair and Node 24/PowerShell 7. No snapshot has been received for this run. HQ is verifying the exact shared write window and unused paths before protected staging. No host transfer, installation, publication or private course import is recorded here.
