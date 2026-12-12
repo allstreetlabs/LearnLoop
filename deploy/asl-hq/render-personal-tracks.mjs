@@ -43,7 +43,7 @@ function block(source,from,to,replacement){
   return source.slice(0,begin)+replacement+source.slice(end);
 }
 const unit=frozen('learnloop.service').toString().replaceAll(sync.sourceCommit,exact);
-const adapter=one(one(frozen('learnloop-backup.py').toString(),sync.sourceCommit,exact),sync.sumsSha256,sha(sums));
+const adapter=one(one(one(frozen('learnloop-backup.py').toString(),sync.sourceCommit,exact),sync.sumsSha256,sha(sums)), 'if len(entries) != 183 or', 'if len(entries) != 198 or');
 const helper=one(frozen('hq-scheduled-backup.py').toString(),sync.adapterSha256,sha(adapter));
 const unitSha256=sha(unit),adapterSha256=sha(adapter),helperSha256=sha(helper);
 const from=new Map([[sync.sourceCommit,exact],[official,oldCommit],[sync.run,run],[sync.envSha256,envSha],
@@ -53,6 +53,7 @@ const from=new Map([[sync.sourceCommit,exact],[official,oldCommit],[sync.run,run
 const mapped=source=>source.replace(new RegExp([...from.keys()].join('|'),'g'),key=>from.get(key));
 let prepare=mapped(frozen('prepare-sync.py').toString());
 prepare=one(prepare,'len(entries)!=183','len(entries)!=198');
+prepare=one(prepare,'actual_adapter=pathlib.Path', "normalized=normalized.replace('if len(entries) != 198 or','if len(entries) != 183 or')" + '\n actual_adapter=pathlib.Path');
 const worker=readFileSync(new URL('./personal-tracks-migration.mjs',import.meta.url));
 const files={'learnloop-app.tar.gz':archive,'learnloop.service':unit,'learnloop-backup.py':adapter};
 const extras={'base-operator.py':frozen('base-operator.py'),'encrypt-recovery.mjs':frozen('encrypt-recovery.mjs'),
