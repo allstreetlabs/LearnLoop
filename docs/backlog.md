@@ -1,5 +1,11 @@
 # MVP backlog and release boundaries
 
+## December 12 — Personal tracks live acceptance
+
+- Obtain authenticated evidence of account, Spanish practice and progress in the production build through the owning acceptance flow.
+- Keep the three trial courses private when added to the chosen library. The official catalog and automatic starter enrollment remain unchanged.
+- Continue the curriculum and retention trial after the private courses are ready.
+
 ## December 12 — Personal learner trial
 
 - Review the three starter courses and measure recall before expanding Spanish A1/A2/B1, data center build/operations/maintenance, and company-neutral petroleum trade and inspection.

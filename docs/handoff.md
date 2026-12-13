@@ -1,8 +1,12 @@
 # LearnLoop build handoff
 
-## December 12 — Personal tracks candidate
+## December 12 — Personal tracks live
 
-Use `26afdfe4012699e1101ce4e1aaa3ccf2f5eed803` on branch `build/personal-tracks-20261212` as the reviewed application and content candidate. [Independent Design Review](https://github.com/allstreetlabs/LearnLoop/blob/ebd0f9515ffd6a52fb0eb7f6f50513a3fe855703/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/personal-tracks-26afdfe.md) closed all twelve findings. Separate release approval is pending. Start from [the local fixture instructions](reviews/personal-tracks-2026-12-12.md). Keep this candidate separate from the approved sync-only release. Expand the three curricula after feedback on the starter units. Verify the subject/permission and recovery boundaries before any review of hosting.
+The running reviewed app is `26afdfe4012699e1101ce4e1aaa3ccf2f5eed803`. See the [actual recovery and publication record](operations/personal-tracks-release-2026-12-12.md), already backed up at `46194e9f6de8babe0c249963f22b789dcac91ed0`. The backup adapter correction, actual D recovery, current service/listener checks and all 18 signed-out assets passed. HQ owns authenticated live acceptance. The three trial courses await private import, outside the official catalog. The historical sync-only candidate did not deploy separately.
+
+## December 12 — Pre-release design and local fixture
+
+Use `26afdfe4012699e1101ce4e1aaa3ccf2f5eed803` on branch `build/personal-tracks-20261212` as the reviewed application and content candidate. [Independent Design Review](https://github.com/allstreetlabs/LearnLoop/blob/ebd0f9515ffd6a52fb0eb7f6f50513a3fe855703/docs/reviews/design/LEARNLOOP-DR-2026-12-01-01/personal-tracks-26afdfe.md) closed all twelve findings. Use [the local fixture instructions](reviews/personal-tracks-2026-12-12.md) for offline reproduction. Expand the three curricula after feedback on the starter units. The publication receipt above has the current release status.
 
 ## December 8 — Sync application accepted independently
 
