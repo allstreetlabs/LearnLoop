@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 12 — Personal tracks live after independent recovery
+
+HQ verified actual D: recovery and guarded publication of 26afdfe. LearnLoop and the shared timer are healthy. Anonymous HTTPS matched all 18 public assets to the reviewed package and private routes returned 401. Authenticated acceptance and Sam’s three private trial imports are pending. See [publication and acceptance](docs/operations/personal-tracks-release-2026-12-12.md).
+
 ## December 12 — Personal tracks repaired and awaiting actual off-host recovery
 
 HQ observed the attended repair and corrected combined cloud backup pass. Existing learner rows and the official catalog were preserved. LearnLoop is stopped and boot disabled until independent D: recovery of the actual snapshot. No publication or private trial import occurred. See [attended evidence](docs/operations/personal-tracks-release-2026-12-12.md).
