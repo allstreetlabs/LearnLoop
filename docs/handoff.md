@@ -1,5 +1,9 @@
 # LearnLoop build handoff
 
+## December 15 — StratDeck inspection report pilot handoff
+
+StratDeck supplied the fictional procedure and reviewer materials for IR-07 v2. LearnLoop used the existing private course workflow at `fe9b2781e0001759cd6671820aea693c629d1340`. Use the owning LearnLoop chat’s local `outputs/inspection-report-pilot/README.md` for launch and facilitation. The local packet holds the import and separate assessment materials. No participant records or completed assessments belong in the repo. Compare any later SOP revision with the reviewed lesson before reuse.
+
 ## December 12 — Personal tracks live
 
 The running reviewed app is `26afdfe4012699e1101ce4e1aaa3ccf2f5eed803`. See the [actual recovery and publication record](operations/personal-tracks-release-2026-12-12.md), already backed up at `46194e9f6de8babe0c249963f22b789dcac91ed0`. The backup adapter correction, actual D recovery, current service/listener checks and all 18 signed-out assets passed. HQ owns authenticated live acceptance. The three trial courses await private import, outside the official catalog. The historical sync-only candidate did not deploy separately.

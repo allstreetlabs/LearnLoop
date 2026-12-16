@@ -1,5 +1,9 @@
 # MVP backlog and release boundaries
 
+## December 15 — Evaluate the inspection report pilot
+
+Use the two unseen scenario forms for immediate and delayed checks. Compare delayed application, improper sharing, unnecessary holds and study time with the procedure-only condition if both groups run. The local preview passed its usability check. Keep integration work pending trial evidence and a separate decision.
+
 ## December 12 — Personal tracks live acceptance
 
 - Obtain authenticated evidence of account, Spanish practice and progress in the production build through the owning acceptance flow.

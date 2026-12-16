@@ -1,5 +1,9 @@
 # LearnLoop active state
 
+## December 15 — Private inspection report pilot
+
+Sam approved a fictional local trial with StratDeck before any integration. The demo course used SOP IR-07 v2 and ran in a fresh D: test library. Private import, absence from a second profile and the official catalog, and all nine phone-size Chrome activities passed. Sam said the preview worked for him. The scenario assessments and delayed recall have no reported results. This trial is separate from the production acceptance and private imports below.
+
 ## December 12 — Personal tracks live after independent recovery
 
 HQ verified actual D: recovery and guarded publication of 26afdfe. LearnLoop and the shared timer are healthy. Anonymous HTTPS matched all 18 public assets to the reviewed package and private routes returned 401. Authenticated acceptance and Sam’s three private trial imports are pending. See [publication and acceptance](docs/operations/personal-tracks-release-2026-12-12.md).
